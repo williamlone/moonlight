@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- $key := .Params.sectionkey | default "main" -}}
+{{- $sec := index hugo.Data.sections $key -}}
+{{- $pages := partial "section-pages.html" . -}}
+<header class="section-header section-header-compact">
+  <p class="section-eyebrow">{{ $sec.name }}</p>
+  <h1>{{ .Title }}</h1>
+</header>
+{{ partial "render-list.html" (dict "pages" $pages "page" (int .Params.page) "total" (int .Params.totalpages) "base" .Params.base) }}
+{{ end }}

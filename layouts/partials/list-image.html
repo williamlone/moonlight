@@ -1,0 +1,10 @@
+{{- $page := . -}}
+{{- $matches := findRESubmatch `!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+["'][^"']*["'])?\s*\)` $page.RawContent 1 -}}
+{{- if $matches -}}
+  {{- $groups := index $matches 0 -}}
+  {{- $alt := index $groups 1 -}}
+  {{- $src := index $groups 2 -}}
+  {{- if not $alt -}}{{- $alt = $page.Title -}}{{- end -}}
+  {{- if and (hasPrefix $src "/") (not (hasPrefix $src "//")) -}}{{- $src = partial "site-url.html" $src -}}{{- end -}}
+<img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+{{- end -}}

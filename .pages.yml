@@ -1,0 +1,84 @@
+# Pages CMS configuration (https://pagescms.org)
+# Six collections mirror the original section layout. New posts use readable
+# slugs such as "my-new-post.md"; run `python scripts/generate_terms.py` after
+# adding or renaming categories/tags.
+
+media:
+  - name: images
+    label: Site images
+    input: static/images
+    output: /images
+    extensions: [svg, png, jpg, webp, ico]
+
+content:
+  - name: main
+    label: Moonlight Blog
+    type: collection
+    path: content/archives
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view: { primary: title, sort: date, order: desc }
+    fields: &fields
+      - { name: title, label: Title, type: string, required: true }
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+        options: { time: true, format: "yyyy-MM-dd'T'HH:mm:ssxxx" }
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: Use lowercase words separated by hyphens.
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - { name: description, label: Description, type: string }
+      - { name: categories, label: Categories, type: string, list: true, required: true }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Body, type: rich-text }
+
+  - name: weibo
+    label: Moonlight Notes
+    type: collection
+    path: content/weibo/archives
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view: { primary: title, sort: date, order: desc }
+    fields: *fields
+
+  - name: google
+    label: Maps & Earth
+    type: collection
+    path: content/google/archives
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view: { primary: title, sort: date, order: desc }
+    fields: *fields
+
+  - name: movie
+    label: Film Reviews
+    type: collection
+    path: content/movie/archives
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view: { primary: title, sort: date, order: desc }
+    fields: *fields
+
+  - name: info
+    label: Web & Business
+    type: collection
+    path: content/info/archives
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view: { primary: title, sort: date, order: desc }
+    fields: *fields
+
+  - name: apps
+    label: App Watch
+    type: collection
+    path: content/apps/archives
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view: { primary: title, sort: date, order: desc }
+    fields: *fields

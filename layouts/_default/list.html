@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $key := partial "section-key.html" . -}}
+{{- $sec := index hugo.Data.sections $key -}}
+{{- $terms := index hugo.Data.terms $key -}}
+{{- $pages := partial "section-pages.html" . -}}
+{{- $base := cond (eq $key "main") "/archives" (printf "/%s" $key) -}}
+{{- if or (eq .Section "cat") (eq .Section "tag") }}
+<header class="section-header">
+  <p class="section-eyebrow">Browse</p>
+  <h1>{{ if eq .Section "cat" }}Categories{{ else }}Tags{{ end }}</h1>
+  <p class="section-subtitle">Jump to a topic you care about.</p>
+</header>
+<section class="card">
+  <div class="tag-cloud">
+    {{- $groups := cond (eq .Section "cat") $terms.cat_pages $terms.tag_pages -}}
+    {{- $taxonomy := cond (eq .Section "cat") "cat" "tag" -}}
+    {{- range $groups }}
+    <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" $taxonomy "slug" .slug) }}">{{ .title }} · {{ .article_count }}</a>
+    {{- end }}
+  </div>
+</section>
+{{- else }}
+<header class="section-header">
+  <p class="section-eyebrow">Section</p>
+  <h1>{{ $sec.name }}</h1>
+  <p class="section-subtitle">{{ $sec.subtitle }}</p>
+</header>
+{{ partial "render-list.html" (dict "pages" $pages "page" 1 "total" $terms.list_page_count "base" $base) }}
+{{- end }}
+{{ end }}

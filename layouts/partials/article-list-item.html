@@ -1,0 +1,35 @@
+{{- $key := partial "section-key.html" . -}}
+{{- $sec := index hugo.Data.sections $key -}}
+{{- $catMap := index hugo.Data.terms $key "cats" -}}
+{{- $tagMap := index hugo.Data.terms $key "tags" -}}
+<article class="post-card">
+  {{- if $sec.list_image }}
+  <a class="post-card-image" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "list-image.html" . }}</a>
+  {{- end }}
+  <div class="post-card-body">
+    {{- with index .Params.categories 0 }}
+    {{- $slug := index $catMap . }}
+    <p class="post-eyebrow">
+      {{- if $slug }}<a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" $slug) }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}
+    </p>
+    {{- end }}
+    <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ .ReadingTime }} min read</span>
+    </p>
+    <p class="post-excerpt">{{ .Summary | plainify | htmlUnescape | truncate 180 }}</p>
+    <div class="post-card-footer">
+      <a class="read-more" href="{{ .RelPermalink }}">Read article <span aria-hidden="true">→</span></a>
+      {{- if $sec.list_tags }}
+      <div class="tag-cloud tag-cloud-compact">
+        {{- range first 3 (.Params.tags | default (slice)) }}
+        {{- $slug := index $tagMap . }}
+        {{- if $slug }}<a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" $slug) }}">{{ . }}</a>{{ end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</article>

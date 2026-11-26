@@ -1,0 +1,91 @@
+# Section registry for the English edition.
+# To add a section: add an entry here, create content/<key>/archives/,
+# add a _content.gotmpl in that directory, then run: python scripts/generate_terms.py
+
+order:
+  - main
+  - weibo
+  - google
+  - movie
+  - info
+  - apps
+
+main:
+  name: Moonlight Blog
+  subtitle: Clear, practical writing on technology, search, and the web.
+  home: /
+  nav:
+    - { label: Home, url: / }
+    - { label: Latest, url: /archives/ }
+    - { label: Tech, url: /cat/tech.html }
+    - { label: Internet, url: /cat/internet.html }
+    - { label: Software, url: /cat/software.html }
+    - { label: SEO, url: /cat/seo.html }
+    - { label: Maps, url: /cat/maps.html }
+    - { label: Film, url: /movie/ }
+    - { label: About, url: /about/ }
+
+weibo:
+  name: Moonlight Notes
+  subtitle: Short takes on technology, media, and everyday life.
+  home: /weibo/
+  nav:
+    - { label: Home, url: /weibo/ }
+    - { label: News, url: /weibo/cat/news.html }
+    - { label: Reviews, url: /weibo/cat/reviews.html }
+    - { label: Web, url: /weibo/cat/web.html }
+    - { label: Software, url: /weibo/cat/software.html }
+    - { label: Life, url: /weibo/cat/life.html }
+
+google:
+  name: Maps & Earth
+  subtitle: Satellite imagery, landmarks, and places worth exploring.
+  home: /google/
+  list_image: true
+  list_tags: true
+  nav:
+    - { label: Home, url: /google/ }
+    - { label: Wonders, url: /google/cat/wonders.html }
+    - { label: Collections, url: /google/cat/collections.html }
+    - { label: Nature, url: /google/cat/nature.html }
+    - { label: Travel, url: /google/cat/travel.html }
+    - { label: Culture, url: /google/cat/culture.html }
+
+movie:
+  name: Film Reviews
+  subtitle: Honest reviews of films from the U.S. and around the world.
+  home: /movie/
+  list_image: true
+  list_tags: true
+  nav:
+    - { label: Home, url: /movie/ }
+    - { label: American, url: /movie/cat/american.html }
+    - { label: World Cinema, url: /movie/cat/world-cinema.html }
+    - { label: Asian, url: /movie/cat/asian.html }
+    - { label: Indie, url: /movie/cat/indie.html }
+
+info:
+  name: Web & Business
+  subtitle: Building, running, and growing websites that last.
+  home: /info/
+  nav:
+    - { label: Home, url: /info/ }
+    - { label: News, url: /info/cat/news.html }
+    - { label: Reviews, url: /info/cat/reviews.html }
+    - { label: Planning, url: /info/cat/planning.html }
+    - { label: Design, url: /info/cat/design.html }
+    - { label: Operations, url: /info/cat/operations.html }
+    - { label: SEO, url: /info/cat/seo.html }
+    - { label: Hosting, url: /info/cat/hosting.html }
+
+apps:
+  name: App Watch
+  subtitle: Useful apps and software for the way we live now.
+  home: /apps/
+  list_image: true
+  list_tags: true
+  nav:
+    - { label: Home, url: /apps/ }
+    - { label: iPhone, url: /apps/tag/iphone.html }
+    - { label: iPad, url: /apps/tag/ipad.html }
+    - { label: Android, url: /apps/tag/android.html }

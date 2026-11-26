@@ -1,0 +1,17 @@
+{{- $pages := .pages -}}
+{{- $page := int (.page | default 1) -}}
+{{- $total := int (.total | default 1) -}}
+{{- $size := int (site.Params.pageSize | default 10) -}}
+{{- $start := mul (sub $page 1) $size -}}
+{{- $items := first $size (after $start $pages) -}}
+{{- if $items }}
+<div class="post-list">
+  {{- range $items }}{{ partial "article-list-item.html" . }}{{ end }}
+</div>
+{{- else }}
+<div class="empty-state">
+  <h2>Nothing here yet</h2>
+  <p>This section is still being translated. Check back soon.</p>
+</div>
+{{- end }}
+{{- partial "list-pagination.html" (dict "base" .base "page" $page "total" $total) -}}

@@ -1,0 +1,10 @@
+{{- $key := "main" -}}
+{{- with .Params.sectionkey -}}
+  {{- $key = . -}}
+{{- else -}}
+  {{- $known := slice "main" "weibo" "google" "movie" "info" "apps" -}}
+  {{- if and .Section (ne .Section "archives") (in $known .Section) -}}
+    {{- $key = .Section -}}
+  {{- end -}}
+{{- end -}}
+{{- return $key -}}

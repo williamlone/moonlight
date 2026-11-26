@@ -1,0 +1,11 @@
+{{- /* Fix root-relative URLs inside raw HTML when deployed under a subpath. */ -}}
+{{- $c := . -}}
+{{- $base := (urls.Parse site.BaseURL).Path -}}
+{{- if ne $base "/" -}}
+  {{- $seg := strings.TrimPrefix "/" $base -}}
+  {{- $ph := "@@SITE_BASE_PLACEHOLDER@@" -}}
+  {{- $c = replaceRE (printf `(href|src)="/%s` $seg) (printf `${1}="%s` $ph) $c -}}
+  {{- $c = replaceRE `(href|src)="/([^/"]+)` (printf `${1}="/%s${2}` $seg) $c -}}
+  {{- $c = replace $c $ph (printf "/%s" $seg) -}}
+{{- end -}}
+{{- $c | safeHTML -}}

@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $key := .Params.sectionkey -}}
+{{- $sec := index hugo.Data.sections $key -}}
+{{- $taxonomy := .Params.taxonomy -}}
+{{- $names := .Params.names -}}
+{{- $page := int (.Params.page | default 1) -}}
+{{- $total := int (.Params.totalpages | default 1) -}}
+{{- $section := "archives" -}}
+{{- if ne $key "main" -}}{{- $section = $key -}}{{- end -}}
+{{- $pages := where site.RegularPages "Section" $section -}}
+{{- $pages = where $pages "Type" "not in" (slice "termpage" "listpage") -}}
+{{- $pages = where $pages (printf "Params.%s" $taxonomy) "intersect" $names -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $size := int (site.Params.pageSize | default 10) -}}
+{{- $start := mul (sub $page 1) $size -}}
+{{- $label := cond (eq $taxonomy "categories") "Category" "Tag" -}}
+<header class="section-header">
+  <p class="section-eyebrow">{{ $label }} · {{ $sec.name }}</p>
+  <h1>{{ .Title }}</h1>
+  <p class="section-subtitle">Every post filed under {{ .Title }}.</p>
+</header>
+{{- if $pages }}
+<div class="post-list">
+  {{- range first $size (after $start $pages) }}{{ partial "article-list-item.html" . }}{{ end }}
+</div>
+{{- else }}
+<div class="empty-state">
+  <h2>Nothing published here yet</h2>
+  <p>This topic is waiting for its first translated post.</p>
+</div>
+{{- end }}
+{{ partial "term-pagination.html" (dict "key" $key "taxonomy" $taxonomy "slug" .Params.slug "page" $page "total" $total) }}
+{{ end }}

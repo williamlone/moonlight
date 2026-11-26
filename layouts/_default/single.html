@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $key := partial "section-key.html" . -}}
+{{- $sec := index hugo.Data.sections $key -}}
+{{- $catMap := index hugo.Data.terms $key "cats" -}}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ partial "site-url.html" $sec.home }}">{{ $sec.name }}</a>
+  <span aria-hidden="true">/</span>
+  {{- with index .Params.categories 0 }}
+    {{- $slug := index $catMap . }}
+    {{- if $slug }}<a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" $slug) }}">{{ . }}</a>{{ else }}<span>{{ . }}</span>{{ end }}
+    <span aria-hidden="true">/</span>
+  {{- end }}
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    {{- with index .Params.categories 0 }}
+    {{- $slug := index $catMap . }}
+    <p class="post-eyebrow">{{ if $slug }}<a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" $slug) }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</p>
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    <p class="post-meta">
+      By {{ site.Params.author }}
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <span aria-hidden="true">·</span>
+      {{ .ReadingTime }} min read
+    </p>
+  </header>
+
+  <div class="post-content">
+    {{ .Content | partial "content-urls.html" }}
+  </div>
+
+  {{ partial "tag-links.html" . }}
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  {{- with .PrevInSection }}
+    {{- if and (ne .Type "termpage") (ne .Type "listpage") }}
+  <a class="post-nav-link" href="{{ .RelPermalink }}"><span>← Newer</span>{{ .Title }}</a>
+    {{- end }}
+  {{- end }}
+  {{- with .NextInSection }}
+    {{- if and (ne .Type "termpage") (ne .Type "listpage") }}
+  <a class="post-nav-link post-nav-right" href="{{ .RelPermalink }}"><span>Older →</span>{{ .Title }}</a>
+    {{- end }}
+  {{- end }}
+</nav>
+
+{{- $sectionPages := partial "section-pages.html" . -}}
+{{- $related := first (int (site.Params.relatedCount | default 4)) ($sectionPages.Related .) -}}
+{{- if $related }}
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    {{- range $related }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>→</span></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{ end }}

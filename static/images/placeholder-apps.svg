@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Abstract app icons">
+  <rect width="800" height="450" fill="#eef2f6"/>
+  <g transform="translate(170 105)">
+    <rect width="130" height="130" rx="30" fill="#2f6fed"/>
+    <path d="M40 86 L65 36 L90 86 Z" fill="#fff" opacity=".92"/>
+  </g>
+  <g transform="translate(335 105)">
+    <rect width="130" height="130" rx="30" fill="#17a673"/>
+    <circle cx="65" cy="65" r="34" fill="none" stroke="#fff" stroke-width="10" opacity=".92"/>
+  </g>
+  <g transform="translate(500 105)">
+    <rect width="130" height="130" rx="30" fill="#e8684a"/>
+    <rect x="42" y="42" width="46" height="46" rx="10" fill="#fff" opacity=".92"/>
+    <rect x="42" y="42" width="46" height="20" rx="10" fill="#fff" opacity=".55"/>
+  </g>
+  <text x="400" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#243447">Tools worth keeping</text>
+</svg>

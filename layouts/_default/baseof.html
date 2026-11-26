@@ -1,0 +1,49 @@
+{{- $key := partial "section-key.html" . -}}
+{{- $sec := index hugo.Data.sections $key -}}
+{{- $isPost := and .IsPage (not (in (slice "termpage" "listpage") .Type)) -}}
+{{- $title := site.Title -}}
+{{- if and (not .IsHome) .Title -}}{{- $title = printf "%s | %s" .Title $sec.name -}}{{- end -}}
+{{- $description := site.Params.description -}}
+{{- with .Description -}}{{- $description = . -}}{{- end -}}
+{{- if and $isPost .Summary -}}{{- $description = .Summary | plainify | truncate 160 -}}{{- end -}}
+{{- $rss := relURL "rss.xml" -}}
+{{- if ne $key "main" -}}{{- $rss = relURL (printf "%s/rss.xml" $key) -}}{{- end -}}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <title>{{ $title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ relURL "images/favicon.svg" }}" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ $sec.name }}" href="{{ $rss }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ absURL "images/placeholder-map.svg" }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ relURL "theme/style.css" }}">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {{ partial "header.html" . }}
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "sidebar.html" . }}
+  </div>
+  {{ partial "footer.html" . }}
+  <script src="{{ relURL "theme/app.js" }}" defer></script>
+</body>
+</html>

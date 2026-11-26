@@ -1,0 +1,20 @@
+# Search box configuration. Change `default` to switch engines;
+# add/remove engines under `engines` without touching templates.
+default: google
+site: ''
+engines:
+  - id: google
+    name: Google
+    url: 'https://www.google.com/search?q={q}'
+    param: q
+    site: true
+  - id: duckduckgo
+    name: DuckDuckGo
+    url: 'https://duckduckgo.com/?q={q}'
+    param: q
+    site: true
+  - id: bing
+    name: Bing
+    url: 'https://www.bing.com/search?q={q}'
+    param: q
+    site: true

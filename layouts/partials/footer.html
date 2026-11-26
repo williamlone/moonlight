@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="{{ partial "site-url.html" "/" }}">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>{{ site.Params.description }}</p>
+        <a class="footer-rss" href="{{ relURL "rss.xml" }}">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          {{- range index hugo.Data.sections "order" -}}
+          {{- $item := index hugo.Data.sections . -}}
+          <li><a href="{{ partial "site-url.html" $item.home }}">{{ $item.name }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links">
+          {{- range (index hugo.Data.sections "main").nav -}}
+          <li><a href="{{ partial "site-url.html" .url }}">{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="/about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="{{ relURL "rss.xml" }}">Subscribe by RSS</a></li>
+          <li><a href="{{ relURL "privacy/" }}">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ now.Year }} Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>

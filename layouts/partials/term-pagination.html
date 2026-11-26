@@ -1,0 +1,40 @@
+{{- $prefix := "" -}}
+{{- if ne .key "main" -}}{{- $prefix = printf "/%s" .key -}}{{- end -}}
+{{- $segment := cond (eq .taxonomy "categories") "cat" "tag" -}}
+{{- $stem := printf "%s/%s/%s" $prefix $segment .slug -}}
+{{- $page := int .page -}}
+{{- $total := int .total -}}
+{{- $window := site.Params.pagerWindow | default 2 -}}
+{{- if gt $total 1 -}}
+{{- $start := sub $page $window -}}
+{{- if lt $start 1 -}}{{- $start = 1 -}}{{- end -}}
+{{- $end := add $page $window -}}
+{{- if gt $end $total -}}{{- $end = $total -}}{{- end -}}
+<nav class="pagination" aria-label="Pagination">
+  {{- if gt $page 1 }}
+    {{- $prev := printf "%s/page/%d.html" $stem (sub $page 1) -}}
+    {{- if eq (sub $page 1) 1 -}}{{- $prev = printf "%s.html" $stem -}}{{- end -}}
+  <a class="page-step" href="{{ partial "site-url.html" $prev }}" rel="prev">← Previous</a>
+  {{- else }}<span class="page-step is-disabled">← Previous</span>{{ end }}
+  {{- if gt $start 1 }}
+  <a class="page-number" href="{{ partial "site-url.html" (printf "%s.html" $stem) }}">1</a>
+    {{- if gt $start 2 }}<span class="page-dots">…</span>{{ end }}
+  {{- end }}
+  {{- range $n := seq $start $end }}
+    {{- if eq $n $page }}
+  <span class="page-number is-current" aria-current="page">{{ $n }}</span>
+    {{- else }}
+      {{- $url := printf "%s.html" $stem -}}
+      {{- if gt $n 1 -}}{{- $url = printf "%s/page/%d.html" $stem $n -}}{{- end }}
+  <a class="page-number" href="{{ partial "site-url.html" $url }}">{{ $n }}</a>
+    {{- end }}
+  {{- end }}
+  {{- if lt $end $total }}
+  <span class="page-dots">…</span>
+  <a class="page-number" href="{{ partial "site-url.html" (printf "%s/page/%d.html" $stem $total) }}">{{ $total }}</a>
+  {{- end }}
+  {{- if lt $page $total }}
+  <a class="page-step" href="{{ partial "site-url.html" (printf "%s/page/%d.html" $stem (add $page 1)) }}" rel="next">Next →</a>
+  {{- else }}<span class="page-step is-disabled">Next →</span>{{ end }}
+</nav>
+{{- end -}}

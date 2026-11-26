@@ -1,3 +1,66 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+# Moonlight Blog — English edition
+# Override at build time with: hugo --baseURL "https://your-domain.com/"
+baseURL = 'https://williamlone.github.io/moonlight/'
+locale = 'en-US'
+defaultContentLanguage = 'en'
+title = 'Moonlight Blog'
+hasCJKLanguage = false
+enableRobotsTXT = true
+uglyURLs = true
+disablePathToLower = true
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+[pagination]
+  pagerSize = 10
+  path = 'page'
+
+[params]
+  mainSections = ['archives', 'weibo', 'google', 'movie', 'info', 'apps']
+  author = 'William Long'
+  description = 'Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.'
+  keywords = 'technology, web development, search, SEO, software, maps, film reviews, apps'
+  pagerWindow = 2
+  relatedCount = 4
+  pageSize = 10
+  # US-style date format used across templates
+  dateFormat = 'January 2, 2006'
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[outputs]
+  home = ['HTML', 'RSS']
+  page = ['HTML']
+  section = ['HTML', 'RSS']
+  # Term/category pages are generated per section by content/_content.gotmpl,
+  # so Hugo's global taxonomy pages are disabled.
+  taxonomy = []
+  term = []
+
+[outputFormats.RSS]
+  baseName = 'rss'
+
+[services.rss]
+  limit = 20
+
+[related]
+  threshold = 1
+  includeNewer = true
+  toLower = false
+
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
+
+  [[related.indices]]
+    name = 'categories'
+    weight = 50
+
+[markup.highlight]
+  style = 'github'
+  noClasses = true
+  guessSyntax = true

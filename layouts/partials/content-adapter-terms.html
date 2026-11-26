@@ -1,0 +1,66 @@
+{{- $key := .key -}}
+{{- $ctx := .ctx -}}
+{{- $terms := index hugo.Data.terms $key -}}
+{{- $prefix := "" -}}
+{{- if ne $key "main" -}}{{- $prefix = printf "/%s" $key -}}{{- end -}}
+
+{{- /* Section-scoped tag pages, 10 posts per page. */ -}}
+{{- range $group := $terms.tag_pages -}}
+  {{- range $n := seq 1 $group.page_count -}}
+    {{- $path := cond (eq $n 1) (printf "tag/%s" $group.slug) (printf "tag/%s/page/%d" $group.slug $n) -}}
+    {{- $url := cond (eq $n 1) (printf "%s/tag/%s.html" $prefix $group.slug) (printf "%s/tag/%s/page/%d.html" $prefix $group.slug $n) -}}
+    {{- $ctx.AddPage (dict
+      "path" $path
+      "url" $url
+      "title" $group.title
+      "type" "termpage"
+      "params" (dict "sectionkey" $key "taxonomy" "tags" "slug" $group.slug "names" $group.names "termpage" true "page" $n "totalpages" $group.page_count)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Section-scoped category pages. */ -}}
+{{- range $group := $terms.cat_pages -}}
+  {{- range $n := seq 1 $group.page_count -}}
+    {{- $path := cond (eq $n 1) (printf "cat/%s" $group.slug) (printf "cat/%s/page/%d" $group.slug $n) -}}
+    {{- $url := cond (eq $n 1) (printf "%s/cat/%s.html" $prefix $group.slug) (printf "%s/cat/%s/page/%d.html" $prefix $group.slug $n) -}}
+    {{- $ctx.AddPage (dict
+      "path" $path
+      "url" $url
+      "title" $group.title
+      "type" "termpage"
+      "params" (dict "sectionkey" $key "taxonomy" "categories" "slug" $group.slug "names" $group.names "termpage" true "page" $n "totalpages" $group.page_count)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Hugo does not generate a section page for nested archives/ directories. */ -}}
+{{- if ne $key "main" -}}
+  {{- $ctx.AddPage (dict
+    "path" "_archives"
+    "url" (printf "/%s/archives/index.html" $key)
+    "title" "All posts"
+    "type" "listpage"
+    "params" (dict "sectionkey" $key "base" (printf "/%s/archives" $key) "page" 1 "totalpages" $terms.list_page_count)
+  ) -}}
+{{- end -}}
+
+{{- /* Pagination for section home and archives. */ -}}
+{{- if gt $terms.list_page_count 1 -}}
+  {{- range $n := seq 2 $terms.list_page_count -}}
+    {{- $ctx.AddPage (dict
+      "path" (printf "page/%d" $n)
+      "url" (printf "%s/page/%d.html" $prefix $n)
+      "title" (printf "Page %d" $n)
+      "type" "listpage"
+      "params" (dict "sectionkey" $key "base" $prefix "page" $n "totalpages" $terms.list_page_count)
+    ) -}}
+    {{- $ctx.AddPage (dict
+      "path" (printf "archives/page/%d" $n)
+      "url" (printf "%s/archives/page/%d.html" $prefix $n)
+      "title" (printf "Page %d" $n)
+      "type" "listpage"
+      "params" (dict "sectionkey" $key "base" (printf "%s/archives" $prefix) "page" $n "totalpages" $terms.list_page_count)
+    ) -}}
+  {{- end -}}
+{{- end -}}

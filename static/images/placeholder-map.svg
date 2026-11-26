@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Abstract satellite-style map">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2c3a"/>
+      <stop offset="1" stop-color="#1d4f5e"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8a56b"/>
+      <stop offset="1" stop-color="#8d6a3f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <path d="M0 250 Q160 190 300 240 T620 210 T800 250 L800 450 L0 450 Z" fill="url(#land)"/>
+  <path d="M0 296 Q170 246 306 288 T626 258 T800 296" fill="none" stroke="#dfe9e3" stroke-width="12" opacity=".85"/>
+  <path d="M0 330 Q170 280 306 322 T626 292 T800 330" fill="none" stroke="#9fc4c9" stroke-width="5" opacity=".6"/>
+  <g fill="#173b45" opacity=".85">
+    <circle cx="120" cy="120" r="6"/><circle cx="150" cy="140" r="4"/><circle cx="180" cy="116" r="5"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{{- $dest := partial "upload-url.html" (dict "destination" .Destination "page" .Page) -}}
+{{- if and (hasPrefix $dest "/") (not (hasPrefix $dest "//")) -}}
+  {{- $dest = partial "site-url.html" $dest -}}
+{{- end -}}
+{{- $external := or (hasPrefix $dest "http://") (hasPrefix $dest "https://") -}}
+<a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>

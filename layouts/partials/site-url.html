@@ -1,0 +1,9 @@
+{{- /* Keep root-relative internal links working under a baseURL subpath. */ -}}
+{{- $u := . -}}
+{{- if or (hasPrefix $u "http://") (hasPrefix $u "https://") (hasPrefix $u "//") (hasPrefix $u "#") (hasPrefix $u "mailto:") (hasPrefix $u "tel:") -}}
+{{- $u -}}
+{{- else if eq $u "/" -}}
+{{- site.Home.RelPermalink -}}
+{{- else -}}
+{{- relURL (strings.TrimPrefix "/" $u) -}}
+{{- end -}}
