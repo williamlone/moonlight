@@ -87,13 +87,13 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Previously I introduced a <a href="https://www.williamlong.info/archives/1574.html" target="_blank" rel="noopener noreferrer">Z-Blog email-sending plugin</a>
+  <div class="post-content"><p>Previously I introduced a <a href="https://www.williamlong.org/archives/1574.html" target="_blank" rel="noopener noreferrer">Z-Blog email-sending plugin</a>
  that can be used to send emails to a mailing list for blog email subscriptions. In fact, this plugin has another feature: it can automatically synchronize blog posts to blogs on Google Blogspot and MSN Live Spaces.</p>
-<p>Since both Google Blogspot and MSN Live Spaces support <a href="https://www.williamlong.info/archives/575.html" target="_blank" rel="noopener noreferrer">publishing via email</a>
+<p>Since both Google Blogspot and MSN Live Spaces support <a href="https://www.williamlong.org/archives/575.html" target="_blank" rel="noopener noreferrer">publishing via email</a>
 , you simply add the publishing email addresses to the plugin&rsquo;s recipients, separated by commas. In my testing, the original program produced garbled Chinese characters during sending, so I modified the plugin code. After actual testing, emails sent to Blogspot no longer contain garbled characters. Below is the modified include.asp file; please replace and modify it accordingly.</p>
 <p>Const MailPost_MailTo=&ldquo;<a href="mailto:email1@blogger.com">email1@blogger.com</a>
 ,email2@spaces.live.com&rdquo;<br>
-Const MailPost_MailFrom=&ldquo;<a href="mailto:webmaster@williamlong.info">webmaster@williamlong.info</a>
+Const MailPost_MailFrom=&ldquo;<a href="mailto:webmaster@williamlong.org">webmaster@williamlong.org</a>
 &rdquo;<br>
 Const MailPost_SmtpServer=&ldquo;127.0.0.1&rdquo;<br>
 Const MailPost_uname=&quot;&quot;<br>

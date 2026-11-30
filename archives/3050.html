@@ -87,8 +87,8 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Recently, I wanted to use <a href="https://www.williamlong.info/archives/2044.html" target="_blank" rel="noopener noreferrer">Dropbox</a>
-&rsquo;s multi-person collaboration feature, and I discovered that Dropbox couldn&rsquo;t automatically sync file changes made on other machines. After some searching, I found that the GFW was behind it (we all know the nature and intentions of the GFW and GD, so I won&rsquo;t comment on them here). Moonlight Blog published <a href="https://www.williamlong.info/archives/2585.html" target="_blank" rel="noopener noreferrer">Solving the Problem of Dropbox Not Updating in Real Time</a>
+  <div class="post-content"><p>Recently, I wanted to use <a href="https://www.williamlong.org/archives/2044.html" target="_blank" rel="noopener noreferrer">Dropbox</a>
+&rsquo;s multi-person collaboration feature, and I discovered that Dropbox couldn&rsquo;t automatically sync file changes made on other machines. After some searching, I found that the GFW was behind it (we all know the nature and intentions of the GFW and GD, so I won&rsquo;t comment on them here). Moonlight Blog published <a href="https://www.williamlong.org/archives/2585.html" target="_blank" rel="noopener noreferrer">Solving the Problem of Dropbox Not Updating in Real Time</a>
 , which analyzed the cause of this problem and proposed an effective solution. But when using it, I found that I couldn&rsquo;t find a good, stable proxy server, nor did I have the time to learn how to configure and use the privoxy software, and I also needed to provide the solution to my partner, for whom a complicated solution would be unacceptable. After some research, I propose the following relatively simple method.</p>
 <h3 id="analysis">Analysis</h3>
 <p>I found that the request Dropbox sends to notify8 is very simple, and the response is also very simple. There are two kinds in total: <code>{&quot;ret&quot;:&quot;new&quot;}和{&quot;ret&quot;:&quot;punt&quot;}</code></p>

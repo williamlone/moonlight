@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In the previous article &ldquo;<a href="https://www.williamlong.info/archives/2232.html" target="_blank" rel="noopener noreferrer">网络访问攻防战</a>
+  <div class="post-content"><p>In the previous article &ldquo;<a href="https://www.williamlong.org/archives/2232.html" target="_blank" rel="noopener noreferrer">网络访问攻防战</a>
 &rdquo;, it was mentioned that in many large enterprises and some countries, access restrictions are usually imposed to limit employees or citizens from visiting certain websites or using certain network applications. The restriction methods typically include router IP filtering and forced use of proxy servers, among others. This article mainly discusses the offense and defense battle during network access when using a proxy server.</p>
 <p>In many cases, network access through a proxy server is very similar to direct network access. A proxy server can implement all the filtering methods used when not using a proxy server; these filtering methods were explained in detail in the previous article. The only difference is that the offense and defense of network access all take place on the proxy server. That is to say, if you want to apply the offense and defense techniques for direct network access to a proxy server, you must first make the browser or network application set up the proxy server.</p>
 <p>However, finding the address of a proxy server for accessing the external network is another field of knowledge. In some network environments, the proxy server address and port are set directly in the browser, making it very easy to obtain the address; while in other network environments, the &ldquo;automatic proxy configuration script&rdquo; feature is used to achieve the function of using different proxy servers for accessing different networks, and the well-known <a href="http://autoproxy.org/" target="_blank" rel="noopener noreferrer">AutoProxy</a>
@@ -98,7 +98,7 @@
 <p>We will skip the attack and defense in the case of direct network access already explained in detail in the previous article, and look at what further filtering the proxy server can perform. Here is a list of filtering methods commonly encountered:</p>
 <ol>
 <li>
-<p>Domain name filtering. When using a proxy server to access the network, you may encounter a situation where all web pages under a certain domain name are denied access; this is domain name filtering. However, usually the proxy server&rsquo;s filtering of domain names is only filtering by analyzing the domain name in the access address, rather than filtering through the Host field in <a href="https://www.williamlong.info/archives/2210.html" target="_blank" rel="noopener noreferrer">HTTP代理协议</a>
+<p>Domain name filtering. When using a proxy server to access the network, you may encounter a situation where all web pages under a certain domain name are denied access; this is domain name filtering. However, usually the proxy server&rsquo;s filtering of domain names is only filtering by analyzing the domain name in the access address, rather than filtering through the Host field in <a href="https://www.williamlong.org/archives/2210.html" target="_blank" rel="noopener noreferrer">HTTP代理协议</a>
 . So we can solve this problem by replacing the domain name in the access address with the IP address corresponding to the domain name.</p>
 </li>
 <li>
@@ -119,7 +119,7 @@
 </li>
 </ol>
 <p>The above roughly describes the proxy server filtering methods that are often encountered. However, because proxy server filtering methods are bizarre and varied, this article cannot list all of them. Moreover, except for proxy cascading software, which is ready-made, the other ways of solving the problem all require proxy server users to write network programs themselves, so the other methods are mainly provided for everyone to study.</p>
-<p>Finally, I provide the source code of the software that uses the HTTP protocol for cascading (<a href="https://www.williamlong.info/download/TunnelClientSourceCode.zip" target="_blank" rel="noopener noreferrer">下载</a>
+<p>Finally, I provide the source code of the software that uses the HTTP protocol for cascading (<a href="https://www.williamlong.org/download/TunnelClientSourceCode.zip" target="_blank" rel="noopener noreferrer">下载</a>
 ). Its usage is java -Dhttp.proxyHost=proxy server address -Dhttp.proxyPort=proxy server port net.tools.web.TunnelClient local proxy server port cascaded proxy server URL, and then you can use the local proxy server for network access. For example, if we must access the external network through the proxy server 192.168.0.200:8080, we can run the command java -Dhttp.proxyHost=192.168.0.200 -Dhttp.proxyPort=8080 net.tools.web.TunnelClient 7890 cascaded proxy server URL, and then set the browser&rsquo;s proxy server to 127.0.0.1:7890 to use it. I will also provide a cascaded proxy server URL as <a href="http://jinshan.isysjs.com.cn/tunnel/" target="_blank" rel="noopener noreferrer">http://jinshan.isysjs.com.cn/tunnel/</a>
 。此URL只供测试使用，请勿滥用。如果碰到NTLM密码认证的情况，请参考上述第5种代理服务器的过滤方式。</p>
 <p>. If you are interested in continuing to discuss with me the network access offense and defense surrounding proxy servers, you can find me at <a href="https://groups.google.com/group/nogfw" target="_blank" rel="noopener noreferrer">论坛</a>

@@ -88,9 +88,9 @@
   </header>
 
   <div class="post-content"><p>Although this plugin is called a high-efficiency counter, what it means is this: the article counter function doesn&rsquo;t manipulate the database directly; instead it writes to a cache file, and after a certain time you manually write the counter contents from the cache file into the database. That achieves the ability for ordinary browsing in Z-Blog to avoid accessing the database.</p>
-<p>This plugin isn&rsquo;t of much use for an ordinary Z-Blog; it&rsquo;s only useful for Z-Blog systems with very heavy traffic. I wrote an article before called “<a href="https://www.williamlong.info/archives/657.html" target="_blank" rel="noopener noreferrer">A Solution to Abnormal High Traffic on Z-Blog</a>
+<p>This plugin isn&rsquo;t of much use for an ordinary Z-Blog; it&rsquo;s only useful for Z-Blog systems with very heavy traffic. I wrote an article before called “<a href="https://www.williamlong.org/archives/657.html" target="_blank" rel="noopener noreferrer">A Solution to Abnormal High Traffic on Z-Blog</a>
 ”. In it I put forward the view that the Access database is Z-Blog&rsquo;s bottleneck; to improve performance and cope with heavy traffic loads, you must resolve the Access bottleneck, and the way to do that is not to access the Access database.</p>
-<p>In “<a href="https://www.williamlong.info/archives/657.html" target="_blank" rel="noopener noreferrer">A Solution to Abnormal High Traffic on Z-Blog</a>
+<p>In “<a href="https://www.williamlong.org/archives/657.html" target="_blank" rel="noopener noreferrer">A Solution to Abnormal High Traffic on Z-Blog</a>
 ” I already wrote out the relevant ideas in detail; it was just that I had no time to implement the feature back then. Today I have time, so I wrote some code and implemented the feature I&rsquo;d long wanted to implement.</p>
 <p>What the code does is this: it also writes the counter contents to Cache as a file. The system reads the counter entirely from Cache, and what it displays externally is also the Cache content. When you want to update the Cache content into the database, just click “Save Counter” on the plugin, and the Cache counter content will be written to the database. That way, when you rebuild the index, the system will update the correct counter content. Using this approach, most visits can be kept away from the database, and when the number of online connections is very large, the performance problem may be solved to some extent.</p>
 <p>After solving the root of all evil: the Access database, I tried accessing a page, and the speed really did feel much faster. That&rsquo;s really great. I wonder why Microsoft ever invented a monster like Access.</p>
@@ -98,7 +98,7 @@
 <script language="JavaScript" src="<#ZC\_BLOG\_HOST#>c\_count\_js.asp?id=<#article/id#>" type="text/javascript"></script>
 <p>Rebuild the index; rebuild all files.</p>
 <p>This plugin isn&rsquo;t necessary for most people, unless your number of online visitors really is fairly large. After using it, before every file rebuild you need to go to the plugin area and execute “Save Counter” once, so that all the latest article counters get updated.</p>
-<p>Click to download the plugin file: <a href="https://www.williamlong.info/download/counter.zip" target="_blank" rel="noopener noreferrer">Z-Blog High-Efficiency Counter Plugin</a>
+<p>Click to download the plugin file: <a href="https://www.williamlong.org/download/counter.zip" target="_blank" rel="noopener noreferrer">Z-Blog High-Efficiency Counter Plugin</a>
 </p>
 
   </div>

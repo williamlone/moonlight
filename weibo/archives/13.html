@@ -64,14 +64,14 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="../../weibo/">Moonlight Notes</a>
   <span aria-hidden="true">/</span>
-    <a href="../../weibo/cat/%e5%be%ae%e7%bd%91%e7%bb%9c.html">微网络</a>
+    <a href="../../weibo/cat/blog.html">blog</a>
     <span aria-hidden="true">/</span>
   <span aria-current="page">The server was &#34;hooliganized&#34; by China Telecom</span>
 </nav>
 
 <article class="post">
   <header class="post-header">
-    <p class="post-eyebrow"><a href="../../weibo/cat/%e5%be%ae%e7%bd%91%e7%bb%9c.html">微网络</a></p>
+    <p class="post-eyebrow"><a href="../../weibo/cat/blog.html">blog</a></p>
     <h1>The server was &#34;hooliganized&#34; by China Telecom</h1>
     <p class="post-meta">
       By William Long
@@ -84,12 +84,12 @@
 
   <div class="post-content"><p>Last night, the Shanghai server had an anomaly—access was extremely slow. I suspected the routing might be being modified. After waiting an hour or two, the speed returned to normal.</p>
 <p>Early this morning, I noticed a very strange error with my RSS.</p>
-<p>Accessing my RSS from my own machine was fine, but Feedburner simply wouldn&rsquo;t recognize my RSS. When I checked with Feedburner&rsquo;s validation program, <a href="http://feedvalidator.org/check.cgi?url=http%3A%2F%2Fwww.williamlong.info%2Frss.xml" target="_blank" rel="noopener noreferrer">FEED Validator</a>
-, I was surprised to find that the content being read was wrong—the <a href="https://www.williamlong.info/rss.xml" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/rss.xml</a>
+<p>Accessing my RSS from my own machine was fine, but Feedburner simply wouldn&rsquo;t recognize my RSS. When I checked with Feedburner&rsquo;s validation program, <a href="http://feedvalidator.org/check.cgi?url=http%3A%2F%2Fwww.williamlong.org%2Frss.xml" target="_blank" rel="noopener noreferrer">FEED Validator</a>
+, I was surprised to find that the content being read was wrong—the <a href="https://www.williamlong.org/rss.xml" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/rss.xml</a>
  file was actually returning the following content:</p>
 <html><body><script language=javascript>document.cookie = "\_\_fwsignature\_\_=jdfw5cac9ac2";window.location = "/rss.xml";</script></body></html> 
 <p>How can this be explained?</p>
-<p>When I checked the content on the server myself, there was absolutely no problem. It seems that a highly skilled person has taken down my Feed through the router or something else. Of course, if the other party is accessing an HTML file, the above statement will automatically redirect to the relevant file, but a Feed is not like that. Hey, bosses at the telecommunications bureau, <a href="https://www.williamlong.info/archives/439.html" target="_blank" rel="noopener noreferrer">placing ads through the router</a>
+<p>When I checked the content on the server myself, there was absolutely no problem. It seems that a highly skilled person has taken down my Feed through the router or something else. Of course, if the other party is accessing an HTML file, the above statement will automatically redirect to the relevant file, but a Feed is not like that. Hey, bosses at the telecommunications bureau, <a href="https://www.williamlong.org/archives/439.html" target="_blank" rel="noopener noreferrer">placing ads through the router</a>
  is not done this way, damn it. Even interception should have some technical sophistication. This kind of interception code is equivalent to blocking my Feed. Come on, seriously.
 No choice but to use the old method: manually upload the RSS file to my virtual host abroad, then refresh it in Feedburner, and everything returns to normal. But the problem is, I can&rsquo;t manually upload the RSS file every day.</p>
 <p>In the evening, the situation still hadn&rsquo;t improved. I found that this piece of code was forcibly added. When I set IE&rsquo;s &ldquo;Internet security level&rdquo; to high and disabled JavaScript, I found that I could not browse my blog content. Viewing the source file showed the above code, and because JavaScript was disabled, no redirect occurred. I did a few more tests: when I enabled JavaScript but disabled Cookies, visiting the page would continuously refresh a blank page; when I disabled JavaScript, only a blank page would be displayed; only when I enabled both JavaScript and Cookies at the same time would there be no problem.To confirm that the problem was not with my website, I logged into the server and accessed it using IE, and there was no problem at all. I opened a new website on port 8080, and there was no problem either. It seems the problem lies with port 80—some router has modified my page code.</p>
@@ -101,7 +101,7 @@ No choice but to use the old method: manually upload the RSS file to my virtual 
   
 <div class="post-tags">
   <span class="post-tags-label">Filed under</span>
-  <a class="tag" href="../../weibo/tag/%e7%94%b5%e4%bf%a1.html" rel="tag">电信</a>
+  <a class="tag" href="../../weibo/tag/telecom.html" rel="tag">Telecom</a>
 </div>
 
 </article>
@@ -144,15 +144,13 @@ No choice but to use the old method: manually upload the RSS file to my virtual 
   <section class="card">
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
-      <li><a href="../../weibo/cat/%e5%be%ae%e6%96%b0%e9%97%bb.html">微新闻</a><span>1758</span></li>
-      <li><a href="../../weibo/cat/%e5%be%ae%e8%bd%af%e4%bb%b6.html">微软件</a><span>554</span></li>
-      <li><a href="../../weibo/cat/%e5%be%ae%e7%bd%91%e7%bb%9c.html">微网络</a><span>499</span></li>
-      <li><a href="../../weibo/cat/%e5%be%ae%e8%af%84%e8%ae%ba.html">微评论</a><span>480</span></li>
-      <li><a href="../../weibo/cat/%e5%be%ae%e7%94%9f%e6%b4%bb.html">微生活</a><span>314</span></li>
-      <li><a href="../../weibo/cat/news.html">News</a><span>0</span></li>
+      <li><a href="../../weibo/cat/news.html">news</a><span>1758</span></li>
+      <li><a href="../../weibo/cat/software.html">software</a><span>554</span></li>
+      <li><a href="../../weibo/cat/blog.html">blog</a><span>499</span></li>
+      <li><a href="../../weibo/cat/review.html">review</a><span>480</span></li>
+      <li><a href="../../weibo/cat/other.html">other</a><span>314</span></li>
       <li><a href="../../weibo/cat/reviews.html">Reviews</a><span>0</span></li>
       <li><a href="../../weibo/cat/web.html">Web</a><span>0</span></li>
-      <li><a href="../../weibo/cat/software.html">Software</a><span>0</span></li>
       <li><a href="../../weibo/cat/life.html">Life</a><span>0</span></li>
     </ul>
   </section>
@@ -160,20 +158,20 @@ No choice but to use the old method: manually upload the RSS file to my virtual 
   <section class="card">
     <h2 class="card-title">Popular tags</h2>
     <div class="tag-cloud">
-      <a class="tag" href="../../weibo/tag/%e7%a4%be%e4%bc%9a.html">社会</a>
-      <a class="tag" href="../../weibo/tag/%e5%9b%bd%e9%99%85%e5%8a%a8%e6%80%81.html">国际动态</a>
-      <a class="tag" href="../../weibo/tag/%e8%8b%b9%e6%9e%9c.html">苹果</a>
-      <a class="tag" href="../../weibo/tag/%e6%99%ae%e6%b3%95.html">普法</a>
-      <a class="tag" href="../../weibo/tag/%e8%bd%af%e4%bb%b6.html">软件</a>
-      <a class="tag" href="../../weibo/tag/%e7%99%be%e5%ba%a6.html">百度</a>
-      <a class="tag" href="../../weibo/tag/%e8%b0%b7%e6%ad%8c.html">谷歌</a>
-      <a class="tag" href="../../weibo/tag/%e9%9a%8f%e7%ac%94.html">随笔</a>
-      <a class="tag" href="../../weibo/tag/%e5%ae%a1%e6%9f%a5.html">审查</a>
-      <a class="tag" href="../../weibo/tag/%e6%b8%b8%e6%88%8f.html">游戏</a>
-      <a class="tag" href="../../weibo/tag/%e6%89%8b%e6%9c%ba.html">手机</a>
-      <a class="tag" href="../../weibo/tag/%e7%94%b5%e5%bd%b1.html">电影</a>
-      <a class="tag" href="../../weibo/tag/%e7%94%b5%e8%a7%86.html">电视</a>
-      <a class="tag" href="../../weibo/tag/%e8%85%be%e8%ae%af.html">腾讯</a>
+      <a class="tag" href="../../weibo/tag/society.html">Society</a>
+      <a class="tag" href="../../weibo/tag/apple.html">Apple</a>
+      <a class="tag" href="../../weibo/tag/news.html">News</a>
+      <a class="tag" href="../../weibo/tag/law.html">Law</a>
+      <a class="tag" href="../../weibo/tag/software.html">Software</a>
+      <a class="tag" href="../../weibo/tag/baidu.html">Baidu</a>
+      <a class="tag" href="../../weibo/tag/google.html">Google</a>
+      <a class="tag" href="../../weibo/tag/feeling.html">Feeling</a>
+      <a class="tag" href="../../weibo/tag/censorship.html">Censorship</a>
+      <a class="tag" href="../../weibo/tag/game.html">Game</a>
+      <a class="tag" href="../../weibo/tag/mobile.html">Mobile</a>
+      <a class="tag" href="../../weibo/tag/movie.html">Movie</a>
+      <a class="tag" href="../../weibo/tag/tv.html">TV</a>
+      <a class="tag" href="../../weibo/tag/qq.html">QQ</a>
     </div>
   </section>
 

@@ -92,7 +92,7 @@ Because my images were always being hotlinked, I used a …">
   <div class="post-content"><p>I&rsquo;ve been researching methods for automatically adding watermarks to images in ASP these days.</p>
 <p>Because my images were always being hotlinked, I used a program to add watermarks to them. However, after checking yesterday&rsquo;s and today&rsquo;s website logs, I found that my images were still being heavily hotlinked.</p>
 <p>In just two days, my blog received over 20G of traffic. The image directory &ldquo;upload&rdquo; accounted for 18.6G and 370,000 hits, while the article directory used only 1.3G of traffic and 40,000 hits. Judging by the sources, images hotlinked by big sites accounted for the largest share of traffic, with CSDN and BOKEE taking the top two spots; these two addresses alone brought more than 40,000 hotlinks.</p>
-<p>Of course, to completely prevent hotlinking, <a href="https://www.williamlong.info/archives/266.html" target="_blank" rel="noopener noreferrer">I had previously thought about using a program like ISAPI Rewrite to achieve this</a>
+<p>Of course, to completely prevent hotlinking, <a href="https://www.williamlong.org/archives/266.html" target="_blank" rel="noopener noreferrer">I had previously thought about using a program like ISAPI Rewrite to achieve this</a>
 , but after actually using it, I found that ISAPI Rewrite blocked all external links. I didn&rsquo;t want to disable all external links, so in the end I didn&rsquo;t use it. But if this hotlinking continues, I&rsquo;ll have to consider re-enabling the ISAPI Rewrite program.</p>
 <p>Below is the method I used to add watermarks with a program, though judging by my current results, it&rsquo;s a rather failed case.</p>
 <p>The watermark was added using an ASP component called ASPJPEG, which I downloaded from the OBlog website, version 1.5. Using this image-processing component, you can easily create image thumbnails and add watermarks to images. Here&rsquo;s a brief introduction to how to use it:</p>
@@ -110,7 +110,7 @@ Jpeg.Canvas.Font.Family = &ldquo;Founder Lishu Jian Simplified&rdquo;  &rsquo; 
 Jpeg.Canvas.Font.Bold = False &rsquo; Whether to set as bold<br>
 Jpeg.Canvas.Font.Size = 26 &rsquo; Font size<br>
 Jpeg.Canvas.Font.Quality = 4 &rsquo; Text clarity<br>
-Jpeg.Canvas.Print Jpeg.OriginalWidth/2-170,Jpeg.OriginalHeight-30, &ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">WWW.WILLIAMLONG.INFO</a>
+Jpeg.Canvas.Print Jpeg.OriginalWidth/2-170,Jpeg.OriginalHeight-30, &ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">WWW.WILLIAMLONG.INFO</a>
 &rdquo;   &rsquo; Watermark text<br>
 Jpeg.Save BlogPath &amp; &ldquo;/upload/&rdquo; &amp; FileName  &rsquo; Save file<br>
 Set Jpeg = Nothing</p>

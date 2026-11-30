@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>We know that the mechanism by which an IDS (<a href="https://www.williamlong.info/archives/1315.html" target="_blank" rel="noopener noreferrer">入侵检测系统</a>
+  <div class="post-content"><p>We know that the mechanism by which an IDS (<a href="https://www.williamlong.org/archives/1315.html" target="_blank" rel="noopener noreferrer">入侵检测系统</a>
 ) active response system &ldquo;blocks a session&rdquo; is as follows: the IDS sends three TCP RESET packets to each end of the communication (the server side and the client side). The TCP stacks of both communicating parties then interpret these RESET packets as a response from the other end, stop the entire communication process, release buffers, and clear all TCP state information, thereby actively terminating the connection.</p>
 <p>At this point, what the client browser typically shows is that when a certain web page is opened, the browser displays &ldquo;Connection Reset&rdquo; and the page cannot be viewed.</p>
 <p>Logically, the IDS is separate from the router, and it is difficult to remove or delay &ldquo;harmful&rdquo; packets from the router&rsquo;s transmission queue. Closing a connection via RESET is relatively simple and easy to implement, so how can the IDS &ldquo;session blocking&rdquo; mechanism be bypassed?</p>

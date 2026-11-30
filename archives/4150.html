@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>According to foreign media <a href="https://www.williamlong.info/archives/4149.html" target="_blank" rel="noopener noreferrer">reports</a>
+  <div class="post-content"><p>According to foreign media <a href="https://www.williamlong.org/archives/4149.html" target="_blank" rel="noopener noreferrer">reports</a>
 , the Russian cybersecurity company Kaspersky Lab stated that it has discovered a variety of sophisticatedly designed spyware in computer hard drives produced by companies such as Toshiba, Western Digital, Seagate, and IBM. This software can eavesdrop on most computers around the world, and Kaspersky indirectly implied that this software was designed by the U.S. intelligence agency NSA. So how does this eavesdropping program hidden in hard drives work? Here I will offer some speculation and conjecture.</p>
 <p><strong>Where the spyware is located</strong></p>
 <p>The boot process of an ordinary personal computer starting from the hard drive is as follows: after power-on, the BIOS first performs the power-on self-test (POST——Power On Self Test) at memory address 0fff:0000, then reads the first sector of the hard drive——the master boot record (head 0, track 0, sector 1, that is, the Master Boot Sector, 512 bytes)——into memory address 0000:7c00, after which it jumps to 0000:7c00 to execute the program in the master boot record (MBR). The MBR searches the primary partition table for the partition marked as active, then reads the first sector of the active partition into memory address 0000:7c00 and checks whether 0000:7dfe equals 0xaa55. If it does not equal, it displays “Missing Operating System”</p>

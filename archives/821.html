@@ -94,16 +94,16 @@
 <p>Then visit an IP address lookup website, such as 123cha, check Google&rsquo;s IP address online, and compare the two IP addresses to see whether they are the same.</p>
 <p><img src="https://static.williamlong.org/upload/821_1.jpg" alt="DNS Lookup of the Google Domain" loading="lazy">
 </p>
-<p>Normally they should be the same. If the two are identical but accessing Google triggers an automatic redirect, then the cause lies on Google&rsquo;s server side: Google may be running some kind of test on its servers, or it may be <a href="https://www.williamlong.info/archives/439.html" target="_blank" rel="noopener noreferrer">HTTP hijacking at the router level</a>
+<p>Normally they should be the same. If the two are identical but accessing Google triggers an automatic redirect, then the cause lies on Google&rsquo;s server side: Google may be running some kind of test on its servers, or it may be <a href="https://www.williamlong.org/archives/439.html" target="_blank" rel="noopener noreferrer">HTTP hijacking at the router level</a>
 .</p>
-<p>If they are different, it means the local route used to access Google is being <a href="https://www.williamlong.info/archives/738.html" target="_blank" rel="noopener noreferrer">hijacked by providers such as China Telecom or China Netcom</a>
+<p>If they are different, it means the local route used to access Google is being <a href="https://www.williamlong.org/archives/738.html" target="_blank" rel="noopener noreferrer">hijacked by providers such as China Telecom or China Netcom</a>
 . To solve this problem, configure IE as shown below, then select a secure DNS server in the DNS settings (for example, OpenDNS DNS IP addresses: 208.67.222.222, 208.67.220.220).</p>
 <p><img src="https://static.williamlong.org/upload/738_3.jpg" alt="IE Settings Screen" loading="lazy">
 </p>
 <p>Of course, you can also directly modify the C:\WINNT\system32\drivers\etc\hosts file and add a line 216.239.63.104  <a href="http://www.google.com" target="_blank" rel="noopener noreferrer">www.google.com</a>
  to resolve the domain DNS error.</p>
-<p>However, it could also be <a href="https://www.williamlong.info/archives/439.html" target="_blank" rel="noopener noreferrer">China Telecom router hijacking</a>
-. With router hijacking, the IP address and so on will appear normal, but HTTP response packets will be tampered with. In the past, China Telecom did this in order to <a href="https://www.williamlong.info/archives/369.html" target="_blank" rel="noopener noreferrer">pop up ads for malicious websites</a>
+<p>However, it could also be <a href="https://www.williamlong.org/archives/439.html" target="_blank" rel="noopener noreferrer">China Telecom router hijacking</a>
+. With router hijacking, the IP address and so on will appear normal, but HTTP response packets will be tampered with. In the past, China Telecom did this in order to <a href="https://www.williamlong.org/archives/369.html" target="_blank" rel="noopener noreferrer">pop up ads for malicious websites</a>
 , and this technique can indeed automatically redirect website A to website B.</p>
 
   </div>

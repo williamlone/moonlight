@@ -87,9 +87,9 @@
     </p>
   </header>
 
-  <div class="post-content"><p>I previously explained how to modify WordPress system files to <a href="https://www.williamlong.info/archives/1158.html" target="_blank" rel="noopener noreferrer">track WordPress MySQL database errors</a>
+  <div class="post-content"><p>I previously explained how to modify WordPress system files to <a href="https://www.williamlong.org/archives/1158.html" target="_blank" rel="noopener noreferrer">track WordPress MySQL database errors</a>
 , which is very important when choosing a stable web host. Interestingly, the latest WordPress 2.3.2 also offers an official way to customize the WordPress database error page. Below I will explain the method in detail.</p>
-<p>Create a file at wp-content/db-error.php. This file can be standard HTML content—for example, copy the current default WordPress error message—or custom content. It can also be PHP code; for example, you can copy the code from my <a href="https://www.williamlong.info/archives/1158.html" target="_blank" rel="noopener noreferrer">previous article</a>
+<p>Create a file at wp-content/db-error.php. This file can be standard HTML content—for example, copy the current default WordPress error message—or custom content. It can also be PHP code; for example, you can copy the code from my <a href="https://www.williamlong.org/archives/1158.html" target="_blank" rel="noopener noreferrer">previous article</a>
 .</p>
 <p>The customization method provided by WordPress is better than the modification method I described earlier. When I directly modified the system&rsquo;s PHP code, upgrading would overwrite the original code, and the new code would have to be added to the new WordPress version again to take effect. With the customization method provided by WordPress 2.3.2, upgrading does not overwrite the customized file, making WordPress upgrades more convenient.</p>
 <p>English version: <a href="http://www.moon-blog.com/2008/01/custom-wordpress-database-error-page.html" target="_blank" rel="noopener noreferrer">Custom WordPress Database Error Page</a>

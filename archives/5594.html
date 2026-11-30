@@ -110,7 +110,7 @@
                <rule name="Prevent hotlinking">  
                     <match url="^.\*\.(jpg|gif|css|js)$" ignoreCase="true" />  
                     <conditions>  
-                        <add input="{HTTP\_REFERER}" pattern="https://www.williamlong.info" negate="true" />  
+                        <add input="{HTTP\_REFERER}" pattern="https://www.williamlong.org" negate="true" />  
                     </conditions>  
                     <action type="Rewrite" url="../images/block.jpg" />  
                 </rule>  

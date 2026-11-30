@@ -90,8 +90,8 @@ It started when I discovered this morning that all my RSS readers were unable to
   </header>
 
   <div class="post-content"><p>Today, I finally got a look at a “super thug” in China&rsquo;s internet sector.</p>
-<p>It started when I discovered this morning that <a href="https://www.williamlong.info/weibo/archives/13.html" target="_blank" rel="noopener noreferrer">all my RSS readers were unable to get the Feed content for my blog</a>
-, yet browsing the site myself I noticed nothing unusual. To find the cause, I used the RSS validation tool recommended by Feedburner, <a href="http://feedvalidator.org/check.cgi?url=http%3A%2F%2Fwilliamlong.info%2Frss.xml" target="_blank" rel="noopener noreferrer">Feed Validator</a>
+<p>It started when I discovered this morning that <a href="https://www.williamlong.org/weibo/archives/13.html" target="_blank" rel="noopener noreferrer">all my RSS readers were unable to get the Feed content for my blog</a>
+, yet browsing the site myself I noticed nothing unusual. To find the cause, I used the RSS validation tool recommended by Feedburner, <a href="http://feedvalidator.org/check.cgi?url=http%3A%2F%2Fwilliamlong.org%2Frss.xml" target="_blank" rel="noopener noreferrer">Feed Validator</a>
 , to check my Feed link. To my surprise, I found that my file had actually been tampered with. The file actually read as follows:</p>
 <html><body><script language=javascript>document.cookie = "\_\_fwsignature\_\_=jdfw5cac9ac2";window.location = "/rss.xml";</script></body></html>
 <p>How can this be explained? I checked the content on my own server myself, and there was absolutely nothing wrong. After testing with some other programs, I found that when browsing any page of my site, the content read out was all code similar to the above, yet checking the files on the server showed nothing unusual. This code had been forcibly added. When I set IE&rsquo;s “Internet security level” to High and disabled JavaScript, I found I could not browse my blog at all; viewing the source showed the code above. Because JavaScript was disabled, no redirect took place. To confirm the problem was not with my site, I logged into the server and accessed it with IE—no problem at all; I also opened a new site on port 8080, and again there was no problem. It seemed the problem lay with port 80. Some router had modified my page code. I suspect telecom may have installed a hijacking device on a router, hijacked our HTTP sessions, and sent the code above back as a response packet to clients, causing the malicious code modification.</p>
@@ -100,22 +100,22 @@ It started when I discovered this morning that all my RSS readers were unable to
 </p>
 <p>The image above shows that the home page of my Google Maps blog had been deleted from Google&rsquo;s index on August 9, leaving it empty. What a bolt from the blue.</p>
 <p>For now I have been forced to move all websites from my Shanghai server to my Guangdong server, and then go and negotiate with them. When I called the Shanghai data center in the afternoon, they actually told me that routers were not under their management but under the management of “higher-ups”. Can routers managed by “higher-ups” just have malicious code added to them at will? What kind of damn logic is that?</p>
-<p>At present, in order to preserve evidence, I have migrated <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
- to the Guangdong server, while williamlong.info remains in Shanghai. By checking the RSS content on both sides through the Feed validity verification page, one can obtain damning evidence of the telecom bureau&rsquo;s wrongdoing.</p>
-<p><code>http://feedvalidator.org/check.cgi?url=http://williamlong.info/rss.xml</code></p>
+<p>At present, in order to preserve evidence, I have migrated <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
+ to the Guangdong server, while williamlong.org remains in Shanghai. By checking the RSS content on both sides through the Feed validity verification page, one can obtain damning evidence of the telecom bureau&rsquo;s wrongdoing.</p>
+<p><code>http://feedvalidator.org/check.cgi?url=http://williamlong.org/rss.xml</code></p>
 <p>The image below is evidence of the thuggish telecom tampering with my website via a router. Because they changed my rss.xml file into a piece of potentially threatening code, my rss.xml could not pass feed validity verification, so all RSS readers were unable to fetch my Feed content, forcing me to move my blog to another server.</p>
 <p><img src="https://static.williamlong.org/upload/591_1.jpg" alt="Evidence of Telecom&rsquo;s Misconduct" loading="lazy">
 </p>
-<p><code>http://feedvalidator.org/check.cgi?url=https://www.williamlong.info/rss.xml</code></p>
+<p><code>http://feedvalidator.org/check.cgi?url=https://www.williamlong.org/rss.xml</code></p>
 <p>Here are the results obtained after my migration using the verification above. We can see that feedvalidator can obtain the correct contents of the rss.xml page. This proves that the routers on the Guangdong side have not yet been equipped with this kind of malicious code.</p>
 <p><img src="https://static.williamlong.org/upload/591_2.jpg" alt="Evidence of Telecom&rsquo;s Misconduct" loading="lazy">
 </p>
 <p>What I don&rsquo;t understand is this: I paid thousands of yuan to host my own server, so why do unscrupulous telecom profiteers still have to use such despicable and dirty methods to add advertising code to my website, seriously affecting how it runs? When I called to complain, they actually said the routers weren&rsquo;t under their control. So shameless—have dogs eaten their consciences?</p>
-<p>In the past, when <a href="https://www.williamlong.info/archives/439.html" target="_blank" rel="noopener noreferrer">the telecom bureau tampered with IE clients via routers to make ads pop up indiscriminately</a>
+<p>In the past, when <a href="https://www.williamlong.org/archives/439.html" target="_blank" rel="noopener noreferrer">the telecom bureau tampered with IE clients via routers to make ads pop up indiscriminately</a>
 , we could still put up with it; after all, telecom pop-ups didn&rsquo;t appear every time. But now telecom is directly and brazenly tampering with the code on servers. Is there no law left at all? This is truly a monk under an umbrella—no law and no heaven above. Isn&rsquo;t our country now advocating “civilized internet operation”? Why does a super thug like China Telecom still dare to offend in defiance of the campaign?</p>
 <p>Below is the list of routers my tracert passed through. That “thug” router should be one of these.</p>
-<p>tracert williamlong.info</p>
-<p>Tracing route to williamlong.info [61.151.239.212] over a maximum of 30 hops:</p>
+<p>tracert williamlong.org</p>
+<p>Tracing route to williamlong.org [61.151.239.212] over a maximum of 30 hops:</p>
 <p>  1     *        *        *     Request timed out.<br>
   2    69 ms    65 ms    65 ms  58.60.19.81<br>
   3    36 ms    35 ms    35 ms  59.40.49.110<br>

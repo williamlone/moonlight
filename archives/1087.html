@@ -87,14 +87,14 @@
     </p>
   </header>
 
-  <div class="post-content"><p>When Z-Blog receives a relatively large volume of visits, server load and traffic often become excessive, causing performance problems. <a href="https://www.williamlong.info/archives/776.html" target="_blank" rel="noopener noreferrer">I discussed related traffic solutions before</a>
-. Based on my analysis, <a href="https://www.williamlong.info/archives/539.html" target="_blank" rel="noopener noreferrer">much of the traffic is caused by images or downloads</a>
+  <div class="post-content"><p>When Z-Blog receives a relatively large volume of visits, server load and traffic often become excessive, causing performance problems. <a href="https://www.williamlong.org/archives/776.html" target="_blank" rel="noopener noreferrer">I discussed related traffic solutions before</a>
+. Based on my analysis, <a href="https://www.williamlong.org/archives/539.html" target="_blank" rel="noopener noreferrer">much of the traffic is caused by images or downloads</a>
 , so load balancing can be achieved by placing the download folder upload on another server.</p>
-<p>The specific method is to set up a new server site address (either a dedicated server or a free hosting account you apply for will work), for example download.williamlong.info, create an upload directory on this new server site, and copy all the original upload files to this new server.</p>
+<p>The specific method is to set up a new server site address (either a dedicated server or a free hosting account you apply for will work), for example download.williamlong.org, create an upload directory on this new server site, and copy all the original upload files to this new server.</p>
 <p>Then, standardize the image link structure in blog posts. When writing a blog post, do not use absolute addresses to reference images on your own site, such as images whose URLs start with http; instead, use relative addresses, such as paths beginning with upload.</p>
 <p>Next, open the FUNCTION\c_function.asp file. In the TransferHTML function, find the line If Instr(para，&quot;[upload]&quot;)&gt;0 Then (line 303), and change ZC_BLOG_HOST in the following four lines to the new server address.</p>
 <p>Finally, rebuild the files and the index. At this point, the image addresses referenced in Z-Blog posts will all point to the new server&rsquo;s address, which saves load and traffic on the original server and thereby achieves load balancing for Z-Blog.</p>
-<p>I have already tested this approach on my blog, using download.williamlong.info as the image server for offloading traffic. I will observe whether this setup makes the original server run faster.</p>
+<p>I have already tested this approach on my blog, using download.williamlong.org as the image server for offloading traffic. I will observe whether this setup makes the original server run faster.</p>
 
   </div>
 

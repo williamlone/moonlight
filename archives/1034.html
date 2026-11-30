@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Previously I introduced “<a href="https://www.williamlong.info/archives/374.html" target="_blank" rel="noopener noreferrer">How to Migrate from Z-Blog to WordPress</a>
+  <div class="post-content"><p>Previously I introduced “<a href="https://www.williamlong.org/archives/374.html" target="_blank" rel="noopener noreferrer">How to Migrate from Z-Blog to WordPress</a>
 ”. That method could smoothly migrate all of Z-Blog&rsquo;s post pages into WordPress while keeping URLs unchanged. Today I will discuss smooth migration of other pages.</p>
 <p>The so-called smooth migration mainly means making the original Z-Blog directory and file URL structures continue to work in the new WordPress system. The main structures that need to be modified are those of the “category page (catalog.asp?cate=i)” and the “TAG page (catalog.asp?tags=sometag)”.</p>
 <p>This requires the .htaccess file in Apache, using its mod_rewrite feature to achieve smooth migration. If you are using an IIS system, such changes may not be supported.</p>

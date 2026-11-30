@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>I previously wrote an article titled <a href="https://www.williamlong.info/archives/1101.html" target="_blank" rel="noopener noreferrer">Using OpenDNS to Solve DNS Domain Hijacking</a>
+  <div class="post-content"><p>I previously wrote an article titled <a href="https://www.williamlong.org/archives/1101.html" target="_blank" rel="noopener noreferrer">Using OpenDNS to Solve DNS Domain Hijacking</a>
 . After further testing and use, I found that OpenDNS cannot solve all domain name resolution errors for foreign websites. When a target domain is subject to both DNS (Domain Name System) hijacking and keyword filtering, OpenDNS resolution results are polluted midway; only remote domain name resolution can completely solve DNS hijacking.</p>
 <p>My test method was: use OpenDNS on the domestic network, then log in to one of my servers abroad, and run an nslookup command on a certain special website at the same time. (The nslookup command queries a machine&rsquo;s IP address and its corresponding domain name. It usually requires a domain name server to provide domain name service. If the user has already set up a domain name server, this command can be used to view the domain names corresponding to the IP addresses of different hosts.)</p>
 <p>The result I got after running nslookup domestically is shown below:</p>
@@ -100,7 +100,7 @@
 <p>However, we can manually edit the local hosts file, or use remote DNS resolution, to fix this kind of incorrect domain name resolution. Why use remote resolution? That brings us to DNS pollution technology.</p>
 <p>DNS pollution is a method that prevents ordinary users from communicating with their intended target host by giving them a false target IP; it is a DNS cache poisoning attack. It works like this: DNS queries on UDP port 53 are inspected; as soon as a request matching a keyword is detected, the attacker immediately impersonates the target domain&rsquo;s name server (NS, Name Server) and returns a false result to the requester. Because ordinary DNS queries have no authentication mechanism, and because DNS queries are usually based on UDP, a connectionless and unreliable protocol, the requester can only accept the first correctly formatted result to arrive and discards later ones. For Internet users who don&rsquo;t understand the details, this means: when the system&rsquo;s default ISP-provided NS queries an authoritative server abroad, it is hijacked and its cache is poisoned, so by default querying the ISP&rsquo;s server yields a false IP; meanwhile, users who query an overseas NS directly (such as OpenDNS) may also be hijacked, and without protective mechanisms they still cannot obtain the correct IP.</p>
 <p>In Firefox, setting up remote DNS resolution is simple: just change about:config to network.proxy.socks_remote_dns=true. For IE or other users, you need to install a piece of software called SocksCap and select Resolve all names remot.</p>
-<p>Update: OpenDNS later released a local client tool for encrypting DNS communications, so <a href="https://www.williamlong.info/archives/3890.html" target="_blank" rel="noopener noreferrer">using DNSCrypt can solve the DNS pollution problem</a>
+<p>Update: OpenDNS later released a local client tool for encrypting DNS communications, so <a href="https://www.williamlong.org/archives/3890.html" target="_blank" rel="noopener noreferrer">using DNSCrypt can solve the DNS pollution problem</a>
 .</p>
 
   </div>

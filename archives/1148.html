@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>As a counterpoint to the article <a href="https://www.williamlong.info/archives/1732.html" target="_blank" rel="noopener noreferrer">Converting WordPress Data to Z-Blog via SQL Statements</a>
+  <div class="post-content"><p>As a counterpoint to the article <a href="https://www.williamlong.org/archives/1732.html" target="_blank" rel="noopener noreferrer">Converting WordPress Data to Z-Blog via SQL Statements</a>
 , this article introduces the use of SQL statements. For converting between blogs with large amounts of data—converting Z-Blog data to WordPress—using ordinary blog conversion programs is often very slow and error-prone. For MySQL-based WordPress, there are also certain limits on uploaded data. Therefore, I have summarized some methods here for directly converting Z-Blog to WordPress via SQL statements.</p>
 <p>For Z-Blog users, you can first execute the following SQL to create the data tables.</p>
 <p>CREATE TABLE blog_Article (</p>
@@ -114,7 +114,7 @@
 <p> cate_Intro varchar (255) NULL ,</p>
 <p> cate_Count int NULL</p>
 <p>) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;</p>
-<p>Then use the <a href="https://www.williamlong.info/archives/1057.html" target="_blank" rel="noopener noreferrer">software for converting ACCESS databases to MySQL databases</a>
+<p>Then use the <a href="https://www.williamlong.org/archives/1057.html" target="_blank" rel="noopener noreferrer">software for converting ACCESS databases to MySQL databases</a>
  to convert the database to MySQL, then directly execute the following SQL statements in MySQL to achieve the database conversion. Here we take converting Z-BLog 1.7 to WordPress 2.3 as an example. The following are the SQL statements used for the conversion; before executing the SQL, please first clear the data in the following tables:</p>
 <p>INSERT INTO wp_posts(id, post_author, post_date, post_date_gmt, post_content, post_title, post_category, post_excerpt, post_status, comment_status, ping_status, post_password, post_name, to_ping, pinged, post_modified, post_modified_gmt, post_content_filtered, post_parent, guid, menu_order, post_type, post_mime_type, comment_count) SELECT log_ID,&lsquo;1&rsquo;,log_PostTime,log_PostTime,log_Content,log_Title,log_CateID,log_Intro,&lsquo;publish&rsquo;, &lsquo;open&rsquo;, &lsquo;open&rsquo;, &lsquo;&rsquo;, log_ID, &lsquo;&rsquo;, &lsquo;&rsquo;, log_PostTime, log_PostTime, &lsquo;&rsquo;, 0, log_ID, 0, &lsquo;post&rsquo;, &lsquo;&rsquo;, 0 FROM blog_Article ;</p>
 <p>INSERT INTO wp_terms(term_id, name, slug, term_group) SELECT cate_ID , cate_Name, cate_Intro, 0 FROM blog_category ;</p>

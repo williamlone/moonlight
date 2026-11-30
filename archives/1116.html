@@ -87,16 +87,16 @@
     </p>
   </header>
 
-  <div class="post-content"><p>A latest report says that that old scoundrel China Telecom is back to its old tricks, engaging in <a href="https://www.williamlong.info/archives/439.html" target="_blank" rel="noopener noreferrer">hijacking users&rsquo; browsers</a>
+  <div class="post-content"><p>A latest report says that that old scoundrel China Telecom is back to its old tricks, engaging in <a href="https://www.williamlong.org/archives/439.html" target="_blank" rel="noopener noreferrer">hijacking users&rsquo; browsers</a>
 , and this time the methods have taken some new twists. It also seems to be recording users&rsquo; internet account names during the hijacking. Given how crooked China Telecom is, I&rsquo;m sure it isn&rsquo;t using this information for anything good.</p>
 <p>This time, China Telecom&rsquo;s hijacking works like this: while browsing certain websites, you may occasionally notice that browsing slows down and that a “?” is mysteriously appended to the URL in the address bar. If you stop the page quickly, you&rsquo;ll find that the page source is the source code of a redirect from another endpoint, and it even contains the user&rsquo;s ADSL account name.</p>
-<p>A year ago I had already <a href="https://www.williamlong.info/archives/369.html" target="_blank" rel="noopener noreferrer">had China Telecom ads maliciously injected by the carrier</a>
+<p>A year ago I had already <a href="https://www.williamlong.org/archives/369.html" target="_blank" rel="noopener noreferrer">had China Telecom ads maliciously injected by the carrier</a>
 . Back then the IP address of the server Shenzhen Telecom used for its dirty work was 219.133.33.41, and today I found the server IP used for the dirty work is 219.133.33.37. Both are on the same subnet; it seems the telecom office has become addicted to these shady tricks.</p>
 <p>I called 10000, China Telecom&rsquo;s customer service, to ask them to stop the hijacking. The customer service rep, whose head must have been kicked by a donkey, insisted that my computer was infected with a Trojan and told me to check for local viruses. That&rsquo;s truly casting pearls before swine.</p>
 <p>To prove it wasn&rsquo;t my computer&rsquo;s problem, I wrote a simple program in VB that automatically visits a nonexistent address on my site. By all rights, the data returned should be the same every time; if Telecom is intercepting and modifying the data, I should be able to record it here. The VB source code is as follows:</p>
 <p>j = 0<br>
 For i = 1 To 100<br>
-strTemp = Inet1.OpenURL(&ldquo;<a href="https://www.williamlong.info/sitemap.html%22" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/sitemap.html"</a>
+strTemp = Inet1.OpenURL(&ldquo;<a href="https://www.williamlong.org/sitemap.html%22" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/sitemap.html"</a>
 )<br>
 If Left(strTemp, 9) &lt;&gt; &ldquo;&lt;!DOCTYPE&rdquo; Then<br>
 j = j + 1<br>

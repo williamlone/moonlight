@@ -91,7 +91,7 @@ The reason I wanted to write such a program is that managing blogroll …">
 
   <div class="post-content"><p>Today I wrote a program that converts Zhuaxia OPML channels into a Z-Blog blogroll plugin.</p>
 <p>The reason I wanted to write such a program is that managing blogroll links in Z-Blog is very inconvenient, the links contain no RSS subscription addresses, and there are very few relevant resources for ASP, so I had no choice but to write one myself.</p>
-<p>I had also written a “<a href="https://www.williamlong.info/archives/412.html" target="_blank" rel="noopener noreferrer">code for an ASP Blog Roll</a>
+<p>I had also written a “<a href="https://www.williamlong.org/archives/412.html" target="_blank" rel="noopener noreferrer">code for an ASP Blog Roll</a>
 ” before, but I was not very satisfied with it. This program is modified on the basis of that earlier one and can perform OPML file conversion directly online.</p>
 <p>For the OPML file format, I used Zhuaxia&rsquo;s exported OPML format. In the Zhuaxia system, select OPML and then Export to obtain an OPML file. The function of this code is to extract links and RSS addresses from an OPML-formatted file and then write them directly into the link.asp file in Z-Blog&rsquo;s format. I tested it on my own OPML, and the result was quite good; see the links on the left side of my blog&rsquo;s homepage. There are currently two output methods, HTML and JS. The HTML method writes directly to the default blogroll file, so please back up your previous blogroll before calling it, or it will be overwritten.</p>
 <p>Installing the plugin is very simple: just extract the files into the PLUGIN directory.</p>

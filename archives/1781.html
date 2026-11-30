@@ -89,11 +89,11 @@
 
   <div class="post-content"><p>Users who frequently use Twitter will surely encounter the need to sync Twitter information to other platforms. For example, binding Twitter to Facebook or FriendFeed allows synchronized updates, and for most other platforms, RSS is typically used for syncing.</p>
 <p>However, users who have tried Twitter RSS will surely find it unpleasant to use. Twitter&rsquo;s RSS cannot be customized, and all content begins with &ldquo;username:&rdquo;, which looks quite uncomfortable, and @reply messages cannot be filtered out. Therefore, we can only process Twitter&rsquo;s RSS through third-party tools.</p>
-<p>Of course, many people think of using <a href="https://www.williamlong.info/archives/1740.html" target="_blank" rel="noopener noreferrer">Yahoo Pipes</a>
+<p>Of course, many people think of using <a href="https://www.williamlong.org/archives/1740.html" target="_blank" rel="noopener noreferrer">Yahoo Pipes</a>
  to achieve this kind of filtering and modification, but I do not recommend using Yahoo Pipes, because its update speed is slow and it is unstable—not a good approach.</p>
 <p>Actually, a simple PHP script can implement the function of filtering and modifying Twitter. When this PHP is called, it fetches the RSS from Twitter in real time, with fast update speed and great stability. It is recommended.</p>
 <p>The PHP script provided here can be placed directly on any server that supports PHP 5.X (PHP 4.X is not supported). The default output is my Twitter RSS, and you can use &ldquo;twitter-rss.php?username=someone&quot;With such parameters, it can call anyone&rsquo;s RSS, generating a filtered and modified RSS. The program removes the username information at the beginning of update content, and also removes all reply messages to others that start with @, while automatically converting URL addresses into hyperlinks. The final output is an optimized and filtered RSS Feed, which can be used to sync to other platforms.</p>
-<p>Click to download:<a href="https://www.williamlong.info/download/twitter-rss.zip" target="_blank" rel="noopener noreferrer">Twitter的RSS Feed过滤工具PHP代码</a>
+<p>Click to download:<a href="https://www.williamlong.org/download/twitter-rss.zip" target="_blank" rel="noopener noreferrer">Twitter的RSS Feed过滤工具PHP代码</a>
 </p>
 
   </div>

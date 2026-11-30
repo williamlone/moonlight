@@ -89,16 +89,16 @@
 
   <div class="post-content"><p>WordPress has an annoying feature when publishing posts: autosave. This feature often fails in poor network conditions, and autosave frequently fails to save successfully. When this happens, if you click to publish the post, the system will automatically save two posts (one in drafts), which is really annoying.</p>
 <p>After upgrading to WordPress 2.5 and 2.6, the autosave feature became even worse. Basically, as soon as you finish writing the title, it immediately autosaves, and half the time it fails to save successfully. Every time you write a post, you have to deal with a draft again, which is really annoying.</p>
-<p>Previously I introduced a <a href="https://www.williamlong.info/archives/1175.html" target="_blank" rel="noopener noreferrer">method of directly modifying WordPress code</a>
+<p>Previously I introduced a <a href="https://www.williamlong.org/archives/1175.html" target="_blank" rel="noopener noreferrer">method of directly modifying WordPress code</a>
  to disable the autosave feature. This method is actually not good because WordPress keeps upgrading, and once you upgrade, the modifications disappear. Therefore, here I recommend a plugin written by a foreign developer that disables WordPress autosave. It is a very stable modification method. After activating this plugin, no matter how WordPress upgrades, the plugin will work properly and completely disable the autosave feature.</p>
 <p>If you, like me, are also using an overseas virtual host and the network speed is not ideal, then I also recommend installing this plugin.</p>
-<p>Click to download: <a href="https://www.williamlong.info/download/disable-autosave.zip" target="_blank" rel="noopener noreferrer">Plugin to Disable WordPress Autosave</a>
+<p>Click to download: <a href="https://www.williamlong.org/download/disable-autosave.zip" target="_blank" rel="noopener noreferrer">Plugin to Disable WordPress Autosave</a>
 </p>
 <p>The installation method is very simple. After extracting the file, place disable-autosave.php in the plugins directory, then activate it in the backend. No settings are needed.</p>
 <p>Additionally, the newly released WordPress 2.6  has another baffling new feature, <a href="http://www.moon-blog.com/2008/07/disable-wordpress-26-post-revisions.html" target="_blank" rel="noopener noreferrer">Post Revisions</a>
 , which implements Wiki-like article revision history for personal blogs. I really don&rsquo;t know what the WordPress developers were thinking. To disable Post Revisions, add the following line to the wp-config.php file: define(&lsquo;WP_POST_REVISIONS&rsquo;, false);</p>
 <p>In my humble opinion, this feature should have an enable/disable option in the settings, and it should be disabled by default.</p>
-<p>For versions of WordPress after 2.6, see <a href="https://www.williamlong.info/archives/2301.html" target="_blank" rel="noopener noreferrer">this article</a>
+<p>For versions of WordPress after 2.6, see <a href="https://www.williamlong.org/archives/2301.html" target="_blank" rel="noopener noreferrer">this article</a>
  for how to disable autosave and auto-draft.</p>
 
   </div>

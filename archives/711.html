@@ -87,10 +87,10 @@
     </p>
   </header>
 
-  <div class="post-content"><p>I have previously described some steps for “<a href="https://www.williamlong.info/archives/701.html" target="_blank" rel="noopener noreferrer">developing Web Service programs with Axis</a>
+  <div class="post-content"><p>I have previously described some steps for “<a href="https://www.williamlong.org/archives/701.html" target="_blank" rel="noopener noreferrer">developing Web Service programs with Axis</a>
 ”. As a more distinctive application example, this time I will introduce how to use Axis to call the Google SOAP Search API via Web Service, implementing Google search, Google cached pages, and Google spelling suggestions, including sample source code.</p>
 <p><strong>I. Environment Configuration</strong></p>
-<p>First, if you don&rsquo;t have a Java development environment, you need to install one. Click here to see “<a href="https://www.williamlong.info/archives/461.html" target="_blank" rel="noopener noreferrer">Detailed Configuration Method for the Java Development Environment</a>
+<p>First, if you don&rsquo;t have a Java development environment, you need to install one. Click here to see “<a href="https://www.williamlong.org/archives/461.html" target="_blank" rel="noopener noreferrer">Detailed Configuration Method for the Java Development Environment</a>
 ”; in fact, for this example, installing JDK 1.42 and Eclipse 3.2 is enough.</p>
 <p><strong>II. Put the Apache Axis-related Package Files in the WEB-INF\lib Directory</strong></p>
 <p>Download the Axis package files from Apache&rsquo;s home page and copy them into the lib directory.</p>
@@ -127,7 +127,7 @@ import javax.xml.rpc.ServiceException;</p>
     GoogleSearchPort_PortType gsp = service.getGoogleSearchPort();</p>
 <p>    //Google Search API<br>
     GoogleSearchResult searchResult = gsp.doGoogleSearch(clientKey,<br>
-        &ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+        &ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 &rdquo;, 0, 10, false, &ldquo;&rdquo;, false, &ldquo;&rdquo;, &ldquo;latin1&rdquo;,<br>
         &ldquo;latin1&rdquo;);<br>
     System.out.println(&ldquo;Google Search Results:&rdquo;);<br>
@@ -142,7 +142,7 @@ import javax.xml.rpc.ServiceException;</p>
     }</p>
 <p>    //Google CachedPage<br>
     byte[] cachedBytes = gsp.doGetCachedPage(clientKey,<br>
-        &ldquo;<a href="https://www.williamlong.info/%22%29;" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/");</a>
+        &ldquo;<a href="https://www.williamlong.org/%22%29;" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/");</a>
 <br>
     System.out.println(&ldquo;Cached page:&rdquo;);<br>
     System.out.println(&quot;============&rdquo;);<br>

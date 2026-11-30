@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>This article will introduce some programming techniques for software encryption locks, how software developers can write safe and reliable code, how to deal with all kinds of <a href="https://www.williamlong.info/archives/706.html" target="_blank" rel="noopener noreferrer">dongle cracking</a>
+  <div class="post-content"><p>This article will introduce some programming techniques for software encryption locks, how software developers can write safe and reliable code, how to deal with all kinds of <a href="https://www.williamlong.org/archives/706.html" target="_blank" rel="noopener noreferrer">dongle cracking</a>
 , and some issues to avoid as much as possible when writing encryption programs, among other things. Here is the full text.</p>
 <h2 id="i-basic-principles-of-encryption-dongle-protection">I. Basic Principles of Encryption Dongle Protection</h2>
 <p>The developer&rsquo;s program operates the hardware encryption dongle by calling the hardware dongle&rsquo;s interface module. The hardware dongle responds to that operation and returns the corresponding data to the developer&rsquo;s application through the interface module. The developer&rsquo;s application can evaluate the return value and take appropriate action. If an invalid response is returned, it indicates that the correct dongle is not present; the developer can terminate the application or have it execute in an erroneous manner. A brief illustration follows:</p>

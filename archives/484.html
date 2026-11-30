@@ -91,7 +91,7 @@ From the …">
     </p>
   </header>
 
-  <div class="post-content"><p>A permanent page move (301 redirect) is a very important <a href="https://www.williamlong.info/archives/375.html" target="_blank" rel="noopener noreferrer">“automatic redirection” technique</a>
+  <div class="post-content"><p>A permanent page move (301 redirect) is a very important <a href="https://www.williamlong.org/archives/375.html" target="_blank" rel="noopener noreferrer">“automatic redirection” technique</a>
 .</p>
 <p>301 redirects can improve search engine optimization</p>
 <p>From the perspective of search engine optimization, a 301 redirect is the most viable method of URL redirection. When a website&rsquo;s domain name changes, search engines index only the new URL while transferring all the external links that originally pointed to the old address to the new one, so the site&rsquo;s ranking is not affected in the slightest by the change. Likewise, using a 301 permanent redirect to point multiple domains to a site&rsquo;s main domain will not have any negative impact on the site&rsquo;s ranking.</p>
@@ -104,13 +104,13 @@ From the …">
 </ol>
 <p>Using “mod_rewrite” technology, like this:</p>
 <p>RewriteEngine on<br>
-RewriteRule ^(.*)$ <a href="https://www.williamlong.info/$1" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/$1</a>
+RewriteRule ^(.*)$ <a href="https://www.williamlong.org/$1" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/$1</a>
  [R=301,L]</p>
 <ol start="2">
 <li>For users of Unix web servers</li>
 </ol>
 <p>Through this directive, search engine spiders are informed that your site&rsquo;s files are no longer at this address. This is a relatively common method.</p>
-<p>For example: Redirect 301 / <a href="https://www.williamlong.info/" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/</a>
+<p>For example: Redirect 301 / <a href="https://www.williamlong.org/" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/</a>
 </p>
 <ol start="3">
 <li>Complete the 301 redirect in the system administrator configuration area of the server software</li>
@@ -121,23 +121,23 @@ RewriteRule ^(.*)$ <a href="https://www.williamlong.info/$1" target="_blank" rel
 </ol>
 <p>If you have permission to edit local DNS records, simply adding one record will solve the problem. If not, you can ask your web hosting provider to configure the DNS server accordingly.</p>
 <p>DNS server configuration</p>
-<p>To point blog.williamlong.info to <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
-, you only need to add an alias record in the DNS service, written as: blog IN CNAME <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>To point blog.williamlong.org to <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
+, you only need to add an alias record in the DNS service, written as: blog IN CNAME <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 .</p>
-<p>If you need to configure a large number of virtual domains, you can write: * IN CNAME <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>If you need to configure a large number of virtual domains, you can write: * IN CNAME <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 .</p>
-<p>This will redirect all unconfigured records ending in williamlong.info to <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>This will redirect all unconfigured records ending in williamlong.org to <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 .</p>
 <ol start="5">
 <li>Implement a 301 redirect with ASP/PHP:</li>
 </ol>
 <p>ASP：<br>
 Response.Status=&ldquo;301 Moved Permanently&rdquo;<br>
-Response.AddHeader &ldquo;Location&rdquo;,&quot;<code>https://www.williamlong.info/</code>&quot;<br>
+Response.AddHeader &ldquo;Location&rdquo;,&quot;<code>https://www.williamlong.org/</code>&quot;<br>
 Response.End</p>
 <p>PHP：<br>
 header(&ldquo;HTTP/1.1 301 Moved Permanently&rdquo;)；<br>
-header(&ldquo;Location：<code>https://www.williamlong.info/</code>&quot;)；<br>
+header(&ldquo;Location：<code>https://www.williamlong.org/</code>&quot;)；<br>
 exit()；</p>
 
   </div>

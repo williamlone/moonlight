@@ -87,10 +87,10 @@
     </p>
   </header>
 
-  <div class="post-content"><p>has released <a href="https://www.williamlong.info/archives/1415.html" target="_blank" rel="noopener noreferrer">WordPress 2.6</a>
+  <div class="post-content"><p>has released <a href="https://www.williamlong.org/archives/1415.html" target="_blank" rel="noopener noreferrer">WordPress 2.6</a>
  with an annoying feature: Post Revisions (version control for posts). By default, post IDs are no longer sequential, so users who use IDs in their Permalink structure will see an increasingly messy WordPress address structure. Now I&rsquo;ll provide a method to solve the non-sequential WordPress ID problem.</p>
-<p>Following the method in <a href="https://www.williamlong.info/archives/1416.html" target="_blank" rel="noopener noreferrer">this article</a>
-, add the line define(&lsquo;WP_POST_REVISIONS&rsquo;, false) to the wp-config.php file, and also install the “<a href="https://www.williamlong.info/download/disable-autosave.zip" target="_blank" rel="noopener noreferrer">plugin that disables WordPress auto-save</a>
+<p>Following the method in <a href="https://www.williamlong.org/archives/1416.html" target="_blank" rel="noopener noreferrer">this article</a>
+, add the line define(&lsquo;WP_POST_REVISIONS&rsquo;, false) to the wp-config.php file, and also install the “<a href="https://www.williamlong.org/download/disable-autosave.zip" target="_blank" rel="noopener noreferrer">plugin that disables WordPress auto-save</a>
 ”, then activate this plugin in the WordPress admin panel.</p>
 <p>Please note that both operations are indispensable. If you do not enable the “plugin that disables WordPress auto-save”, then every post will have an auto-save record.</p>
 <p>Additionally, for WordPress users who are “neat freaks” about their database, you may want to delete the junk information in the table caused by Post Revisions and set the IDs to be sequential. Below is a SQL script I wrote; please use it in phpmyadmin.</p>

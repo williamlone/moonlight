@@ -113,14 +113,14 @@
 ……
 <p>We can see that, after using a proxy server, the format of GET requests and responses remains essentially unchanged, and there is basically no difference in security whether or not a proxy server is used.</p>
 <p>1.2 POST</p>
-<p>When we submit a form on a website that uses the HTTP protocol (for example, a user login form on a website: after filling in the username and password and clicking login, the form is submitted to the server), if the form type is POST (most form types are POST, although search engine search forms seem to all be of the GET type), then the browser will send a POST request to the proxy server. For example, when commenting on <a href="https://www.williamlong.info/archives/2209.html" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/archives/2209.html</a>
-, the data will be submitted to <a href="https://www.williamlong.info/cmd.asp?act=cmt&amp;key=a666b083" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/cmd.asp?act=cmt&key=a666b083</a>
+<p>When we submit a form on a website that uses the HTTP protocol (for example, a user login form on a website: after filling in the username and password and clicking login, the form is submitted to the server), if the form type is POST (most form types are POST, although search engine search forms seem to all be of the GET type), then the browser will send a POST request to the proxy server. For example, when commenting on <a href="https://www.williamlong.org/archives/2209.html" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/archives/2209.html</a>
+, the data will be submitted to <a href="https://www.williamlong.org/cmd.asp?act=cmt&amp;key=a666b083" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/cmd.asp?act=cmt&key=a666b083</a>
 . If we use an HTTP proxy server, the following request will be sent to the proxy server:</p>
-<p>POST <a href="https://www.williamlong.info/cmd.asp?act=cmt&amp;key=a666b083" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/cmd.asp?act=cmt&key=a666b083</a>
+<p>POST <a href="https://www.williamlong.org/cmd.asp?act=cmt&amp;key=a666b083" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/cmd.asp?act=cmt&key=a666b083</a>
  HTTP/1.1<br>
 ……<br>
 [submitted comment data]</p>
-<p>If no proxy server is used, then the following POST request is sent directly to the <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>If no proxy server is used, then the following POST request is sent directly to the <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
  server:</p>
 <p>POST /cmd.asp?act=cmt&amp;key=a666b083 HTTP/1.1<br>
 ……<br>
@@ -145,10 +145,10 @@ A: They use SSL hijacking. These proxy server products invariably require the in
 <p>Q: If we originally could not access a certain website, but after using a proxy server we can access it, and this website uses the HTTP protocol, then all actions in accessing this website will be recorded within the monitored network environment, right?<br>
 A: Yes. Because the proxy server does not change the security of the HTTP protocol, all content transmitted in plaintext can be recorded by the monitoring system. Therefore, when we use a proxy server to submit important information (such as usernames and passwords), we should choose the HTTPS protocol, and when entering usernames and passwords, we need to check whether the browser&rsquo;s address bar starts with https.</p>
 <p>Q: After using a proxy server, the path through which network packets travel is different from when no proxy server is used. What impact does this have on security?<br>
-A: This depends on every node along the path traversed before and after using the proxy server.Even without a proxy server, surfing the Internet in China still faces various <a href="https://www.williamlong.info/archives/2195.html" target="_blank" rel="noopener noreferrer">人为网络故障</a>
+A: This depends on every node along the path traversed before and after using the proxy server.Even without a proxy server, surfing the Internet in China still faces various <a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">人为网络故障</a>
 . When using a proxy server, because the route taken is different, you may still have to face these man-made network failures, or you may no longer have to face them (if the proxy server itself specifically solves these failures).</p>
 <p><strong>3、总结</strong></p>
-<p>In summary, the security of using a remote HTTP proxy server is basically no different from not using a proxy server. The man-made network failures we face may still exist after using a proxy server, or they may decrease or even disappear. If someone in China provides a proxy server that solves man-made network failures for people who do not know how to use or cannot use encrypted proxy software, then, combining &ldquo;<a href="https://www.williamlong.info/archives/2057.html" target="_blank" rel="noopener noreferrer">如何使用代理服务器</a>
+<p>In summary, the security of using a remote HTTP proxy server is basically no different from not using a proxy server. The man-made network failures we face may still exist after using a proxy server, or they may decrease or even disappear. If someone in China provides a proxy server that solves man-made network failures for people who do not know how to use or cannot use encrypted proxy software, then, combining &ldquo;<a href="https://www.williamlong.org/archives/2057.html" target="_blank" rel="noopener noreferrer">如何使用代理服务器</a>
 &rdquo; and <a href="http://autoproxy.org/" target="_blank" rel="noopener noreferrer">AutoProxy</a>
 , the era of universal proxying may well arrive.</p>
 <p>Source: reader submission, author: Ying, author Twitter: @davidsky2012, author Google Reader:<code>https://www.google.com/reader/shared/lehui99</code></p>

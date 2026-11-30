@@ -99,7 +99,7 @@
 <p>HTTP proxy: The simplest form of proxy, capable of proxying a client&rsquo;s HTTP access. Browsing web pages online uses the HTTP protocol. Typical HTTP proxy ports are 80, 3128, or 8080.</p>
 <p>SOCKS proxy: SOCKS proxies differ from other types of proxies such as HTTP. They simply pass data packets and do not care what application protocol is being used—it can be HTTP, FTP, or any other protocol—so SOCKS proxy servers are much faster than other types of proxy servers.SOCKS proxies are further divided into SOCKS4 and SOCKS5. The difference between the two is that a SOCKS4 proxy only supports the TCP protocol (Transmission Control Protocol), whereas a SOCKS5 proxy supports both TCP and UDP (User Datagram Protocol), as well as various authentication mechanisms, server-side remote domain name resolution (this is what solves DNS pollution), and more. Everything SOCKS4 can do, SOCKS5 can also do, but what SOCKS5 can do, SOCKS may not necessarily be able to do. Currently, SOCKS5 is the most commonly used type of SOCKS proxy.</p>
 <p><strong>如何使用HTTP代理服务器</strong></p>
-<p>The method for configuring an HTTP proxy server differs slightly between IE and FireFox. Before configuring, you need to find some available <a href="https://www.williamlong.info/archives/739.html" target="_blank" rel="noopener noreferrer">免费代理服务器地址</a>
+<p>The method for configuring an HTTP proxy server differs slightly between IE and FireFox. Before configuring, you need to find some available <a href="https://www.williamlong.org/archives/739.html" target="_blank" rel="noopener noreferrer">免费代理服务器地址</a>
 .</p>
 <p>Configuring IE is done like this: open the IE browser and select “Tools/Internet Options&hellip;” from the menu bar.</p>
 <p>At this point there are two cases. For ADSL dial-up users, select a network connection and click “Settings”, as shown in the figure below, then check the proxy server and fill in the address and port number.</p>
@@ -114,10 +114,10 @@
 </p>
 <p><strong>如何使用SOCKS代理服务器</strong></p>
 <p>Now we come to the key part. SOCKS proxy is currently the most fully featured and most stable type of proxy server. For my current Internet access, I only use an SSH-built SOCKS proxy server, and there are no restrictions on accessing the network. Below I will focus on how to use a SOCKS proxy server.</p>
-<p>When using SSH to build a SOCKS proxy for Internet access, it is recommended to use the Firefox browser, because Firefox supports remote domain name resolution for SOCKS proxies, while IE can only achieve this through third-party software such as <a href="https://www.williamlong.info/archives/2024.html" target="_blank" rel="noopener noreferrer">SocksCap</a>
+<p>When using SSH to build a SOCKS proxy for Internet access, it is recommended to use the Firefox browser, because Firefox supports remote domain name resolution for SOCKS proxies, while IE can only achieve this through third-party software such as <a href="https://www.williamlong.org/archives/2024.html" target="_blank" rel="noopener noreferrer">SocksCap</a>
 , which is not very convenient.</p>
 <p><strong>配置Firefox浏览器</strong></p>
-<p>To set up SOCKS remote DNS resolution in Firefox, primarily to prevent <a href="https://www.williamlong.info/archives/1113.html" target="_blank" rel="noopener noreferrer">DNS污染</a>
+<p>To set up SOCKS remote DNS resolution in Firefox, primarily to prevent <a href="https://www.williamlong.org/archives/1113.html" target="_blank" rel="noopener noreferrer">DNS污染</a>
 . The specific method is: in the Firefox address bar, type about:config and press Enter, then modify one of the values to network.proxy.socks_remote_dns=true, and that&rsquo;s it.</p>
 <p><img src="https://static.williamlong.org/upload/1952_1.jpg" alt="Firefox远程域名解析设置" loading="lazy">
 </p>
@@ -125,7 +125,7 @@
 <p><img src="https://static.williamlong.org/upload/1952_2.jpg" alt="Firefox的SOCKS5代理设置" loading="lazy">
 </p>
 <p><strong>设置SSH</strong></p>
-<p>Now that Firefox is configured, it&rsquo;s time to configure <a href="https://www.williamlong.info/archives/1952.html" target="_blank" rel="noopener noreferrer">SSH</a>
+<p>Now that Firefox is configured, it&rsquo;s time to configure <a href="https://www.williamlong.org/archives/1952.html" target="_blank" rel="noopener noreferrer">SSH</a>
 . The Secure Shell Protocol (SSH) is a protocol that provides secure remote login and other secure network services over an insecure network. A commonly used SSH tool is the open-source software PuTTY. A host that supports SSH remote login can function as a SOCKS5 proxy server, but PuTTY has no configuration file, so this must be set up manually and cannot be saved. The full version of PuTTY, however, comes with pLink, which can invoke PuTTY from the command line to create an encrypted SSH tunnel.</p>
 <p>The specific method is to go to the official PuTTY website and download the <a href="http://the.earth.li/~sgtatham/putty/latest/x86/plink.exe" target="_blank" rel="noopener noreferrer">pLink</a>
  file. The pLink invocation parameters are: plink -C -v -N -pw password -D local_port remote_user@IP_or_domain:remote_port_to_open.</p>
@@ -134,7 +134,7 @@
 <p>Please replace Username, sshServer, and Password with your own SSH server username, server address, and password. This SSH account can be obtained in various ways. For example, users who purchase certain overseas hosting space or VPS will have an SSH account, or SSH accounts are also sold on Taobao. The SSH account I use myself came free with a virtual host I purchased for 100 USD per year. Typically, the price of an SSH account is around a few dozen RMB per year, and a small number of foreign websites also offer free SSH accounts.</p>
 <p>Run this batch file and keep its window open; once the window is closed, the proxy will stop working. Then open the Firefox browser that has already been configured with the Socks5 proxy at 127.0.0.1:1080, and you can use the SOCKS proxy server to browse the internet.</p>
 <p><strong>其他设置技巧</strong></p>
-<p>To make it easy to switch proxy servers quickly, I recommend two <a href="https://www.williamlong.info/archives/760.html" target="_blank" rel="noopener noreferrer">FireFox代理服务器扩展</a>
+<p>To make it easy to switch proxy servers quickly, I recommend two <a href="https://www.williamlong.org/archives/760.html" target="_blank" rel="noopener noreferrer">FireFox代理服务器扩展</a>
 . One is <a href="https://addons.mozilla.org/firefox/addon/1557" target="_blank" rel="noopener noreferrer">QuickProxy</a>
 , which enables one-click proxy switching. After installing QuickProxy, a button appears in the status bar; clicking it enables or disables Firefox&rsquo;s default proxy settings, letting you switch quickly between proxy and non-proxy mode. It is very convenient. The interface is shown in the figure below. The other is <a href="https://addons.mozilla.org/firefox/addon/11009" target="_blank" rel="noopener noreferrer">AutoProxy</a>
 , which automatically switches between proxy and non-proxy based on a directory of inaccessible domain names maintained manually by volunteers. AutoProxy also lets you customize your own proxy rules, subscribe to rule lists, and define custom proxy servers. When using AutoProxy, note that you should click &ldquo;Proxy Server - Edit Proxy Server&rdquo; and change the ssh -D port from 7070 to 1080, then click &ldquo;Proxy Server - Select Proxy Server&rdquo; and set ssh -D as the default.</p>

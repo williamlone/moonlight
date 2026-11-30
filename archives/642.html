@@ -91,7 +91,7 @@ These two problems …">
 
   <div class="post-content"><p>Today I solved two KMZ/MKL file format problems that had troubled me for a long time; I racked my brains and finally found a solution.</p>
 <p>These two problems existed only in IE; FireFox showed no similar issues at all.</p>
-<p>The background to the problem is simple: while working on <a href="https://www.williamlong.info/archives/633.html" target="_blank" rel="noopener noreferrer">Google Maps API programming and development</a>
+<p>The background to the problem is simple: while working on <a href="https://www.williamlong.org/archives/633.html" target="_blank" rel="noopener noreferrer">Google Maps API programming and development</a>
 , I needed to offer placemark files (KMZ/KML) on the site for users to download. What seemed simple kept me struggling with IE for months.</p>
 <p>First, IE could not correctly recognize the KMZ/KML file formats. When I clicked to download a KMZ file in IE, the system automatically classified it as a ZIP file; for a KML file, IE simply listed it as an XML file and, instead of downloading it, displayed the XML source document right in IE. That gave me quite a headache.</p>
 <p>Today it suddenly dawned on me: if IE can&rsquo;t recognize the file type automatically, why not force the file type on the server side and solve the problem that way? It seems my thinking had been off. So I got to work: in IIS&rsquo;s settings screen I clicked “File Types”, added a KML type, set its value to “application/vnd.google-earth.kml+xml” (this is explained in <a href="http://earth.google.com/kml/kml_tut.html" target="_blank" rel="noopener noreferrer">Google Earth&rsquo;s KML introduction</a>

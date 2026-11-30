@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="[CC attack](https://www.williamlong.info/&lt;a href=) (Challenge Collapsar) is a type of DDoS (Distributed Denial of Service) and also a common method of …">
+  <meta name="description" content="[CC attack](https://www.williamlong.org/&lt;a href=) (Challenge Collapsar) is a type of DDoS (Distributed Denial of Service) and also a common method of …">
   <meta name="author" content="William Long">
   <title>Methods for Websites to Prevent CC Attacks | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/3181.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Methods for Websites to Prevent CC Attacks | Moonlight Blog">
-  <meta property="og:description" content="[CC attack](https://www.williamlong.info/&lt;a href=) (Challenge Collapsar) is a type of DDoS (Distributed Denial of Service) and also a common method of …">
+  <meta property="og:description" content="[CC attack](https://www.williamlong.org/&lt;a href=) (Challenge Collapsar) is a type of DDoS (Distributed Denial of Service) and also a common method of …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/3181.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>[CC attack](<a href="https://www.williamlong.info/" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/</a>
+  <div class="post-content"><p>[CC attack](<a href="https://www.williamlong.org/" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/</a>
 &lt;a href=) (Challenge Collapsar) is a type of DDoS (Distributed Denial of Service) and also a common method of website attack. The attacker uses proxy servers or zombie machines to continuously send large numbers of data packets to the victim host, exhausting the other party&rsquo;s server resources until the server goes down and crashes.</p>
 <p>CC attacks have a low technical threshold. Using tools and some IP proxies, a user with beginner to intermediate computer skills can carry out an attack. However, if you understand the principles of CC attacks, it is not difficult to implement some effective preventive measures against them.</p>
 <p>There are usually several methods for preventing CC attacks. One is through a firewall, and some network companies also provide firewall services, such as XX Website Guardian and XX Bao. Another method is to write your own program for prevention. Yesterday the website encountered a CC attack, which also gave me a chance to try out the effectiveness of various methods for preventing CC attacks.</p>
@@ -97,7 +97,7 @@
 <p>In principle, basically all firewalls detect the number of concurrent TCP/IP connections, and exceeding a certain number at a certain frequency will be considered a Connection-Flood. However, if the number of IPs is large enough that the number of connections from a single IP is relatively small, then the firewall may not be able to stop CC attacks.</p>
 <p>Not only that, I also found that after enabling a certain website guardian, the site actually became more vulnerable to CC attacks, because this website guardian cannot filter out CC attacks. After the attacking IPs pass through its acceleration, they are replaced with the website guardian&rsquo;s IPs, and the IPs displayed on the website server side are all the same, which makes it impossible for the server side to filter out these IPs.</p>
 <p>In fact, without using services like Website Guardian, it is still quite easy to identify which IP is behind a CC attack simply by analyzing website logs, because CC attacks, after all, scrape web pages through programs and differ greatly in characteristics from ordinary visitors. For example, when an ordinary visitor accesses a web page, they will necessarily fetch in succession a series of related files such as the page&rsquo;s HTML file, CSS files, JS files, and images, whereas a CC attacker only fetches the file at a single URL and does not fetch other types of files; their User Agent is also mostly different from that of ordinary visitors. This makes it very easy to distinguish on the server which visitors are CC attacks. Since the attackers&rsquo; IPs can be determined, the preventive measure is very simple: just block these IPs in bulk, and the purpose of defending against CC attacks is achieved.</p>
-<p>In the end, I spent half an hour writing <a href="https://www.williamlong.info/archives/2771.html" target="_blank" rel="noopener noreferrer">a small program</a>
+<p>In the end, I spent half an hour writing <a href="https://www.williamlong.org/archives/2771.html" target="_blank" rel="noopener noreferrer">a small program</a>
 , and after running it, hundreds of IPs were automatically blocked, and only then did the website return to normal. This proves that firewalls are not effective in defending against CC attacks; the most effective method is prevention through automatic blocking by programs on the server side.</p>
 <p>It seems the threshold for CC attacks is really low—a few hundred proxies or zombie machines are enough to attack others. The cost is very low, but the effect is quite noticeable. If the attacker has a huge amount of traffic, they can even carry out an attack simply by consuming bandwidth resources.However, CC attacks also have an obvious technical flaw: the attacker&rsquo;s IPs are not massive in number—usually only in the range of a few hundred to a few thousand—and they genuinely access the website pages. This allows the website to easily obtain these attacker IPs through programmatic filtering and block them in batches, thereby preventing such CC attacks.</p>
 <p>For webmasters, filtering CC attacks through programming has a relatively high barrier to entry, as it requires certain programming skills. Therefore, it is still recommended to use third-party services that prevent CC attacks. The main providers currently include: Yunlock, Safedog, Cloudflare, Baidu Cloud Acceleration, 360 Website Guard, etc.</p>
@@ -124,7 +124,7 @@ CC_Info(1) = strInfo(1) </p>
 <p>Const chkBadIP = 1 &lsquo;0 disables IP blacklist </p>
 <p>If Session(&ldquo;BadIP&rdquo;) = &quot;&quot; Then </p>
 <p>strInfo = ReadFile(CC_Info(4)) </p>
-<p>If strInfo = &quot;&quot; Then strInfo = &ldquo;williamlong.info&rdquo; </p>
+<p>If strInfo = &quot;&quot; Then strInfo = &ldquo;williamlong.org&rdquo; </p>
 <p>Session(&ldquo;BadIP&rdquo;) = strInfo </p>
 <p>Else </p>
 <p>strInfo = Session(&ldquo;BadIP&rdquo;) </p>

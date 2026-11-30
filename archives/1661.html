@@ -89,7 +89,7 @@
 
   <div class="post-content"><p>Today, the official AdSense blog published an article &ldquo;<a href="http://adsense.googlechinablog.com/2009/01/adsense.html" target="_blank" rel="noopener noreferrer">按照AdSense要求投放广告代码</a>
 &rdquo;, pointing out that displaying ad code in different positions via innerHTML may cause problems in the future, and that future adjustments to AdSense products will affect the display of such ads.</p>
-<p>Displaying code via innerHTML is actually a <a href="https://www.williamlong.info/archives/1255.html" target="_blank" rel="noopener noreferrer">常用的AdSense技巧</a>
+<p>Displaying code via innerHTML is actually a <a href="https://www.williamlong.org/archives/1255.html" target="_blank" rel="noopener noreferrer">常用的AdSense技巧</a>
 . I myself have used it before, mainly by placing an empty div at the top of the page, then placing AdSense in a div at the bottom of the page, and using JavaScript&rsquo;s innerHTML to move the AdSense ad from the bottom div to the top. This approach is mainly to speed up website loading.</p>
 <p>AdSense delivers ads through an intelligent method; usually the ad at the top has the highest unit price, and the further down, the lower the ad price. Although the innerHTML approach does not modify the AdSense ad code and can also speed up page loading, it may place low-priced ads from the bottom at the top, affecting publishers&rsquo; ad revenue, and may not be supported in the future.</p>
 <p>Of course, for Baidu ads and Alimama ads, using innerHTML to move ads is still no problem.</p>

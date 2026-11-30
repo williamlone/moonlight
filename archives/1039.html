@@ -87,18 +87,18 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Writing a blog inevitably raises the question of how to publish RSS Feeds. I also once <a href="https://www.williamlong.info/archives/587.html" target="_blank" rel="noopener noreferrer">discussed this question</a>
- after the previous <a href="https://www.williamlong.info/archives/581.html" target="_blank" rel="noopener noreferrer">FeedBurner incident</a>
+  <div class="post-content"><p>Writing a blog inevitably raises the question of how to publish RSS Feeds. I also once <a href="https://www.williamlong.org/archives/587.html" target="_blank" rel="noopener noreferrer">discussed this question</a>
+ after the previous <a href="https://www.williamlong.org/archives/581.html" target="_blank" rel="noopener noreferrer">FeedBurner incident</a>
 . This time FeedBurner appears to have been permanently blocked, and large numbers of Chinese bloggers are busy migrating to FeedSky, so I think it is necessary to discuss the various methods for publishing RSS Feeds again. The blogs discussed in this article are only blogs with their own domains; readers with BSP-hosted blogs can ignore this article.</p>
 <p><strong>1. Publishing with the Blog System&rsquo;s Own RSS Feed Address</strong></p>
 <p>For example, with WordPress, you publish using the form <a href="https://www.domain.com/feed;" target="_blank" rel="noopener noreferrer">www.domain.com/feed;</a>
  with Google Blogger, Movable Type, or Z-Blog, you publish using the form <a href="https://www.domain.com/rss.xml" target="_blank" rel="noopener noreferrer">www.domain.com/rss.xml</a>
 . The advantage of this publishing method is that setup is simple (almost no setup required), and it can be switched between similar systems.</p>
-<p>If you need statistics, you can use a <a href="https://www.williamlong.info/archives/484.html" target="_blank" rel="noopener noreferrer">301 redirect</a>
+<p>If you need statistics, you can use a <a href="https://www.williamlong.org/archives/484.html" target="_blank" rel="noopener noreferrer">301 redirect</a>
  to redirect feed or rss.xml to a FeedBurner or FeedSky address. For WordPress, you only need to install a <a href="http://www.feedburner.com/fb/a/help/wordpress_quickstart" target="_blank" rel="noopener noreferrer">FeedSmith</a>
- plugin to accomplish the redirect automatically. For BlogSpot, it is a bit more complicated: first publish the RSS Feed to another file, such as feed.xml, then bind this new feed address in feedburner or feedsky, and then set it up in IIS or Apache to redirect the rss.xml file to FeedBurner or FeedSky. For an example of this approach, see my own RSS address <a href="https://www.williamlong.info/rss.xml" target="_blank" rel="noopener noreferrer">www.williamlong.info/rss.xml</a>
+ plugin to accomplish the redirect automatically. For BlogSpot, it is a bit more complicated: first publish the RSS Feed to another file, such as feed.xml, then bind this new feed address in feedburner or feedsky, and then set it up in IIS or Apache to redirect the rss.xml file to FeedBurner or FeedSky. For an example of this approach, see my own RSS address <a href="https://www.williamlong.org/rss.xml" target="_blank" rel="noopener noreferrer">www.williamlong.org/rss.xml</a>
  .</p>
-<p>Of course, although this method is very flexible and highly controllable, it also has some problems: certain RSS readers may not recognize <a href="https://www.williamlong.info/archives/484.html" target="_blank" rel="noopener noreferrer">301 redirects</a>
+<p>Of course, although this method is very flexible and highly controllable, it also has some problems: certain RSS readers may not recognize <a href="https://www.williamlong.org/archives/484.html" target="_blank" rel="noopener noreferrer">301 redirects</a>
 , which may lead to a potential loss of subscribers.</p>
 <p><strong>2. Publishing an RSS Feed Address Using a Blog Subdomain</strong></p>
 <p>The first type of subdomain can use the form feed.domain.com/username. Here, username is the username the user registered on feedburner and feedsky; the two must be identical. In this way, you can switch directly between FeedSky and FeedBurner through domain binding.</p>

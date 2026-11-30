@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Z-Blog 1.8 is the latest version of Z-Blog, but <a href="https://www.williamlong.info/archives/1409.html" target="_blank" rel="noopener noreferrer">after I upgraded to Z-Blog 1.8</a>
+  <div class="post-content"><p>Z-Blog 1.8 is the latest version of Z-Blog, but <a href="https://www.williamlong.org/archives/1409.html" target="_blank" rel="noopener noreferrer">after I upgraded to Z-Blog 1.8</a>
 , I found that its speed was even a bit slower than 1.7. This is mainly related to my Blog configuration, and the most important setting is the ZC_MOONSOFT_PLUGIN_ENABLE option.</p>
 <p>I have always had the ZC_MOONSOFT_PLUGIN_ENABLE option enabled. This directory staticization plugin is a Z-Blog plugin I wrote in the early days. At that time, it was set to be called only when the system was rebuilt, but the current Z-Blog 1.8 integrates this feature and calls it extremely frequently, which also makes me feel that 1.8 is slower than 1.7.</p>
 <p>After checking, I found that almost all operations such as replying to comments and deleting comments cause the system to rebuild the directory file once, and my blog has more than a thousand articles. Each rebuild consumes a lot of CPU resources. Especially for my blog, which has a lot of comments and also a lot of spam comments, such frequent rebuilding of the directory index will bring serious performance problems.</p>

@@ -136,8 +136,8 @@ Total price 3540 yuan</p>
 <p>Right-click the top of the window and select “Full Screen View”; from then on you can operate the remote server just like a local computer. But don&rsquo;t get dizzy—lots of people do, forgetting that what they are using isn&rsquo;t their own PC but a remote server. Any software you download or install now is being installed on the remote server. Once at the desktop, I brought up the temperature-monitoring software first and checked: heh, quite good—only 23 degrees Celsius.</p>
 <p>Step 5: Setting up virtual hosts</p>
 <p>With the server colocated, it was time to put my little blog on it. I had already registered an international domain name for this “blog”. How could I get friends to reach the new server through that domain? Of course I couldn&rsquo;t have them access it directly by IP address. Although that would work, it would be a terrible waste of the server. You see, IPv4 addresses are running out, so every IP address is precious. The common practice in China now is to bind as many domains and websites as possible to a single IP address, making efficient use of both IP and server resources—this is the technology we often hear called “virtual hosting”.</p>
-<p>Simply put, virtual hosting means running several websites on one server at the same time, providing WEB, FTP, Mail and other services. Below I will introduce the most common WEB-service virtual-host setup. First, I went into the domain-management interface and added a new A record, pointing the A records of both <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
- and williamlong.info to 218.30.116.*. At that moment the A records did not take effect immediately; generally they become active within no more than 24 hours.</p>
+<p>Simply put, virtual hosting means running several websites on one server at the same time, providing WEB, FTP, Mail and other services. Below I will introduce the most common WEB-service virtual-host setup. First, I went into the domain-management interface and added a new A record, pointing the A records of both <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
+ and williamlong.org to 218.30.116.*. At that moment the A records did not take effect immediately; generally they become active within no more than 24 hours.</p>
 <p>Next, through the remote-management software, I entered the server to configure it: (At the editor&rsquo;s request, I am giving every step in detail here; friends already familiar with these software packages needn&rsquo;t bother reading.)</p>
 <ol>
 <li>
@@ -159,7 +159,7 @@ Total price 3540 yuan</p>
 <p>Select the appropriate permissions. Press “Next” and you&rsquo;re done.</p>
 </li>
 </ol>
-<p>After setting it up this way, friends could reach my blog by visiting williamlong.info. But I also wanted everyone to be able to reach it using <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>After setting it up this way, friends could reach my blog by visiting williamlong.org. But I also wanted everyone to be able to reach it using <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 , so I did the following:</p>
 <ol>
 <li>
@@ -169,7 +169,7 @@ Total price 3540 yuan</p>
 <p>To the right of the IP address, click “Advanced”.</p>
 </li>
 <li>
-<p>Click “Add”, enter port number 80, then enter the host header name “www.williamlong.info”.</p>
+<p>Click “Add”, enter port number 80, then enter the host header name “www.williamlong.org”.</p>
 </li>
 </ol>
 <p>Last of all, don&rsquo;t forget to add index.htm, index.html and index.asp in Documents. Those were not in the server&rsquo;s default document list to begin with; if you forget, your website will not display at all. More than a few people get stuck right here.</p>

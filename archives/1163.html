@@ -98,17 +98,17 @@
 <p><strong>4. Access via other services</strong></p>
 <p>If you have ever hosted your Feed elsewhere, there will be access from FeedBurner or FeedSky, whose access frequency is basically also once every half hour.</p>
 <p>Therefore, based on the above analysis, even for a blog with very heavy traffic, the amount of traffic and bandwidth its RSS Feed can consume is a very small number and won&rsquo;t be particularly large. Hosting RSS Feed to save traffic and bandwidth is actually just a false proposition.</p>
-<p>Analysis is analysis, but actual numbers are needed to be more convincing. A while ago it so happened that <a href="https://www.williamlong.info/archives/1153.html" target="_blank" rel="noopener noreferrer">FeedSky&rsquo;s bound domain IP became inaccessible</a>
-, so I <a href="https://www.williamlong.info/weibo/archives/160.html" target="_blank" rel="noopener noreferrer">moved</a>
+<p>Analysis is analysis, but actual numbers are needed to be more convincing. A while ago it so happened that <a href="https://www.williamlong.org/archives/1153.html" target="_blank" rel="noopener noreferrer">FeedSky&rsquo;s bound domain IP became inaccessible</a>
+, so I <a href="https://www.williamlong.org/weibo/archives/160.html" target="_blank" rel="noopener noreferrer">moved</a>
  my FEED address to my own domain. A week passed, and here I did some statistics and analysis on the logs of my Feed over this period.</p>
-<p>My Feed address is <a href="http://feed.williamlong.info" target="_blank" rel="noopener noreferrer">feed.williamlong.info</a>
+<p>My Feed address is <a href="http://feed.williamlong.org" target="_blank" rel="noopener noreferrer">feed.williamlong.org</a>
 , and this Feed has over 18,000 subscribers. The tools I used for statistics were WebLog Expert and DU Meter, with the statistics period from December 1 to this evening.</p>
 <p>The results shown by WebLog Expert were:</p>
 <p>Total hits were 63134; average 7014 hits per day; total traffic consumed was 1.26GB; <strong>average daily traffic 143MB</strong>.</p>
 <p><strong>IP accesses from China accounted for 72.52%</strong>, consuming a total of 929MB of traffic; IP accesses from the US accounted for 8.40%, consuming a total of 141MB of traffic; Japan accounted for 2.61%, consuming a total of 48MB of traffic.</p>
 <p>Of the total visiting users, 8440 used FireFox, accounting for 18%; 5783 used GreatNews, accounting for 13%; 6673 used IE6, accounting for 8%; the rest, in descending order, were Google Desktop, IE 7, FeedDemon, Opera, Netscape, etc.</p>
 <p>From DU Meter, the server&rsquo;s overall traffic consumption has always been around 8G per day, and the over-100-MB of bandwidth RSS uses each day can&rsquo;t even be shown. Relative to the total traffic my server currently consumes, the traffic consumed by RSS Feed is negligible.</p>
-<p>Through the above analysis we find that RSS Feed doesn&rsquo;t actually consume much traffic, especially for Z-Blog, where the RSS Feed itself is a static XML file and heavy access won&rsquo;t affect system performance. According to my analysis, the biggest consumer of traffic is still images. I myself used <a href="https://www.williamlong.info/archives/1087.html" target="_blank" rel="noopener noreferrer">the method of offloading images</a>
+<p>Through the above analysis we find that RSS Feed doesn&rsquo;t actually consume much traffic, especially for Z-Blog, where the RSS Feed itself is a static XML file and heavy access won&rsquo;t affect system performance. According to my analysis, the biggest consumer of traffic is still images. I myself used <a href="https://www.williamlong.org/archives/1087.html" target="_blank" rel="noopener noreferrer">the method of offloading images</a>
  to move my blog&rsquo;s images to another server, saving at least half the traffic.</p>
 <p>Therefore, hosting RSS Feed can only save traffic for blogs with very small traffic. A Feed with over 10,000 subscribers consumes around 100M to 200M of traffic per day. With fewer subscribers, the traffic consumed should be even less. If a blog has relatively large traffic, <strong>hosting RSS Feed actually cannot save traffic and bandwidth at all</strong>.</p>
 <p>Below are some of my analysis charts:</p>

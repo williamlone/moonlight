@@ -88,19 +88,19 @@
   </header>
 
   <div class="post-content"><p>Tonight, the vast majority of Google&rsquo;s international websites, including Google.com, Gmail, Google Reader, Google Docs, and others, have become inaccessible in some provinces and cities in China.</p>
-<p>According to my analysis, the method used to block Google this time is not new; it employs domain hijacking (DNS hijacking), using technical means to resolve Google&rsquo;s various overseas domain names to an incorrect address, making Google.com inaccessible. Some time ago, CCTV accused Google in several programs and <a href="https://www.williamlong.info/archives/1835.html" target="_blank" rel="noopener noreferrer">要求</a>
+<p>According to my analysis, the method used to block Google this time is not new; it employs domain hijacking (DNS hijacking), using technical means to resolve Google&rsquo;s various overseas domain names to an incorrect address, making Google.com inaccessible. Some time ago, CCTV accused Google in several programs and <a href="https://www.williamlong.org/archives/1835.html" target="_blank" rel="noopener noreferrer">要求</a>
  it to shut down the search function of its overseas websites.</p>
 <p>Through my testing, using DNS servers within mainland China, such as 202.96.134.133, cannot correctly resolve Google&rsquo;s IP address, whereas using overseas OpenDNS for domain name resolution can correctly resolve Google&rsquo;s IP address. As shown in the figure below.</p>
 <p><img src="https://static.williamlong.org/upload/1841_1.jpg" alt="Google域名遭到域名劫持" loading="lazy">
 </p>
-<p>The solution is to use an overseas domain name resolution server (DNS server), such as the service of <a href="https://www.williamlong.info/archives/1101.html" target="_blank" rel="noopener noreferrer">OpenDNS</a>
+<p>The solution is to use an overseas domain name resolution server (DNS server), such as the service of <a href="https://www.williamlong.org/archives/1101.html" target="_blank" rel="noopener noreferrer">OpenDNS</a>
 . The setup method is, in &ldquo;Settings&rdquo; - &ldquo;Network Connections&quot;Find the broadband connection, open the network connection properties, select the Internet Protocol (TCP/IP) properties page, do not choose to obtain DNS automatically, but choose &ldquo;Use the following DNS server addresses&rdquo;, and set the preferred DNS server and alternate DNS server to 208.67.222.222 and 208.67.220.220 respectively, as shown in the figure below. After completing the setup, reconnect to the Internet, and you can free yourself from the DNS hijacking by our service provider.</p>
 <p><img src="https://static.williamlong.org/upload/1101_1.jpg" alt="网络连接属性" loading="lazy">
 </p>
 <p><img src="https://static.williamlong.org/upload/1101_2.jpg" alt="网络连接属性" loading="lazy">
 </p>
-<p>This is not the first time that Google&rsquo;s domain name has been hijacked.<a href="https://www.williamlong.info/archives/377.html" target="_blank" rel="noopener noreferrer">2002年的时候</a>
-Google&rsquo;s domain name was once hijacked to websites such as Baidu,<a href="https://www.williamlong.info/archives/542.html" target="_blank" rel="noopener noreferrer">2006年的时候</a>
+<p>This is not the first time that Google&rsquo;s domain name has been hijacked.<a href="https://www.williamlong.org/archives/377.html" target="_blank" rel="noopener noreferrer">2002年的时候</a>
+Google&rsquo;s domain name was once hijacked to websites such as Baidu,<a href="https://www.williamlong.org/archives/542.html" target="_blank" rel="noopener noreferrer">2006年的时候</a>
 Google.cn was hijacked to Wanwang&rsquo;s Maimaiwang, and this time it is Google.com&rsquo;s turn. No matter who is behind this domain hijacking, it will have an extremely negative impact on China&rsquo;s Internet. Fortunately, all 13 DNS root servers in the world are located in countries with a sound legal system (such as the United States and Japan), so this domain hijacking targeting Google has no impact on foreign users.</p>
 <p>Finally, I strongly condemn this shameless act of domain hijacking against Google&rsquo;s website.</p>
 <p>Term explanation (from Wikipedia):</p>

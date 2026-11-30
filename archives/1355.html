@@ -87,10 +87,10 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Regarding the comparison of <a href="https://www.williamlong.info/archives/1354.html" target="_blank" rel="noopener noreferrer">IIS and Apache performance</a>
+  <div class="post-content"><p>Regarding the comparison of <a href="https://www.williamlong.org/archives/1354.html" target="_blank" rel="noopener noreferrer">IIS and Apache performance</a>
  under Windows Server 2003 that I introduced yesterday, in fact Apache&rsquo;s performance in a Linux environment is still very good. The reason I used Windows Server 2003 instead of Linux is that I am not familiar with Linux maintenance, so I used a Windows environment.</p>
 <p>It is not impossible to use IIS in a Windows environment to build an environment like Linux&rsquo;s Apache. Below I will introduce the process I used to build a WordPress MU (multi-user version of WordPress) environment with IIS on Windows Server 2003 that is the same as with Apache.</p>
-<p>First, install the PHP and MySQL environment. For convenience, you can directly install an <a href="https://www.williamlong.info/archives/1281.html" target="_blank" rel="noopener noreferrer">integrated WAMP installation environment</a>
+<p>First, install the PHP and MySQL environment. For convenience, you can directly install an <a href="https://www.williamlong.org/archives/1281.html" target="_blank" rel="noopener noreferrer">integrated WAMP installation environment</a>
 , which installs Apache, MySQL and PHP all at once. After installing them as services, disable the Apache service to avoid conflicts with IIS.</p>
 <p>Next is configuring PHP under Windows Server 2003. The configuration method is: in IIS&rsquo;s &lsquo;Web Service Extensions&rsquo;, add a new Web service extension, with the program extension PHP and the ISAPI program php5isapi.dll; then in &lsquo;Environment Variables&rsquo;-&lsquo;System Variables&rsquo; add the variable name PHPRC with the value being the path to php.ini, and restart the server to complete the PHP configuration.</p>
 <p>Next, install the WordPress MU environment; the installation process is the same as under Apache.</p>

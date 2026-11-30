@@ -87,11 +87,11 @@
     </p>
   </header>
 
-  <div class="post-content"><p>A few days ago, when I introduced “<a href="https://www.williamlong.info/archives/1198.html" target="_blank" rel="noopener noreferrer">Custom WordPress Database Error</a>
+  <div class="post-content"><p>A few days ago, when I introduced “<a href="https://www.williamlong.org/archives/1198.html" target="_blank" rel="noopener noreferrer">Custom WordPress Database Error</a>
 ”, a reader left a comment asking about a plugin for fully staticizing WordPress. Today I&rsquo;d like to recommend a plugin that can make WordPress partially static, including the most important homepage and post pages; archive pages are not staticized yet.</p>
 <p>This plugin is called <a href="http://www.storyday.com/tag/cos-html-cache" target="_blank" rel="noopener noreferrer">cos-html-cache</a>
 . Installing it requires a virtual host that supports mod_rewrite (Linux+Apache architecture). First, change the permalink format to modify WordPress&rsquo;s link structure to a “pseudo-HTML” format, then enable the plugin to generate completely static HTML posts. The plugin does not yet support full staticization, but post pages and the homepage receive the most visits, so this kind of staticization can still greatly improve system efficiency and reduce database access.</p>
-<p>After enabling this full-static plugin, some WordPress plugins that need database access may stop working, for example the original version of the WP-PostViews plugin. You can refer to my <a href="https://www.williamlong.info/archives/1177.html" target="_blank" rel="noopener noreferrer">modification method for WP-PostViews</a>
+<p>After enabling this full-static plugin, some WordPress plugins that need database access may stop working, for example the original version of the WP-PostViews plugin. You can refer to my <a href="https://www.williamlong.org/archives/1177.html" target="_blank" rel="noopener noreferrer">modification method for WP-PostViews</a>
  and simply change the plugin to JavaScript mode.</p>
 <p>The cos-html-cache plugin for WordPress provides a very good solution for staticizing our system; the current version is 2.7.3. It can staticize our homepage and posts (Post), greatly increasing access speed and reducing server-side load. However, it has no effect on pages, tags, or categories.</p>
 <p>To achieve staticization of WordPress tags and categories, you need to modify this plugin&rsquo;s code. The modification method is:</p>

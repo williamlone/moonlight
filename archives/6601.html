@@ -88,8 +88,8 @@
   </header>
 
   <div class="post-content"><p>These past few days I ran into a problem: importing an XML-format file into Blogger kept failing. I analyzed the cause as an XML format conversion issue, and it took me several days of fiddling before I found the reason, so I&rsquo;ll record the whole process here.</p>
-<p>When using <a href="https://www.williamlong.info/archives/2003.html" target="_blank" rel="noopener noreferrer">Wordpress to convert a website to Blogger</a>
-, since the previous conversion tool <a href="https://www.williamlong.info/archives/1696.html" target="_blank" rel="noopener noreferrer">Google Blog Converters</a>
+<p>When using <a href="https://www.williamlong.org/archives/2003.html" target="_blank" rel="noopener noreferrer">Wordpress to convert a website to Blogger</a>
+, since the previous conversion tool <a href="https://www.williamlong.org/archives/1696.html" target="_blank" rel="noopener noreferrer">Google Blog Converters</a>
  was already dead, I used a WordPress plugin called “Export to Blogger” to solve the problem. Most of the content exported to Google Blogger without issue, but strangely, one converted XML document consistently failed to import into Blogger, and I had no idea why.</p>
 <p>After many attempts and much analysis, I confirmed that a character conversion error somewhere in the document was causing the import to fail. However, the document was 2M in size, making it very difficult to find exactly which character was at fault, so I temporarily set it aside.</p>
 <p>Later, I came up with an idea: use an XML Validator, a format-checking tool, to inspect the XML file. But after trying several validators, I found they all only supported files up to 64k in size and could not check large files. Then I discovered, by double-clicking the XML file, that Internet Explorer would render a correctly formatted XML file with formatting, while for an incorrect XML file it would simply display the source code. This meant I could use IE as an XML validator.</p>

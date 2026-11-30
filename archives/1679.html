@@ -87,9 +87,9 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Previously I mentioned the <a href="https://www.williamlong.info/archives/1640.html" target="_blank" rel="noopener noreferrer">方法</a>
+  <div class="post-content"><p>Previously I mentioned the <a href="https://www.williamlong.org/archives/1640.html" target="_blank" rel="noopener noreferrer">方法</a>
  of using a China Telecom ADSL wireless MODEM to get online with a WiFi phone. At that time I added a TP-LINK router to achieve WLAN wireless Internet access. Today I will introduce a method to get online directly through the China Telecom wireless MODEM.</p>
-<p>The ADSL in my home is a Huawei EchoLife HG522-C MODEM provided <a href="https://www.williamlong.info/archives/1613.html" target="_blank" rel="noopener noreferrer">“我的E家”e8娱乐套餐</a>
+<p>The ADSL in my home is a Huawei EchoLife HG522-C MODEM provided <a href="https://www.williamlong.org/archives/1613.html" target="_blank" rel="noopener noreferrer">“我的E家”e8娱乐套餐</a>
  when China Telecom installed a 4M bandwidth connection. The super administrator password of this MODEM has in fact already been cracked; a quick search online will reveal its superuser password. After logging in with the telecomadmin superuser account, we modify the connection properties under &ldquo;Network&rdquo; - &ldquo;Broadband Settings&rdquo;.</p>
 <p>When modifying, you must select the correct connection. Look up the VPI/VCI values for your local China Telecom online; for Shenzhen it is 8/35. After selecting it, change the &ldquo;Mode&rdquo; from the original &ldquo;Bridge&rdquo; to &ldquo;Route&rdquo;, then change it to PPPoE mode. At this point the username and password options will appear below. Fill in the ADSL username and password for Internet access, select the dial-up method as &ldquo;Auto Connect&rdquo;, and finally click OK, as shown in the figure below.</p>
 <p><a href="https://static.williamlong.org/upload/1679_2.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/1679_1.jpg" alt="ADSL MODEM修改" loading="lazy">

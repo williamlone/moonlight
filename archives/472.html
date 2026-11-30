@@ -91,7 +91,7 @@
 <p>The principle is simple: a Baidu Snapshot only captures the text information of the current page, while images and JAVASCRIPT code still call code on the remote server. If your web page embeds javascript code via a .js file, then modify that .js file and add the following code to it, and you can prevent others from viewing your current page through Baidu Snapshot:</p>
 <p>var page_url = window.location.href;<br>
 if ( page_url.indexOf(&ldquo;cache.baidu.com&rdquo;) != -1) {<br>
-top.location=&quot;<code>https://www.williamlong.info/</code>&quot;;  //Change the address here to the one you want to redirect to<br>
+top.location=&quot;<code>https://www.williamlong.org/</code>&quot;;  //Change the address here to the one you want to redirect to<br>
 }</p>
 <p>Update: Since Baidu changed its snapshot algorithm and no longer fetches JavaScript files from the remote server, this blocking method is currently ineffective.</p>
 

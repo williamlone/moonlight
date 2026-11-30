@@ -100,7 +100,7 @@
 <p><strong>可行操作</strong></p>
 <p>Let us call the traditional approach the passive approach for now, and the new approach the active approach.</p>
 <p>The active approach is implemented as follows.</p>
-<p>Using <a href="https://www.williamlong.info/archives/1839.html" target="_blank" rel="noopener noreferrer">中文分词技术</a>
+<p>Using <a href="https://www.williamlong.org/archives/1839.html" target="_blank" rel="noopener noreferrer">中文分词技术</a>
 , we can perform word segmentation on an article. Then, based on the word list after segmentation, we filter out commonly used possessive pronouns, adverbs, interjections, and so on.Keep nouns, brands, place names, trademarks, etc., or segment the words according to your own lexicon. Then use the remaining words to search the internal link table. If a match exists, we create the link; if not, we PASS.</p>
 <p>The above is just a preliminary idea. In actual implementation, many factors need to be considered. I think the key lies in the word segmentation step.</p>
 <p>Source: Reader <a href="http://blog.shen.li/" target="_blank" rel="noopener noreferrer">沈力</a>

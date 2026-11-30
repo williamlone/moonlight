@@ -108,9 +108,9 @@
 <p>For a typical website, the most efficient and least resource-consuming approach is to use purely static HTML pages, so we should make our website&rsquo;s pages static wherever possible—this simplest method is in fact also the most effective one. Therefore, from a long-term perspective, the current website architecture needs to be adjusted to meet the requirements of static pages.</p>
 <p>First, since Tomcat does not support static pages well and does not support URL rewriting, an Apache server needs to be installed.</p>
 <p>Second, since Struts is not search-engine friendly, converting everything to static HTML pages can both reduce the number of database queries and improve search-engine friendliness. Therefore, HTML staticization is needed to optimize the server-side web application.</p>
-<p>The specific implementation plan is to configure the existing Tomcat to port 8080, install an Apache server configured on port 80, <a href="https://www.williamlong.info/archives/1308.html" target="_blank" rel="noopener noreferrer">modify the httpd.conf file in Apache</a>
+<p>The specific implementation plan is to configure the existing Tomcat to port 8080, install an Apache server configured on port 80, <a href="https://www.williamlong.org/archives/1308.html" target="_blank" rel="noopener noreferrer">modify the httpd.conf file in Apache</a>
 , so that Tomcat handles JSP files, while static HTML files, image files, and large download files are served by the better-performing Apache.</p>
-<p>Modify Apache&rsquo;s .haccess file to rewrite the Struts application into static HTML file form, and modify <a href="https://www.williamlong.info/archives/1289.html" target="_blank" rel="noopener noreferrer">the relevant code</a>
+<p>Modify Apache&rsquo;s .haccess file to rewrite the Struts application into static HTML file form, and modify <a href="https://www.williamlong.org/archives/1289.html" target="_blank" rel="noopener noreferrer">the relevant code</a>
  so that it can automatically generate static HTML files.</p>
 <p>Optimize the most frequently visited page. The homepage index.jsp is currently the most visited page; remove the dynamic code inside it and convert this page into a static HTML page, index.html.</p>
 <p><strong>3. Application deployment</strong></p>

@@ -88,14 +88,14 @@
   </header>
 
   <div class="post-content"><p><a href="http://www.google.com/analytics/zh-CN/" target="_blank" rel="noopener noreferrer">Google Analytics</a>
- is a free website analytics <a href="https://www.williamlong.info/archives/437.html" target="_blank" rel="noopener noreferrer">service</a>
- from Google. <a href="https://www.williamlong.info/archives/321.html" target="_blank" rel="noopener noreferrer">Since its inception</a>
+ is a free website analytics <a href="https://www.williamlong.org/archives/437.html" target="_blank" rel="noopener noreferrer">service</a>
+ from Google. <a href="https://www.williamlong.org/archives/321.html" target="_blank" rel="noopener noreferrer">Since its inception</a>
 , it has been widely praised. Google Analytics is extremely powerful: simply add a piece of code to a site&rsquo;s pages and it can provide rich, detailed, chart-based reports. Today I will summarize some tips for adding the code. Using different formats of urchinTracker code, you can track special events on a site (such as events that do not generate pageviews, JavaScript events, file downloads, outbound links, etc.), and you can also track events with specified attributes (such as AdSense, full backlinks, etc.). Of course, before reading these tips, please first read the main content of “<a href="http://www.google.com/support/analytics/" target="_blank" rel="noopener noreferrer">Google Analytics Help Center</a>
 ”. (Postscript: Some of these techniques no longer work in the latest version of Google Analytics)</p>
 <p><strong>1. Tracking Clicks on Non-HTML Files</strong></p>
 <p>To track a particular link in a web page file, add an onClick attribute to the link&rsquo;s <a> tag. Here is an example:</p>
-<p>&lt;a href=&ldquo;<a href="https://www.williamlong.info/rss.xml%22" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/rss.xml"</a>
- _fcksavedurl=&ldquo;&ldquo;<a href="https://www.williamlong.info/rss.xml%22%22" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/rss.xml""</a>
+<p>&lt;a href=&ldquo;<a href="https://www.williamlong.org/rss.xml%22" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/rss.xml"</a>
+ _fcksavedurl=&ldquo;&ldquo;<a href="https://www.williamlong.org/rss.xml%22%22" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/rss.xml""</a>
  onClick=&ldquo;javascript:urchinTracker (&rsquo;/rss.xml&rsquo;); &ldquo;&gt;</p>
 <p>Note that when using this attribute, you must place the Analytics tracking code before the HTML code, preferably directly below <body>.</p>
 <p><strong>2. Tracking AdWords</strong></p>
@@ -130,7 +130,7 @@ else<br>
 }</p>
 <p>Then, under “Content Optimization” - “Content Performance” - “Content Details,” view the information for the query directory, so that you can compare its content with the AdWords data under “Marketing Optimization” - “Search Engine Marketing” - “Paid and Natural Conversions” - Google.</p>
 <p><strong>3. Tracking AdSense Clicks</strong></p>
-<p>The <a href="https://www.williamlong.info/archives/772.html" target="_blank" rel="noopener noreferrer">AdSense tracking software</a>
+<p>The <a href="https://www.williamlong.org/archives/772.html" target="_blank" rel="noopener noreferrer">AdSense tracking software</a>
  we introduced earlier merely recorded user clicks and had no statistical functions. If we want to tally past ad clicks, we can use Google Analytics directly to do so.</p>
 <p>The general approach is:</p>
 <p>Add the following statement below Google&rsquo;s AdSense ads:</p>

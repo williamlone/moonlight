@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Baidu&rsquo;s Japanese search has been up and running for a while. When it first launched, <a href="https://www.williamlong.info/archives/834.html" target="_blank" rel="noopener noreferrer">I tried it out and wrote a preliminary review</a>
+  <div class="post-content"><p>Baidu&rsquo;s Japanese search has been up and running for a while. When it first launched, <a href="https://www.williamlong.org/archives/834.html" target="_blank" rel="noopener noreferrer">I tried it out and wrote a preliminary review</a>
 . Some time has passed since then — how is Baidu Japanese performing? By analyzing its traffic, we&rsquo;ve found several strange phenomena with Baidu Japanese.</p>
 <p><strong>Traffic rises and falls sharply</strong></p>
 <p>The traffic statistics site Alexa shows an exaggerated curve: when Baidu Japanese first launched, its traffic surged to a peak and then gradually fell back.</p>
@@ -98,18 +98,18 @@
 <p><img src="https://static.williamlong.org/upload/848_2.jpg" alt="Who is searching? Searching for what?" loading="lazy">
 </p>
 <p><strong>What are they searching for?</strong></p>
-<p>Which service of Baidu Japanese are these Chinese users using? Alexa data shows that 75% of users use Baidu Image Search and 24% use regular Web search — so everyone has been going to Baidu for images. Why do Baidu&rsquo;s images have such a strong pull, drawing so many Chinese users past the language barrier to Baidu Japanese? <a href="https://www.williamlong.info/archives/834.html" target="_blank" rel="noopener noreferrer">Take a look at my earlier article</a>
+<p>Which service of Baidu Japanese are these Chinese users using? Alexa data shows that 75% of users use Baidu Image Search and 24% use regular Web search — so everyone has been going to Baidu for images. Why do Baidu&rsquo;s images have such a strong pull, drawing so many Chinese users past the language barrier to Baidu Japanese? <a href="https://www.williamlong.org/archives/834.html" target="_blank" rel="noopener noreferrer">Take a look at my earlier article</a>
  and you&rsquo;ll know the reason: the power of pornography. Ever since various websites reported a while ago that Baidu Japanese had pornographic images, this unique feature has attracted large numbers of Chinese netizens. It&rsquo;s a new continent: mainland netizens can find a wealth of pornographic images in Baidu Japanese&rsquo;s image search. For comparison, I also used the same keywords to search in Japanese Yahoo and Japanese Google image search, but found no pornographic images — I don&rsquo;t know whether that&rsquo;s because of some legal restrictions.</p>
 <p><strong>Image hotlinking</strong></p>
 <p>In Baidu&rsquo;s image search, images are still displayed the way Chinese Baidu does it: click a thumbnail and a page pops up that places the target image dead center, without showing the content of the original page. <a href="http://blog.outer-court.com/archive/2007-03-27-n89.html" target="_blank" rel="noopener noreferrer">Some have argued</a>
- that this is suspected hotlinking. Google, by contrast, shows the original Web page content, and displays the original image only after you click the image link. Comparing these two approaches, Google&rsquo;s is more respectful of the website side and can bring image-search page traffic to the site, whereas Baidu&rsquo;s is more pleasing to the search user but <a href="https://www.williamlong.info/archives/557.html" target="_blank" rel="noopener noreferrer">brings the website nothing but a burden</a>
-, <a href="https://www.williamlong.info/archives/539.html" target="_blank" rel="noopener noreferrer">adds to the site&rsquo;s own workload</a>
+ that this is suspected hotlinking. Google, by contrast, shows the original Web page content, and displays the original image only after you click the image link. Comparing these two approaches, Google&rsquo;s is more respectful of the website side and can bring image-search page traffic to the site, whereas Baidu&rsquo;s is more pleasing to the search user but <a href="https://www.williamlong.org/archives/557.html" target="_blank" rel="noopener noreferrer">brings the website nothing but a burden</a>
+, <a href="https://www.williamlong.org/archives/539.html" target="_blank" rel="noopener noreferrer">adds to the site&rsquo;s own workload</a>
 , and delivers no substantial page views or clicks to the site.</p>
-<p>Dealing with this kind of image hotlinking by Baidu is quite simple: Apache hosts generally support blocking hotlinking, and <a href="https://www.williamlong.info/archives/266.html" target="_blank" rel="noopener noreferrer">even IIS hosts can block this kind of hotlinking through third-party plug-ins</a>
+<p>Dealing with this kind of image hotlinking by Baidu is quite simple: Apache hosts generally support blocking hotlinking, and <a href="https://www.williamlong.org/archives/266.html" target="_blank" rel="noopener noreferrer">even IIS hosts can block this kind of hotlinking through third-party plug-ins</a>
 .</p>
-<p>Finally, a small tip: when it comes to image search, if you want to check how many images from your own site each search engine has indexed, you can use the site: operator in image search. For example, my Moonlight Blog domain is <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
-; for images indexed by Baidu you can <a href="http://image.baidu.com/i?ct=201326592&amp;cl=2&amp;lm=-1&amp;tn=baiduimage&amp;pv=&amp;word=site%3Awww.williamlong.info&amp;z=0" target="_blank" rel="noopener noreferrer">click here</a>
-, and for images indexed by Google you can <a href="http://images.google.com/images?hl=zh-CN&amp;q=site%3Awww.williamlong.info&amp;gbv=2" target="_blank" rel="noopener noreferrer">click here</a>
+<p>Finally, a small tip: when it comes to image search, if you want to check how many images from your own site each search engine has indexed, you can use the site: operator in image search. For example, my Moonlight Blog domain is <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
+; for images indexed by Baidu you can <a href="http://image.baidu.com/i?ct=201326592&amp;cl=2&amp;lm=-1&amp;tn=baiduimage&amp;pv=&amp;word=site%3Awww.williamlong.org&amp;z=0" target="_blank" rel="noopener noreferrer">click here</a>
+, and for images indexed by Google you can <a href="http://images.google.com/images?hl=zh-CN&amp;q=site%3Awww.williamlong.org&amp;gbv=2" target="_blank" rel="noopener noreferrer">click here</a>
 . These two links show how the two search engines index my site. Feel free to click through and see the final result of my blocking Baidu image hotlinking.</p>
 
   </div>

@@ -87,15 +87,15 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In a previous post, <a href="https://www.williamlong.info/archives/619.html" target="_blank" rel="noopener noreferrer">A Summary of Common Google AdSense Tips</a>
+  <div class="post-content"><p>In a previous post, <a href="https://www.williamlong.org/archives/619.html" target="_blank" rel="noopener noreferrer">A Summary of Common Google AdSense Tips</a>
 , I mentioned “ad click tracking software,” used to track which users clicked which ads from which IP addresses, and to investigate IPs responsible for malicious clicks. Today I&rsquo;m releasing the modified version of this “tracking software” that I&rsquo;m using.</p>
 <p>This is a third-party piece of software; the original address is no longer valid, and I made some changes to the code itself. The reason for the changes is that the original program had serious flaws in access control; even with my simple modifications, there may still be some problems with permissions. If you have time, feel free to modify the code further.</p>
 <p>The original problem was that anyone could view the ad click statistics simply by entering the address directly, and even Google&rsquo;s search engine could index the page displaying the click statistics—obviously a major security risk.</p>
 <p>My modification adds a simple password check: you can view the ad statistics only if the password is correct; otherwise access is denied. To set the user password, you need to edit the index file directly.</p>
 <p>For how to use the software, please see the “Instructions.txt” file in the archive. The server must support ASP and Access.</p>
-<p>Click to download: <a href="https://www.williamlong.info/download/adsenselog.zip" target="_blank" rel="noopener noreferrer">AdSense Ad Click Tracking Software</a>
+<p>Click to download: <a href="https://www.williamlong.org/download/adsenselog.zip" target="_blank" rel="noopener noreferrer">AdSense Ad Click Tracking Software</a>
 </p>
-<p>If your web hosting uses PHP and Mysql, you can&rsquo;t use this code, but there&rsquo;s a better option: <a href="https://www.williamlong.info/download/adlogger_1_23.zip" target="_blank" rel="noopener noreferrer">Adlogger</a>
+<p>If your web hosting uses PHP and Mysql, you can&rsquo;t use this code, but there&rsquo;s a better option: <a href="https://www.williamlong.org/download/adlogger_1_23.zip" target="_blank" rel="noopener noreferrer">Adlogger</a>
 , which is free software. I haven&rsquo;t tried it yet, but it looks pretty good.</p>
 <p>Update: Since Google changed the AdSense code, the original tracking code is now <strong>invalid</strong>. Worse still, the new Google code no longer has fixed phrases, so it&rsquo;s hard to develop new tracking code. Everyone will just have to wait for Google&rsquo;s own statistics and analysis.</p>
 

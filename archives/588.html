@@ -87,15 +87,15 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Yesterday, when I discussed <a href="https://www.williamlong.info/archives/587.html" target="_blank" rel="noopener noreferrer">a comparison of different ways to publish Feeds</a>
+  <div class="post-content"><p>Yesterday, when I discussed <a href="https://www.williamlong.org/archives/587.html" target="_blank" rel="noopener noreferrer">a comparison of different ways to publish Feeds</a>
 , my conclusion was that I favored using my own domain to publish a Feed, and I was paying close attention to the FeedDomain feature FeedSky was developing.</p>
 <p>To my surprise, a comment from Halo Bobo on my article brought me the news that <a href="http://blogs.feedsky.com/?p=32" target="_blank" rel="noopener noreferrer">FeedSky&rsquo;s FeedDomain had finally been released</a>
 .</p>
 <p>FeedDomain is a new service from Feedsky that lets users with independent domains bind their own domain to a Feed address, so that they can access the Feed they generate on Feedsky through their own domain. I logged in to <a href="http://www.feedsky.com" target="_blank" rel="noopener noreferrer">FeedSky</a>
  right away and ran some tests.</p>
-<p>The whole process is almost exactly the same as setting up a virtual host: first configure on Feedsky the domain you want to bind, for example feed.williamlong.info, then add a subdomain A record on your domain&rsquo;s DNS server, binding the domain to 210.72.225.185. Once the binding succeeds, simply type the bound domain into your browser and you can access the Feed directly. For the actual result, see the Feed address <code>http://feed.williamlong.info</code> .</p>
+<p>The whole process is almost exactly the same as setting up a virtual host: first configure on Feedsky the domain you want to bind, for example feed.williamlong.org, then add a subdomain A record on your domain&rsquo;s DNS server, binding the domain to 210.72.225.185. Once the binding succeeds, simply type the bound domain into your browser and you can access the Feed directly. For the actual result, see the Feed address <code>http://feed.williamlong.org</code> .</p>
 <p>This kind of binding is different from the domain redirection I described yesterday; it is a direct Feed Host, with the page hosted on the host itself — essentially the concept of a virtual host. Publishing a Feed this way is definitely better than publishing directly on Feedsky, and it felt very good in my tests.</p>
-<p>Not long ago, the <a href="https://www.williamlong.info/archives/581.html" target="_blank" rel="noopener noreferrer">FeedBurner incident</a>
+<p>Not long ago, the <a href="https://www.williamlong.org/archives/581.html" target="_blank" rel="noopener noreferrer">FeedBurner incident</a>
  led many bloggers to switch their Feed addresses to Feedsky. Now it is time to switch again: move your Feedsky Feed to FeedDomain, and you will take control of your Feed&rsquo;s destiny instead of having to defer to the service provider. In an emergency, you can switch the Feed to another provider. So using your own domain to publish a Feed has almost nothing but advantages. Friends who have a domain, get moving!</p>
 
   </div>

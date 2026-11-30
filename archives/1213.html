@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>When purchasing DreamHost, although it states that MySQL databases are Unlimited (no restrictions), in actual use there are limits. <a href="https://www.williamlong.info/archives/809.html" target="_blank" rel="noopener noreferrer">DreamHost&rsquo;s DNS stability is also not very good</a>
+  <div class="post-content"><p>When purchasing DreamHost, although it states that MySQL databases are Unlimited (no restrictions), in actual use there are limits. <a href="https://www.williamlong.org/archives/809.html" target="_blank" rel="noopener noreferrer">DreamHost&rsquo;s DNS stability is also not very good</a>
 , so you need to be extra careful when using it.</p>
 <p>From my own experience, I used WordPress MU on DreamHost to build a free hosted blog service. Because of WordPress MU&rsquo;s characteristics, each new user requires more than ten tables to be created in the database. As a result, with just over two thousand registered users, the WordPress MU had more than twenty thousand tables. Although using WP Super Cache meant that large volumes of visits did not need to access the database and no performance problems arose, DreamHost said the database had too many tables and would cause timeout errors in their daily automatic database backups, so they asked me to migrate this WordPress MU database elsewhere.</p>
 <p>For comparison, I used another OBLOG blog hosting service built on ASP+ACCESS; it already had over thirteen thousand users and ran without any problems. This made me question the usability of WordPress MU. Perhaps this approach of creating many tables has some issues and makes MYSQL database management inconvenient. Of course, having your own independent MySQL database should be better.</p>

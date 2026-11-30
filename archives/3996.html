@@ -88,7 +88,7 @@
   </header>
 
   <div class="post-content"><p>According to a Reuters report, the photo-sharing app Instagram has been inaccessible in mainland China since yesterday. Whether via WiFi networks or the networks of the three major carriers, users are unable to refresh their Instagram feeds or obtain search results.</p>
-<p>As early as June, Instagram had already been <a href="https://www.williamlong.info/blog/archives/1910.html" target="_blank" rel="noopener noreferrer">removed</a>
+<p>As early as June, Instagram had already been <a href="https://www.williamlong.org/blog/archives/1910.html" target="_blank" rel="noopener noreferrer">removed</a>
  from domestic Android stores. iOS users could still download the app from the Apple Store, but China Mobile users experienced failures and could not refresh their feeds. At that time, however, users of some network carriers (such as China Unicom) could still access Instagram, until yesterday, when all Chinese users&rsquo; networks became unable to refresh the latest Instagram updates.</p>
 <p>Based on some simple tests I conducted, the reason Instagram is inaccessible is that Instagram has been blocked by keyword, and the blocked keyword is “.instagram.com”, which causes all subdomains of the site to be inaccessible, with access returning a “connection reset” (ERR_CONNECTION_RESET) prompt.</p>
 <p>The first blocked keyword is “.”, which ensures that all Instagram subdomains are blocked. You can verify this with the image below. The verification method is: visit any foreign website, append Instagram&rsquo;s domain name to the end of the site, and “ will appearThe message &ldquo;Connection reset&rdquo; (ERR_CONNECTION_RESET).</p>

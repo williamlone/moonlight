@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Starting from <a href="https://www.williamlong.info/archives/2558.html" target="_blank" rel="noopener noreferrer">2011年3月2日</a>
+  <div class="post-content"><p>Starting from <a href="https://www.williamlong.org/archives/2558.html" target="_blank" rel="noopener noreferrer">2011年3月2日</a>
 , people have noticed that access to many of Google&rsquo;s HTTPS services (hereinafter referred to as &ldquo;the services&rdquo;) from within China has become unstable, and many suspect this is due to instability in Google&rsquo;s services or network. This article identifies the root cause of the service instability through technical testing methods.</p>
 <p>To test the cause of the service instability, we used two VPS servers, one in Shanghai and one in Hong Kong. Test programs were run on both VPS servers to simultaneously test Google&rsquo;s HTTP service and Google&rsquo;s HTTPS service.</p>
 <p>By testing HTTP and HTTPS services simultaneously, we can determine whether Google&rsquo;s services themselves are unstable: if Google&rsquo;s services themselves were unstable, then both HTTP and HTTPS services should be abnormal at the same time. Even though HTTPS requires more server resources, that overhead comes from encrypting and decrypting data in the TCP connection; before the TCP connection is established, HTTP and HTTPS impose the same resource overhead on the server. In other words, if within a very short period of time a large number of connections to port 80 for HTTP succeed while connections to port 443 for HTTPS fail, then the instability is not caused by Google&rsquo;s services.</p>

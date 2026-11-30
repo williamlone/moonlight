@@ -7,8 +7,15 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <managingEditor>William Long</managingEditor>
-    <lastBuildDate>Mon, 30 Nov 2026 14:44:59 &#43;0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 15:15:50 &#43;0000</lastBuildDate>
     <atom:link href="https://www.williamlong.org/info/index.html" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Google Website Optimization Design Guide</title>
+      <link>https://www.williamlong.org/info/archives/1.html</link>
+      <pubDate>Mon, 01 Jan 2007 11:13:49 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/archives/1.html</guid><category>seo</category>
+      <description>&amp;lt;p&amp;gt;Following these guidelines will help Google find, index, and rank your site. Even if you choose not to implement any of these suggestions, we strongly encourage you to pay close attention to the &amp;amp;ldquo;Quality Guidelines,&amp;amp;rdquo; which briefly describe some prohibited behaviors that could cause a site to be completely removed from the Google index or otherwise penalized. If a site is penalized, it may no longer appear in search results on Google.cn or any Google partner sites.&amp;lt;/p&amp;gt;</description>
+    </item>
     <item>
       <title>All posts</title>
       <link>https://www.williamlong.org/info/archives/</link>
@@ -59,10 +66,17 @@
       <description></description>
     </item>
     <item>
-      <title>SEO</title>
+      <title>seo</title>
       <link>https://www.williamlong.org/info/cat/seo.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
       <guid isPermaLink="true">https://www.williamlong.org/info/cat/seo.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>seo</title>
+      <link>https://www.williamlong.org/info/tag/seo.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/tag/seo.html</guid>
       <description></description>
     </item>
   </channel>

@@ -98,13 +98,13 @@
     <binding protocol="net.pipe"bindingInformation="\*" />  
     <binding protocol="net.msmq" bindingInformation="localhost" />  
     <binding protocol="msmq.formatname" bindingInformation="localhost" />  
-    <binding protocol="http" bindingInformation="\*:80:www.williamlong.info" />  
+    <binding protocol="http" bindingInformation="\*:80:www.williamlong.org" />  
     <binding protocol="https" bindingInformation="\*:443:" />  
 </bindings>
 </blockquote>
 <p>We will change the *:443: part to the following configuration:</p>
 <blockquote>
-<binding protocol="https" bindingInformation="\*:443:www.williamlong.info" />
+<binding protocol="https" bindingInformation="\*:443:www.williamlong.org" />
 </blockquote>
 <p>After making the changes, copy the file back. Then return to the IIS console (no restart needed), and you will see that the host name has been successfully bound.</p>
 <p>At this point, the site can be started normally.</p>

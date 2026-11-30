@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Earlier I once introduced a post titled &ldquo;<a href="https://www.williamlong.info/archives/3878.html" target="_blank" rel="noopener noreferrer">A Quick Way to Find Usable Hosts for a Website</a>
+  <div class="post-content"><p>Earlier I once introduced a post titled &ldquo;<a href="https://www.williamlong.org/archives/3878.html" target="_blank" rel="noopener noreferrer">A Quick Way to Find Usable Hosts for a Website</a>
 &rdquo;. That method can actually be used to find Hosts for almost any website, but it is ineffective when a local application is blocked. So for local applications (such as Dropbox), how do you quickly find their usable Hosts? Today I will introduce a general method for quickly finding usable Hosts for local applications.</p>
 <p>The basic idea is to use a Sniffer to monitor the network connections of the local application, then sort out the domain names it accesses, find the real IPs of these domain names, and add these IPs to the Hosts file.</p>
 <p>I use a sniffing tool called DNSQuerySniffer. This tool can display the DNS query records of the local computer in real time. For each DNS resolution query, it displays the following information: host name, port number, query ID, request type, request response time, response code and other records, as well as the content of the returned DNS record.</p>

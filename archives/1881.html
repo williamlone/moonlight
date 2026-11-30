@@ -89,14 +89,14 @@
 
   <div class="post-content"><p>Users who frequently use Twitter will certainly encounter the need to sync Twitter information to other platforms, and usually they use the RSS Feed method for syncing. When users use Twitter&rsquo;s RSS Feed, they will find that this Feed contains the user&rsquo;s username, which looks quite unpleasant, and it cannot filter out @reply information.</p>
 <p>At this point, we need a filtering program to process the Feed, using the program to automatically filter out the username from the original Twitter Feed, while also filtering out all information replying to others (including RT), keeping only one&rsquo;s own information, and then outputting it again as an RSS Feed for use by third-party applications. For example, you can add this RSS Feed address to TwitterFeed, then use TwitterFeed to update Hellotxt, thereby achieving updates to multiple social networks through Twitter.</p>
-<p>Previously I introduced a PHP-based <a href="https://www.williamlong.info/archives/1781.html" target="_blank" rel="noopener noreferrer">过滤程序</a>
+<p>Previously I introduced a PHP-based <a href="https://www.williamlong.org/archives/1781.html" target="_blank" rel="noopener noreferrer">过滤程序</a>
 , which can implement this function using the PHP language. Now, I have rewritten this program in Python and open-sourced it. The project is named <a href="http://code.google.com/p/twitter-feed/" target="_blank" rel="noopener noreferrer">twitter-feed</a>
 , enabling it to be used on Google App Engine.</p>
 <p>The advantage of putting it on Google App Engine is that it is stable and free; you don&rsquo;t need to purchase virtual hosting to implement it, and the stability is also very good.</p>
 <p>Installation and Usage Instructions:</p>
-<p>Download method: use <a href="https://www.williamlong.info/archives/1878.html" target="_blank" rel="noopener noreferrer">TortoiseSVN</a>
+<p>Download method: use <a href="https://www.williamlong.org/archives/1878.html" target="_blank" rel="noopener noreferrer">TortoiseSVN</a>
  to check out <a href="http://twitter-feed.googlecode.com/svn/trunk/" target="_blank" rel="noopener noreferrer">这个SVN地址</a>
-, then edit app.yaml to change it to your own appspot application name. Next, modify feed.py to change the Twitter username to your own Twitter username. After that, you can publish according to <a href="https://www.williamlong.info/archives/1880.html" target="_blank" rel="noopener noreferrer">此文的方法</a>
+, then edit app.yaml to change it to your own appspot application name. Next, modify feed.py to change the Twitter username to your own Twitter username. After that, you can publish according to <a href="https://www.williamlong.org/archives/1880.html" target="_blank" rel="noopener noreferrer">此文的方法</a>
  by executing appcfg.py update directory_name, using your Gmail account and password, and it will be published.</p>
 <p>After publishing, the filtered Feed address should be myapp.sppspot.com/feed or myapp.sppspot.com/feed.py. Use this Feed address to replace the original Twitter Feed address.</p>
 

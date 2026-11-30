@@ -87,8 +87,8 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Some time ago I wrote a <a href="https://www.williamlong.info/archives/1177.html" target="_blank" rel="noopener noreferrer">static JavaScript version of WP-PostViews</a>
- plugin, used to provide a post counter via JavaScript under <a href="https://www.williamlong.info/archives/1211.html" target="_blank" rel="noopener noreferrer">static WordPress</a>
+  <div class="post-content"><p>Some time ago I wrote a <a href="https://www.williamlong.org/archives/1177.html" target="_blank" rel="noopener noreferrer">static JavaScript version of WP-PostViews</a>
+ plugin, used to provide a post counter via JavaScript under <a href="https://www.williamlong.org/archives/1211.html" target="_blank" rel="noopener noreferrer">static WordPress</a>
 . I wrote it in a hurry at the time and it had quite a few problems. Tonight I finally found a few hours to make major revisions to the static JavaScript version of WP-PostViews, fixing some of the previous main issues. I&rsquo;m fairly satisfied with the latest version.</p>
 <p>The problem with the previous static JavaScript WP-PostViews plugin was efficiency: since it did not use Ajax to call the counter, and the JavaScript code was placed in the middle of the page, loading an article would cause the page to pause briefly. Today, drawing on some relevant techniques from Z-Blog, I used a method of dynamically calling JavaScript, calling the counter&rsquo;s JavaScript at the bottom of the page. The page finally runs without pausing, the effect is almost the same as Ajax, and it feels decent.</p>
 <p>Advantages of this modified plugin:</p>
@@ -128,7 +128,7 @@
 </li>
 </ol>
 <p>A key point about installation: wp-counter.php must be placed in the WordPress root directory, not in the plugins directory, otherwise an error will occur. Users who have used my plugin before are advised to upgrade immediately.</p>
-<p>Download: <a href="https://www.williamlong.info/download/wp-postviews.zip" target="_blank" rel="noopener noreferrer">click here</a>
+<p>Download: <a href="https://www.williamlong.org/download/wp-postviews.zip" target="_blank" rel="noopener noreferrer">click here</a>
  to download the latest JavaScript-based version of WP-PostViews.</p>
 
   </div>

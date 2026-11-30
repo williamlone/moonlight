@@ -96,7 +96,7 @@ if …">
   <div class="post-content"><p>If you have only one ASP hosting space but want to put multiple sites on it, these codes can help you.</p>
 <p>First<br>
 &lt;%<br>
-if Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+if Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 &rdquo; then<br>
  response.redirect &ldquo;williamlong/index.htm&rdquo;<br>
 else<br>
@@ -107,10 +107,10 @@ end if<br>
 <p>Second<br>
 &lt;%<br>
 select case request.servervariables(&ldquo;http_host&rdquo;)<br>
-case &ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+case &ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 &rdquo; &lsquo;1<br>
  Server.Transfer(&ldquo;v3.htm&rdquo;)<br>
-case &ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+case &ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 &rdquo; &lsquo;1<br>
  Server.Transfer(&ldquo;v3.htm&rdquo;)<br>
 case &ldquo;<a href="https://www.moon-soft.com" target="_blank" rel="noopener noreferrer">www.moon-soft.com</a>
@@ -124,7 +124,7 @@ end select<br>
 %&gt;</p>
 <p>Third<br>
 &lt;%<br>
-if instr(Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;),&ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+if instr(Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;),&ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 &rdquo;)&gt;0 then<br>
  response.redirect &ldquo;index.asp&rdquo;<br>
 elseif instr(Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;),&ldquo;<a href="https://www.moon-soft.com" target="_blank" rel="noopener noreferrer">www.moon-soft.com</a>
@@ -137,7 +137,7 @@ end if<br>
 %&gt;</p>
 <p>Fourth<br>
 &lt;%<br>
-if Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+if Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 &rdquo; then<br>
  response.redirect &ldquo;index1.asp&rdquo;<br>
 elseif Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.moon-soft.com" target="_blank" rel="noopener noreferrer">www.moon-soft.com</a>
@@ -150,7 +150,7 @@ end if<br>
 %&gt;</p>
 <p>Fifth<br>
 &lt;%<br>
-if Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+if Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
 &rdquo; then<br>
  Server.Transfer(&ldquo;williamlong.htm&rdquo;)<br>
 elseif Request.ServerVariables(&ldquo;SERVER_NAME&rdquo;)=&ldquo;<a href="https://www.moon-soft.com" target="_blank" rel="noopener noreferrer">www.moon-soft.com</a>

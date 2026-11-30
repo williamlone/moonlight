@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In yesterday&rsquo;s <a href="https://www.williamlong.info/archives/786.html" target="_blank" rel="noopener noreferrer">server-hack incident</a>
+  <div class="post-content"><p>In yesterday&rsquo;s <a href="https://www.williamlong.org/archives/786.html" target="_blank" rel="noopener noreferrer">server-hack incident</a>
 , I was partly to blame myself, because I&rsquo;m usually too lazy to configure server security. Some settings take only a few minutes, but I just couldn&rsquo;t be bothered; as a result, if a server is maliciously damaged, it takes far more time to restore the data. So laying a solid foundation early in server security configuration will spare you a great deal of needless loss when trouble strikes.</p>
 <p>Below, I&rsquo;ll draw on my own experience and lessons to summarize some tips and methods for server security configuration.</p>
 <p><strong>1. Installing the Operating System</strong></p>
@@ -115,8 +115,8 @@
 <p>Delete the WScript.Network component with this command: regsvr32 wshom.ocx /u</p>
 <p>For Shell.Application, you can prevent calls to this component by denying the Guest user access to shell32.dll. Command: cacls C：\WINNT\system32\shell32.dll /e /d guests</p>
 <p>The command to prevent the guests user from executing cmd.exe is: cacls C：\WINNT\system32\Cmd.exe /e /d guests</p>
-<p><a href="https://www.williamlong.info/archives/89.html" target="_blank" rel="noopener noreferrer">Disabling the FSO component</a>
- is rather troublesome. If the website itself doesn&rsquo;t need this component, simply disable it with the RegSrv32 scrrun.dll /u command. If the website does need FSO, please refer to <a href="https://www.williamlong.info/archives/89.html" target="_blank" rel="noopener noreferrer">this article</a>
+<p><a href="https://www.williamlong.org/archives/89.html" target="_blank" rel="noopener noreferrer">Disabling the FSO component</a>
+ is rather troublesome. If the website itself doesn&rsquo;t need this component, simply disable it with the RegSrv32 scrrun.dll /u command. If the website does need FSO, please refer to <a href="https://www.williamlong.org/archives/89.html" target="_blank" rel="noopener noreferrer">this article</a>
 .</p>
 <p>In addition, using Microsoft&rsquo;s URLScan Tool—a tool that filters illegal URL access—can also provide some protection. Of course, backing up every day is a good habit, too.</p>
 

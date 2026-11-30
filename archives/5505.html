@@ -91,8 +91,8 @@
 <p><strong>Apache</strong></p>
 <p>Edit the .htaccess file in the website root directory and add the following content to the file:</p>
 <p>RewriteEngine on</p>
-<p>rewriteCond %{http_host} ^williamlong.info [NC]</p>
-<p>rewriteRule ^(.*)$ <a href="http://www.williamlong.info/$1" target="_blank" rel="noopener noreferrer">http://www.williamlong.info/$1</a>
+<p>rewriteCond %{http_host} ^williamlong.org [NC]</p>
+<p>rewriteRule ^(.*)$ <a href="http://www.williamlong.org/$1" target="_blank" rel="noopener noreferrer">http://www.williamlong.org/$1</a>
  [L,R=301]</p>
 <p>IIS</p>
 <p>In IIS 7.0 and above, there is a file called web.config that is very similar to .htaccess and is also very powerful. Edit the web.config file in the root directory and add the following content to the file:</p>
@@ -104,15 +104,15 @@
 <p>    <rule name="WWW Redirect" stopProcessing="true"></p>
 <p>     <match url=".\*" /></p>
 <p>     <conditions></p>
-<p>      <add input="{HTTP\_HOST}" pattern="^williamlong.info$" /></p>
+<p>      <add input="{HTTP\_HOST}" pattern="^williamlong.org$" /></p>
 <p>     </conditions></p>
-<p>     <action type="Redirect" url="http://www.williamlong.info/{R:0}" redirectType="Permanent" /></p>
+<p>     <action type="Redirect" url="http://www.williamlong.org/{R:0}" redirectType="Permanent" /></p>
 <p>    </rule></p>
 <p>  </rules></p>
 <p>  </rewrite></p>
 <p> &lt;/system.webServer&gt;</p>
 </configuration>
-If the user's website supports HTTPS, the redirect address can also be changed to HTTPS. As for how to redirect HTTP to HTTPS, please refer to this article: [Implementing HTTP to HTTPS Redirects in IIS and Apache](https://www.williamlong.info/archives/5463.html).
+If the user's website supports HTTPS, the redirect address can also be changed to HTTPS. As for how to redirect HTTP to HTTPS, please refer to this article: [Implementing HTTP to HTTPS Redirects in IIS and Apache](https://www.williamlong.org/archives/5463.html).
 
   </div>
 

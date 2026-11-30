@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In <a href="https://www.williamlong.info/archives/704.html" target="_blank" rel="noopener noreferrer">software encryption protection technology</a>
+  <div class="post-content"><p>In <a href="https://www.williamlong.org/archives/704.html" target="_blank" rel="noopener noreferrer">software encryption protection technology</a>
 , a commonly used protection method is license authorization based on hardware fingerprints. This article will introduce in detail the specific techniques for obtaining hardware fingerprints and provide a demonstration source code program.</p>
 <p>Hardware fingerprint encryption means that after a user obtains and installs the software for free, the software retrieves certain hardware information from the user&rsquo;s machine (such as the hard disk serial number, BIOS serial number, and so on), then binds this information to the user&rsquo;s authorization to generate a hardware feature code. The user needs to submit this feature code to the software provider or developer, and the software developer uses a keygen (software) to generate a registration number for the software and sends it to the user. The user can activate the local license authorization through this registration number. Although software encryption is weaker in encryption strength than hardware methods, it has the advantages of very low cost and convenient use, and is therefore widely used in the low-cost shareware field.</p>
 <p>The key to hardware fingerprint encryption is obtaining computer hardware information. We need to read out the machine&rsquo;s identifiers one by one through a program, and based on the machine&rsquo;s identifiers, restrict user authorization through a certain algorithm.</p>

@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Some time ago I introduced a <a href="https://www.williamlong.info/archives/1211.html" target="_blank" rel="noopener noreferrer">WordPress staticization plugin</a>
+  <div class="post-content"><p>Some time ago I introduced a <a href="https://www.williamlong.org/archives/1211.html" target="_blank" rel="noopener noreferrer">WordPress staticization plugin</a>
 : cos-html-cache. This plugin greatly improves system performance, but during use I found a small flaw that needs fixing; otherwise, on some servers with unstable MySQL, error messages may be written into the final HTML files.</p>
 <p>Using this plugin on my DreamHost account, I found that at random times when displaying posts, the system couldn&rsquo;t call MySQL queries properly and MySQL would return an out-of-memory error message. Usually a refresh fixes it, but cos-html-cache had generated the error message into an HTML file that replaced the correct post address, so with this plugin enabled, once a MySQL query error occurred, correct file content would not be generated.</p>
 <p>The fix is simple: add a check when writing the HTML file, and only write the HTML file if the content is correct. Here&rsquo;s how:</p>

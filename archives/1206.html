@@ -89,7 +89,7 @@
 
   <div class="post-content"><p>A reader using IE7 told me that when browsing my blog with IE7, a message like this appears at the top: “This website needs to run the following add-on: &ldquo;MSXML 5.0&rdquo; from &ldquo;Microsoft Corporation (unverified publisher)&rdquo;. If you trust this website and the add-on and allow it to run, please click here……”</p>
 <p>I once installed IE7, felt very unused to it, and switched back to IE6. When I visit my blog with IE6 and FireFox, I have never seen this kind of thing. Why does IE7 show this message?</p>
-<p>After analyzing my blog&rsquo;s code, I think it may be due to a “<a href="https://www.williamlong.info/archives/902.html" target="_blank" rel="noopener noreferrer">blog voting plugin</a>
+<p>After analyzing my blog&rsquo;s code, I think it may be due to a “<a href="https://www.williamlong.org/archives/902.html" target="_blank" rel="noopener noreferrer">blog voting plugin</a>
 ” I installed. In the plugin&rsquo;s JavaScript code, to achieve AJax effects, it uses the XmlHttpRequest object. So perhaps, in IE7, local execution of the XmlHttpRequest object is rejected by MSXML5.0. As a result, when MSXML 5.0 (versions after Office 2003) is installed locally, IE7 pops up “unverified MSXML 5.0”.</p>
 <p>I do not know whether this counts as a BUG in IE7 or MSXML. In any case, I cannot reproduce this error message on my computer at the moment. Users who encounter this should try installing the latest version of MSXML or adjusting IE7&rsquo;s security settings, and similar problems should stop occurring.</p>
 

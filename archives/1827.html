@@ -131,7 +131,7 @@ if Request.Form(&ldquo;username&rdquo;)&lt;&gt;&quot;&quot; Then<br>
   next<br>
  Set xmlHttp=Nothing<br>
 End if</p>
-<p>The same principle applies to Fanfou; its code is very similar to Twitter&rsquo;s. However, due to Fanfou&rsquo;s functional limitations, its API does not provide the &ldquo;update count&rdquo; field, so the list only displays the user&rsquo;s id, name, and follower count. It is suggested that Fanfou add the &ldquo;update count&rdquo; field. The friend management code for Fanfou is shown below; its installation and operation are the same as for Twitter, with an online demo at <a href="https://www.williamlong.info/fanfou/" target="_blank" rel="noopener noreferrer">点这里</a>
+<p>The same principle applies to Fanfou; its code is very similar to Twitter&rsquo;s. However, due to Fanfou&rsquo;s functional limitations, its API does not provide the &ldquo;update count&rdquo; field, so the list only displays the user&rsquo;s id, name, and follower count. It is suggested that Fanfou add the &ldquo;update count&rdquo; field. The friend management code for Fanfou is shown below; its installation and operation are the same as for Twitter, with an online demo at <a href="https://www.williamlong.org/fanfou/" target="_blank" rel="noopener noreferrer">点这里</a>
 .</p>
 <p>Response.Write &ldquo;&lt;form action=&rdquo; + Request.ServerVariables(&ldquo;URL&rdquo;) + &quot; method=&lsquo;post&rsquo;&gt;Fanfou Username:<input type='text' id='username' name='username' value='" + Request.Form("username") + "'>  Page:<input type='text' id='page' name='page' value='" + Request.Form("page") + "' size='2'> (Page&gt;=1) <input type='submit'> </form>&quot;<br>
 if Request.Form(&ldquo;username&rdquo;)&lt;&gt;&quot;&quot; Then<br>
@@ -160,7 +160,7 @@ End if</p>
 <p>If you have any comments or questions about this tool, you can add my <a href="http://twitter.com/yueguangboke" target="_blank" rel="noopener noreferrer">Twitter</a>
  and <a href="http://fanfou.com/williamlong" target="_blank" rel="noopener noreferrer">饭否</a>
  to consult.</p>
-<p>Update: In addition, a Digu friend management has been added, with an online demo at <a href="https://www.williamlong.info/digu/" target="_blank" rel="noopener noreferrer">点这里</a>
+<p>Update: In addition, a Digu friend management has been added, with an online demo at <a href="https://www.williamlong.org/digu/" target="_blank" rel="noopener noreferrer">点这里</a>
 , and the code is shown below.</p>
 <p>Response.Write &ldquo;&lt;form action=&rdquo; + Request.ServerVariables(&ldquo;URL&rdquo;) + &quot; method=&lsquo;post&rsquo;&gt;Digu Username:<input type='text' id='username' name='username' value='"+ Request.Form("username") + "'>  Page:<input type='text' id='page' name='page' value='" + Request.Form("page") + "' size='2'> (Page&gt;=1) <input type='submit'> </form>&quot;<br>
 if Request.Form(&ldquo;username&rdquo;)&lt;&gt;&quot;&quot; Then<br>

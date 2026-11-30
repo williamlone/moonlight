@@ -88,17 +88,17 @@
   </header>
 
   <div class="post-content"><p>FeedSky and FeedBurner are currently the two most widely used RSS Feed hosting services in Chinese blogs. In the process of using these services, their URLs differ, so switching between the two is rather troublesome. This article introduces a method for switching seamlessly between FeedSky and FeedBurner without losing a single subscriber.</p>
-<p>I once put forward a view about publishing RSS in the article “<a href="https://www.williamlong.info/archives/587.html" target="_blank" rel="noopener noreferrer">Thoughts on Feed Publishing Methods</a>
+<p>I once put forward a view about publishing RSS in the article “<a href="https://www.williamlong.org/archives/587.html" target="_blank" rel="noopener noreferrer">Thoughts on Feed Publishing Methods</a>
 ”: publishing a Feed under your own domain can reduce a variety of external risks. If you publish your RSS Feed using a subdomain, it will better support broad seamless switching, and the risk of switching Feeds will be reduced even further.</p>
 <p>When first setting up a Blog, the question of how to publish a Feed already arises. If you publish using the default address, then when you change Blog programs the Feed address will change, causing you to lose subscribers. Therefore, the way you publish your Feed should be considered carefully from the very beginning of setting up a Blog.</p>
 <p>My view is that users who are able to should publish their Feed at feed.domain.com. In my opinion, this is the optimal publishing method: switching is simple; just modify the DNS record for your Feed subdomain, and you can switch seamlessly among the two major Feed hosting services and your own host.</p>
-<p>Of course, the most important prerequisite is that, when you first publish the RSS Feed, you use a subdomain. For example, if the blog&rsquo;s domain is <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
-, then the RSS Feed should be published at a form like <a href="http://feed.williamlong.info" target="_blank" rel="noopener noreferrer">feed.williamlong.info</a>
+<p>Of course, the most important prerequisite is that, when you first publish the RSS Feed, you use a subdomain. For example, if the blog&rsquo;s domain is <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
+, then the RSS Feed should be published at a form like <a href="http://feed.williamlong.org" target="_blank" rel="noopener noreferrer">feed.williamlong.org</a>
 .</p>
-<p>When you are not using any other hosting service, you can publish the Feed directly by mapping a subdomain. This is fairly easy to implement. For IIS users, you only need to bind one additional domain, point the feed A record to the bound IP, then add a virtual host in IIS with the host header <a href="http://feed.williamlong.info" target="_blank" rel="noopener noreferrer">feed.williamlong.info</a>
+<p>When you are not using any other hosting service, you can publish the Feed directly by mapping a subdomain. This is fairly easy to implement. For IIS users, you only need to bind one additional domain, point the feed A record to the bound IP, then add a virtual host in IIS with the host header <a href="http://feed.williamlong.org" target="_blank" rel="noopener noreferrer">feed.williamlong.org</a>
  (using my domain as an example), and enter the RSS filename in “Documents” as the default document, for example rss.xml. Visiting the subdomain will then give you the RSS Feed. For Apache, you can configure subdomain-to-directory mapping in Cpanel to achieve the same thing.</p>
 <p>This way of publishing a Feed from your own host has drawbacks: it consumes your server&rsquo;s traffic and resources, and it makes subscriber numbers hard to track. If we feel this is not ideal, we can switch the Feed domain seamlessly by configuring DNS.</p>
-<p>As we know, <a href="https://www.williamlong.info/archives/588.html" target="_blank" rel="noopener noreferrer">FeedSky offers a free domain-binding service</a>
+<p>As we know, <a href="https://www.williamlong.org/archives/588.html" target="_blank" rel="noopener noreferrer">FeedSky offers a free domain-binding service</a>
 , letting you bind a subdomain to your personal FeedSky account for free. So all you need to do is log in to your domain console and change the feed subdomain&rsquo;s A record to the IP specified by FeedSky to complete a seamless Feed switch.</p>
 <p><img src="https://static.williamlong.org/upload/843_1.jpg" alt="FeedSky domain binding" loading="lazy">
 </p>
@@ -107,7 +107,7 @@
 <p><img src="https://static.williamlong.org/upload/843_2.jpg" alt="FeedBurner domain binding" loading="lazy">
 </p>
 <p>To switch to FeedBurner, log in to your domain console, modify the feed subdomain&rsquo;s CNAME record, add a subdomain entry, and set the CNAME value to feeds.feedburner.com. That&rsquo;s all.</p>
-<p>I use this approach mainly to avoid risk. For example, the risk of publishing directly through FeedBurner, as I do now, is that if <a href="https://www.williamlong.info/archives/581.html" target="_blank" rel="noopener noreferrer">FeedBurner gets blocked</a>
+<p>I use this approach mainly to avoid risk. For example, the risk of publishing directly through FeedBurner, as I do now, is that if <a href="https://www.williamlong.org/archives/581.html" target="_blank" rel="noopener noreferrer">FeedBurner gets blocked</a>
 , I will lose all fourteen thousand readers and have no way to remedy it at all. If I published through a subdomain instead, I could simply change the subdomain&rsquo;s IP to another provider and avoid this risk. That is another thing I failed to consider back then.</p>
 
   </div>

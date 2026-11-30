@@ -87,18 +87,18 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Although SNS sites such as Sina Weibo and Kaixin001 are very popular, most Twitter users are not interested in them. Even so, Twitter users may still need one feature: the ability to automatically sync their Twitter messages to domestic SNS sites such as Sina Weibo, Kaixin001, and Renren. A <a href="https://www.williamlong.info/archives/1784.html" target="_blank" rel="noopener noreferrer">同步方案</a>
+  <div class="post-content"><p>Although SNS sites such as Sina Weibo and Kaixin001 are very popular, most Twitter users are not interested in them. Even so, Twitter users may still need one feature: the ability to automatically sync their Twitter messages to domestic SNS sites such as Sina Weibo, Kaixin001, and Renren. A <a href="https://www.williamlong.org/archives/1784.html" target="_blank" rel="noopener noreferrer">同步方案</a>
  I once introduced is no longer usable because of Digu&rsquo;s maintenance, so here I will introduce the latest synchronization method.</p>
-<p>First is handling Twitter&rsquo;s Feed functionality. The main features include removing the username from the feed and filtering out @reply messages. I provide two versions here: one for <a href="https://www.williamlong.info/archives/1781.html" target="_blank" rel="noopener noreferrer">PHP</a>
- and one for <a href="https://www.williamlong.info/archives/1881.html" target="_blank" rel="noopener noreferrer">Python</a>
-. The Python version can be installed on <a href="https://www.williamlong.info/archives/1880.html" target="_blank" rel="noopener noreferrer">GAE</a>
+<p>First is handling Twitter&rsquo;s Feed functionality. The main features include removing the username from the feed and filtering out @reply messages. I provide two versions here: one for <a href="https://www.williamlong.org/archives/1781.html" target="_blank" rel="noopener noreferrer">PHP</a>
+ and one for <a href="https://www.williamlong.org/archives/1881.html" target="_blank" rel="noopener noreferrer">Python</a>
+. The Python version can be installed on <a href="https://www.williamlong.org/archives/1880.html" target="_blank" rel="noopener noreferrer">GAE</a>
 .</p>
 <p>Next, bypass the firewall and log in to <a href="http://twitterfeed.com/" target="_blank" rel="noopener noreferrer">TwitterFeed</a>
 . There, set the RSS Feed to the URL of the filtered Feed created above. For the target service, you can choose either Ping.FM or HelloTXT. When setting it up, you need an API Key, which you can obtain from the Ping.FM or HelloTXT website.</p>
 <p>After that, bypass the firewall and log in to <a href="http://ping.fm/" target="_blank" rel="noopener noreferrer">Ping.FM</a>
  or <a href="http://hellotxt.com/" target="_blank" rel="noopener noreferrer">HelloTXT</a>
-. Set up a <a href="https://www.williamlong.info/archives/1961.html" target="_blank" rel="noopener noreferrer">Custom URL</a>
- there to implement a custom synchronization service and sync messages to Huotu. The specific code is <a href="https://www.williamlong.info/archives/1961.html" target="_blank" rel="noopener noreferrer">参见这里</a>
+. Set up a <a href="https://www.williamlong.org/archives/1961.html" target="_blank" rel="noopener noreferrer">Custom URL</a>
+ there to implement a custom synchronization service and sync messages to Huotu. The specific code is <a href="https://www.williamlong.org/archives/1961.html" target="_blank" rel="noopener noreferrer">参见这里</a>
 .</p>
 <p>Finally, after logging into <a href="http://www.huotu.com/" target="_blank" rel="noopener noreferrer">火兔</a>
  with the original Digu account, bind Sina Weibo, Kaixin001, Renren, etc. in the Dishen service, so that information can be synced from Twitter to Sina Weibo and Kaixin001.</p>

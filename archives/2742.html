@@ -88,10 +88,10 @@
   </header>
 
   <div class="post-content"><p>Starting from July 16, users in some regions of China (mainly Xi&rsquo;an Telecom and some Unicom users in certain areas) reported to me that they could not access my blog. After testing and investigation, I found that the cause was that telecom operators in some regions had blocked the DNS service of Godaddy, the DNS resolution provider for my blog. The DNS server of Xi&rsquo;an Telecom, 218.30.19.40, had blocked certain Godaddy DNS services, causing all websites using Godaddy DNS to be inaccessible from Xi&rsquo;an, including my blog.</p>
-<p><a href="https://www.williamlong.info/apps/archives/107.html" target="_blank" rel="noopener noreferrer">Godaddy</a>
+<p><a href="https://www.williamlong.org/apps/archives/107.html" target="_blank" rel="noopener noreferrer">Godaddy</a>
  was founded in 1997 and is the world&rsquo;s number one domain registrar, with an 18% global market share. It offers many additional domain services at low prices, with an average price only half that of domestic domain service providers. It is a very good domain service provider, and many website owners, including me, use Godaddy&rsquo;s domain registration services.</p>
 <p><strong>屏蔽DNS的恶劣影响</strong></p>
-<p>China Telecom had previously briefly <a href="https://www.williamlong.info/archives/1473.html" target="_blank" rel="noopener noreferrer">屏蔽过</a>
+<p>China Telecom had previously briefly <a href="https://www.williamlong.org/archives/1473.html" target="_blank" rel="noopener noreferrer">屏蔽过</a>
  Godaddy&rsquo;s server addresses, but that had little impact on users who purchased websites through Godaddy. This time, directly blocking Godaddy&rsquo;s NS (domain name resolution) service has had a very severe impact. In order to &ldquo;punish&rdquo; one or two websites, it directly caused thousands of innocent websites to become inaccessible—an extreme measure that can be described as &ldquo;better to kill a thousand by mistake than let one go.&rdquo;</p>
 <p>The Godaddy DNS servers I have confirmed to be blocked here are numbers 57, 58, 67, 68, 77, 78, 33, and 34. If your domain uses these DNS addresses, you need to change them to other DNS addresses; otherwise, it will be inaccessible from certain regions.</p>
 <p><a href="https://static.williamlong.org/upload/2742_2.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2742_1.jpg" alt="电信屏蔽Godaddy部分DNS服务" loading="lazy">
@@ -103,11 +103,11 @@
 <p>Click &ldquo;Start&rdquo; - &ldquo;Run&rdquo; - type CMD, then type ipconfig /all  , and find the DNS server address you are using under &ldquo;DNS SERVER&rdquo;.</p>
 </li>
 <li>
-<p>Then type nslookup <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>Then type nslookup <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
  your DNS server IP to check whether it can resolve.</p>
 </li>
 <li>
-<p>Then type nslookup <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>Then type nslookup <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
  8.8.8.8 to verify using Google&rsquo;s DNS server.</p>
 </li>
 </ol>
@@ -122,7 +122,7 @@
 </ol>
 <p>In addition, it is not recommended to transfer a GoDaddy domain to China. If the domain is transferred to China, then it will no longer be a matter of NS being blocked, but directly clientHold, and by then it will be too late to cry.</p>
 <p><strong>对西安网友的建议：</strong></p>
-<p>Netizens in Xi&rsquo;an can temporarily solve this problem by switching to a DNS server in Shenzhen. A list of DNS servers across the country <a href="https://www.williamlong.info/archives/1842.html" target="_blank" rel="noopener noreferrer">参见这里</a>
+<p>Netizens in Xi&rsquo;an can temporarily solve this problem by switching to a DNS server in Shenzhen. A list of DNS servers across the country <a href="https://www.williamlong.org/archives/1842.html" target="_blank" rel="noopener noreferrer">参见这里</a>
 .</p>
 <p>Furthermore, this extreme approach by Xi&rsquo;an Telecom completely disregards users&rsquo; right to internet access. The DNS servers it has blocked are used by countless websites—far more than thousands. Such a one-size-fits-all management approach is truly barbaric. I suggest that netizens in Xi&rsquo;an, for the sake of their legitimate rights and interests, call Telecom&rsquo;s service hotline 10000 to file complaints until Xi&rsquo;an Telecom corrects its mistake.</p>
 

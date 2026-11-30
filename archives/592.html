@@ -87,7 +87,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>With <a href="https://www.williamlong.info/archives/589.html" target="_blank" rel="noopener noreferrer">Blogspot&rsquo;s unblocking</a>
+  <div class="post-content"><p>With <a href="https://www.williamlong.org/archives/589.html" target="_blank" rel="noopener noreferrer">Blogspot&rsquo;s unblocking</a>
 , more and more people in China are using Google Blogger, and anyone who has used it will probably have noticed a small bug in Blogger&rsquo;s encoding.</p>
 <p>This bug only affects Internet Explorer; Firefox is unaffected. When viewing your own blog in IE, the encoding sometimes automatically switches to GB2312, when it should actually be UTF-8, so the page displays blank.</p>
 <p>The fix is simple. In the Blogger admin interface, click “Template”, then move the “&lt;$BlogMetaData$&gt;” on line 8 to before “<title>&lt;$BlogPageTitle$&gt;</title>”. Rebuild, and the problem will no longer occur.</p>

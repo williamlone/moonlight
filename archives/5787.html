@@ -90,7 +90,7 @@
   <div class="post-content"><p>Web pages usually need to be adapted for both PC and mobile. Adaptation can be achieved through responsive layouts that determine screen size to display different effects, or by writing two separate pages—one for PC and one for mobile—which makes it more convenient to develop functional modules.</p>
 <p>Typically, the PC domain uses www, while the mobile domain uses m. When writing two separate pages for PC and mobile, the corresponding page must be loaded during actual page loading, so the device type needs to be determined, letting search engines and browsers know which page PC users should visit and which page mobile users should visit.</p>
 <p>For adaptive pages, add the following line to the page header: <meta name="applicable-device" content="pc,mobile"></p>
-<p>For PC pages, add the following line to the page header: <meta http-equiv="mobile-agent" content="format=xhtml; url=https://m.williamlong.info/"></p>
+<p>For PC pages, add the following line to the page header: <meta http-equiv="mobile-agent" content="format=xhtml; url=https://m.williamlong.org/"></p>
 <p>For PC pages, add JavaScript code at the bottom of the page to redirect mobile device traffic to the mobile website, for example:</p>
 <blockquote>
 <script>  
@@ -105,7 +105,7 @@
 <p>var ua = window.navigator.userAgent</p>
 <p>for (var i = 0; i &lt; devices.length; i++) {</p>
 <p>if (ua.indexOf(devices[i]) != -1) {</p>
-<p>    window.location.href = &lsquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">https://www.williamlong.info</a>
+<p>    window.location.href = &lsquo;<a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">https://www.williamlong.org</a>
 &rsquo;</p>
 <p>}</p>
 <p>}</p>

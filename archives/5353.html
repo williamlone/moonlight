@@ -101,8 +101,8 @@
 <p>RewriteCompatibility2 On</p>
 <p>RepeatLimit 200</p>
 <p>RewriteBase</p>
-<p>RewriteCond %{HTTP:Host} ^www.williamlong.info$</p>
-<p>RewriteProxy (.*) <a href="https://www.williamlong.info:8080" target="_blank" rel="noopener noreferrer">https://www.williamlong.info:8080</a>
+<p>RewriteCond %{HTTP:Host} ^www.williamlong.org$</p>
+<p>RewriteProxy (.*) <a href="https://www.williamlong.org:8080" target="_blank" rel="noopener noreferrer">https://www.williamlong.org:8080</a>
 $1 [NC,P,H]</p>
 </blockquote>
 <p>After that, the reverse proxy from IIS6 + Win2003 to Apache is successfully configured. The specified domain name can be accessed through IIS on port 80, while the actual website is on Apache&rsquo;s port 8080, which is invisible to users.</p>
@@ -113,9 +113,9 @@ $1 [NC,P,H]</p>
 <p>After installing the above two extensions, restart IIS Manager, then click on the current host, and you will see two newly added icons.</p>
 <p>Click the Application Request Routing icon, select Server Proxy Settings, check Enable proxy, and click Apply on the right side.</p>
 <p>Select the site that needs reverse proxying, then select &ldquo;URL Rewrite&rdquo;, and configure the inbound rules and outbound rules.</p>
-<p>In the inbound rules, click Add Rule, select Blank Rule, enter any name in &ldquo;Name&rdquo;, select &ldquo;Matches the Pattern&rdquo;, then enter a pattern in Match URL: ^(.*), fill in &ldquo;Conditions Input&rdquo; with &ldquo;{HTTP_HOST}&rdquo;, set the pattern to ^www.williamlong.info$, set the inbound rule&rsquo;s action type to &ldquo;Rewrite&rdquo;, and set the Rewrite URL to &ldquo;<a href="https://www.williamlong.info:8080" target="_blank" rel="noopener noreferrer">https://www.williamlong.info:8080</a>
+<p>In the inbound rules, click Add Rule, select Blank Rule, enter any name in &ldquo;Name&rdquo;, select &ldquo;Matches the Pattern&rdquo;, then enter a pattern in Match URL: ^(.*), fill in &ldquo;Conditions Input&rdquo; with &ldquo;{HTTP_HOST}&rdquo;, set the pattern to ^www.williamlong.org$, set the inbound rule&rsquo;s action type to &ldquo;Rewrite&rdquo;, and set the Rewrite URL to &ldquo;<a href="https://www.williamlong.org:8080" target="_blank" rel="noopener noreferrer">https://www.williamlong.org:8080</a>
 {R:1}&rdquo;.</p>
-<p>In the outbound rules, click Add Rule, select Blank Rule, enter any name in &ldquo;Name&rdquo;, select &ldquo;Response&rdquo; for the matching pattern, then enter the pattern: href=(.*?)www.williamlong.info:8080(.*?), set the outbound rule&rsquo;s action type to &ldquo;Rewrite&rdquo;, and set the rewrite value to &ldquo;href={R:1}www.williamlong.info/{R:2}&rdquo;.</p>
+<p>In the outbound rules, click Add Rule, select Blank Rule, enter any name in &ldquo;Name&rdquo;, select &ldquo;Response&rdquo; for the matching pattern, then enter the pattern: href=(.*?)www.williamlong.org:8080(.*?), set the outbound rule&rsquo;s action type to &ldquo;Rewrite&rdquo;, and set the rewrite value to &ldquo;href={R:1}www.williamlong.org/{R:2}&rdquo;.</p>
 <p>After filling these in, save the settings to complete the reverse proxy configuration for IIS7.</p>
 <p>However, the above method will report an error when reverse proxying compressed web pages, and IIS will prompt:</p>
 <blockquote>
@@ -133,7 +133,7 @@ $1 [NC,P,H]</p>
 <p>      <rules> </p>
 <p>        <rule name="ReverseProxyInboundRule1" enabled="true"> </p>
 <p>          <match url="^(.\*)"/>  </p>
-<p>          <action type="Rewrite" url="https://**www.williamlong.info:8080**{R:1}"/>  </p>
+<p>          <action type="Rewrite" url="https://**www.williamlong.org:8080**{R:1}"/>  </p>
 <p>          <serverVariables> </p>
 <p>            <set name="HTTP\_X\_ORIGINAL\_ACCEPT\_ENCODING" value="{HTTP\_ACCEPT\_ENCODING}"/>  </p>
 <p>            <set name="HTTP\_ACCEPT\_ENCODING" value=""/> </p>
@@ -142,8 +142,8 @@ $1 [NC,P,H]</p>
 <p>      </rules>  </p>
 <p>      <outboundRules> </p>
 <p>        <rule name="ReverseProxyOutboundRule1" preCondition="ResponseIsHtml1" enabled="true"> </p>
-<p>          <match filterByTags="None" pattern="href=(.\*?)**www.williamlong.info:8080**(.\*?)"/>  </p>
-<p>          <action type="Rewrite" value="href={R:1}**www.williamlong.info**/{R:2}"/> </p>
+<p>          <match filterByTags="None" pattern="href=(.\*?)**www.williamlong.org:8080**(.\*?)"/>  </p>
+<p>          <action type="Rewrite" value="href={R:1}**www.williamlong.org**/{R:2}"/> </p>
 <p>        </rule>  </p>
 <p>        <rule name="Restore-AcceptEncoding" preCondition="NeedsRestoringAcceptEncoding"> </p>
 <p>          <match serverVariable="HTTP\_ACCEPT\_ENCODING" pattern="^(.\*)"/>  </p>
@@ -162,8 +162,8 @@ $1 [NC,P,H]</p>
 <p>  &lt;/system.webServer&gt; </p>
 </configuration>
 </blockquote>
-<p>When using it, replace the bold content: replace <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
-:8080 with the reverse proxy website, and replace <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+<p>When using it, replace the bold content: replace <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
+:8080 with the reverse proxy website, and replace <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
  with the publicly published website.</p>
 
   </div>
