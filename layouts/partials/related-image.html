@@ -1,0 +1,9 @@
+{{- /* Thumbnail for related-post cards, with a section placeholder as fallback. */ -}}
+{{- $page := .page -}}
+{{- $key := .key -}}
+{{- if findRE `!\[[^\]]*\]\(\s*[^)\s]+` $page.RawContent 1 -}}
+  {{- partial "list-image.html" $page -}}
+{{- else -}}
+  {{- $src := partial "site-url.html" (printf "/images/placeholder-%s.svg" $key) -}}
+  <img src="{{ $src }}" alt="{{ $page.Title }}" loading="lazy">
+{{- end -}}

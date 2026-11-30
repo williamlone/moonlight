@@ -270,6 +270,25 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .post-nav-link:hover { border-color: var(--accent); }
 .post-nav-right { text-align: right; }
 .related-posts { width: 100%; max-width: none; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.related-card { display: flex; flex-direction: column; min-width: 0; color: var(--text); }
+.related-card-image {
+  display: block; overflow: hidden; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface-alt);
+}
+.related-card-image img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.related-grid-movie .related-card-image img { aspect-ratio: 2 / 3; }
+.related-card:hover .related-card-image { border-color: var(--accent); }
+.related-card:hover .related-card-image img { transform: scale(1.04); }
+.related-card-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; margin-top: 8px; font-size: 0.82rem;
+  line-height: 1.4; font-weight: 600;
+}
+.related-card:hover .related-card-title { color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .site-footer { background: #111b26; color: #cbd5e1; }

@@ -58,11 +58,22 @@
 {{- if $related }}
 <section class="card related-posts">
   <h2 class="card-title">Keep reading</h2>
+  {{- if in (slice "apps" "google" "movie") $key }}
+  <div class="related-grid related-grid-{{ $key }}">
+    {{- range $related }}
+    <a class="related-card" href="{{ .RelPermalink }}">
+      <span class="related-card-image">{{ partial "related-image.html" (dict "page" . "key" $key) }}</span>
+      <span class="related-card-title">{{ .Title }}</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
   <ul class="link-list">
     {{- range $related }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>→</span></li>
     {{- end }}
   </ul>
+  {{- end }}
 </section>
 {{- end }}
 {{ end }}
