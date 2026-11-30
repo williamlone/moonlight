@@ -1,5 +1,5 @@
 # Moonlight Blog — English edition
-baseURL = 'https://williamlone.github.io/moonlight/'
+baseURL = 'https://www.williamlong.org/'
 locale = 'en-US'
 defaultContentLanguage = 'en'
 title = 'Moonlight Blog'
@@ -7,6 +7,9 @@ hasCJKLanguage = false
 enableRobotsTXT = true
 uglyURLs = true
 disablePathToLower = true
+# Emit page-relative internal URLs so one build works at the domain root and
+# under a subpath such as /moonlight/.
+relativeURLs = true
 
 [taxonomies]
   category = 'categories'

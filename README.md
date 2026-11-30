@@ -7,14 +7,14 @@ Article translation is still in progress, so the content directory contains a sm
 ## Quick start
 
 ```powershell
-# build
+# build (portable: one output works at / and /moonlight/)
 hugo --cleanDestinationDir
 
-# local preview (baseURL includes /moonlight/)
+# local preview
 hugo server
 ```
 
-Open <http://localhost:1313/moonlight/>.
+Open <http://localhost:1313/>. `relativeURLs = true` in `hugo.toml` makes internal links and assets page-relative, so the same `public/` directory can be served from the domain root or from a GitHub Pages subpath.
 
 ## Structure
 
@@ -29,6 +29,7 @@ data/
   search.yaml            # search engine for the sidebar box
 layouts/                 # custom templates (no external theme)
 static/theme/            # style.css and app.js
+static/CNAME             # custom domain for GitHub Pages
 ```
 
 Each section has its own `_content.gotmpl`, so `/cat/`, `/tag/` and paginated archive pages stay scoped to that section instead of using Hugo's global taxonomies. `layouts/partials/terms-data.html` builds the category/tag data from the Markdown front matter at build time, so no generated data file is needed.
@@ -45,8 +46,11 @@ Set `draft: false`, choose one or more English categories and tags. Categories a
 
 Replace these placeholders:
 
-- `baseURL` in `hugo.toml` (currently `https://williamlone.github.io/moonlight/`)
 - `hello@moonlight.example` in `content/pages/about.md` and `content/pages/privacy.md`
 - Author name in `hugo.toml` and sample posts
 
-For GitHub Pages, set the repository variable `SITE_BASEURL` to the final site URL with a trailing slash. The workflow in `.github/workflows/pages.yml` builds with Hugo 0.165.0 extended.
+Deployment notes:
+
+- `static/CNAME` declares `www.williamlong.org`; point that domain's DNS at the GitHub Pages site.
+- Keep `baseURL` in `hugo.toml` as the canonical domain root. Do not override it with `/moonlight/`; the build is designed to be served from either location.
+- The workflow in `.github/workflows/pages.yml` builds once with Hugo 0.165.0 extended and no `SITE_BASEURL` variable.

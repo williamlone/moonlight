@@ -28,15 +28,9 @@ jobs:
           extended: true
 
       - name: Build site
-        # Use SITE_BASEURL when configured; otherwise keep hugo.toml's default.
-        env:
-          SITE_BASEURL: ${{ vars.SITE_BASEURL }}
-        run: |
-          if [ -n "$SITE_BASEURL" ]; then
-            hugo --logLevel warn --baseURL "$SITE_BASEURL"
-          else
-            hugo --logLevel warn
-          fi
+        # One portable build: relativeURLs in hugo.toml makes the output work
+        # at the custom domain root and under /moonlight/ on GitHub Pages.
+        run: hugo --logLevel warn
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

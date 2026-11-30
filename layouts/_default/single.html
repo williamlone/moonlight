@@ -27,7 +27,14 @@
   </header>
 
   <div class="post-content">
-    {{ .Content | partial "content-urls.html" }}
+    {{- $depth := sub (strings.Count "/" .RelPermalink) 1 -}}
+    {{- $prefix := "" -}}
+    {{- if gt $depth 0 -}}
+      {{- range seq $depth -}}{{- $prefix = printf "../%s" $prefix -}}{{- end -}}
+    {{- else -}}
+      {{- $prefix = "./" -}}
+    {{- end -}}
+    {{ partial "content-urls.html" (dict "content" .Content "prefix" $prefix) }}
   </div>
 
   {{ partial "tag-links.html" . }}
