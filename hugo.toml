@@ -36,9 +36,9 @@ relativeURLs = true
     unsafe = true
 
 [outputs]
-  home = ['HTML', 'RSS']
+  home = ['HTML']
   page = ['HTML']
-  section = ['HTML', 'RSS']
+  section = ['HTML']
   # Term/category pages are generated per section by content/_content.gotmpl,
   # so Hugo's global taxonomy pages are disabled.
   taxonomy = []

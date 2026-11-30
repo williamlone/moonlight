@@ -31,7 +31,7 @@
   <section class="card">
     <h2 class="card-title">Popular tags</h2>
     <div class="tag-cloud">
-      {{- range first 14 $terms.tag_pages }}
+      {{- range first 100 $terms.tag_pages }}
       <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" .slug) }}">{{ .title }}</a>
       {{- end }}
     </div>
@@ -49,9 +49,4 @@
     </ul>
   </section>
 
-  <section class="card subscribe-card">
-    <h2 class="card-title">Stay in the loop</h2>
-    <p>One email when something worth reading is published. No tracking, no noise.</p>
-    <a class="btn btn-primary btn-block" href="{{ partial "site-url.html" (cond (eq $key "main") "/rss.xml" (printf "/%s/rss.xml" $key)) }}">Subscribe by RSS</a>
-  </section>
 </aside>
