@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One problem that database management system developers often lament is: our Chinese reports are too complex! Irregular layouts, nesting, diagonal lines, cross …">
+  <meta name="author" content="William Long">
+  <title>Using VB to Design and Print Complex Reports | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/21.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Using VB to Design and Print Complex Reports | Web &amp; Business">
+  <meta property="og:description" content="One problem that database management system developers often lament is: our Chinese reports are too complex! Irregular layouts, nesting, diagonal lines, cross …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/21.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Using VB to Design and Print Complex Reports</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Using VB to Design and Print Complex Reports</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-03-03">March 3, 2007</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>One problem that database management system developers often lament is: our Chinese reports are too complex! Irregular layouts, nesting, diagonal lines, cross lines, and so on have always been the biggest problems troubling developers. Designing a database certainly involves some skill, and designing data operations certainly requires some logical analysis ability, but these problems should not be a problem for ordinary developers. Users don&rsquo;t care how flexible an algorithm you adopted or how convenient the operations are; what interests them most is how beautiful the final reports turn out and how simple the operation to produce the reports is (ideally, a single button to solve all problems). The author also has some experience in developing database management systems, from FoxPro, Delphi, PowerBuilder all the way to VB, which is used now, and has encountered the problem of designing print reports in all of them. Each of these software packages has its own merits in the process of designing reports, and I will not elaborate on them one by one here. Here I will only introduce to you the method of designing print reports that I am most satisfied with so far: using VB to operate EXCEL to generate complex reports.</p>
+<p>I. Creating an external EXCEL object with VB</p>
+<p>Most large ActiveX-enabled applications and other ActiveX components provide a top-level externally creatable object in their object hierarchy. This object provides access to the other objects in the hierarchy, and also provides methods and properties that act on the entire application.</p>
+<p>For example, each Microsoft Office application provides a top-level Application object.</p>
+<p>The following statements show a reference to the Microsoft Excel Application object:
+Dim xlApp As Excel.Application</p>
+<p>Set xlApp = New Excel.Application</p>
+<p>—— Then, you can use these variables to access the subordinate objects in the EXCEL application, as well as the properties and methods of these objects. For example:</p>
+<p>Set xlApp = CreateObject(&ldquo;Excel.Application&rdquo;)</p>
+<p>‘Activate the EXCEL application</p>
+<p>xlApp.Visible = False ‘Hide the EXCEL application window</p>
+<p>Set xlBook = xlApp.Workbooks.Open(strDestination)</p>
+<p>‘Open a workbook; strDestination is an EXCEL report file</p>
+<p>Set xlSheet = xlBook.Worksheets(1)</p>
+<p>‘Set the worksheet</p>
+<p>—— II. Designing report template files with EXCEL 97</p>
+<p>—— EXCEL 97 is an excellent tool for creating reports.</p>
+<p>Its cell merging, splitting, and drawing functions can basically meet the needs of designing all complex reports. Its ability to freely control the format of any cell provides strong support for designing reports with even greater flexibility.
+—— Based on the reports provided by users, we can quickly generate template files in EXCEL. The so-called template file generation is designed only to meet users&rsquo; various needs. It is also a bit of preparatory work done to accommodate future changes to the reports. For example, if a user needs to print several hundred employee resume forms, but their format is consistent, and as time and actual conditions change, the table format may need to be changed, then designing a template file can obviously &ldquo;handle all changes by remaining unchanged.&rdquo;</p>
+<p>—— When generating the worksheet, we should record the cell numbers to be filled with content and the data fields to be filled into those cells. This forms a table that makes the program clear at a glance when writing it. For example:</p>
+<p>Cell(4,2) Employee Name Cell(6,6) Graduation School</p>
+<p>Cell(4,4) Employee Gender Cell(6,7) Major Studied</p>
+<p>Cell(4,6) Employee Ethnicity Cell(6,9) Work Start Date</p>
+<p>(Table 1)</p>
+<p>—— In the program, of course, we should not operate on the template file itself; we only need to operate on a copy of the template file (this is also one purpose and benefit of designing the template file).As in the following example:</p>
+<p>Dim strSource, strDestination As String</p>
+<p>strSource = App.Path &amp; &ldquo;\Excels\RegisterFee.xls&rdquo;</p>
+<p>‘RegisterFee.xls is a template file</p>
+<p>strDestination = App.Path &amp; &ldquo;\Excels\Temp.xls&rdquo;</p>
+<p>FileCopy strSource, strDestination</p>
+<p>‘Copy the template file to a temporary file</p>
+<p>—— 3. Generating worksheet content</p>
+<p>—— With the groundwork of the above two steps in place, all we need to do next is assign values to each cell according to the format of (Table 1). For example:</p>
+<p>datPrimaryRS.Recordset.MoveFirst</p>
+<p>‘datPrimaryRS is a Data control</p>
+<p>If IsNull(datPrimaryRS.Recordset!Name) = False Then</p>
+<p>xlSheet.Cells(4, 2) = datPrimaryRS.Recordset!Name</p>
+<p>End If</p>
+<p>If IsNull(datPrimaryRS.Recordset!Gender) = False Then</p>
+<p>xlSheet.Cells(4, 4) = datPrimaryRS.Recordset!Gender</p>
+<p>End If</p>
+<p>If IsNull(datPrimaryRS.Recordset!Ethnicity) = False Then</p>
+<p>xlSheet.Cells(4, 6) = datPrimaryRS.Recordset!Ethnicity</p>
+<p>End If</p>
+<p>………………</p>
+<p>IV. Printing the Report</p>
+<p>Once the worksheet has been generated, you can issue print commands to EXCEL.</p>
+<p>Note that before performing the print operation, you should perform a save operation on the EXCEL temporary file, so that after exiting the application EXCEL will not prompt the user whether to save the modified file, which would leave the user bewildered. The statements are as follows:</p>
+<p>xlBook.Save ‘Save the file</p>
+<p>xlSheet.PrintOut ‘Execute printing</p>
+<p>xlApp.Quit ‘</p>
+<p>Exit Excel
+By now the reader should see that the report printing we designed is implemented in the background through the Excel program. Users cannot see the specific process at all; they only see beautiful reports being printed out effortlessly, one after another.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/20.html"><span>← Newer</span>VB Program Interface Design Tips and Experiences</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/22.html"><span>Older →</span>A Very Useful Module for Reading and Writing INI Files in VB6</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/53.html">Implementing Private Key Encryption of Chinese and English Text with VB6</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/43.html">Complete VB source code for a templated screensaver program</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/41.html">Writing Network Monitoring Software with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/40.html">What exactly has VB done for us?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

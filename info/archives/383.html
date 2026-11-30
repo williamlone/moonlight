@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When using WordPress, sometimes it is necessary to fix some database-related issues. Comparatively speaking, executing query statements directly in the database …">
+  <meta name="author" content="William Long">
+  <title>Fourteen Practical MySQL Query Statements | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/383.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Fourteen Practical MySQL Query Statements | Web &amp; Business">
+  <meta property="og:description" content="When using WordPress, sometimes it is necessary to fix some database-related issues. Comparatively speaking, executing query statements directly in the database …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/383.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/design.html">design</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Fourteen Practical MySQL Query Statements</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/design.html">design</a></p>
+    <h1>Fourteen Practical MySQL Query Statements</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-03-09">March 9, 2010</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>When using WordPress, sometimes it is necessary to fix some database-related issues. Comparatively speaking, executing query statements directly in the database is the most convenient approach. Here, 14 very practical query statements are provided to help users who encounter similar problems solve the corresponding issues.</p>
+<h3 id="how-to-execute-mysql-query-statements"><strong>How to Execute MySQL Query Statements</strong></h3>
+<p>Normally, we can directly enter the MySQL command line on the server to execute them. We can also use the very well-known web program PHPMyAdmin to run queries. If we want to run queries directly in the WordPress backend, we can also use the <a href="http://justinsomnia.org/2008/02/the-wordpress-sql-executioner/" target="_blank" rel="noopener noreferrer">SQL Executionner</a>
+ plugin to operate on the database.</p>
+<p><strong>Note: Although the query statements provided below have all been tested, please do not run them directly in a production environment, or at least run them after some testing, since each person&rsquo;s site environment may differ slightly. Before operating, be sure to back up the database.</strong></p>
+<p> <strong>1. Manually Change the Password</strong></p>
+<p>In some cases, we forget the administrator password. Or after a site is attacked, the administrator password is maliciously changed.At this point, all we can do is reset the administrator&rsquo;s password.</p>
+<p>The following query uses MySQL&rsquo;s MD5() function to encrypt our password with MD5.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>UPDATE &#39;wp_users&#39; SET &#39;user_pass&#39; = MD5(&#39;PASSWORD&#39;) WHERE &#39;user_login&#39; =&#39;admin&#39; LIMIT 1;
+</span></span></code></pre></div><p>Source: <a href="http://www.wprecipes.com/how-to-manually-reset-your-wordpress-" target="_blank" rel="noopener noreferrer">http://www.wprecipes.com/how-to-manually-reset-your-wordpress-</a>
+ password</p>
+<h3 id="2-batch-convert-the-author-of-japanese-style-posts"><strong>2. Batch-convert the author of Japanese-style posts</strong></h3>
+<p>Most people who have just started using WordPress probably publish posts directly under the &ldquo;admin&rdquo; user. Once you create a new user, if you want to batch-change the author of your existing posts to the new user, you can use the following query.</p>
+<p>Before executing it, you need to know the user IDs of both the old user and the new user.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>UPDATE wp_posts SET post_author=NEW_AUTHOR_ID WHERE post_author=OLD_AUTHOR_ID;
+</span></span></code></pre></div><p>Source: <a href="http://www.wprecipes.com/how-to-change-author-attribution-on-all-" target="_blank" rel="noopener noreferrer">http://www.wprecipes.com/how-to-change-author-attribution-on-all-</a>
+ posts-at-once</p>
+<h3 id="3-delete-post-revisions-and-their-related-information"><strong>3. Delete post revisions and their related information</strong></h3>
+<p>The post revision feature is very useful when multiple users maintain a blog together. However, it can also be quite annoying how this feature adds too many records to the database.</p>
+<p>Execute the following statement to delete the log revision records and other information (including custom fields, etc.) from the database. After execution, a lot of database space will be saved.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>DELETE a,b,c FROM wp_posts a WHERE a.post_type = &#39;revision&#39; LEFT JOIN wp_term_relationships b ON (a.ID = b.object_id) LEFT JOIN wp_postmeta c ON (a.ID = c.post_id);
+</span></span></code></pre></div><p>Source: <a href="http://www.onextrapixel.com/2010/01/30/13-useful-wordpress-sql-" target="_blank" rel="noopener noreferrer">http://www.onextrapixel.com/2010/01/30/13-useful-wordpress-sql-</a>
+ queries-you-wish-you-knew-earlier/</p>
+<h3 id="4-batch-delete-spam-comments"><strong>4. Batch delete spam comments</strong></h3>
+<p>If your blog does not have Akismet or other alternatives installed, and you haven&rsquo;t logged into the admin panel to moderate comments for a while, there may be hundreds or even thousands of unapproved comments. And most of them are likely spam. At this point, if you delete them through the admin panel, it could waste a lot of your time. The following statement can batch delete all unapproved comments from the database.</p>
+<p>One piece of advice: install Akismet or a similar plugin — it will save you a lot of trouble.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>DELETE from wp_comments WHERE comment_approved = &#39;0&#39;;
+</span></span></code></pre></div><p>Source: <a href="http://www.wprecipes.com/mark-asked-how-to-batch-deleting-spam-" target="_blank" rel="noopener noreferrer">http://www.wprecipes.com/mark-asked-how-to-batch-deleting-spam-</a>
+ comments-on-a-wordpress-blog</p>
+<h3 id="5-find-unused-tags"><strong>5. Find unused tags</strong></h3>
+<p>Tag records are stored in the wp_terms data table.</p>
+<p>Sometimes, some tags may have been created but not used, yet they still remain in the data table. The following statement can query these unused tags, and you can safely delete them.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>SELECT * From wp_terms wt INNER JOIN wp_term_taxonomy wtt ON wt.term_id=wtt.term_id WHERE wtt.taxonomy=&#39;post_tag&#39; AND wtt.count=0;
+</span></span></code></pre></div><p>Source: <a href="http://www.onextrapixel.com/2010/01/30/13-useful-wordpress-sql-" target="_blank" rel="noopener noreferrer">http://www.onextrapixel.com/2010/01/30/13-useful-wordpress-sql-</a>
+ queries-you-wish-you-knew-earlier/</p>
+<h3 id="6-find-and-replace-data"><strong>6. Find and Replace Data</strong></h3>
+<p>This statement is not only useful when working with WordPress. You can use this MySQL query in many places. It uses MySQL&rsquo;s replace() function to replace a string with another string that you specify.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>UPDATE table_name SET field_name = replace( field_name, &#39;string_to_find&#39;, &#39;string_to_replace&#39; ) ;
+</span></span></code></pre></div><p>Source: <a href="http://perishablepress.com/press/2007/07/25/mysql-magic-find-and-" target="_blank" rel="noopener noreferrer">http://perishablepress.com/press/2007/07/25/mysql-magic-find-and-</a>
+ replace-data/</p>
+<h3 id="7-get-a-list-of-email-addresses-of-visitors-who-left-comments"><strong>7. Get a List of Email Addresses of Visitors Who Left Comments</strong></h3>
+<p>This statement returns a list of email addresses of users who have commented on your blog. The <em>DISTINCT</em> parameter in the statement ensures that each email address is displayed only once.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>SELECT DISTINCT comment_author_email FROM wp_comments;
+</span></span></code></pre></div><p>Source: <a href="http://www.onextrapixel.com/2010/01/30/13-useful-wordpress-sql-" target="_blank" rel="noopener noreferrer">http://www.onextrapixel.com/2010/01/30/13-useful-wordpress-sql-</a>
+ queries-you-wish-you-knew-earlier/</p>
+<h3 id="8-disable-all-plugins-at-once"><strong>8. Disable all plugins at once</strong></h3>
+<p>Although newer versions of WordPress already allow you to enable and disable plugins in bulk from the admin panel, when certain plugins cause the entire site to become inaccessible, you can use the following statement to disable all plugins on the site, and then log in to the WordPress admin panel to troubleshoot.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>UPDATE wp_options SET option_value = &#39;&#39; WHERE option_name = &#39;active_plugins&#39;;
+</span></span></code></pre></div><p>Source: <a href="http://www.wprecipes.com/how-to-disable-all-your-plugins-in-a-" target="_blank" rel="noopener noreferrer">http://www.wprecipes.com/how-to-disable-all-your-plugins-in-a-</a>
+ second</p>
+<h3 id="9-delete-all-tags"><strong>9. Delete all tags</strong></h3>
+<p>Tag information is stored in the wp_terms table. Moreover, it is stored in the same table as categories and some other information. If you want to delete all tag records, you cannot simply empty the wp_terms table. Doing so will cause category information to be lost.</p>
+<p>Executing the following statement deletes only the tag records and their associations with posts, while other information such as categories remains unchanged.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>DELETE a,b,cFROM	database.prefix_terms AS a	LEFT JOIN database.prefix_term_taxonomy AS c ON a.term_id = c.term_id	LEFT JOIN database.prefix_term_relationships AS b ON b.term_taxonomy_id = c.term_taxonomy_idWHERE (	c.taxonomy = &#39;post_tag&#39; AND	c.count = 0	);
+</span></span></code></pre></div><p>Source: <a href="http://wordpress.org/support/topic/311665" target="_blank" rel="noopener noreferrer">http://wordpress.org/support/topic/311665</a>
+</p>
+<h3 id="10-list-useless-log-information"><strong>10. List useless log information</strong></h3>
+<p>Log meta information is usually created by plugins or custom fields. It is very useful, but it can also make your database size balloon quickly. The following statement will display records in the postmeta table that have no corresponding relationship in the post table, making it easier for you to clean up your database.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>SELECT * FROM wp_postmeta pm LEFT JOIN wp_posts wp ON wp.ID = pm.post_id WHERE wp.ID IS NULL;
+</span></span></code></pre></div><p>Source: <a href="http://wordpress.org/support/topic/337412" target="_blank" rel="noopener noreferrer">http://wordpress.org/support/topic/337412</a>
+</p>
+<h3 id="11-disable-comments-on-old-logs"><strong>11. Disable comments on old logs</strong></h3>
+<p>Sometimes you want to turn off the comment feature on older logs. There are many reasons you might make this decision. You can use the following statement to disable the comment feature on logs published before a specified date.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>UPDATE wp_posts SET comment_status = &#39;closed&#39; WHERE post_date &lt; &#39;2009-01-01&#39; AND post_status = &#39;publish&#39;;
+</span></span></code></pre></div><p>Source: <a href="http://perishablepress.com/press/2008/02/20/wordpress-discussion-" target="_blank" rel="noopener noreferrer">http://perishablepress.com/press/2008/02/20/wordpress-discussion-</a>
+ management-enable-or-disable-comments-and-pingbacks-via-sql/</p>
+<h3 id="12-replace-commenter-links"><strong>12. Replace commenter links</strong></h3>
+<p>The MySQL replace() function was mentioned above. This statement is a good example of it. If your site&rsquo;s domain name has changed, you can use this statement to batch-replace the links in comments you posted on your own site with the new domain name.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>UPDATE wp_comments SET comment_author_url = REPLACE( comment_author_url, &#39;http://oldurl.com&#39;, &#39;http://newurl.com&#39; );
+</span></span></code></pre></div><p>Source: <a href="http://perishablepress.com/press/2008/07/14/wordpress-link-author-" target="_blank" rel="noopener noreferrer">http://perishablepress.com/press/2008/07/14/wordpress-link-author-</a>
+ comments-home-page/</p>
+<h3 id="13-replace-commenter-email-addresses"><strong>13. Replace commenter email addresses</strong></h3>
+<p>Much like the previous one, this batch-replaces email addresses.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>UPDATE wp_comments SET comment_author_email = REPLACE( comment_author_email, &#39;old-email@address.com&#39;, &#39;new-email@address.com&#39; );
+</span></span></code></pre></div><p>Source: <a href="http://perishablepress.com/press/2008/05/18/wordpress-tip-update-email-address-in-the-wordpress-database" target="_blank" rel="noopener noreferrer">http://perishablepress.com/press/2008/05/18/wordpress-tip-update-email-address-in-the-wordpress-database</a>
+</p>
+<h3 id="14-delete-comments-containing-a-specified-link"><strong>14. Delete comments containing a specified link</strong></h3>
+<p>Some spam commenters are quite adept at finding loopholes. They often post comments that appear relevant to the article, but the comment content usually contains links to malicious websites. By the time you notice, there may already be many such comments. Using the following code, you can conveniently delete all comments containing a specified link address in one go.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>DELETE from wp_comments WHERE comment_author_url LIKE &#34;%wpbeginner%&#34; ;
+</span></span></code></pre></div><p>Source: <a href="http://perishablepress.com/press/2007/07/25/mysql-magic-find-and-replace-data/" target="_blank" rel="noopener noreferrer">http://perishablepress.com/press/2007/07/25/mysql-magic-find-and-replace-data/</a>
+</p>
+<p>This article is published on <a href="http://dreamcolor.net/" title="Dreamcolor&#39;s Cote" target="_blank" rel="noopener noreferrer">Dreamcolor&rsquo;s Cote</a>
+. When reposting, please keep the article intact and indicate the source.</p>
+<p>Original address: <a href="http://www.catswhocode.com/blog/wordpress-10-life-saving-sql-queries" target="_blank" rel="noopener noreferrer">10+ life saving SQL queries</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/382.html"><span>← Newer</span>Ten Usability Rules for E-commerce Websites</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/384.html"><span>Older →</span>Irrational Competition in China&#39;s Internet Industry</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/656.html">10 Android Apps Developers and Designers Should Install</a><span>→</span></li>
+    <li><a href="../../info/archives/634.html">Programmers and Painters</a><span>→</span></li>
+    <li><a href="../../info/archives/388.html">Five Common Tips for .htaccess Files</a><span>→</span></li>
+    <li><a href="../../info/archives/96.html">How to Add a &#34;Search This Site&#34; Feature to Your Website</a><span>→</span></li>
+    <li><a href="../../info/archives/92.html">Build a Successful Website in Twelve Months</a><span>→</span></li>
+    <li><a href="../../info/archives/91.html">Classic Regular Expressions</a><span>→</span></li>
+    <li><a href="../../info/archives/677.html">The Death of an Indie Mobile Game Developer</a><span>→</span></li>
+    <li><a href="../../info/archives/632.html">10 most important things 10 years of software development taught me</a><span>→</span></li>
+    <li><a href="../../info/archives/554.html">Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship.</a><span>→</span></li>
+    <li><a href="../../info/archives/553.html">Are you the world&#39;s best developer?</a><span>→</span></li>
+    <li><a href="../../info/archives/552.html">Three Things a Computer Science Program Should Teach</a><span>→</span></li>
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Source: Google Blackboard, Posted by: Tan Yongfeng, Software Internationalization Engineer
+Many websites have a &ldquo;Search This Site&rdquo; feature, which is …">
+  <meta name="author" content="William Long">
+  <title>How to Add a &#34;Search This Site&#34; Feature to Your Website | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/96.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="How to Add a &#34;Search This Site&#34; Feature to Your Website | Web &amp; Business">
+  <meta property="og:description" content="Source: Google Blackboard, Posted by: Tan Yongfeng, Software Internationalization Engineer
+Many websites have a &ldquo;Search This Site&rdquo; feature, which is …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/96.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/design.html">design</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to Add a &#34;Search This Site&#34; Feature to Your Website</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/design.html">design</a></p>
+    <h1>How to Add a &#34;Search This Site&#34; Feature to Your Website</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-10-17">October 17, 2007</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Source: Google Blackboard, Posted by: Tan Yongfeng, Software Internationalization Engineer</p>
+<p>Many websites have a &ldquo;Search This Site&rdquo; feature, which is very useful for many netizens. If you want to conveniently and quickly set up your own site search, you might want to try Google&rsquo;s &ldquo;Google Site Search by Domain.&rdquo; This way, you don&rsquo;t have to spend too much time to set up a site search whose results all point to your own website.</p>
+<p>Add the &ldquo;Search This Site&rdquo; Feature in One Minute</p>
+<p>How do you add this feature to your webpage? Very simple—just add the following short piece of code to your webpage:<br>
+(Note: The example below assumes the website <a href="https://www.abcde.cn" target="_blank" rel="noopener noreferrer">www.abcde.cn</a>
+)</p>
+<form action="http://www.google.cn/search" method="get">  
+<input name=" sitesearch " value=" www.abcde.cn" type="hidden">  
+<input name="ie " value="GB2312 " type="hidden">  
+<input onfocus="if( this.value=='Search this site with Google') {this.value='' };" size="25" name="q" id="query" value="Search this site with Google" type="text">  
+<input name="Search" value="Search" attr="value" type="submit">  
+<input name=" hl " value=" zh-CN" type="hidden">  
+</form>  
+<p>Remember, replace &ldquo;<a href="https://www.abcde.cn" target="_blank" rel="noopener noreferrer">www.abcde.cn</a>
+&rdquo; in the above example with your own website URL!</p>
+<p>Now, give your search a try.</p>
+<p>If your Chinese search results turn into garbled text after being sent to Google, it may be because your ie value setting does not match your webpage encoding.</p>
+<p>What if my website is not encoded in GB2313?</p>
+<p>Since many websites in China use GB2313 encoding, the above example uses<br>
+<input name=" ie" value=" GB2312" type="hidden"></p>
+<p>Tell Google that this search comes from your GB2312-encoded webpage. If your webpage is not encoded in GB2312 but uses UTF-8 instead, then please replace that line with:<br>
+<input name=" ie" value=" UTF-8" type="hidden"></p>
+<p>If your webpage uses the Traditional Chinese Big5 encoding, then please replace that line with<br>
+<input name=" ie " value="Big5 " type="hidden"></p>
+<p>How do I make Google display search results in GB2313 encoding?</p>
+<p>In the general case as described above, Google displays search results in UTF-8 encoding. If you want Google to display search results in GB2312 encoding, then you can add the following line<br>
+&lt;<br>
+Similarly, using the following line will make Google display search results in Big5 encoding</p>
+<p>How do I make Google display operation information in Traditional Chinese?</p>
+<p>The above settings will make Google display operation information in Simplified Chinese. If you want Google to display operation information in Traditional Chinese, please change<br>
+<input name=" hl" value="zh-CN" type="hidden"></p>
+<p>to<br>
+<input name=" hl" value="zh-TW" type="hidden"> and that&rsquo;s it.</p>
+<p>Parameter reference:</p>
+<p>name=&ldquo;sitesearch&rdquo; : Tells Google the specific website or domain you want to search</p>
+<p>name=&quot; ie&quot;: Tells Google the encoding of the page that sends the search term; the default value is &ldquo;UTF-8&rdquo;. Since many websites in China use GB2312 encoding,</p>
+<p>* name =&quot; oe&quot; : Tells Google the encoding of the page on which search results are displayed; the default value is &ldquo;UTF-8&rdquo;. Since most modern machines support &ldquo;UTF-8&rdquo; without issue, you probably do not need to adjust this parameter;<br>
+* name =&ldquo;hl&rdquo; : Tells Google the language of the page on which search results are displayed. &ldquo;zh-CN&rdquo; is Simplified Chinese, &ldquo;zh-TW&rdquo; is Traditional Chinese, and &ldquo;en&rdquo; is English.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/95.html"><span>← Newer</span>Six Misconceptions About Ajax</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/97.html"><span>Older →</span>Top Ten Most Successful and Most Failed Mergers and Acquisitions in Internet History</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/656.html">10 Android Apps Developers and Designers Should Install</a><span>→</span></li>
+    <li><a href="../../info/archives/634.html">Programmers and Painters</a><span>→</span></li>
+    <li><a href="../../info/archives/388.html">Five Common Tips for .htaccess Files</a><span>→</span></li>
+    <li><a href="../../info/archives/383.html">Fourteen Practical MySQL Query Statements</a><span>→</span></li>
+    <li><a href="../../info/archives/92.html">Build a Successful Website in Twelve Months</a><span>→</span></li>
+    <li><a href="../../info/archives/91.html">Classic Regular Expressions</a><span>→</span></li>
+    <li><a href="../../info/archives/677.html">The Death of an Indie Mobile Game Developer</a><span>→</span></li>
+    <li><a href="../../info/archives/632.html">10 most important things 10 years of software development taught me</a><span>→</span></li>
+    <li><a href="../../info/archives/554.html">Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship.</a><span>→</span></li>
+    <li><a href="../../info/archives/553.html">Are you the world&#39;s best developer?</a><span>→</span></li>
+    <li><a href="../../info/archives/552.html">Three Things a Computer Science Program Should Teach</a><span>→</span></li>
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conditions required to use ASP in Flash:
+Your ISP&rsquo;s server must support Active Server Pages and preferably support databases.
+You should have Flash 4 …">
+  <meta name="author" content="William Long">
+  <title>Using ASP Technology in Flash | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/7.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Using ASP Technology in Flash | Web &amp; Business">
+  <meta property="og:description" content="Conditions required to use ASP in Flash:
+Your ISP&rsquo;s server must support Active Server Pages and preferably support databases.
+You should have Flash 4 …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/7.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Using ASP Technology in Flash</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Using ASP Technology in Flash</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-01-19">January 19, 2007</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Conditions required to use ASP in Flash:</p>
+<ol>
+<li>
+<p>Your ISP&rsquo;s server must support Active Server Pages and preferably support databases.</p>
+</li>
+<li>
+<p>You should have Flash 4 installed.</p>
+</li>
+<li>
+<p>You need a preliminary understanding of ASP.</p>
+</li>
+</ol>
+<p>OK, here&rsquo;s a detailed explanation of how to use it:</p>
+<p>The first step is to create a database:</p>
+<p>Database structure:</p>
+<p>The example uses an Access database, with a table named tblStaff, containing three fields: strID (AutoNumber), strKnownAs (Text), strSurname (Text). This is a database used to demonstrate usernames; just add some data to it.</p>
+<p>The second step is to create a Flash 4 animation:</p>
+<p>The steps are as follows:</p>
+<ol>
+<li>
+<p>Create three text fields. They are used to display data;</p>
+</li>
+<li>
+<p>Set the name of the first text field to Input; it is used to receive input data;</p>
+</li>
+<li>
+<p>Name the other two text fields KnownAs and Surname respectively;</p>
+</li>
+<li>
+<p>Leave the other settings at their defaults for now;</p>
+</li>
+<li>
+<p>Finally, select and add a button from Flash&rsquo;s library (it should be a reusable component, ScrollBarButton).</p>
+</li>
+</ol>
+<p>This is a very important step. The button will pass the entered variables to the ASP page. Click on the Action tab in the button&rsquo;s Properties. Click the &ldquo;+&rdquo; and On MouseEvent. Check the Release box;
+6) Click the &ldquo;+&rdquo; again and select Load/Unload Movie. Choose &ldquo;Load Variables Into Location&rdquo;, enter your ASP file name (e.g., flash.asp) in the URL input box. Select Target;</p>
+<ol start="7">
+<li>Finally, select Send using POST under Variables, click the &ldquo;+&rdquo; to set a variable, and enter &ldquo;Input&rdquo; in the Variable input box (this is the name of the first text field). When all the above work is done, you should see the following in the action box:</li>
+</ol>
+<p>On (Release)</p>
+<p>Load Variables (&ldquo;flash.asp&rdquo;, &ldquo;&rdquo;, vars=POST)</p>
+<p>Set Variable: &ldquo;Input&rdquo; = &quot;&quot;</p>
+<p>End On</p>
+<p>This way, when this button is clicked and released during the animation, the content in the Input field will be passed to the flash.asp file.</p>
+<p>Note that the form uses the post method to pass variables;</p>
+<ol start="8">
+<li>Now create an HTML page that contains this Flash animation file.</li>
+</ol>
+<p>Step 3: The code of the ASP file:</p>
+<p>&lt;%</p>
+<p>Set Connection = Server.CreateObject(&ldquo;ADODB.Connection&rdquo;)</p>
+<p>Set Recordset = Server.CreateObject(&ldquo;ADODB.Recordset&rdquo;)</p>
+<p>Connection.Open &ldquo;people&rdquo; &rsquo;the DSN of your database connection</p>
+<p>SQL = &ldquo;SELECT * FROM tblStaff WHERE strID=&rdquo; &amp; Request.Form(&ldquo;Input&rdquo;) &amp; &ldquo;;&rdquo;</p>
+<p>Recordset.Open SQL,Connection,1,2</p>
+<p>If Recordset.EOF Then</p>
+<p>KnownAs = &ldquo;Not&rdquo;</p>
+<p>Surname = &ldquo;Found&rdquo;</p>
+<p>Else</p>
+<p>KnownAs = Recordset (&ldquo;strKnownAs&rdquo;)</p>
+<p>Surname = Recordset (&ldquo;strSurname&rdquo;)</p>
+<p>End If</p>
+<p>Recordset.Close</p>
+<p>Connection.Close</p>
+<p>response.write(&ldquo;KnownAs=&quot;+Server.URLEncode(KnownAs))</p>
+<p>response.write(&quot;&amp;Surname=&quot;+Server.URLEncode(Surname))</p>
+<p>%&gt;</p>
+<p>It is important to note the way to pass KnownAs and Surname back, which will look like this:</p>
+<p>KnownAs=Data1&amp;Surname=Data2</p>
+<p>Use Server.URLEncode(VariableName) to ensure that the variables passed over are encoded in URL format.</p>
+<p>Here is a brief introduction to the principle of ASP-Flash communication:</p>
+<p>Variables are actually all passed to Flash via the URL. This is essentially a GET method. You can actually pass variables to a swf file without using ASP, simply like this: <PARAM NAME=movie VALUE="myMovie.swf?myVariable=Text+of+my+variable"></p>
+<p>Then the text &ldquo;Text of my variable&rdquo; will appear at the specified position in the Flash animation.</p>
+<p>Alright, that&rsquo;s all there is to say. Now for ASP developers, all you need to do is prepare the data that Flash requires, and then use the animation capabilities in Flash to create powerful web pages. The simplest example is using Flash combined with a database to draw a beautiful pie chart, hehe. Anyway, as long as you can imagine it, you can create many great things.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/6.html"><span>← Newer</span>Progress bar functionality in ASP</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/8.html"><span>Older →</span>Using ASP on Linux</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+    <li><a href="../../info/archives/292.html">The Top Ten Most Widely Used JavaScript Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/289.html">Encryption and Anti-Encryption of Java Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/288.html">Implementing a Digital Signature System in Java</a><span>→</span></li>
+    <li><a href="../../info/archives/281.html">Current Status and Prospects of PHP Development Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/273.html">Java Will Become Oracle&#39;s Ace Product</a><span>→</span></li>
+    <li><a href="../../info/archives/189.html">Solution to garbled Chinese email subject lines when sending UTF-8 encoded emails with PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/159.html">Five Development Points Every PHP Developer Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/83.html">PHP String Operations Beginner&#39;s Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/58.html">EJB Programming Model</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

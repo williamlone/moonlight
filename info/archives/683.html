@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editor&rsquo;s note: Sina Weibo was once a copycat of Twitter, but now the two seem to be drifting apart, and this divergence has directly led Sina Weibo and …">
+  <meta name="author" content="William Long">
+  <title>Sina Weibo in the Eyes of a Twitter Engineer | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/683.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Sina Weibo in the Eyes of a Twitter Engineer | Web &amp; Business">
+  <meta property="og:description" content="Editor&rsquo;s note: Sina Weibo was once a copycat of Twitter, but now the two seem to be drifting apart, and this divergence has directly led Sina Weibo and …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/683.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/review.html">review</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Sina Weibo in the Eyes of a Twitter Engineer</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/review.html">review</a></p>
+    <h1>Sina Weibo in the Eyes of a Twitter Engineer</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-06-01">June 1, 2013</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Editor&rsquo;s note: Sina Weibo was once a copycat of Twitter, but now the two seem to be drifting apart, and this divergence has directly led Sina Weibo and Twitter onto different development paths. What exactly are the differences between Sina Weibo and Twitter? To find out, Sohu IT&rsquo;s Silicon Valley correspondent Qing Ran paid a special visit to Twitter&rsquo;s engineers. According to Qing Ran&rsquo;s article, in the eyes of Twitter&rsquo;s engineers, the differences between Sina Weibo and Twitter are mainly manifested in the following 4 points:</p>
+<ol>
+<li>
+<p>Twitter champions the principle of &ldquo;simplicity,&rdquo; while Sina Weibo champions the principle of &ldquo;richness&rdquo; — Sina Weibo is like a company led simultaneously by multiple product managers.</p>
+</li>
+<li>
+<p>Sina Weibo is like a &ldquo;micro-forum,&rdquo; encouraging discussion and reposting; Twitter does not encourage discussion.</p>
+</li>
+<li>
+<p>Sina&rsquo;s system design encourages everyone to engage in &ldquo;social showing off,&rdquo; while Twitter focuses on the news and information itself.</p>
+</li>
+<li>
+<p>Twitter has found a monetization model through targeted advertising and is already profitable. Sina Weibo has yet to find a way to profit.</p>
+</li>
+</ol>
+<p>The full text of the author&rsquo;s article follows:</p>
+<p>No matter how the industry talks down Sina Weibo, at least Alibaba still recognizes the mobile internet ticket in Sina&rsquo;s hands. Sina Weibo was valued by Alibaba at approximately $3.256 billion; based on a rough calculation of Sina Weibo&rsquo;s 500 million registered users, that works out to about 40 RMB per user, even higher than the $5 per user valuation at the time of Facebook&rsquo;s IPO (about 32 RMB).</p>
+<p>Sina Weibo has won over users but lost money, standing in sharp contrast to its American counterpart Twitter: the latter also has registered users in the region of 500 million, but has long since achieved profitability through its advertising business.Seeing Twitter basking in the spotlight in a series of recent news events (news of the Boston bombing first broke on Twitter), I couldn&rsquo;t help but wonder why Sina Weibo is drifting further and further from its &ldquo;master.&rdquo; With this question in mind, I visited Twitter headquarters and interviewed several Chinese engineers, hoping to hear them talk about just how Sina Weibo differs from Twitter.</p>
+<p>The simplicity of Twitter vs. the richness of Sina Weibo</p>
+<p>One Twitter engineer told me that, in his eyes, Sina Weibo is like a company led simultaneously by multiple product managers. All sorts of new features roll out nonstop (micro-magazines, micro-networking, micro-drives, micro-video—in short, every kind of &ldquo;micro&rdquo;). Sina has &ldquo;enriched&rdquo; Weibo to an enormous degree: microblogging, long-form Weibo, instant messaging, reading news, joining hot discussions, making friends, social networking, watching public intellectuals compete for attention, and so on. In the eyes of Twitter engineers, Sina Weibo&rsquo;s overall design principles are not very clear: it has been redesigned many times, with hundreds of diverse features, and there&rsquo;s no telling how many product managers are still racking their brains trying to squeeze their own ideas in.</p>
+<p>By contrast, Twitter champions the principle of &ldquo;simplicity&rdquo; (Simplify is one of the company&rsquo;s 10 core values). We can glimpse this from Twitter&rsquo;s interface design.Unlike Sina Weibo, which is cluttered with all sorts of feature recommendations on both sides, Twitter has no intention of making a fuss over additional features; instead, it wants to draw everyone&rsquo;s attention to the tweets in the center, where the substance of the information lies. The interviewee told me that Twitter is very strict in its design and does not allow things to be added casually—features are by no means a case of the more the better. Since its birth, Twitter has consistently followed one product logic, firmly positioning itself as a mobile information broadcasting platform. Since its inception, this ‘little blue bird’ has harbored only one extremely simple mission: to satisfy everyone&rsquo;s desire to express and share, and to tell the world through fragmented information “What are you doing?” Twitter knows what it wants, and also knows what it does not want.</p>
+<p>Twitter&rsquo;s stubbornness, Sina Weibo&rsquo;s flexibility</p>
+<p>A Twitter engineer joked, “I go on Twitter to see the tweets themselves (whether from my own circle of friends or from CNN); when I refresh Sina Weibo, it&rsquo;s more for the comments and retweets.” These interviewees invariably mentioned Sina Weibo&rsquo;s ‘micro-forum’ genes; they see Weibo as a platform that especially encourages comments and retweets. Posts with little news value, such as ‘raise your hand if you have a dog at home,’ can get tens of thousands of retweets and comments on Sina Weibo, which is almost unimaginable on Twitter—unless the poster is Lady Gaga.</p>
+<p>In fact, we rarely see any ‘Microblogs intended to initiate discussions (similar to &ldquo;Prove you&rsquo;ve read the Four Great Classical Novels in one sentence&rdquo;). Whether it&rsquo;s Lady Gaga, an ordinary person, or Samsung Mobile (Samsung Mobile&rsquo;s verified account), everyone&rsquo;s tweets contain information with a certain substantive meaning (or links containing such information). It could be a description of mood, an expression of status, a sigh of emotion, a notice, a piece of knowledge, an advertisement, etc., but it would absolutely never be &ldquo;raise your hand if you have a dog at home.&rdquo;</p>
+<p>Around the &lsquo;micro-forum&rsquo; gene of Sina Weibo, I summarize the most notable differences between it and Twitter as follows:</p>
+<ol>
+<li>
+<p>Twitter&rsquo;s Retweet does not carry additional information by default; it is a one-click operation. This is very different from Sina Weibo&rsquo;s reposting. When we click &lsquo;Repost&rsquo; on Sina Weibo, the text &ldquo;//@someone&rdquo; immediately appears, encouraging you to add your own comments or extend your attitude before the &ldquo;//&rdquo;.</p>
+</li>
+<li>
+<p>Replying to a microblog on Sina Weibo is originally similar to &lsquo;Reply&rsquo; on Twitter. However, Sina Weibo has added a &ldquo;Reply + Repost&rdquo; feature. As long as you check the repost box when replying, the content of your reply will become an independent microblog you publish in the form of &ldquo;what I replied//@someone&rdquo;.</p>
+</li>
+<li>
+<p>Whether replying or retweeting, Sina Weibo attaches the original text and context, whereas on Twitter, if we want to see the context of a message, we must click on the message itself. The former helps everyone understand the ins and outs of a post within two or three seconds so they can quickly join the discussion, while the latter lets you focus more on a particular information chain without interference from irrelevant content (often, the subsidiary discussions around a certain comment cause the original discussion to drift off topic).</p>
+</li>
+<li>
+<p>Every Weibo post on Sina directly displays information such as images, comment counts, retweet counts, and even view counts (stimulating everyone&rsquo;s desire to retweet); Twitter does not. When browsing tweets, all we see is neatly formatted text, and only by clicking on the tweet itself can we obtain more detailed information such as images and retweet counts.</p>
+</li>
+</ol>
+<p>Sina plays at social posturing, Twitter focuses on news</p>
+<p>In the eyes of Twitter engineers, Sina Weibo more often serves as everyone&rsquo;s discussion platform. Sina cannot let go of its portal DNA and has &ldquo;artificially&rdquo; added some topic aggregation and guidance into the Weibo platform, such as &ldquo;Hot Weibo&rdquo; and &ldquo;Billboard&rdquo; and so on. Seizing on our compatriots&rsquo; psychology of liking to spectate and follow the crowd, Sina Weibo guides everyone to participate in discussions and get involved through features like extremely easy-to-use retweet + comment. Sina&rsquo;s various efforts have forged its own &ldquo;micro-forum&rdquo; DNA, gathering extremely high popularity for the platform, and of course, also attracting a bit of trouble.</p>
+<p>One interviewee believes that it is Sina Weibo&rsquo;s system design that makes social posturing behavior more rewarding on this platform, &quot;</p>
+<p>Sina Weibo&rsquo;s design highly encourages user forwarding behavior, putting a lot of effort into making everyone notice a Weibo post, but it hasn&rsquo;t spent much thought on organizing information, and cannot guide everyone to view the information itself in a more objective way. As a result, people tend to superficially participate in some performative discussions without substantive content; back and forth, everyone is &ldquo;consuming emotions, not truth.&rdquo; Sina Weibo has unconsciously fostered a bunch of big accounts that speak ambiguously, is filled with a lot of emotional show-off text, and has unfortunately become a marketing platform for opportunists who disregard user experience.Unlike Sina Weibo, Twitter is even deliberately weakening its social attributes, committed to directing everyone&rsquo;s attention to the information itself to the maximum extent (if you don&rsquo;t click open a tweet, you can&rsquo;t see the image, which effectively eliminates the situation where images don&rsquo;t match the text and serve only to attract eyeballs; how many times a tweet has been forwarded is also not directly displayed, not directly encouraging comparisons or guiding users to watch the excitement). In addition, compared to Sina Weibo, &ldquo;Twitter has put more effort into optimizing information search functionality, striving to present the objective development of an event.&rdquo; This Boston bombing incident once again fully demonstrates Twitter&rsquo;s news attributes; the first tweet related to the bombing was only 20 seconds after the incident, and the first photo of the suspect also first surfaced on Twitter.</p>
+<p>Twitter&rsquo;s profit mechanism, Sina Weibo&rsquo;s monetization expectations</p>
+<p>According to estimates by industry analysts/experts, Twitter has already begun to profit from advertising, and a few weeks ago locked in a multi-year major deal with SMG advertising company (which handles advertising business for companies such as Procter &amp; Gamble, Coca-Cola and Walmart).A Twitter engineer stated, &ldquo;Our ads are the &lsquo;Tweets&rsquo; themselves. Twitter won&rsquo;t plaster various &lsquo;Banners&rsquo; (those flashing banner ads) all over the interface like Sina Weibo does, because that would harm the user experience.&rdquo; Using a sophisticated and precise ad delivery system, Twitter selectively recommends ads that users are most likely to be interested in, based on the user information it has gathered. In short, &ldquo;user experience comes first; we strive to ensure that when users receive ads, there is no interruption of information and no feeling of content being forcibly inserted.&rdquo; Advertisers pay Twitter based on clicks. If an ad&rsquo;s click-through rate remains low, Twitter&rsquo;s algorithm will correspondingly reduce the frequency of that ad&rsquo;s appearance or increase its delivery cost. &ldquo;Twitter has created a mechanism that effectively encourages advertisers to design high-quality ads, increasing click-through rates without affecting the user experience—this is a virtuous cycle.&rdquo;</p>
+<p>Compared with Twitter&rsquo;s successful business model, Sina, the portal leader known for its news, inadvertently ended up fostering topics and gossip on Weibo, which in turn fattened a bunch of grassroots influencer accounts and handed all the advertising opportunities over to these gossip celebrities. This has left Sina Weibo struggling on advertising profitability, to the point where it even has to sacrifice user experience to compete with the influencer accounts for a share of the pie.</p>
+<p>And now, apart from advertising, Sina Weibo&rsquo;s other monetization possibilities still have to be tied to Alibaba.Sina Weibo is like a fallen goddess who once basked in every possible favor. The wealthy and powerful Alibaba taking a stake in Sina Weibo at this moment may be able to turn around the latter&rsquo;s monetization predicament; whether Sina Weibo&rsquo;s monetization strategy is drifting further and further away from Twitter&rsquo;s may no longer matter so much. But how it ultimately turns out, we can only wait and see.</p>
+<p>By Qingran (Sohu IT reporter based in Silicon Valley)</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Twitter.html" rel="tag">Twitter</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/682.html"><span>← Newer</span>Silicon Valley companies struggle in the China battle</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/684.html"><span>Older →</span>Hacker Stories: Panda Burning Incense Is Third-Rate</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/290.html">Twitter Changes Our Lives</a><span>→</span></li>
+    <li><a href="../../info/archives/270.html">Four Ways Businesses Use Twitter</a><span>→</span></li>
+    <li><a href="../../info/archives/186.html">The Battle of Twitter</a><span>→</span></li>
+    <li><a href="../../info/archives/445.html">What exactly can Yammer bring us?</a><span>→</span></li>
+    <li><a href="../../info/archives/354.html">Twitter Opens Third-Party Account Registration API</a><span>→</span></li>
+    <li><a href="../../info/archives/350.html">E-commerce Website Twitter Social Media Marketing in Practice</a><span>→</span></li>
+    <li><a href="../../info/archives/326.html">Ranking among third-party Twitter clients</a><span>→</span></li>
+    <li><a href="../../info/archives/296.html">Top 10 Twitter SEO Tips</a><span>→</span></li>
+    <li><a href="../../info/archives/293.html">Who will become China&#39;s Twitter?</a><span>→</span></li>
+    <li><a href="../../info/archives/741.html">The History of the Battle for the &#34;Iron Throne&#34; of China&#39;s Internet</a><span>→</span></li>
+    <li><a href="../../info/archives/711.html">China&#39;s Pornography Panic</a><span>→</span></li>
+    <li><a href="../../info/archives/703.html">Original projects are a pie in the sky that Baidu paints for webmasters.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

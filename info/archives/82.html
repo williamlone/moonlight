@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="[Original article. If reposting, please retain or indicate the source: http://www.regexlab.com/zh/regref.htm]
+Introduction A regular expression describes a …">
+  <meta name="author" content="William Long">
+  <title>Unveiling the Mystery of Regular Expressions | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/82.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Unveiling the Mystery of Regular Expressions | Web &amp; Business">
+  <meta property="og:description" content="[Original article. If reposting, please retain or indicate the source: http://www.regexlab.com/zh/regref.htm]
+Introduction A regular expression describes a …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/82.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Unveiling the Mystery of Regular Expressions</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Unveiling the Mystery of Regular Expressions</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-09-04">September 4, 2007</time>
+      <span aria-hidden="true">·</span>
+      18 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>[Original article. If reposting, please retain or indicate the source: <code>http://www.regexlab.com/zh/regref.htm</code>]</p>
+<h4 id="introduction"><strong>Introduction</strong></h4>
+<p>    A regular expression describes a pattern for string matching, which can be used to: (1) check whether a string contains a substring that conforms to a certain rule, and retrieve that substring; (2) perform flexible replacement operations on strings according to matching rules.</p>
+<p>    Learning regular expressions is actually quite simple; the few rather abstract concepts are also easy to grasp. The reason many people find regular expressions complicated is, on the one hand, that most documentation fails to explain them progressively from the shallow to the deep, and does not pay attention to the order of concepts, which creates difficulties for readers&rsquo; understanding; on the other hand, the documentation bundled with various engines generally has to introduce their unique features, yet these unique features are not what we need to understand first.</p>
+<p>    Every example in this article can be clicked to enter a test page for testing. Enough talk—let&rsquo;s begin.</p>
+<hr>
+<h4 id="1-regular-expression-rules">1. Regular Expression Rules</h4>
+<h5 id="11-ordinary-characters">1.1 Ordinary Characters</h5>
+<p>    Letters, digits, Chinese characters, underscores, and punctuation marks that have no special definition in the following sections are all &ldquo;ordinary characters.&rdquo; When an ordinary character in an expression is used to match a string, it matches an identical character.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=c&amp;txt=abcde" target="_blank" rel="noopener noreferrer">Example 1: The expression &ldquo;c&rdquo;, when matching the string &ldquo;abcde&rdquo;</a>
+, produces the result: success; the matched content is: &ldquo;c&rdquo;; the matched position is: starts at 2, ends at 3. (Note: whether indices start from 0 or from 1 may differ depending on the current programming language.)</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=bcd&amp;txt=abcde" target="_blank" rel="noopener noreferrer">Example 2: The expression &ldquo;bcd&rdquo;, when matching the string &ldquo;abcde&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;bcd&rdquo;; the matched position is: starts at 1, ends at 4.</p>
+<hr>
+<h5 id="12-simple-escape-characters">1.2 Simple escape characters</h5>
+<p>    For some characters that are inconvenient to write, use the method of adding &ldquo;&quot; in front. We are actually already familiar with these characters.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Matches</td>
+			</tr>
+			<tr>
+					<td>\r, \n</td>
+					<td>Represents carriage return and line feed characters</td>
+			</tr>
+			<tr>
+					<td>\t</td>
+					<td>Tab character</td>
+			</tr>
+			<tr>
+					<td>\</td>
+					<td>Represents &ldquo;&quot; itself</td>
+			</tr>
+	</tbody>
+</table>
+<p>    There are other punctuation marks that have special uses in later chapters; when preceded by &ldquo;&quot;, they represent the symbol itself. For example: ^ and $ both have special meanings. If you want to match the &ldquo;^&rdquo; and &ldquo;$&rdquo; characters in a string, the expression needs to be written as &ldquo;^&ldquo;and &ldquo;$&rdquo;.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Can match</td>
+			</tr>
+			<tr>
+					<td>^</td>
+					<td>Matches the ^ symbol itself</td>
+			</tr>
+			<tr>
+					<td>$</td>
+					<td>Matches the $ symbol itself</td>
+			</tr>
+			<tr>
+					<td>.</td>
+					<td>Matches the decimal point (.) itself</td>
+			</tr>
+	</tbody>
+</table>
+<p>    These escape characters are matched in a way similar to &ldquo;ordinary characters&rdquo;. They also match a single character identical to themselves.</p>
+<p>   <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5C$d&amp;txt=abc$de" target="_blank" rel="noopener noreferrer">Example 1: The expression &ldquo;$d&rdquo;, when matching the string &ldquo;abc$de&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;$d&rdquo;; the matched position is: starts at 3, ends at 5.</p>
+<hr>
+<h5 id="13-expressions-that-can-match-multiple-characters">1.3 Expressions That Can Match &lsquo;Multiple Characters&rsquo;</h5>
+<p>    Some notations in regular expressions can match any one character among &lsquo;multiple characters&rsquo;. For example, the expression &ldquo;\d&rdquo; can match any single digit. Although it can match any one of those characters, it can only match one, not multiple. This is like playing cards: the jokers can substitute for any card, but they can only substitute for one card.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Matches</td>
+			</tr>
+			<tr>
+					<td>\d</td>
+					<td>Any single digit, any one of 0~9</td>
+			</tr>
+			<tr>
+					<td>\w</td>
+					<td>Any single letter, digit, or underscore, i.e. any one of A<del>Z, a</del>z, 0~9, _</td>
+			</tr>
+			<tr>
+					<td>\s</td>
+					<td>Any single whitespace character, including space, tab, form feed, etc.</td>
+			</tr>
+			<tr>
+					<td>.</td>
+					<td>The dot can match any single character except the newline character (\n)</td>
+			</tr>
+	</tbody>
+</table>
+<p>   <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cd%5Cd&amp;txt=abc123" target="_blank" rel="noopener noreferrer">Example 1: The expression &ldquo;\d\d&rdquo; when matching &ldquo;abc123&rdquo;</a>
+ — the match result is: success; the matched content is: &ldquo;12&rdquo;; the matched position is: starts at 3, ends at 5.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=a.%5Cd&amp;txt=aaa100" target="_blank" rel="noopener noreferrer">Example 2: The expression &ldquo;a.\d&rdquo; when matching &ldquo;aaa100&rdquo;</a>
+ — the match result is: success; the matched content is: &ldquo;aa1&rdquo;; the matched position is: starts at 1, ends at 4.</p>
+<hr>
+<h5 id="14-custom-expressions-that-can-match-multiple-characters">1.4 Custom expressions that can match &lsquo;multiple characters&rsquo;</h5>
+<p>    Using square brackets [ ] to enclose a series of characters allows matching any one of those characters. Using [^ ] to enclose a series of characters allows matching any single character other than those enclosed.By the same token, although it can match any one of them, it can only match one, not multiple.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Matches</td>
+			</tr>
+			<tr>
+					<td>[ab5@]</td>
+					<td>Matches &ldquo;a&rdquo; or &ldquo;b&rdquo; or &ldquo;5&rdquo; or &ldquo;@&rdquo;</td>
+			</tr>
+			<tr>
+					<td>[^abc]</td>
+					<td>Matches any single character other than &ldquo;a&rdquo;,&ldquo;b&rdquo;,&ldquo;c&rdquo;</td>
+			</tr>
+			<tr>
+					<td>[f-k]</td>
+					<td>Matches &ldquo;f&rdquo;~&ldquo;k&quot;any letter between them</td>
+			</tr>
+			<tr>
+					<td>[^A-F0-3]</td>
+					<td>Matches any single character other than &ldquo;A&rdquo;<del>&ldquo;F&rdquo; and &ldquo;0&rdquo;</del>&ldquo;3&rdquo;</td>
+			</tr>
+	</tbody>
+</table>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=[bcd][bcd]&amp;txt=abc123" target="_blank" rel="noopener noreferrer">Example 1: When the expression &ldquo;[bcd][bcd]&rdquo; matches &ldquo;abc123&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;bc&rdquo;; the matched position is: starts at 1, ends at 3.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5B%5Eabc%5D&amp;txt=abc123" target="_blank" rel="noopener noreferrer">Example 2: When the expression &ldquo;[^abc]&rdquo; matches &ldquo;abc123&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;1&rdquo;;The matched position is: starts at 3, ends at 4.</p>
+<hr>
+<h5 id="15-special-symbols-for-modifying-match-counts">1.5 Special Symbols for Modifying Match Counts</h5>
+<p>    The expressions discussed in the previous sections, whether they are expressions that can only match one type of character or expressions that can match any one of multiple characters, can only match once. If you add special symbols for modifying match counts to an expression, you can repeat the match without rewriting the expression.</p>
+<p>    Usage: place the &ldquo;count modifier&rdquo; after the &ldquo;expression being modified&rdquo;. For example: &ldquo;[bcd][bcd]&rdquo; can be written as &ldquo;[bcd]{2}&rdquo;.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Function</td>
+			</tr>
+			<tr>
+					<td>{n}</td>
+					<td>Repeats the expression n times. For example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5cw%7b2%7d&amp;txt=ab&#43;c6" target="_blank" rel="noopener noreferrer">&quot;\w{2}&rdquo; is equivalent to &ldquo;\w\w&rdquo;</a>
+; <a href="http://www.regexlab.com/zh/workshop.asp?pat=a%7b5%7d&amp;txt=bbaaaaaddee" target="_blank" rel="noopener noreferrer">&ldquo;a{5}&rdquo; is equivalent to &ldquo;aaaaa&rdquo;</a>
+</td>
+			</tr>
+			<tr>
+					<td>{m,n}</td>
+					<td>The expression repeats at least m times and at most n times, for example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=ba%7b1,3%7d&amp;txt=a,baaa,baa,b,ba" target="_blank" rel="noopener noreferrer">&ldquo;ba{1,3}&rdquo; can match &ldquo;ba&rdquo; or &ldquo;baa&rdquo; or &ldquo;baaa&rdquo;</a>
+</td>
+			</tr>
+			<tr>
+					<td>{m,}</td>
+					<td>The expression repeats at least m times, for example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5cw%5cd%7b2,%7d&amp;txt=b1,a12,_456,_4AA,M12344,12346546547446534543543" target="_blank" rel="noopener noreferrer">&quot;\w\d{2,}&rdquo; can match &ldquo;a12&rdquo;, &ldquo;_456&rdquo;, &ldquo;M12344&rdquo;&hellip;</a>
+</td>
+			</tr>
+			<tr>
+					<td>?</td>
+					<td>Matches the expression 0 or 1 times, equivalent to {0,1}, for example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=a[cd]%3F&amp;txt=a,c,d,ac,ad" target="_blank" rel="noopener noreferrer">&ldquo;a[cd]?&rdquo; can match &ldquo;a&rdquo;, &ldquo;ac&rdquo;, &ldquo;ad&rdquo;</a>
+</td>
+			</tr>
+			<tr>
+					<td>+</td>
+					<td>The expression appears at least 1 time, equivalent to {1,}, for example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=a%2Bb&amp;txt=a%2Cb%2Cab%2Caab%2Caaab" target="_blank" rel="noopener noreferrer">&ldquo;a+b&rdquo; can match &ldquo;ab&rdquo;, &ldquo;aab&rdquo;, &ldquo;aaab&rdquo;&hellip;</a>
+</td>
+			</tr>
+			<tr>
+					<td>*</td>
+					<td>The expression appears zero or any number of times, equivalent to {0,}, for example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5C%5E*b&amp;txt=%5E%2Cb%2C%5E%5E%5Eb%2C%5E%5E%5E%5E%5E%5E%5Eb" target="_blank" rel="noopener noreferrer">&rdquo;^*b&rdquo; can match &ldquo;b&rdquo;, &ldquo;^^^b&rdquo;&hellip;</a>
+</td>
+			</tr>
+	</tbody>
+</table>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cd%2B%5C.%3F%5Cd*&amp;txt=It%20costs%20%2412.5" target="_blank" rel="noopener noreferrer">Example 1: When the expression &ldquo;\d+.?\d*&rdquo; is matched against &ldquo;It costs $12.5&rdquo;</a>
+, the result is: success; the matched content is: &ldquo;12.5&rdquo;; the matched position is: starts at 10, ends at 14.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=go%7b2,8%7dgle&amp;txt=Ads%20by%20goooooogle%2C%20or%20gooogle" target="_blank" rel="noopener noreferrer">Example 2: When the expression &ldquo;go{2,8}gle&rdquo; is matched against &ldquo;Ads by goooooogle&rdquo; when</a>
+, the match result is: success; the matched content is: &ldquo;goooooogle&rdquo;; the matched position is: starts at 7, ends at 17.</p>
+<hr>
+<h5 id="16-some-other-special-symbols-representing-abstract-meanings">1.6 Some other special symbols representing abstract meanings</h5>
+<p>   Some symbols in expressions represent abstract special meanings:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Function</td>
+			</tr>
+			<tr>
+					<td>^</td>
+					<td>Matches the position where the string begins; does not match any character</td>
+			</tr>
+			<tr>
+					<td>$</td>
+					<td>Matches the position where the string ends; does not match any character</td>
+			</tr>
+			<tr>
+					<td>\b</td>
+					<td>Matches a word boundary, that is, the position between a word and a space; does not match any character</td>
+			</tr>
+	</tbody>
+</table>
+<p>    Further textual explanations are still rather abstract, so here are some examples to help everyone understand.</p>
+<p>   <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5eaaa&amp;txt=xxx&#43;aaa&#43;xxx" target="_blank" rel="noopener noreferrer">Example 1: When the expression &ldquo;^aaa&rdquo; is matched against &ldquo;xxx aaa xxx&rdquo;</a>
+, the match result is: failure. Because &ldquo;^&rdquo; requires a match at the beginning of the string, &ldquo;^aaa&rdquo; can only match when &ldquo;aaa&rdquo; is located at the start of the string, <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5eaaa&amp;txt=aaa&#43;xxx&#43;xxx" target="_blank" rel="noopener noreferrer">for example: &ldquo;aaa xxx xxx&rdquo;</a>
+.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=aaa$&amp;txt=xxx&#43;aaa&#43;xxx" target="_blank" rel="noopener noreferrer">Example 2: When the expression &ldquo;aaa$&rdquo; is matched against &ldquo;xxx aaa xxx&rdquo;</a>
+, the match result is: failure. Because &ldquo;$&rdquo; requires a match at the end of the string, only when &ldquo;aaa&rdquo; is located at the end of the string, &ldquo;aaa$&rdquo; to match, <a href="http://www.regexlab.com/zh/workshop.asp?pat=aaa$&amp;txt=xxx&#43;xxx&#43;aaa" target="_blank" rel="noopener noreferrer">for example: &ldquo;xxx xxx aaa&rdquo;</a>
+.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=.%5Cb.&amp;txt=@@@abc" target="_blank" rel="noopener noreferrer">Example 3: When the expression &ldquo;.\b.&rdquo; matches &ldquo;@@@abc&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;@a&rdquo;; the matched position is: starts at 2, ends at 4.<br>
+    Further explanation: &ldquo;\b&rdquo; is similar to &ldquo;^&rdquo; and &ldquo;$&rdquo; in that it itself does not match any character, but it requires that, at the position where it appears in the match result, one side is within the &ldquo;\w&rdquo; range and the other side is outside the &ldquo;\w&rdquo; range.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cbend%5Cb&amp;txt=weekend,endfor,end" target="_blank" rel="noopener noreferrer">Example 4: When the expression &ldquo;\bend\b&rdquo; matches &ldquo;weekend,endfor,end&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;end&rdquo;; the matched position is: starts at 15, ends at 18.</p>
+<p>    Some symbols can affect the relationships between subexpressions within an expression:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Function</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>( )</td>
+					<td>(1). When the number of matches is being modified, the expression inside the parentheses can be modified as a whole(2). When retrieving the match result, the content matched by the expression inside the parentheses can be obtained separately</td>
+			</tr>
+	</tbody>
+</table>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=Tom%7CJack&amp;txt=I%27m&#43;Tom%2C&#43;he&#43;is&#43;Jack" target="_blank" rel="noopener noreferrer">Example 5: When the expression &ldquo;Tom|Jack&rdquo; matches the string &ldquo;I&rsquo;m Tom, he is Jack&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;Tom&rdquo;; the matched position is: starts at 4, ends at 7. When matching the next one, the match result is: success; the matched content is: &ldquo;Jack&rdquo;; the matched position is: starts at 15, ends at 19.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%28go%5Cs*%29%2B&amp;txt=Let%27s%20go%20go%20go%21" target="_blank" rel="noopener noreferrer">Example 6: When the expression &ldquo;(go\s*)+&rdquo; matches &ldquo;Let&rsquo;s go go go!&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;go go go&rdquo;; the matched position is: starts at 6, ends at 14.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%25uFFE5%28%5Cd%2B%5C.%3F%5Cd*%29&amp;txt=%25uFF0410.9%2C%25uFFE520.5" target="_blank" rel="noopener noreferrer">Example 7: When the expression &ldquo;￥(\d+.?\d*)&rdquo; matches &ldquo;＄10.9,￥20.5&rdquo;</a>
+, the match result is: success; the matched content is: &ldquo;￥20.5&rdquo;; the matched position is: starts at 6, ends at 10. The content matched separately within the parentheses is: &ldquo;20.5&rdquo;.</p>
+<hr>
+<h4 id="2-some-advanced-rules-in-regular-expressions">2. Some Advanced Rules in Regular Expressions</h4>
+<h5 id="21-greedy-vs-non-greedy-in-match-counts">2.1 Greedy vs. Non-Greedy in Match Counts</h5>
+<p>   When using special symbols that modify the number of matches, there are several ways to express the same pattern so that it can match different numbers of occurrences, such as: &ldquo;{m,n}&rdquo;, &ldquo;{m,}&rdquo;, &ldquo;?&rdquo;, &ldquo;*&rdquo;, &ldquo;+&rdquo;. The exact number of matches depends on the string being matched. This kind of expression, which repeats an indefinite number of matches, always matches as many as possible during the matching process. For example, for the text &ldquo;dxxxdxxxd&rdquo;, the following examples are given:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Match result</td>
+			</tr>
+			<tr>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%28d%29%28%5Cw%2B%29&amp;txt=dxxxdxxxd" target="_blank" rel="noopener noreferrer">(d)(\w+)</a>
+</td>
+					<td>&ldquo;\w+&rdquo; will match the first &ldquo;d&quot;All the characters after it: &ldquo;xxxdxxxd&rdquo;</td>
+			</tr>
+			<tr>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%28d%29%28%5Cw%2B%29%28d%29&amp;txt=dxxxdxxxd" target="_blank" rel="noopener noreferrer">(d)(\w+)(d)</a>
+</td>
+					<td>&ldquo;\w+&rdquo; will match all the characters between the first &ldquo;d&rdquo; and the last &ldquo;d&rdquo;, namely &ldquo;xxxdxxx&rdquo;. Although &ldquo;\w+&rdquo; could also match the last &ldquo;d&rdquo;, in order for the entire expression to match successfully, &ldquo;\w+&rdquo; can &ldquo;give up&rdquo; the last &ldquo;d&rdquo; that it was originally able to match</td>
+			</tr>
+	</tbody>
+</table>
+<p>    From this it can be seen that, when matching, &ldquo;\w+&rdquo; always matches as many characters conforming to its rule as possible. Although in the second example it did not match the last &ldquo;d&rdquo;, that too was in order for the entire expression to match successfully. Similarly, those with &ldquo;*&rdquo; and &ldquo;{m,n}&ldquo;Expressions all match as much as possible, and expressions with &ldquo;?&rdquo; also try to &ldquo;match&rdquo; as much as possible when matching is optional. This matching principle is called &ldquo;greedy&rdquo; mode.</p>
+<p>    Non-greedy mode:</p>
+<p>    By adding a &ldquo;?&rdquo; after a special symbol that modifies the number of matches, you can make an expression with an indeterminate number of matches match as little as possible, and make an expression that may or may not match &ldquo;not match&rdquo; as much as possible. This matching principle is called &ldquo;non-greedy&rdquo; mode, also known as &ldquo;reluctant&rdquo; mode. If matching less would cause the entire expression to fail to match, then, similar to greedy mode, non-greedy mode will match a little more, to the minimum extent necessary, so that the entire expression matches successfully. For example, for the text &ldquo;dxxxdxxxd&quot;Example:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Match Result</td>
+			</tr>
+			<tr>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%28d%29%28%5Cw%2B%3F%29&amp;txt=dxxxdxxxd" target="_blank" rel="noopener noreferrer">(d)(\w+?)</a>
+</td>
+					<td>&ldquo;\w+?&rdquo; will match as few characters as possible after the first &ldquo;d&rdquo;, so the result is: &ldquo;\w+?&rdquo; matches only one &ldquo;x&rdquo;</td>
+			</tr>
+			<tr>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%28d%29%28%5Cw%2B%3F%29%28d%29&amp;txt=dxxxdxxxd" target="_blank" rel="noopener noreferrer">(d)(\w+?)(d)</a>
+</td>
+					<td>In order for the entire expression to match successfully, &ldquo;\w+?&rdquo; has to match &ldquo;xxx&rdquo; so that the following &ldquo;d&rdquo; can match, thereby allowing the entire expression to match successfully. Therefore, the result is: &ldquo;\w+?&rdquo; matches &ldquo;xxx&rdquo;</td>
+			</tr>
+	</tbody>
+</table>
+<p>    More cases are illustrated below:</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%3Ctd%3E%28%2E%2A%29%3C%2Ftd%3E&amp;txt=%3Ctd%3E%3Cp%3Eaa%3C%2Fp%3E%3C%2Ftd%3E%3Ctd%3E%3Cp%3Ebb%3C%2Fp%3E%3C%2Ftd%3E" target="_blank" rel="noopener noreferrer">Example 1: the expression &ldquo;<td>(.*)</td>&rdquo; and the string &ldquo;<td><p>aa</p></td> <td><p>bb</p></td>&rdquo;</a>
+</p>
+<p>When matching, the match result is: success; the matched content is the entire string &ldquo;<td><p>aa</p></td> <td><p>bb</p></td>&rdquo;, and the &ldquo;</td>&rdquo; in the expression will match the last &ldquo;</td>&rdquo; in the string.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%3Ctd%3E%28%2E%2A%3F%29%3C%2Ftd%3E&amp;txt=%3Ctd%3E%3Cp%3Eaa%3C%2Fp%3E%3C%2Ftd%3E%3Ctd%3E%3Cp%3Ebb%3C%2Fp%3E%3C%2Ftd%3E" target="_blank" rel="noopener noreferrer">Example 2: By contrast, when the expression &ldquo;<td>(.*?)</td>&rdquo; matches the same string as in Example 1</a>
+, it will only obtain &ldquo;<td><p>aa</p></td>&rdquo;; when matching the next one again, it can obtain the second &ldquo;<td><p>bb</p>&lt;</p>
+<hr>
+<h5 id="22-backreferences-1-2">2.2 Backreferences \1, \2&hellip;</h5>
+<p>    When an expression matches, the expression engine records the strings matched by the expressions enclosed in parentheses &ldquo;( )&rdquo;. When obtaining the match results, the strings matched by the expressions enclosed in parentheses can be retrieved separately. This has already been demonstrated several times in the previous examples. In practical applications, when searching with a certain boundary while the content to be obtained does not include the boundary, parentheses must be used to specify the desired range. For example, the earlier &ldquo;<td>(.*?)</td>&rdquo;.</p>
+<p>    Actually, &ldquo;the strings matched by the expressions enclosed in parentheses&rdquo; can be used not only after matching is complete, but also during the matching process. The latter part of the expression can reference &ldquo;the strings already matched by the submatches inside the preceding parentheses&rdquo;. The referencing method is &ldquo;&quot; followed by a number. &ldquo;\1&rdquo; references the string matched by the first pair of parentheses, &ldquo;\2&rdquo; references the string matched by the second pair of parentheses……By analogy, if one pair of parentheses contains another pair of parentheses, the outer pair is numbered first. In other words, whichever pair&rsquo;s left parenthesis &ldquo;(&rdquo; comes first is the pair that gets numbered first.</p>
+<p>    Examples are as follows:</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%28%27%7C%22%29%28%2E%2A%3F%29%28%5C1%29&amp;txt=%27Hello%27%2C&#43;%22World%22" target="_blank" rel="noopener noreferrer">Example 1: when the expression &ldquo;(&rsquo;|&rdquo;)(.*?)(\1)&rdquo; matches &quot; &lsquo;Hello&rsquo;, &ldquo;World&rdquo; &ldquo;</a>
+, the match result is: success; the matched content is: &quot; &lsquo;Hello&rsquo; &ldquo;. When matching the next one again, it can match &quot; &ldquo;World&rdquo; &ldquo;.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%28%5Cw%29%5C1%7B4%2C%7D&amp;txt=aa%20bbbb%20abcdefg%20ccccc%20111121111%20999999999" target="_blank" rel="noopener noreferrer">Example 2: When the expression &ldquo;(\w)\1{4,}&rdquo; matches &ldquo;aa bbbb abcdefg ccccc 111121111 999999999&rdquo;</a>
+, the match result is: success; the matched content is &ldquo;ccccc&rdquo;. When matching the next one again, you will get 999999999. This expression requires characters in the &ldquo;\w&rdquo; range to repeat at least 5 times, <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cw%7B5%2C%7D&amp;txt=aa%20bbbb%20abcdefg%20ccccc%20111121111%20999999999" target="_blank" rel="noopener noreferrer">note the difference between it and &ldquo;\w{5,}&rdquo;</a>
+.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%3C%28%5Cw%2B%29%5Cs%2A%28%5Cw%2B%28%3D%28%27%7C%22%29%2E%2A%3F%5C4%29%3F%5Cs%2A%29%2A%3E%2E%2A%3F%3C%2F%5C1%3E&amp;txt=%3Ctd&#43;id%3D%27td1%27&#43;style%3D%22bgcolor%3Awhite%22%3E%3C%2Ftd%3E%0D%0A%3Cbody&#43;onload%3D%22doit%28%29%22%3E%3C%2Fbody%3E" target="_blank" rel="noopener noreferrer">Example 3: The expression &ldquo;&lt;(\w+)\s*(\w+(=(&rsquo;|&rdquo;).*?\4)?\s*)*&gt;.*?&lt;/\1&gt;&rdquo; when matching &ldquo;<td id='td1' style="bgcolor:white"></td>&rdquo;</a>
+, the match result is successful. If &ldquo;<td>&rdquo; and &ldquo;</td>&rdquo; are not paired, the match will fail; if changed to another pair, it can also match successfully.</p>
+<hr>
+<h5 id="23-lookahead-no-match-negative-lookahead-no-match">2.3 Lookahead, no match; negative lookahead, no match</h5>
+<p>    In the previous chapters, I discussed several special symbols that represent abstract meanings: &ldquo;^&rdquo;, &ldquo;$&rdquo;, and &ldquo;\b&rdquo;. They all share one thing in common: they themselves do not match any character; they merely attach a condition to &ldquo;the two ends of a string&rdquo; or &ldquo;the gaps between characters.&rdquo; Having understood this concept, this section will continue to introduce another, more flexible way of attaching conditions to &ldquo;the two ends&rdquo; or &ldquo;the gaps.&rdquo;</p>
+<p>    Positive lookahead: &ldquo;(?=xxxxx)&rdquo;, &ldquo;(?!xxxxx)&rdquo;</p>
+<p>    Format: &ldquo;(?=xxxxx)&rdquo;. In the string being matched, the condition it attaches to the &ldquo;gap&rdquo; or &ldquo;two ends&rdquo; where it is located is: to the right of the gap, the expression xxxxx must be matchable. Because it serves only as a condition attached to this gap, it does not affect the subsequent expression&rsquo;s actual matching of the characters after this gap. This is similar to &ldquo;\b&rdquo;, which itself matches no character. &ldquo;\b&rdquo; merely takes the characters before and after the gap where it is located and makes a judgment, without affecting the subsequent expression&rsquo;s actual matching.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=Windows&#43;%28%3F%3DNT%7CXP%29&amp;txt=Windows&#43;98%2C&#43;Windows&#43;NT%2C&#43;Windows&#43;2000" target="_blank" rel="noopener noreferrer">Example 1: The expression &ldquo;Windows (?=NT|XP)&rdquo;, when matching &ldquo;Windows 98, Windows NT, Windows 2000&rdquo;</a>
+, will match only the &ldquo;Windows &quot; in &ldquo;Windows NT&rdquo;; the other occurrences of &ldquo;Windows &quot; will not be matched.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%28%5Cw%29%28%28%3F%3D%5C1%5C1%5C1%29%28%5C1%29%29%2B&amp;txt=aaa&#43;ffffff&#43;999999999" target="_blank" rel="noopener noreferrer">Example 2: The expression &ldquo;(\w)((?=\1\1\1)(\1))+&rdquo;, when matching the string &ldquo;aaa ffffff 999999999&quot;time</a>
+, it will be able to match the first 4 of the 6 &ldquo;f&quot;s, and can match the first 7 of the 9 &ldquo;9&quot;s. This expression can be read as: repeat alphanumeric characters 4 or more times, then match the part before the last 2 remaining digits. Of course, this expression does not have to be written this way; the purpose here is for demonstration.</p>
+<p>    Format: &ldquo;(?!xxxxx)&rdquo;, the right side of the gap must not match the xxxxx part of the expression.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?pat=%28%28%3F%21%5Cbstop%5Cb%29%2E%29%2B&amp;txt=fdjka&#43;ljfdl&#43;stop&#43;fjdsla&#43;fdj" target="_blank" rel="noopener noreferrer">Example 3: The expression &ldquo;((?!\bstop\b).)+&rdquo; when matching &ldquo;fdjka ljfdl stop fjdsla fdj&rdquo;</a>
+, will match from the beginning all the way to the position before &ldquo;stop&rdquo;; if there is no &ldquo;stop&rdquo; in the string, it matches the entire string.</p>
+<p>    <a href="http://www.regexlab.com/zh/workshop.asp?%3c/p%3epat=do%28%3F%21%5Cw%29&amp;txt=done%2C&#43;do%2C&#43;dog" target="_blank" rel="noopener noreferrer">Example 4: the expression &ldquo;do(?!\w)&rdquo; when matching the string &ldquo;done, do, dog&rdquo;</a>
+, can only match &ldquo;do&rdquo;. In this example, using &ldquo;(?!\w)&rdquo; after &ldquo;do&rdquo; has the same effect as using &ldquo;\b&rdquo;.</p>
+<p>    Negative lookbehind: &ldquo;(?&lt;=xxxxx)&rdquo;, &ldquo;(?<br>
+    The concepts of these two formats are similar to positive lookahead. Negative lookbehind requires the condition that on the &ldquo;left side&rdquo; of the gap, the two formats respectively require that the specified expression must be matchable and must not be matchable, rather than judging the right side. As with &ldquo;positive lookahead&rdquo;, they are both additional conditions on the gap and neither matches any character themselves.</p>
+<p>    Example 5: the expression &ldquo;(?&lt;=\d{4})\d+(?=\d{4})&rdquo; when matching &ldquo;1234567890123456&quot;At this point, it will match the middle 8 digits excluding the first 4 digits and the last 4 digits. Since JScript.RegExp does not support backward lookahead, this example cannot be demonstrated. Many other engines can support backward lookahead, such as: the java.util.regex package in Java 1.4 and above, the System.Text.RegularExpressions namespace in .NET, boost::regex, and the <a href="http://www.nk975.com/sswater/zh/greta/index.htm" target="_blank" rel="noopener noreferrer">GRETA regular expression library</a>
+, etc.</p>
+<hr>
+<h4 id="3-other-general-rules">3. Other General Rules</h4>
+<p>    There are also some rules that are relatively common across various regular expression engines, which were not mentioned in the previous explanations.</p>
+<p>3.1 In expressions, you can use &ldquo;\xXX&rdquo; and &ldquo;\uXXXX&rdquo; to represent a character (&ldquo;X&rdquo;(represents a hexadecimal number)</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Form</td>
+					<td>Character range</td>
+			</tr>
+			<tr>
+					<td>\xXX</td>
+					<td>Characters numbered in the range 0 ~ 255, for example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cx20&amp;txt=It&#43;is%2E" target="_blank" rel="noopener noreferrer">a space can be represented using &ldquo;\x20&rdquo;</a>
+</td>
+			</tr>
+			<tr>
+					<td>\uXXXX</td>
+					<td>Any character can be represented using &ldquo;\u&rdquo; followed by the 4-digit hexadecimal number of its code point, for example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cu4E2D&amp;txt=%D6%D0%B9%FA" target="_blank" rel="noopener noreferrer">&rdquo;</a>
+Chinese&rdquo;</td>
+			</tr>
+	</tbody>
+</table>
+<p>3.2 While the expressions &ldquo;\s&rdquo;, &ldquo;\d&rdquo;, &ldquo;\w&rdquo;, and &ldquo;\b&rdquo; carry special meanings, their corresponding uppercase letters represent the opposite meanings.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression</td>
+					<td>Matches</td>
+			</tr>
+			<tr>
+					<td>\S</td>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%5CS%2B&amp;txt=abc&#43;123&#43;%40%23%24%25" target="_blank" rel="noopener noreferrer">Matches all non-whitespace characters (&quot;\s&rdquo;</a>
+(matches any whitespace character)</td>
+			</tr>
+			<tr>
+					<td>\D</td>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%5CD%2B&amp;txt=abc&#43;123&#43;%40%23%24%25" target="_blank" rel="noopener noreferrer">Matches all non-digit characters</a>
+</td>
+			</tr>
+			<tr>
+					<td>\W</td>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%5CW%2B&amp;txt=abc&#43;123&#43;%40%23%24%25" target="_blank" rel="noopener noreferrer">Matches all characters other than letters, digits, and underscores</a>
+</td>
+			</tr>
+			<tr>
+					<td>\B</td>
+					<td><a href="http://www.regexlab.com/zh/workshop.asp?pat=%5CB%2E%5CB&amp;txt=abc&#43;123&#43;%40%23%24%25" target="_blank" rel="noopener noreferrer">Matches a non-word boundary, i.e., both sides are within the &ldquo;\w&rdquo; range or both sides are not &ldquo;\w&rdquo;</a>
+Character gaps in ranges</td>
+			</tr>
+	</tbody>
+</table>
+<p>3.3 Summary of characters that have special meaning in expressions and require adding &ldquo;&quot; to match the character itself</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Character</td>
+					<td>Description</td>
+			</tr>
+			<tr>
+					<td>^</td>
+					<td>Matches the start position of the input string. To match the &ldquo;^&rdquo; character itself, use &ldquo;^&rdquo;</td>
+			</tr>
+			<tr>
+					<td>$</td>
+					<td>Matches the end position of the input string. To match the &ldquo;$&rdquo; character itself, use &ldquo;$&rdquo;</td>
+			</tr>
+			<tr>
+					<td>( )</td>
+					<td>Marks the start and end positions of a subexpression.To match parentheses, use &ldquo;(&rdquo; and &ldquo;)&rdquo;</td>
+			</tr>
+			<tr>
+					<td>[ ]</td>
+					<td>Used to define expressions that can match &lsquo;multiple characters&rsquo;. To match square brackets, use &ldquo;[&rdquo; and &ldquo;]&rdquo;</td>
+			</tr>
+			<tr>
+					<td>{ }</td>
+					<td>A symbol that modifies the number of matches. To match curly braces, use &ldquo;{&rdquo; and &ldquo;}&rdquo;</td>
+			</tr>
+			<tr>
+					<td>.</td>
+					<td>Matches any single character except the newline character (\n). To match the period itself, use &ldquo;.&rdquo;</td>
+			</tr>
+			<tr>
+					<td>?</td>
+					<td>Modifies the match count to 0 or 1. To match the &ldquo;?&rdquo; character itself, use &ldquo;?&rdquo;</td>
+			</tr>
+			<tr>
+					<td>+</td>
+					<td>Modifies the match count to at least 1. To match &ldquo;+&ldquo;the character itself, please use &ldquo;+&rdquo;</td>
+			</tr>
+			<tr>
+					<td>*</td>
+					<td>Modifies the number of matches to 0 or any number of times. To match the &ldquo;*&rdquo; character itself, please use &ldquo;\*&rdquo;</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>3.4 For subexpressions within parentheses &ldquo;( )&rdquo;, if you do not want the match result to be recorded for later use, you can use the &ldquo;(?:xxxxx)&rdquo; format</p>
+<p>    [Example 1: When the expression &ldquo;(?:(\w)\1)+&rdquo; matches &ldquo;a bbccdd efg&rdquo;](<a href="http://www.regexlab.com/zh/workshop.asp?pat=%28%3F%3A%28%5Cw%29%5C1%29%2B&amp;txt=a" target="_blank" rel="noopener noreferrer">http://www.regexlab.com/zh/workshop.asp?pat=%28%3F%3A%28%5Cw%29%5C1%29%2B&txt=a</a>
+ bbccdd efg), the result is &ldquo;bbccdd&rdquo;. The matching result of the bracket &ldquo;(?:)&rdquo; range is not recorded, so &ldquo;(\w)&rdquo; uses &ldquo;\1&rdquo; to reference it.</p>
+<p>3.5 Introduction to commonly used expression property settings: Ignorecase, Singleline, Multiline, Global</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Expression Property</td>
+					<td>Description</td>
+			</tr>
+			<tr>
+					<td>Ignorecase</td>
+					<td>By default, letters in the expression are case-sensitive. Configuring it as Ignorecase makes matching case-insensitive. Some expression engines extend the concept of &ldquo;case&rdquo; to the case range of UNICODE.</td>
+			</tr>
+			<tr>
+					<td>Singleline</td>
+					<td>By default, the decimal point &ldquo;.&ldquo;Matches any character except the newline character (\n). When Singleline is configured, the dot can match all characters including the newline character.</td>
+			</tr>
+			<tr>
+					<td>Multiline</td>
+					<td>By default, the expressions &ldquo;^&rdquo; and &ldquo;$&rdquo; only match the start ① and end ④ positions of the string. For example:①xxxxxxxxx②\n③xxxxxxxxx④Configuring Multiline allows &ldquo;^&rdquo; to match not only ①, but also the position ③ after the newline character and before the start of the next line, and allows &ldquo;$&rdquo; to match not only ④, but also the position ② before the newline character where a line ends.</td>
+			</tr>
+			<tr>
+					<td>Global</td>
+					<td>Mainly takes effect when the expression is used for replacement. Configuring Global means replacing all matches.</td>
+			</tr>
+	</tbody>
+</table>
+<p> </p>
+<hr>
+<p> </p>
+<h4 id="4-comprehensive-tips">4. Comprehensive Tips</h4>
+<p>4.1 If you want the expression to match the entire string rather than finding a portion within the string, you can use &ldquo;^&rdquo; and &ldquo;$&rdquo; at the beginning and end of the expression. For example: &ldquo;^\d+$&rdquo; requires the entire string to contain only digits.</p>
+<p>4.2 If you require the matched content to be a complete word rather than part of a word, use &ldquo;\b&rdquo; at the beginning and end of the expression. For example: <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cb%28if%7Cwhile%7Celse%7Cvoid%7Cint%29%5Cb&amp;txt=if%28ifdo%29%0D%0A&#43;&#43;&#43;&#43;dosome%28%29%3B%0D%0Aelse%0D%0A&#43;&#43;&#43;&#43;doelse%28%29%3B" target="_blank" rel="noopener noreferrer">use &ldquo;\b(if|while|else|void|int……)\b&rdquo; to match keywords in a program</a>
+.</p>
+<p>4.3 The expression should not match empty strings. Otherwise, it will always report a successful match while nothing is actually matched. For example: when preparing to write an expression that matches &ldquo;123&rdquo;, &ldquo;123.&rdquo;, &ldquo;123.5&rdquo;, &ldquo;.5&rdquo;, the integer, decimal point, and decimal digits can all be omitted, but do not write the expression as: &ldquo;\d*.?\d*&rdquo;, because if there is nothing at all, this expression can still match successfully. <a href="http://www.regexlab.com/zh/workshop.asp?pat=%5Cd%2B%5C%2E%3F%5Cd%2A%7C%5C%2E%5Cd%2B&amp;txt=123%2C&#43;123%2E%2C&#43;123%2E5%2C&#43;%2E5%2C&#43;%2E" target="_blank" rel="noopener noreferrer">A better way to write it is: &ldquo;\d+.?\d*|.\d+&rdquo;</a>
+.</p>
+<p>4.4 Do not loop a sub-match that can match the empty string infinitely many times. If every part of the sub-expression inside the parentheses can match 0 times, and the parentheses as a whole can also match infinitely many times, then the situation may be more serious than what was described in the previous point, and an infinite loop may occur during matching. Although some regular expression engines have already found ways to avoid this kind of infinite loop, such as the .NET regular expression engine, we should still try to avoid this situation as much as possible. If we encounter an infinite loop while writing an expression, we can also start from this point and check whether it is caused by what is described in this item.</p>
+<p>4.5 Reasonably choose between greedy mode and non-greedy mode; see the <a href="http://www.regexlab.com/zh/regtopic.htm#reluctant" target="_blank" rel="noopener noreferrer">topic discussion</a>
+.</p>
+<p>4.6 For the left and right sides of &ldquo;|&rdquo;, it is best that only one side can match a given character, so that the expressions on both sides of &ldquo;|&rdquo; will not differ due to a swap in their positions.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Webmaster.html" rel="tag">Webmaster</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/81.html"><span>← Newer</span>Essential SEO Tools for Webmasters</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/83.html"><span>Older →</span>PHP String Operations Beginner&#39;s Tutorial</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/648.html">How to Properly Launch Website Analytics Work</a><span>→</span></li>
+    <li><a href="../../info/archives/642.html">23 Free Website Status Monitoring Services</a><span>→</span></li>
+    <li><a href="../../info/archives/587.html">Use Page Speed Online to Improve Website Speed</a><span>→</span></li>
+    <li><a href="../../info/archives/455.html">Website Traffic Statistics: From Counting to Decision-Making</a><span>→</span></li>
+    <li><a href="../../info/archives/341.html">Six Website Traffic Analysis Services</a><span>→</span></li>
+    <li><a href="../../info/archives/335.html">Using htaccess to Bind a Domain to a Subdirectory</a><span>→</span></li>
+    <li><a href="../../info/archives/740.html">Li Xingping: The Number One Webmaster in China</a><span>→</span></li>
+    <li><a href="../../info/archives/724.html">14 Healthy Lifestyle Details Every Webmaster Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/709.html">Five Online Backup Solutions and Analysis of Their Advantages</a><span>→</span></li>
+    <li><a href="../../info/archives/706.html">Why can&#39;t webmasters &#34;survive&#34; anymore?</a><span>→</span></li>
+    <li><a href="../../info/archives/693.html">What channels are available for defending rights after being infringed upon on the Internet?</a><span>→</span></li>
+    <li><a href="../../info/archives/665.html">The Impact of the New Domain Name Policy on Domain Name Registrants</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

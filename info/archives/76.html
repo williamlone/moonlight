@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The core software used by the Google search engine is called PageRank. This is a system for rating web pages developed by Google&rsquo;s founders, and it is a …">
+  <meta name="author" content="William Long">
+  <title>PageRank calculation method and influencing factors | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/76.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="PageRank calculation method and influencing factors | Web &amp; Business">
+  <meta property="og:description" content="The core software used by the Google search engine is called PageRank. This is a system for rating web pages developed by Google&rsquo;s founders, and it is a …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/76.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">PageRank calculation method and influencing factors</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/seo.html">seo</a></p>
+    <h1>PageRank calculation method and influencing factors</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-08-17">August 17, 2007</time>
+      <span aria-hidden="true">·</span>
+      8 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The core software used by the Google search engine is called PageRank. This is a system for rating web pages developed by Google&rsquo;s founders, and it is a component of Google&rsquo;s search ranking algorithm. The level ranges from 1 to 10, with 10 being the maximum score. The higher the PR value, the more important the web page&rsquo;s position in search rankings—that is, all other conditions being equal, websites with higher PR values have priority in Google search results. PageRank thus became the foundation of all of Google&rsquo;s web search tools.</p>
+<p>PageRank Overview</p>
+<p>Google&rsquo;s description of PageRank</p>
+<p>As an organizational management tool, PageRank takes advantage of the Internet&rsquo;s unique democratic characteristics and its enormous link structure. In essence, when web page A links to web page B, Google considers that &ldquo;web page A has cast a vote for web page B.&rdquo; Google assesses a web page&rsquo;s importance based on its number of votes. However, in addition to considering the pure number of votes (i.e., links) a web page receives, Google also analyzes the pages that cast the votes. Votes cast by &ldquo;important&rdquo; web pages carry greater weight and help increase the &ldquo;importance&rdquo; of other web pages.</p>
+<p>Important, high-quality web pages receive higher PageRank values. When Google arranges its search results, it takes into account the PageRank of each web page. Of course, if a page does not satisfy your query requirements, no matter how high its PageRank is, it is meaningless to you. Therefore, Google combines PageRank with sophisticated text-matching techniques to find the most important and most useful web pages for you.Google focuses on far more than just the number of times a keyword appears on a page; it also conducts a comprehensive examination of the page&rsquo;s content (as well as the content linked from that page) to determine whether the page satisfies your query requirements.</p>
+<p>The PageRank algorithm is fundamentally based on the following two premises:</p>
+<ol>
+<li>If a web page is referenced multiple times, it is likely to be important;</li>
+</ol>
+<p>If a web page, though not referenced many times, is referenced by important pages, it may also be important; the importance of a web page is distributed evenly to the pages it links to. Such important pages are called authoritative pages.</p>
+<ol start="2">
+<li>Suppose a user initially visits a random page in the set of web pages, then follows links forward to browse pages without going back; the probability of browsing the next page is then the PageRank value of the page being browsed.</li>
+</ol>
+<p>Factors affecting PR value</p>
+<p>The PR value is expressed as 11 numerical levels from 0 to 10, displayed on the Google toolbar as a horizontal green bar chart, appearing white at level 0. It applies to individual web pages rather than websites, so a website&rsquo;s homepage and internal pages often have vastly different PR values. Due to the progress of Google&rsquo;s market expansion, the PR values of Chinese-language web pages are overall lower than those of English-language web pages. For Chinese websites, having a PR of 3 is the baseline, a PR of 4 is considered acceptable, a PR of 5 is good, and a PR of 6 or 7 makes a fairly excellent website. Of course, since the most direct factor affecting PR is links, this rating does not represent the level of content quality; the impact of website content quality on PR is indirect and long-term.According to the algorithm principles of PageRank, the factors that affect a website&rsquo;s (homepage) PR value mainly include:</p>
+<ol>
+<li>The quality of inbound links to the website:</li>
+</ol>
+<p>Based on the previous analysis of high-quality inbound links, obtaining a high PR value requires links from the following websites:</p>
+<p>◆ Joining search engine directories and exchanging links with websites already listed in directories</p>
+<p>◆ Obtaining links from websites with a PR value of no less than 4 that are related or complementary to your topic</p>
+<p>◆ Your link appearing on important websites with high traffic, high visibility, and frequent updates (such as news sources)</p>
+<p>◆ Websites you exchange links with having few outbound links</p>
+<p>◆ Linking with websites of high content quality (with great potential for PR value increase)</p>
+<ol start="2">
+<li>Number of outbound links:</li>
+</ol>
+<p>According to the principles of PR calculation, since &ldquo;the importance of a webpage is evenly distributed to the webpages it references,&rdquo; conversely, too many outbound links on a page will potentially cause a loss of that page&rsquo;s PR value. However, from a content perspective, an appropriate number of outbound links related to the topic gives search engines a good impression. Therefore, for a page, especially the homepage, the number of outbound links should strike a balance between PR value and keyword content—that is, the number of outbound links should be controlled, preferably no more than 10.</p>
+<ol start="3">
+<li>The number of pages indexed by search engines for a website</li>
+</ol>
+<p>When discussing SEO, people focus too much on core keyword rankings and homepage performance, but often overlook an extremely important issue: the number of pages indexed by search engines for a website.</p>
+<p>The latter is also extremely important in SEO. A website that ranks poorly for queries using core keywords may, because a large number of its pages have been crawled, have its internal pages achieve top-three rankings when users search with other keywords. Since the keywords users employ in searches are dispersed, this situation often brings enormous traffic to the website.
+Precisely because the number of indexed pages directly affects traffic, it also has a major impact on PageRank. The more pages indexed, the higher the homepage PR. However, it must be emphasized that the number referred to here is the ratio of the number of indexed pages to the total number of pages on the website, not the absolute number of indexed pages. For example, a website with 50 pages that has 10 pages indexed has an indexing ratio of 1/5, while a website with 5,000 pages that has 500 pages indexed has a ratio of 1/10; the result is that the website with 10 pages indexed has a greater ranking advantage than the one with 500 pages indexed. But as for how large a ratio is considered good for each search engine, there is currently no relevant data.</p>
+<p>Appendix: To check the number of indexed pages on a website, enter the following into a search engine: site:www.yoursite.com (if you enter site:yoursite.com, you will get the number of pages for all subdomains under the yoursite.com domain).</p>
+<p>Tool recommendation: <a href="https://www.marketleap.com/siteindex" target="_blank" rel="noopener noreferrer">www.marketleap.com/siteindex</a>
+ can obtain the number of indexed pages of a website across multiple mainstream search engines.</p>
+<ol start="4">
+<li>The PR level of the homepage</li>
+</ol>
+<p>Although PR is defined for web pages rather than websites, since every web page exists by virtue of a certain website and the homepage is the core page for promotion, the PR level of a website&rsquo;s homepage also has a direct impact on the PR of each internal page. Generally speaking, the PR values of the pages of a website show the following trend: homepage &gt; first-level pages &gt; second-level pages &gt; third-level pages…… with each additional level of depth, PR drops by 1-2 grades. Deeper levels may no longer be included in the rating range. Of course, if a deep internal page has many external or internal links, the situation is different.</p>
+<ol start="5">
+<li>File type</li>
+</ol>
+<p>The web pages and file types that Google can index include: pdf, asp, jsp, hdml, shtml, xml, cfm, doc, xls, ppt, rtf, wks, lwp, wri, swf. Files made in PDF format are often relatively important content or articles on a website. Therefore, Google by default assigns PDF-format files an inherent PR of 3, higher than ordinary HTML files.</p>
+<p>Similarly, the PR that Google gives to pages of types such as XML, PS, Word, Power Point, and Excel is also higher than that of ordinary web page files. Therefore, for relatively valuable content on a website, it is recommended to make it into PDF format.</p>
+<ol start="6">
+<li>Updating of PR value</li>
+</ol>
+<p>Google performs a thorough data update (Dance) once a month. After the update, website rankings and inbound links will change to some extent, but the PR update time is generally delayed until about three months after the dance, and a website&rsquo;s PR value is relatively stable—it is very difficult to raise or lower PR by one level.</p>
+<p>Recommended tools:</p>
+<p>Check whether PR values are in an update period: <a href="https://www.seochat.com/seo-tools/future-pagerank" target="_blank" rel="noopener noreferrer">www.seochat.com/seo-tools/future-pagerank</a>
+ (if inconsistent results appear, it is in an update period)</p>
+<p>The role of PR value</p>
+<p>Since the level of a webpage is directly affected by links, and links are only one aspect of SEO, the level of PR can only reflect part of the SEO effect. If a webpage has a high PR value, it can only show that:</p>
+<p>◆ The webpage is relatively important and has priority for ranking high; it cannot be directly equated with ranking high</p>
+<p>◆ It has negotiating advantages for obtaining high-quality inbound links; search engines will speed up updates to the webpage&rsquo;s data</p>
+<p>◆ It looks quite beautiful</p>
+<p>Precisely because of the priority for ranking high and the negotiating advantages, high-PR websites often do ultimately achieve high rankings. Many people in the industry simply equate PR with SEO, which is not only incorrect but also detrimental to SEO implementation. This is because websites with low PR values may likewise obtain good rankings, while those with high PR may not have ideal rankings.</p>
+<p>Furthermore, guided by such thinking, people often pursue link effects one-sidedly, neglecting SEO analysis and improvement in content, structure, keywords, and other aspects—which are the long-term focus of both users and search engines. Dr. Feng Yingjian, a network marketing expert, believes that the level of the R value should be a natural result of search engine marketing including SEO, rather than a goal to be pursued.
+Conclusion: In the process of SEO, one must not forget content development, and must not forget high-quality external links, but forgetting PR is no big deal.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Seo.html" rel="tag">Seo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/75.html"><span>← Newer</span>Time Magazine Names the 50 Coolest Websites in the US</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/77.html"><span>Older →</span>Some criteria by which Google judges the quality of a web page</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/738.html">Large Website SEO Planning Proposal</a><span>→</span></li>
+    <li><a href="../../info/archives/737.html">Tips for Exchanging Friendly Links</a><span>→</span></li>
+    <li><a href="../../info/archives/736.html">SEO Diagnosis and Optimization for Traditional Corporate Websites</a><span>→</span></li>
+    <li><a href="../../info/archives/735.html">Search engine algorithms are constantly evolving, and black hat ranking optimization will find no escape.</a><span>→</span></li>
+    <li><a href="../../info/archives/734.html">What is the significance of website internal link optimization and construction?</a><span>→</span></li>
+    <li><a href="../../info/archives/733.html">Operations Insights: 101 of the Most Attention-Grabbing Article Title Templates</a><span>→</span></li>
+    <li><a href="../../info/archives/732.html">SEO Traffic Generation Tips: Content &#43; Channel Partners Are the Driving Force of Promotion Optimization</a><span>→</span></li>
+    <li><a href="../../info/archives/731.html">SEO Insights: What Kind of Page Counts as a High-Quality Page?</a><span>→</span></li>
+    <li><a href="../../info/archives/729.html">SEO is all about high-quality original articles.</a><span>→</span></li>
+    <li><a href="../../info/archives/728.html">SEO Corporate Copywriting Approach: Giving More Is Not as Good as Understanding Me</a><span>→</span></li>
+    <li><a href="../../info/archives/727.html">Website planning from an SEO perspective</a><span>→</span></li>
+    <li><a href="../../info/archives/726.html">Teach you 12 tricks to completely solve the problem of choosing an SEO service company</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

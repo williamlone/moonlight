@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Introduction
+The registry first appeared in Windows 3.x and was used to store data for OLE. At that time, most settings for Windows and its applications were …">
+  <meta name="author" content="William Long">
+  <title>Using the Registry to Save Data in VB | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/36.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Using the Registry to Save Data in VB | Web &amp; Business">
+  <meta property="og:description" content="Introduction
+The registry first appeared in Windows 3.x and was used to store data for OLE. At that time, most settings for Windows and its applications were …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/36.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Using the Registry to Save Data in VB</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Using the Registry to Save Data in VB</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-04-17">April 17, 2007</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Introduction</p>
+<p>The registry first appeared in Windows 3.x and was used to store data for OLE. At that time, most settings for Windows and its applications were stored in various .INI files. For example, the files we are most familiar with, System.ini and Win.ini, are such files. As more and more software was installed, these files became more and more numerous, and they were scattered in every corner of the hard drive. This was neither convenient to manage nor efficient, and it also wasted a lot of disk space (because most of these files were very small).</p>
+<p>When Windows 95 was released, the registry emerged. All settings, whether for the system or for applications, were stored in a tree-structured database. This was indeed much more convenient and provided better support for multi-user environments. For programmers, however, it became a bit more troublesome: they had to understand the structure of the registry, and because the registry was no longer a single text file, special functions had to be used to operate on it.</p>
+<p>The registry is the best place to store program runtime parameters and user settings. Having heard too many warnings, many people seem to regard editing the registry as a mysterious and complex task, but in VB, with four registry functions, everything becomes simple.</p>
+<p>If you know something about the registry, then you should know that its structure is the same as that of the file system we are familiar with: both are tree structures. Keys are used instead of directories to divide various kinds of information. Under a key there can also be subkeys and three different types of values. Each value can be one of a string, a binary value, or a double word value.</p>
+<p>Visual Basic provides a standard registry location (main key) for storing program information for applications created in Visual Basic: HKEY_CURRENT_USER\Software\VB and VBA Program Settings<br>
+All the registry paths read and written by the functions below are relative locations rooted at this path.</p>
+<p>SaveSetting</p>
+<p>This function is used to write some data to the registry database</p>
+<p>SaveSetting appname, section, key, setting</p>
+<p>appname</p>
+<p>Before writing data to the registry, you must plan an appname to be used throughout the entire application. You can compare the contents of the registry to a computer, in which case appname is the drive. It must be a string; numbers can also be used, but they must be converted to string format with the CStr function. In fact, it represents the name of the application or project. Generally speaking, appname should remain consistent throughout the entire application.</p>
+<p>section</p>
+<p>section can be thought of as the directory in this model, just like a directory on a computer. It is used to categorize settings and can contain Keys or sub-sections. If you pass it the value vbNullChar, it means the key to be operated on is under the root directory, that is, under appname.</p>
+<p>key</p>
+<p>Equivalent to a file name.</p>
+<p>setting</p>
+<p>It represents the information in the file, which can be a number or a string.</p>
+<p>After execution, in the registry under HKEY_CURRENT_USER\Software\VB and VBA Program Settings\appname\section, the key named &ldquo;key&rdquo; under the primary key will be assigned the value &ldquo;setting&rdquo;. If the corresponding primary key or key name does not exist, it will be created.</p>
+<p>GetSetting</p>
+<p>This function is used to retrieve data from the registry.</p>
+<p>GetSetting(appname, section, key[, default])</p>
+<p>The meanings of Appname, section and key are the same as above.</p>
+<p>default</p>
+<p>If Visual Basic does not find the specified key, the function will return the value in the default parameter. This parameter is optional, but it is very convenient for handling error situations. If this parameter is not used and the specified key name does not exist, the function will return a string of length 0.</p>
+<p>Let&rsquo;s look at an example:</p>
+<p>SaveSetting &ldquo;Logon Master&rdquo;, &ldquo;Users\User0&rdquo;, &ldquo;Name&rdquo;, &ldquo;John&rdquo;</p>
+<p>Note: This will store the data &ldquo;John&rdquo; in the registry under &ldquo;Logon Master\Users\User0\Name&rdquo;</p>
+<p>Note: However, this is a relative path, relative to a root</p>
+<p>Debug.Print GetSetting(&ldquo;Logon Master&rdquo;, &ldquo;Users\User0&rdquo;, &ldquo;Name&rdquo;, &ldquo;Anonymous&rdquo;</p>
+<p>Note: This will display &ldquo;John&rdquo;</p>
+<p>Debug.Print GetSetting(&ldquo;Logon Master&rdquo;, &ldquo;Users\User1&rdquo;, &ldquo;Name&rdquo;, &ldquo;Anonymous&rdquo;</p>
+<p>Note: This time it will display &ldquo;Anonymous&rdquo;, because</p>
+<p>Note: no value has been previously stored in &ldquo;Logon Master\Users\User1\Name&rdquo;.</p>
+<p>GetAllSettings</p>
+<p>This function is used to retrieve all files (subkeys) under a certain directory (main key).</p>
+<p>GetAllSettings(appname, section)</p>
+<p>The meanings of the parameters are the same as those of the other functions. But this function is more complex than the others. It returns a two-dimensional string array containing all the subkey names and their corresponding subkey values. Look at the following example, and you will easily understand it: Comment: Declare a Variant variable to hold the two-dimensional array returned by GetAllSettings</p>
+<p>Comment: An Integer value used for counting</p>
+<p>Dim MySettings As Variant, intSettings As Integer</p>
+<p>Comment: First fill in some values in the registry</p>
+<p>SaveSetting &ldquo;Logon Master&rdquo;, &ldquo;Users\User0&rdquo;, &ldquo;Name&rdquo;, &ldquo;John&rdquo;</p>
+<p>SaveSetting &ldquo;Logon Master&rdquo;, &ldquo;Users\User0&rdquo;, &ldquo;Priviledges&rdquo;, &ldquo;Supervisor&rdquo;</p>
+<p>Comment: Retrieve the pre-set data</p>
+<p>MySettings = GetAllSettings(&ldquo;Logon Master&rdquo;, &ldquo;Users\User0&rdquo;)</p>
+<p>Note: Display it</p>
+<p>For intSettings = LBound(MySettings, 1) To UBound(MySettings, 1)</p>
+<p>Note: MySettings(x,0) contains the key name,</p>
+<p>Note: while MySettings(x,1) contains the key value</p>
+<p>Debug.Print MySettings(intSettings, 0), MySettings(intSettings, 1)</p>
+<p>Next intSettings</p>
+<p>Note: GetAllSettings does not return the section name; it only returns key names and their corresponding key values.</p>
+<p>DeleteSetting</p>
+<p>In addition to saving and retrieving data, we also need to be able to delete registry entries from the registry. This requires the DeleteSetting function.</p>
+<p>DeleteSetting appname[, section[, key]]</p>
+<p>This function is used to delete a section or a key. If what you want to delete is a key, you must specify the section it belongs to. If what you want to delete is a section, all keys and subkeys under it will be deleted as well. If you want to delete all registry information for an application, you only need to specify appname.</p>
+<p>For example:</p>
+<p>DeleteSetting &ldquo;Logon Master&rdquo;, &ldquo;Users\User0&rdquo;, &ldquo;Name&rdquo;</p>
+<p>Note: This will delete the Name key.</p>
+<p>DeleteSetting &ldquo;Logon Master&rdquo;, &ldquo;Users&rdquo;</p>
+<p>Note: This will delete the &ldquo;Logon Master\Users&rdquo; main key and everything under it.</p>
+<p>DeleteSetting &ldquo;Logon Master&rdquo;</p>
+<p>Note: This will delete everything under the application &ldquo;Logon Master&rdquo;.</p>
+<p>Author: Yangmei</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Internet.html" rel="tag">Internet</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/35.html"><span>← Newer</span>Using VB to Intercept IP Packets Under WIN2000</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/37.html"><span>Older →</span>Create a VB player using MCI commands.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/741.html">The History of the Battle for the &#34;Iron Throne&#34; of China&#39;s Internet</a><span>→</span></li>
+    <li><a href="../../info/archives/694.html">Internet thinking or thinking internet</a><span>→</span></li>
+    <li><a href="../../info/archives/692.html">Ten Reasons Why Shanghai&#39;s Internet Industry Can&#39;t Beat Beijing&#39;s</a><span>→</span></li>
+    <li><a href="../../info/archives/641.html">Eight years at Cisco: heaven or hell?</a><span>→</span></li>
+    <li><a href="../../info/archives/639.html">The world has become the world of the Internet.</a><span>→</span></li>
+    <li><a href="../../info/archives/638.html">What will be the next to be affected by the Internet revolution?</a><span>→</span></li>
+    <li><a href="../../info/archives/592.html">A Brief Discussion of the Current Internet Landscape</a><span>→</span></li>
+    <li><a href="../../info/archives/573.html">The Future IT World I Imagine</a><span>→</span></li>
+    <li><a href="../../info/archives/572.html">Calmly Viewing the Internet Bubble</a><span>→</span></li>
+    <li><a href="../../info/archives/569.html">Plagiarism Runs Rampant: The Wound of China&#39;s Internet</a><span>→</span></li>
+    <li><a href="../../info/archives/558.html">Seven Truths About Internet Companies</a><span>→</span></li>
+    <li><a href="../../info/archives/526.html">The Loneliness Beyond 360&#39;s IPO</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

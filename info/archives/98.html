@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Win32 API supports preemptive multithreading networking, which is an extremely useful feature for writing MFC web spiders. The SPIDER project (program) is a …">
+  <meta name="author" content="William Long">
+  <title>Preemptive Multithreaded Web Spider | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/98.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Preemptive Multithreaded Web Spider | Web &amp; Business">
+  <meta property="og:description" content="The Win32 API supports preemptive multithreading networking, which is an extremely useful feature for writing MFC web spiders. The SPIDER project (program) is a …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/98.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Preemptive Multithreaded Web Spider</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Preemptive Multithreaded Web Spider</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-10-23">October 23, 2007</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The Win32 API supports preemptive multithreading networking, which is an extremely useful feature for writing MFC web spiders. The SPIDER project (program) is a program that demonstrates how to use preemptive multithreading technology to gather information on the web using a web spider/robot.</p>
+<p>This project produces a program that acts like a spider, checking WEB sites for broken URL links. Link verification is performed only on links specified by href. It displays a continuously updated URL list in a list view CListView to reflect the status of hyperlinks. This project can serve as a template for collecting and indexing information, storing that information into database files that can be used for queries.</p>
+<p>Search engines use programs called Robots (also known as crawlers, spiders, worms, wanderers, gliders, etc.) on the WEB to collect information. They automatically gather and index information from the WEB, then store that information in databases. (Note: a robot will search a page, then use the links on that page as starting points for new URLs to be indexed.) Users can create queries to search these databases to find the information they need.</p>
+<p>Through the use of preemptive multithreading, you can index a WEB page based on URL links, launching a new thread to follow each new URL link and index a new URL starting point. This project uses an MDI document class used with a custom MDI child frame, displaying an edit view when downloading WEB pages and a list view when checking URL connections.</p>
+<p>In addition, this project uses the MFC classes CObArray, CInternetSession, CHttpConnection, CHttpFile, and CWinThread. The CWinThread class is used to create multiple threads to replace the asynchronous mode in the CInternetSession class, a mode retained from the 16-bit Windows platform of Winsock. The SPIDER project uses simple worker threads to check URL links or download a Web page. The CSpiderThread class is derived from the CWinThread class, so each CSpiderThread object can use CWinThread&rsquo;s MESSAGE_MAP() function. By declaring &ldquo;DECLARE_MESSAGE_MAP()&rdquo; in the CSpiderThread class, the user interface can respond to user input. This means that while you are checking URL links on one Web server, you can download or open a Web page from another Web server. Only when the number of threads exceeds MAXIMUM_WAIT_OBJECTS, which is defined as 64, will the user interface stop responding to user input. In the constructor of each CSpiderThread object, we provide the ThreadProc function as well as the thread parameters to be passed to the ThreadProc function.
+CSpiderThread* pThread;<br>
+pThread = NULL;<br>
+pThread = new CSpiderThread(CSpiderThread::ThreadFunc,pThreadParams); // Create a new CSpiderThread object;</p>
+<p>In the CSpiderThread class constructor, we set the pointer CWinThread* m_pThread in the thread parameters, so we can point to the correct instance of this thread:<br>
+pThreadParams-&gt;m_pThread = this;</p>
+<p>The CSpiderThread ThreadProc Function</p>
+<p>// Simple worker thread function<br>
+UINT CSpiderThread::ThreadFunc(LPVOID pParam)<br>
+{<br>
+ThreadParams * lpThreadParams = (ThreadParams*) pParam;<br>
+CSpiderThread* lpThread = (CSpiderThread*) lpThreadParams-&gt;m_pThread;</p>
+<p>lpThread-&gt;ThreadRun(lpThreadParams);</p>
+<p>// SendMessage is used here instead of PostMessage to keep the current thread count synchronized.<br>
+// If the number of threads is greater than MAXIMUM_WAIT_OBJECTS (64), this program will become unresponsive to user input</p>
+<p>::SendMessage(lpThreadParams-&gt;m_hwndNotifyProgress,<br>
+WM_USER_THREAD_DONE, 0, (LPARAM)lpThreadParams);<br>
+// Delete lpThreadParams and decrement the total thread count</p>
+<p>return 0;<br>
+}</p>
+<p>This structure is passed to the CSpiderThread ThreadProc function<br>
+typedef struct tagThreadParams<br>
+{<br>
+HWND m_hwndNotifyProgress;<br>
+HWND m_hwndNotifyView;<br>
+CWinThread* m_pThread;<br>
+CString m_pszURL;<br>
+CString m_Contents;<br>
+CString m_strServerName;<br>
+CString m_strObject;<br>
+CString m_checkURLName;<br>
+CString m_string;<br>
+DWORD m_dwServiceType;<br>
+DWORD m_threadID;<br>
+DWORD m_Status;<br>
+URLStatus m_pStatus;<br>
+INTERNET_PORT m_nPort;<br>
+int m_type;<br>
+BOOL m_RootLinks;</p>
+<p>}ThreadParams;</p>
+<p>After the CSpiderThread object is created, we use the CreateThread function to start execution of a new thread object.</p>
+<p>if (!pThread-&gt;CreateThread()) // Start execution of a CWinThread object<br>
+{<br>
+AfxMessageBox(&ldquo;Cannot Start New Thread&rdquo;);<br>
+delete pThread;<br>
+pThread = NULL;<br>
+delete pThreadParams;<br>
+return FALSE;<br>
+}<br>
+Once the new thread is running, we use the ::SendMessage function to send a message to the CDocument&rsquo;s-&gt; CListView; this message carries the status structure of the URL link.<br>
+if(pThreadParams-&gt;m_hwndNotifyView != NULL)<br>
+::SendMessage(pThreadParams-&gt;m_hwndNotifyView,WM_USER_CHECK_DONE, 0, (LPARAM) &amp;pThreadParams-&gt;m_pStatus);</p>
+<p>Structure of URL status:</p>
+<p>typedef struct tagURLStatus<br>
+{<br>
+CString m_URL;<br>
+CString m_URLPage;<br>
+CString m_StatusString;<br>
+CString m_LastModified;<br>
+CString m_ContentType;<br>
+CString m_ContentLength;<br>
+DWORD m_Status;<br>
+}URLStatus, * PURLStatus;</p>
+<p>Each new thread creates a new CMyInternetSession class (derived from CInternetSession) object and sets EnableStatusCallback to TRUE, so that we can check the status during all InternetSession callbacks. Set the dwContext ID used by the callback to the thread ID.</p>
+<p>BOOL CInetThread::InitServer()<br>
+{</p>
+<p>try<br>
+{<br>
+m_pSession = new CMyInternetSession(AgentName,m_nThreadID);<br>
+int ntimeOut = 30; // Very important! If set too small, it will cause server timeouts; if set too large, it will cause the thread to hang.<br>
+/*<br>
+The timeout value for network connection requests is in milliseconds. If the connection request time exceeds this timeout value, the request will be canceled.<br>
+The default timeout value is infinite.<br>
+*/<br>
+m_pSession-&gt;SetOption(INTERNET_OPTION_CONNECT_TIMEOUT,1000* ntimeOut);</p>
+<p>/* The delay value to wait between connection retries, in milliseconds. */<br>
+m_pSession-&gt;SetOption(INTERNET_OPTION_CONNECT_BACKOFF,1000);</p>
+<p>/* The number of retries for network connection requests. If a connection attempt still fails after the specified number of retries, the request is canceled. The default value is 5. */<br>
+m_pSession-&gt;SetOption(INTERNET_OPTION_CONNECT_RETRIES,1);<br>
+m_pSession-&gt;EnableStatusCallback(TRUE);</p>
+<p>}<br>
+catch (CInternetException* pEx)<br>
+{<br>
+// catch errors from WinINet<br>
+//pEx-&gt;ReportError();<br>
+m_pSession = NULL;<br>
+pEx-&gt;Delete();<br>
+return FALSE ;<br>
+}</p>
+<p>return TRUE;<br>
+}</p>
+<p>When using the MFC WinInet classes in a single-threaded or multithreaded program, the key is to use try and catch blocks around all MFC WinInet class functions. Because the Internet is sometimes very unstable, or the Web page you are accessing no longer exists, in such cases a CInternetException error will be thrown.</p>
+<p>try<br>
+{<br>
+// some MFC WinInet class function<br>
+}<br>
+catch (CInternetException* pEx)<br>
+{<br>
+// catch errors from WinINet<br>
+//pEx-&gt;ReportError();<br>
+pEx-&gt;</p>
+<p>Delete();<br>
+return FALSE ;<br>
+}<br>
+The initial maximum number of threads is set to 64; you can set it to any number from 1 to 100. Setting it too high will cause link failures, meaning you will have to recheck the URL links. A continuous barrage of HTTP requests under the /cgi-bin/ directory will crash the server. The SPIDER program sends four HTTP requests per second, 240 per minute. This will also crash the server. Be careful when checking on any server. Every server has a log of the proxy IP addresses that request Web files. You may receive nasty emails from Web server administrators.</p>
+<p>You can create robots.txt files for certain directories to prevent them from being indexed. This mechanism is commonly used to protect the /cgi-bin/ directory. CGI scripts consume more server resources to retrieve. When the SPIDER program checks URL links, its goal is not to request too many documents too quickly. The SPIDER program adheres to the robot exclusion standard. This standard is an agreement among robot developers that allows WWW sites to restrict robot requests on URLs. By using this access restriction standard, the robot will not retrieve any documents that the Web server wishes to deny. Before checking the root URL, the program checks whether there is a robots.txt file in the home directory. If the SPIDER program finds a robots.txt file, it will abandon the search. In addition, the program also checks the META tags in all Web pages. If a META tag is found with NAME=&ldquo;ROBOTS&rdquo; CONTENT =&ldquo;NOINDEX,NOFOLLOW&rdquo;, then the URLs on that page are not indexed.</p>
+<p>Created:<br>
+Windows 95<br>
+MFC/VC++ 5.0<br>
+WinInet.h date 9/25/97<br>
+WinInet.lib date 9/16/97<br>
+WinInet.dll date 9/18/97</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WebDesign.html" rel="tag">WebDesign</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/97.html"><span>← Newer</span>Top Ten Most Successful and Most Failed Mergers and Acquisitions in Internet History</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/99.html"><span>Older →</span>A Comprehensive Analysis of Blog Marketing</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/100.html">How to design a successful website</a><span>→</span></li>
+    <li><a href="../../info/archives/721.html">What are the methods of online marketing?</a><span>→</span></li>
+    <li><a href="../../info/archives/714.html">Analysis of precautions for website optimization site group strategies.</a><span>→</span></li>
+    <li><a href="../../info/archives/705.html">Let&#39;s talk about what kind of websites are more practical for individual webmasters to build.</a><span>→</span></li>
+    <li><a href="../../info/archives/695.html">A Look at Website User Experience</a><span>→</span></li>
+    <li><a href="../../info/archives/668.html">How to Properly Redesign a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/619.html">Five Reasons for Nokia&#39;s Decline</a><span>→</span></li>
+    <li><a href="../../info/archives/604.html">&#34;Five Do&#39;s&#34; and &#34;Five Don&#39;ts&#34; for Running a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/550.html">Taobao Alliance Alimama: Bad Money Drives Out Good</a><span>→</span></li>
+    <li><a href="../../info/archives/514.html">Mathematics is an essential skill for becoming an outstanding developer.</a><span>→</span></li>
+    <li><a href="../../info/archives/513.html">The era of transformation for &#34;website internal navigation&#34; has begun.</a><span>→</span></li>
+    <li><a href="../../info/archives/496.html">Web Design Principles, Concepts, and Practical Experience and Techniques</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

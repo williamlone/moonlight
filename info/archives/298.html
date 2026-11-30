@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="While chatting with friends, I discovered that many people are very interested in the architecture of large-scale website systems. I am also very interested and …">
+  <meta name="author" content="William Long">
+  <title>Analysis of the Technical Principles of Large-Scale Website Architecture | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/298.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Analysis of the Technical Principles of Large-Scale Website Architecture | Web &amp; Business">
+  <meta property="og:description" content="While chatting with friends, I discovered that many people are very interested in the architecture of large-scale website systems. I am also very interested and …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/298.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/server.html">server</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Analysis of the Technical Principles of Large-Scale Website Architecture</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/server.html">server</a></p>
+    <h1>Analysis of the Technical Principles of Large-Scale Website Architecture</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-06-23">June 23, 2009</time>
+      <span aria-hidden="true">·</span>
+      15 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>While chatting with friends, I discovered that many people are very interested in the architecture of large-scale website systems. I am also very interested and often conduct experiments at home in a LAN environment consisting of two laptops and one server. I entered the IT industry around 1997 or 1998, when PC client software was at its peak, and software development was a respectable and enjoyable job. I started with VC1.5 on Win3.1 and worked my way up to VC6.0, then switched to .Net development, basically working on client software development the whole time. My personality has always been marked by a strong sense of crisis, so I deeply felt that the Internet would inevitably prevail and traditional software would inevitably decline, so I turned to WEB development. I remember that when I once went to apply for a job at a certain Portal website, the interviewer asked me: What do you think is the difference between client development and Internet development? My answer at the time was: Internet development is much simpler than client software development. I no longer have to consider so many user environment factors. Deploy once, and it is available anytime and anywhere.</p>
+<p>Many years have passed, and when I think back on my answer back then, I still feel that it was correct. At the product development level, Internet development is indeed much simpler. First, let me clarify a concept. What I mean by Internet development does not refer to all B/S applications, such as B/S-based internal banking business systems. What I mean by Internet applications are applications on the Internet that serve the public. Enterprise-level business systems are characterized by relatively complex business logic, but the number of users is generally not very large; Internet applications are the opposite. The business logic is generally very simple, but they face massive numbers of users.</p>
+<p>Since the business logic of Internet application development is not complex, why do large websites invest so many technical personnel?Mainly because the operating environment is too complex. The reasons for this complexity are as follows:<strong>1. Openness</strong></p>
+<p>A website&rsquo;s services are public, and anyone can come to access them, so it directly faces a large number of malicious users, and the security of the system&rsquo;s data faces great risk. Once the system is breached, the result will be catastrophic.</p>
+<p><strong>2. High traffic</strong></p>
+<p>High traffic means the website must be able to withstand the test of high concurrency and large traffic. If the website&rsquo;s service capacity and robustness fail to meet requirements, your system will be overwhelmed.</p>
+<p><strong>3. User experience</strong></p>
+<p>The user experience must be good. Apart from product design factors, this requires fast access to the website and high availability—don&rsquo;t let it go down after a short while.</p>
+<p>How to deploy the various subsystems of a website, how to improve the robustness and high availability of the system, how to achieve website security, how to improve access speed, how to perform load balancing, and even what hardware devices to use—in addition, different stages of a website&rsquo;s development may adopt different architectures, so how to achieve a smooth transition between architectures and how to make the current architecture flexible and scalable are all problems that large websites must solve, and problems that small websites will sooner or later encounter as they grow. My subsequent articles will gradually expand on this topic.</p>
+<p>Website structure includes two parts: the website&rsquo;s software architecture and system architecture. Software architecture mainly refers to the division structure of subsystems and logical layers; system architecture generally refers to the system deployment structure.The knowledge system of a system architect is quite diverse. The so-called &ldquo;well-informed&rdquo; individuals mostly grow out of operations engineers. Their development skills are not strong and they don&rsquo;t write much code, but they are highly hands-on, extremely proficient at scripting, frequently conduct various types of experiments, and closely track information about the latest technologies and products. Of course, a large website needs an architect team, with each member responsible for architecture design in their area of expertise, such as security architecture, storage architecture, and so on.</p>
+<p>I think it&rsquo;s still quite difficult for an average developer to embark on this path. This job requires experience and continuous practice, but once a developer does embark on this path, there will be tremendous growth, mainly stemming from the developer&rsquo;s thinking habits and depth of technical knowledge. My series of articles can serve as a reference for developers—for example, on how to develop systems that can be deployed in a distributed manner. Additionally, many friends wear multiple hats, handling everything from development to implementation to deployment. I personally feel my energy is limited, so I specifically found several friends to explore from the different perspectives of Unix/Linux systems and Windows systems, to benefit friends who are currently exploring. Interested friends are also welcome to participate.</p>
+<p>Actually, I&rsquo;ve been writing this content all along—for example, the PHP Deep Exploration series, in which I&rsquo;ve written extensively about Apache. I&rsquo;ve roughly read through the Apache code once. It&rsquo;s very time-consuming and progress is slow, but I think it helps us understand Apache configuration and tuning.</p>
+<p>Before introducing website architecture, let&rsquo;s first introduce some of the most fundamental and common concepts in website architecture, so as to better understand the subsequent technologies related to load balancing and distributed storage. First, let&rsquo;s talk about CDN.</p>
+<p><strong>1. What Is CDN</strong></p>
+<p>CDN (Content Delivery Network) is a content publishing network or content distribution network. Its main purpose is to add a new layer of network architecture to the existing Internet, publishing website content to network edges closest to users, so that users can obtain the content they need nearby, thereby improving the response speed of user access to the website and enhancing user experience, while also being able to distribute access pressure, dispersing what would otherwise be concentrated user access to various locations. When website content providers (such as Sina, Sohu, NetEase, etc.) use CDN, they can solve at a macro level some headache-inducing problems such as large traffic volumes and massive user concurrency.</p>
+<p><strong>2. Composition of CDN</strong></p>
+<p>The content delivery network (CDN) is an overall system deployed according to strategy, including four essential elements: distributed storage, load balancing, redirection of network requests, and content management, with content management and global network traffic management being the core of CDN. Through judgment of user proximity and server load, CDN ensures that content serves user requests in an extremely efficient manner, achieving a state where the service required by users is only &ldquo;one hop&rdquo; (Single Hop) away from them.</p>
+<p>Our usual content publishing model is to place website data in one location and then handle access from all over the world. Most of what we consider is software deployment architecture, and we rarely consider network hardware architecture. In contrast, CDN emphasizes the importance of the network in content publishing.By introducing an active content management layer and global load balancing, CDN is fundamentally different from traditional content publishing models.</p>
+<p>Content providers have taken on content publishing services that they should not have to handle and are not good at.</p>
+<p><strong>3. The Industry Chain of Internet Services</strong></p>
+<p>Looking across the entire value chain of broadband services, content providers and users sit at the two ends of the value chain, connected in the middle by network service providers. With the maturation of the Internet industry and the transformation of business models, the roles in this value chain have become increasingly numerous and finely divided, giving rise to content operators, hosting service providers, backbone network service providers, access service providers, and so on. Every role in this value chain must divide the work, cooperate, and fulfill its own duties in order to provide customers with good service, thereby creating a win-win situation. From the perspective of how content and networks combine, content publishing has already gone through two stages: ICP content (application) servers and IDC. The IDC boom also gave rise to the role of hosting service providers. However, IDC cannot solve the problem of effective content publishing. Locating content at the center of the network cannot solve the occupation of backbone bandwidth or establish traffic order on the IP network. Therefore, pushing content to the edge of the network and providing users with nearby edge services, thereby ensuring service quality and access order across the entire network, has become an obvious choice—this is the CDN service model. The establishment of CDN resolves the dilemma of &ldquo;centralization versus distribution&rdquo; that has plagued content operators, and is undoubtedly valuable for building a sound Internet value chain. It is also an indispensable optimal website acceleration service.</p>
+<p><strong>4. CDN Service Providers</strong></p>
+<p>ChinaCache is China&rsquo;s largest CDN service provider, though whether it is the only one remains unknown. To become a CDN service provider, one would presumably need to settle matters with carriers such as China Telecom, China Netcom, China Tietong, and others—what kind of capability and background that requires is anyone&rsquo;s guess. Its service nodes now exceed 130 worldwide, including more than 80 domestic nodes covering the major provinces across the country&rsquo;s six major networks (this is where the so-called six-line data centers come from). Major portal sites such as Sina and NetEase all lease their services. So whether you are in the south, the north, or North America, accessing these portal sites feels fast, and one of the main reasons is the effect of CDN. Ordinary small websites cannot afford this service, so a bit of slowness is just something to live with; they can lease interconnected six-line data centers, and if the bandwidth is sufficient, users can tolerate it. If further improving user experience is desired, one can create website mirrors deployed in a few representative major cities—for example, South China could deploy in Guangzhou, East China in Shanghai, and North China in Beijing—though the content mirroring process must be deployed and maintained on your own. Some websites adopt a content-splitting approach, such as establishing regional sub-sites; deployment strategies may differ depending on business circumstances. CDN can be regarded as a strategy for foundational network construction.</p>
+<p>The preceding sections introduced some principles and concepts of CDN, as well as the means of providing CDN foundational network services. CDN appears very well suited to static content such as HTML, JS, and images; through CDN deployment, users need only a single hop to access website content.</p>
+<p>What about dynamic content then? Let me answer that:<strong>Dynamic content can be divided into three categories based on its form of existence.</strong></p>
+<p>Category 1: Content that does not need to change for a long time. Such content is generally converted from dynamic content into static content through webpage staticization technology, thereby enabling CDN deployment. A typical example is content-based websites, such as the content publishing systems CMS of Sina, Sohu, NetEase, and others, where content management tasks such as adding, deleting, and modifying are synchronized to each node in near real time.</p>
+<p>Category 2: Content that may change within a short period of time but will eventually stabilize. Examples include applications such as forums and blogs. The content provided by such services is batch-staticized at certain time intervals. Of course, real-time staticization also exists; for example, Mop&rsquo;s Dazahui and NetEase Communities use such a strategy.</p>
+<p>Category 3: Content that changes in real time and is highly personalized. Examples include email applications. The content provided by such services cannot be staticized and can only be optimized through measures such as regional deployment and load balancing.</p>
+<p>For vendors providing CDN services, CDN for static content is naturally not a problem. For Category 3 services, optimization can only be carried out at the communication link layer.</p>
+<p>As for the pseudo-staticization of many websites, some do it out of SEO considerations and some out of security considerations. The method is basically URL rewriting. It is merely an external form of presentation and is a different matter from HTML staticization; it is still dynamic content.</p>
+<p><strong>1. Classification of load balancing</strong></p>
+<p>Load balancing technology is very commonly used in website operations, and the technology is also very mature.Load balancing technology is divided into soft balancing and hard balancing according to software and hardware forms. Soft balancing is balancing based on software technology, and hard balancing is balancing based on hardware technology;</p>
+<p>Divided by network protocol, it is further divided into Layer 4 balancing and Layer 7 balancing. Layer 4 balancing is data balancing based on the OSI network layer, and Layer 7 balancing is data balancing based on the OSI application layer.</p>
+<p>Various balancing methods are adopted in large websites, and in most cases, they are combinations of multiple balancing methods.</p>
+<p><strong>2. DNS Round-Robin Balancing</strong></p>
+<p>This method can be considered a relatively independent method and is not included in the above classification, but it is widely used and is generally used at the very front end of a website. You can do an experiment and run the nslook command in the dos command line. For example: nslookup <a href="https://www.163.com" target="_blank" rel="noopener noreferrer">www.163.com</a>
+, and you will see that the command gives a bunch of resolved IP addresses. These addresses are the multiple A records bound to the domain name <a href="https://www.163.com" target="_blank" rel="noopener noreferrer">www.163.com</a>
+. When we initiate an access request <a href="http://www.163.com/" target="_blank" rel="noopener noreferrer">http://www.163.com/</a>
+ from the browser, the domain name you entered first needs to be resolved by the DNS server. The resolution process of the DNS server is to allocate IP addresses in sequence according to the order of the A records. DNS round-robin balancing uses this principle to achieve balancing by binding N IP addresses under one domain name, so that access requests are balanced to different devices. The IP addresses provided by the DNS round-robin method are often the address of a cluster in large websites, and may be a balancing switch or a balancing server. For small websites, attaching multiple servers is also no problem.<strong>Advantages of DNS round-robin load balancing:</strong></p>
+<ol>
+<li>
+<p>Zero cost: You simply bind a few A records on the DNS server, which domain registrars generally provide;</p>
+</li>
+<li>
+<p>Simple deployment: You just expand devices in the network topology and then add records on the DNS server.</p>
+</li>
+</ol>
+<p><strong>Disadvantages of DNS round-robin load balancing:</strong></p>
+<ol>
+<li>
+<p>Uneven traffic distribution: The DNS resolution process actually involves many steps and is a layered caching mechanism. Although your DNS server updates, client machines and other DNS servers on the network will not update in real time, so it is difficult to guarantee 100% even traffic distribution. Currently, DNS servers provide various means to adjust the DNS round-robin distribution strategy, but they truly cannot guarantee perfect balance.</p>
+</li>
+<li>
+<p>Health checks: If one of the servers at the A record addresses goes down, the DNS server cannot know about it and will still allocate access to that server. Therefore, personnel or tools are needed for real-time detection. After a machine goes down, the backup machine must be pushed onto the production line. If you want to remove an address from the A records, the notification process takes several hours or even longer to propagate to all client machines.</p>
+</li>
+</ol>
+<p>Pushing the DNS round-robin approach to the very front of the service is still very effective. Through the most primitive means, it maps visiting users to different service clusters. For large-scale websites, the external service IP addresses cannot be changed frequently, and once the backend cluster goes down, a redundant cluster can be quickly pushed online.</p>
+<p>In addition, services are generally deployed via CDN and split into various local parts, so there won&rsquo;t be much impact during operations.</p>
+<ol start="3">
+<li>The OSI Seven-Layer Model</li>
+</ol>
+<p>Next, let&rsquo;s talk about Layer 4 and Layer 7 load balancing. To understand the principles of Layer 4 and Layer 7 load balancing, we first need to recall the seven-layer network model (OSI) learned in university textbooks.</p>
+<p>OSI is an open systems interconnection reference model, and it is a very well-defined protocol specification. The OSI model has a 7-layer structure, and each layer can have several sublayers.</p>
+<p>The OSI seven-layer model is a good theoretical model, but it has been trimmed in practical applications. Especially with the prevalence of TCP/IP, the 7-layer structure has been compressed into 4 layers.</p>
+<p>So many people criticize the OSI seven-layer model for being too complex, but as a complete and comprehensive network model, it is still widely recognized. The 7 layers of OSI, from top to bottom, are the application layer, presentation layer, session layer, transport layer, network layer, data link layer, and physical layer.</p>
+<p><strong>Functional description of the OSI 7 layers:</strong></p>
+<p>(1) Application layer: an application that communicates with other computers; it corresponds to the communication services of application programs. For example, a word processing program without communication capabilities cannot execute communication code, and programmers engaged in word processing work do not care about OSI Layer 7. However, if an option to transfer files is added, then the word processor programmer needs to implement OSI Layer 7. Examples: telnet, HTTP, FTP, WWW, NFS, SMTP, etc.</p>
+<p>(2) Presentation layer: the main function of this layer is to define data formats and encryption.</p>
+<p>For example, FTP allows you to choose to transfer in binary or ASCII format. If binary is selected, the sender and receiver do not alter the contents of the file. If ASCII format is selected, the sender converts the text from the sender&rsquo;s character set into standard ASCII before sending the data. At the receiving end, the standard ASCII is converted into the character set of the receiver&rsquo;s computer. Examples: encryption, ASCII, etc.(3) Session layer: It defines how to start, control, and end a session, including the control and management of multiple bidirectional messages, so that when only part of a continuous message has been completed, the application can be notified, thereby enabling the presentation layer to see the data as continuous. In some cases, if the presentation layer has received all the data, the data is used to represent the presentation layer. Examples: RPC, SQL, etc.</p>
+<p>(4) Transport layer: The functions of this layer include whether to choose an error-recovery protocol or a non-error-recovery protocol, multiplexing the input of data streams from different applications on the same host, and also reordering received packets that arrive out of order. Examples: TCP, UDP, SPX.</p>
+<p>(5) Network layer: This layer defines end-to-end packet transmission. It defines the logical addresses that can identify all nodes, and also defines how routing is implemented and how it is learned. To accommodate transmission media whose maximum transmission unit length is smaller than the packet length, the network layer also defines a fragmentation method for breaking a packet into smaller packets. Examples: IP, IPX, etc.</p>
+<p>(6) Data link layer: It defines how data is transmitted over a single link. These protocols are related to the various media under discussion. Examples: ATM, FDDI, etc.</p>
+<p>(7) Physical Layer: The OSI physical layer specifications are standards for the characteristics of transmission media, and these specifications usually also refer to standards developed by other organizations. Connectors, pins, pin usage, current, current, encoding, and optical modulation all fall within the content of various physical layer specifications. The physical layer commonly uses multiple specifications to complete the definition of all details.</p>
+<p>Source: 51CTO    http://developer.51cto.com/art/200903/115670_1.htm</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WebDesign.html" rel="tag">WebDesign</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/297.html"><span>← Newer</span>16 Simple and Practical .htaccess Tips</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/299.html"><span>Older →</span>7 Ways to Build Your Own Digg-like Website</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/287.html">High-Concurrency, High-Traffic Website Architecture</a><span>→</span></li>
+    <li><a href="../../info/archives/87.html">Database Design Experience</a><span>→</span></li>
+    <li><a href="../../info/archives/721.html">What are the methods of online marketing?</a><span>→</span></li>
+    <li><a href="../../info/archives/714.html">Analysis of precautions for website optimization site group strategies.</a><span>→</span></li>
+    <li><a href="../../info/archives/705.html">Let&#39;s talk about what kind of websites are more practical for individual webmasters to build.</a><span>→</span></li>
+    <li><a href="../../info/archives/695.html">A Look at Website User Experience</a><span>→</span></li>
+    <li><a href="../../info/archives/668.html">How to Properly Redesign a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/619.html">Five Reasons for Nokia&#39;s Decline</a><span>→</span></li>
+    <li><a href="../../info/archives/604.html">&#34;Five Do&#39;s&#34; and &#34;Five Don&#39;ts&#34; for Running a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/550.html">Taobao Alliance Alimama: Bad Money Drives Out Good</a><span>→</span></li>
+    <li><a href="../../info/archives/514.html">Mathematics is an essential skill for becoming an outstanding developer.</a><span>→</span></li>
+    <li><a href="../../info/archives/513.html">The era of transformation for &#34;website internal navigation&#34; has begun.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

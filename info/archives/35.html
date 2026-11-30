@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="To make it convenient for the many VB enthusiasts to intercept IP packets just as C programmers can, I have specially written the following source code for …">
+  <meta name="author" content="William Long">
+  <title>Using VB to Intercept IP Packets Under WIN2000 | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/35.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Using VB to Intercept IP Packets Under WIN2000 | Web &amp; Business">
+  <meta property="og:description" content="To make it convenient for the many VB enthusiasts to intercept IP packets just as C programmers can, I have specially written the following source code for …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/35.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Using VB to Intercept IP Packets Under WIN2000</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Using VB to Intercept IP Packets Under WIN2000</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-04-14">April 14, 2007</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>To make it convenient for the many VB enthusiasts to intercept IP packets just as C programmers can, I have specially written the following source code for reference by VB developers.</p>
+<p>The following is the source code for intercepting TCP/IP packets under WIN2000 in VB. It has been tested and passed under VB6.0 and win2000. Points to note: 1. It must be bound to a local network card. 2. There must be a delay after each data capture. 3. The captured data is placed in the Buff array. 4. Simply place the following code in a module.</p>
+<p>&lsquo;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;Code begins&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;<br>
+Declare Function bind Lib &ldquo;ws2_32.dll&rdquo; (ByVal s As Long, addr As SOCK_ADDR, ByVal namelen As Long) As Long<br>
+Declare Function closesocket Lib &ldquo;ws2_32.dll&rdquo; (ByVal s As Long) As Long<br>
+Declare Function connect Lib &ldquo;ws2_32.dll&rdquo;</p>
+<p>(ByVal s As Long, name As SOCK_ADDR, ByVal namelen As Integer) As Long<br>
+Declare Function inet_addr Lib &ldquo;ws2_32.dll&rdquo; (ByVal cp As String) As Long<br>
+Declare Function htons Lib &ldquo;ws2_32.dll&rdquo; (ByVal hostshort As Integer) As Integer<br>
+Declare Function recv Lib &ldquo;ws2_32.dll&rdquo; (ByVal s As Long, buffer As Any, ByVal length As Long, ByVal flags As Long) As Long<br>
+Declare Function send Lib &ldquo;ws2_32.dll&rdquo; (ByVal s As Long, buffer As Any, ByVal length As Long, ByVal flags As Long) As Long<br>
+Declare Function shutdown Lib &ldquo;ws2_32.dll&rdquo;(ByVal s As Long, ByVal how As Long) As Long<br>
+Declare Function ioctlsocket Lib &ldquo;ws2_32.dll&rdquo; (ByVal s As Long, ByVal v As Long, ut As Long) As Long<br>
+Declare Function socket Lib &ldquo;ws2_32.dll&rdquo; (ByVal af As Long, ByVal type_specification As Long, ByVal protocol As Long) As Long<br>
+Declare Function WSACancelBlockingCall Lib &ldquo;ws2_32.dll&rdquo; () As Long<br>
+Declare Function WSACleanup Lib &ldquo;ws2_32.dll&rdquo; () As Long<br>
+Declare Function WSAGetLastError Lib &ldquo;ws2_32.dll&rdquo; () As Long<br>
+Declare Function WSAStartup Lib &ldquo;ws2_32.dll&rdquo;(ByVal wVersionRequired As Integer, wsData As WSA_DATA) As Long<br>
+Declare Function WSASocketA Lib &ldquo;ws2_32.dll&rdquo; (ByVal af As Long, ByVal type1 As Long, ByVal protocol As Long, lpProtocolInfo As Long, g As Long, ByVal dwFlags As Long)<br>
+Declare Function WSAIoctl Lib &ldquo;ws2_32.dll&rdquo; (ByVal s As Long, ByVal dwIoControlCode As Long, lpvInBuffer As Long, ByVal cbInBuffer As Long, lpvOutBuffer As Long, ByVal cbOutBuffer As Long, lpcbBytesReturned As Long, lpOverlapped As Long, lpCompletionRoutine As Long) As Long</p>
+<p>Declare Sub CopyMemory Lib &ldquo;kernel32&quot;Alias &ldquo;RtlMoveMemory&rdquo; (Destination As Any, Source As Any, ByVal length As Long)</p>
+<p>Public Declare Sub Sleep Lib &ldquo;kernel32&rdquo;(ByVal dwMilliseconds As Long)</p>
+<p>Public Const WSADESCRIPTION_LEN = 256<br>
+Public Const WSASYS_STATUS_LEN = 128</p>
+<p>Type WSA_DATA<br>
+wVersion As Integer<br>
+wHighVersion As Integer<br>
+strDescription(WSADESCRIPTION_LEN + 1) As Byte<br>
+strSystemStatus(WSASYS_STATUS_LEN + 1) As Byte<br>
+iMaxSockets As Integer<br>
+iMaxUdpDg As Integer<br>
+lpVendorInfo As Long<br>
+End Type</p>
+<p>Type IN_ADDR<br>
+S_addr As Long<br>
+End Type</p>
+<p>Type SOCK_ADDR<br>
+sin_family As Integer<br>
+sin_port As Integer<br>
+sin_addr As IN_ADDR<br>
+sin_zero(0 To 7) As Byte<br>
+End Type</p>
+<p>Type IPHeader<br>
+lenver As Byte<br>
+tos As Byte<br>
+len As Integer<br>
+ident As Integer<br>
+flags As Integer<br>
+ttl As Byte<br>
+proto As Byte<br>
+checksum As Integer<br>
+sourceIP As Long<br>
+destIP As Long<br>
+End Type</p>
+<p>Const AF_INET = 2<br>
+Const SOCK_RAW = 3<br>
+Const IPPROTO_IP = 0<br>
+Const IPPROTO_TCP = 6<br>
+Const IPPROTO_UDP = 17<br>
+Const MAX_PACK_LEN = 65535<br>
+Const SOCKET_ERROR = -1&amp;</p>
+<p> </p>
+<p>Private mwsaData As WSA_DATA<br>
+Private m_hSocket As Long</p>
+<p>Private msaLocalAddr As SOCK_ADDR</p>
+<p>Private msaRemoteAddr As SOCK_ADDR</p>
+<p>Sub Main()<br>
+Dim nResult As Long</p>
+<p>nResult = WSAStartup(&amp;H202, mwsaData)<br>
+If nResult &lt;&gt; WSANOERROR Then<br>
+　MsgBox &ldquo;Error en WSAStartup&rdquo;<br>
+　Exit Sub<br>
+End If</p>
+<p>m_hSocket = socket(AF_INET, SOCK_RAW, IPPROTO_IP)<br>
+If (m_hSocket = INVALID_SOCKET) Then<br>
+MsgBox &ldquo;Error in socket&rdquo;<br>
+Exit Sub<br>
+End If</p>
+<p>msaLocalAddr.sin_family = AF_INET<br>
+msaLocalAddr.sin_port = 0<br>
+msaLocalAddr.sin_addr.S_addr = inet_addr(&ldquo;192.168.1.125&rdquo;) &lsquo;Here you need your own network card&rsquo;s IP address</p>
+<p>nResult = bind(m_hSocket, msaLocalAddr, Len(msaLocalAddr))<br>
+If (nResult = SOCKET_ERROR) Then<br>
+MsgBox &ldquo;Error in bind&rdquo;<br>
+Exit Sub<br>
+End If</p>
+<p>Dim InParamBuffer　As Long<br>
+Dim BytesRet　As Long<br>
+BytesRet = 0<br>
+InParamBuffer = 1</p>
+<p>nResult = ioctlsocket(m_hSocket, &amp;H98000001, 1)</p>
+<p>If nResult &lt;&gt; 0 Then<br>
+MsgBox &ldquo;ioctlsocket&rdquo;<br>
+Exit Sub<br>
+End If</p>
+<p>Dim strData As String<br>
+Dim nReceived As Long</p>
+<p>&lsquo;The intercepted data is placed in BUFF<br>
+Dim Buff(0 To MAX_PACK_LEN) As Byte<br>
+Dim IPH As IPHeader</p>
+<p>Do Until False &lsquo;In this example, keep receiving<br>
+DoEvents<br>
+nResult = recv(m_hSocket, Buff(0), MAX_PACK_LEN, 0)<br>
+If nResult = SOCKET_ERROR Then<br>
+MsgBox &ldquo;Error in RecvData::recv&rdquo;<br>
+Exit Do<br>
+End If<br>
+CopyMemory IPH, Buff(0), Len(IPH) &lsquo;For convenient access<br>
+Select Case IPH.proto<br>
+Case IPPROTO_TCP<br>
+&lsquo;frmHookTcpip.Text1.SelText = HexIp2DotIp(IPH.sourceIP)<br>
+&lsquo;frmHookTcpip.Text1.SelText = &quot;　&mdash;&ndash;&gt;　&quot;<br>
+&lsquo;frmHookTcpip.Text1.SelText = HexIp2DotIp(IPH.destIP)<br>
+&lsquo;frmHookTcpip.Text1.SelText = vbCrLf<br>
+Debug.Print HexIp2DotIp(IPH.sourceIP) &amp; &quot;　&mdash;&ndash;&gt;　&quot; &amp;HexIp2DotIp(IPH.destIP)<br>
+End Select<br>
+Loop</p>
+<p>nResult = shutdown(m_hSocket, 2)<br>
+nResult = closesocket(m_hSocket)<br>
+nResult = WSACancelBlockingCall<br>
+nResult = WSACleanup<br>
+End Sub</p>
+<p>Function HexIp2DotIp(ByVal ip As Long) As String<br>
+Dim s As String, p1 As String, p2 As String, p3 As String, p4 As String<br>
+s = Right(&ldquo;00000000&rdquo; &amp; Hex(ip), 8)<br>
+p1 = Val(&quot;&amp;h&rdquo; &amp; Mid(s, 1, 2))<br>
+p2 = Val(&quot;&amp;h&quot; &amp; Mid(s, 3, 2))<br>
+p3 = Val(&quot;&amp;h&quot; &amp; Mid(s, 5, 2))<br>
+p4 = Val(&quot;&amp;h&quot; &amp;Mid(s, 7, 2))<br>
+HexIp2DotIp = p4 &amp; &ldquo;.&rdquo; &amp; p3 &amp; &ldquo;.&rdquo; &amp; p2 &amp; &ldquo;.&rdquo; &amp; p1<br>
+End Function<br>
+&lsquo;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;End of code&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;</p>
+<p>Author: Tiantong　QQ:19632995</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/34.html"><span>← Newer</span>Chinese string issues in VB</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/36.html"><span>Older →</span>Using the Registry to Save Data in VB</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/53.html">Implementing Private Key Encryption of Chinese and English Text with VB6</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/43.html">Complete VB source code for a templated screensaver program</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/41.html">Writing Network Monitoring Software with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/40.html">What exactly has VB done for us?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WEB sites built with NT (2000) account for a large proportion of all websites, but NT&rsquo;s security problems have also always been quite prominent, giving …">
+  <meta name="author" content="William Long">
+  <title>Solutions for Building a Secure Web Site Based on NT/2000 | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/54.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Solutions for Building a Secure Web Site Based on NT/2000 | Web &amp; Business">
+  <meta property="og:description" content="WEB sites built with NT (2000) account for a large proportion of all websites, but NT&rsquo;s security problems have also always been quite prominent, giving …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/54.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/service.html">service</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Solutions for Building a Secure Web Site Based on NT/2000</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/service.html">service</a></p>
+    <h1>Solutions for Building a Secure Web Site Based on NT/2000</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-06-11">June 11, 2007</time>
+      <span aria-hidden="true">·</span>
+      20 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>WEB sites built with NT (2000) account for a large proportion of all websites, but NT&rsquo;s security problems have also always been quite prominent, giving every NT-based website a sense of treading on thin ice. However, Microsoft has not offered a clear and firm solution, only releasing patch after patch, and the descriptions of NT security in various security documents are fragmentary, leaving people feeling at a loss. As a result, some network administrators simply take no measures at all, some busily download all kinds of patches, and some assume everything is fine once a firewall is installed. This state of affairs directly leads to great unevenness in the NT security of a large number of websites. Only a very small number of NT websites have relatively high security, while most websites have very poor security. For this reason, Rising Company resolved to collect and organize the main NT vulnerabilities and, at the same time, from an overall perspective, strive to find a set of solutions for building secure sites with NT, so that users can confidently use NT (2000) to build WEB sites.<br>
+Solution: (Note: This solution is mainly aimed at the security of NT and 2000 servers used to build Web sites; it is not suitable for servers within a local area network.)</p>
+<p>I. Installation:</p>
+<p>Whether NT or 2000, the hard disk partitions should all be NTFS partitions;<br>
+Explanation:<br>
+(1) NTFS has security control functions that FAT partitions lack; different access permissions can be set for different folders, enhancing security.<br>
+(2) It is recommended to install everything on NTFS partitions in one go, rather than installing on FAT partitions first and then converting them to NTFS. Doing so with SP5 and SP6 installed can cause the conversion to fail or even crash the system.<br>
+(3) There is a potential danger with NTFS partitions: most current antivirus software does not provide virus scanning and removal for NTFS partitions after booting from a floppy disk. So once the system is infected with a malicious virus and cannot start normally, the consequences can be quite serious. Therefore, it is advisable to take good antiviral precautions in normal times.<br>
+<br>
+Install only one operating system;<br>
+Explanation: Installing more than one operating system gives hackers an opportunity to use an attack to restart the system into another operating system that has no security settings (or one they are familiar with), and then carry out damage.<br>
+<br>
+Install as a stand-alone domain controller (Stand Alone), select workgroup membership, and do not select a domain;<br>
+Explanation: The primary domain controller (PDC) is a way of managing multiple networked machines in a LAN. Using it for a website server carries security risks, as it may allow hackers to exploit domain-related vulnerabilities to attack the site server.<br>
+<br>
+Separate the partition where the operating system files reside from the partition where WEB data and other applications reside, and during installation it is best not to use the system default directory, for example, change \WINNT to another directory;<br>
+Explanation: Hackers may exploit vulnerabilities in the WEB site to gain execution permissions on certain operating system programs, thereby causing greater damage.<br>
+<br>
+Install the latest patch for the operating system—currently SP6 for NT and SP2 for 2000. Under NT, if a patch has been installed, you must reinstall the patch each time you install new Windows programs from the NT CD; under 2000 this is not necessary.<br>
+Notes:<br>
+<br>
+(1) The latest patch means the system previously had major vulnerabilities that absolutely must be fixed. For servers on a local network, the latest patch is not mandatory, but sites must install the latest patch; otherwise hackers may exploit the vulnerabilities of an older patch version to threaten the system. This is a point that some administrators tend to overlook;<br>
+(2) Installing NT SP5 or SP6 carries a potential threat: once the system crashes and NT is reinstalled, the system will not recognize NTFS partitions, because Microsoft improved NTFS in these two patches. NTFS can only be recognized during Windows 2000 installation, which causes a lot of trouble. It is recommended to back up data as well.<br>
+(3) Before installing a Service Pack, install it once on a test machine to prevent the machine from crashing for exceptional reasons, and back up data at the same time.<br>
+<br>
+Try not to install software unrelated to WEB site services;<br>
+Note: Other application software may contain security vulnerabilities well known to hackers.</p>
+<p>II. NT Settings:<br>
+<br>
+Account policy:<br>
+(1) Keep accounts to a minimum, and use them for logging on as little as possible;<br>
+Note: Website accounts are generally only used for system maintenance. Do not keep any unnecessary accounts, because each additional account adds another risk of being compromised.<br>
+(2) In addition to Administrator, it is necessary to add another account belonging to the Administrators group;<br>
+Note: Having two accounts in the Administrators group, on the one hand, prevents the situation where if the administrator forgets the password of one account, there is still a backup account; on the other hand, if a hacker compromises one account and changes its password, we still have a chance to regain control within a short period.<br>
+(3) Permissions for all accounts must be strictly controlled; do not easily grant special privileges to accounts;<br>
+(4) Rename Administrator to a name that is not easy to guess. Other general accounts should also follow this principle.<br>
+Note: This can add another layer of obstruction for hacker attacks.<br>
+(5) Disable the Guest account, rename it to a complex name, set a password, and remove it from the Guest group;<br>
+Note: Some hacking tools exploit the weaknesses of Guest precisely to elevate an account from a general user to the Administrators group.<br>
+(6) Give all user accounts a complex password (except system accounts), with a length of at least 8 characters, and it must contain letters, numbers, and special characters at the same time. Also, do not use commonly known words (such as microsoft), familiar keyboard sequences (such as qwert), familiar numbers (such as 2000), etc.<br>
+Note: Passwords are a key target for hackers. Once a password is compromised, there is no system security to speak of, and this is often overlooked by many network administrators. According to our tests, a 5-character password consisting only of letters and numbers can be cracked within a few minutes, while the recommended scheme is much more secure.<br>
+(7) Passwords must be changed regularly (it is recommended to change them at least once every two weeks), and it is best to memorize them rather than record them anywhere; in addition, if log auditing reveals that a certain account has been tried repeatedly, that account (including the username and password) must be changed immediately;<br>
+(8) Set a lockout threshold in the account properties, for example, lock the account after the number of failed logins exceeds 5. This can prevent certain large-scale login attempts and also make administrators more alert to that account.<br>
+<br>
+Unbind NetBios from the TCP/IP protocol<br>
+Note: NetBios is an indispensable function within a LAN, but on a website server it becomes the preferred target of hacker scanning tools. Method: NT: Control Panel——Network——Bindings——NetBios Interface——Disable 2000: Control Panel——Network and Dial-up Connections——Local Network——Properties——TCP/IP——Properties——Advanced——WINS——Disable NetBIOS over TCP/IP<br>
+<br>
+Delete all network shared resources<br>
+Explanation: By default, NT and 2000 have quite a few network shared resources, which are useful for network management and network communication within a LAN, but on a website server they are likewise a huge security risk. (Uninstall &ldquo;File and Printer Sharing for Microsoft Networks.&rdquo; When you view the properties of any connection in &ldquo;Network and Dial-up Connections,&rdquo; this option will be displayed. Click the &ldquo;Uninstall&rdquo; button to remove this component; clearing the &ldquo;File and Printer Sharing for Microsoft Networks&rdquo; checkbox will not work.)<br>
+Method:<br>
+(1) NT: Administrative Tools——Server Manager——Shared Directories——Stop Sharing;<br>
+2000: Control Panel——Administrative Tools——Computer Management——Shared Folders———Stop sharing<br>
+However, the above two methods are too troublesome. Every time the server restarts, the administrator must stop sharing once.<br>
+(2) Modify the registry:<br>
+Run Regedit, then modify the registry by adding a key under HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters<br>
+Name: AutoShareServer<br>
+Type: REG_DWORD<br>
+Value: 0<br>
+Then restart your server. The disk partition shares will be removed, but the IPC share will still exist and must be manually deleted after each restart.<br>
+<br>
+Change the NTFS security permissions;<br>
+Note: By default, all files under NTFS grant Everyone full control. This makes it possible for hackers to use an ordinary user identity to add, delete, execute, and otherwise operate on files. It is recommended to grant ordinary users only read permission, and grant full control only to administrators and System. However, doing so may prevent some normal script programs from executing, or some operations that require write access from being completed. In this case, you need to change the permissions of the folders where these files reside. It is recommended to test on a test machine before making changes, and then change them carefully.<br>
+<br>
+Set the system startup wait time to 0 seconds: Control Panel -&gt; System -&gt; Startup/Shutdown, then change the default value &ldquo;30&rdquo; displayed in the list to &ldquo;0”. (Or change the TimeOut value to 0 in boot.ini.)<br>
+<br>
+Open only the necessary ports and close the rest.<br>
+Note: By default, all ports are open to the outside world, and hackers will use scanning tools to scan for ports they can exploit, which is a serious threat to security.<br>
+Some commonly used ports are listed below:<br>
+<br>
+Port Protocol Application<br>
+21 TCP FTP<br>
+25 TCP SMTP<br>
+53 TCP DNS<br>
+80 TCP HTTP SERVER<br>
+1433 TCP SQL SERVER<br>
+5631 TCP PCANYWHERE<br>
+5632 UDP PCANYWHERE<br>
+6 (not a port) IP protocol<br>
+8 (not a port) IP protocol<br>
+Strengthen log auditing;<br>
+Note: Logs include the Application, System, and Security logs in Event Viewer, the WWW, SMTP, and FTP logs in IIS, SQL SERVER logs, and so on, from which certain signs of attack can be discerned. Therefore, checking the logs every day is an indispensable part of keeping the system secure. The Security log is not recorded by default; account auditing can be configured by selecting the desired items under Domain User Manager——Policies——Audit; auditing of files in NTFS can be selected from Explorer.One thing to note is that you only need to select the metrics you truly care about. If you select everything, the number of records becomes too large, which actually hinders analysis; moreover, too many also waste system resources.<br>
+<br>
+Strengthen data backup;<br>
+Explanation: This is very important. The core of a website is its data. Once the data is destroyed, the consequences are unimaginable, and this is often exactly what hackers really care about. Unfortunately, many network administrators do not do well in this regard—either the backup is incomplete or it is not timely. Data backup requires careful planning: develop a strategy and test it before implementation, and as the website is updated, the backup plan also needs constant adjustment.<br>
+<br>
+<br>
+Keep only the TCP/IP protocol, and delete the NETBEUI and IPX/SPX protocols;<br>
+Explanation: The only communication protocol a website needs is TCP/IP. NETBEUI is a protocol that can only be used on a local area network, and IPX/SPX is a protocol facing obsolescence. Keeping them on a website serves no purpose and may instead be exploited by certain hacker tools.<br>
+<br>
+Stop unused services, keeping only services related to the website and certain services that the server must have.<br>
+Explanation: Some services, such as the RAS service and the Spooler service, can give hackers an opportunity to exploit. If they are indeed useless, it is recommended to disable them, which can also save some system resources. However, note that some services are essential to the operating system. Before stopping them, it is recommended to consult the help documentation and first perform a test on a test server.<br>
+<br>
+<br>
+Hide the last logged-on username; modify the registry in Winnt4.0:<br>
+In HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\Current Version\Winlogon, add DontDisplayLastUserName and set its value to 1. In Windows 2000 this entry already exists; simply change its value to 1.<br>
+Note: By default, the last logged-on username appears in the login dialog box, which gives hackers clues for guessing passwords. The best approach is to hide the last logged-on username.<br>
+<br>
+Do not enable IP forwarding: Control Panel -&gt; Network -&gt; Protocols -&gt; TCP/IP Protocol -&gt; Properties, and leave this check box empty. (NT)<br>
+Note: By default, IP forwarding in NT is disabled, but be careful not to enable it; otherwise it will act as a router and be exploited by hackers to attack other servers.<br>
+<br>
+Install the latest MDAC (<code>http://www.microsoft.com/data/download.htm</code>)<br>
+Note: MDAC is the data access component through which programs typically access databases, but it is also a target for hackers. To prevent vulnerabilities from earlier versions being carried over into the upgraded version, it is recommended to uninstall it and then install the latest version. Note: Before installing the latest version, it is best to run a test first, because some data access methods may no longer be supported in the new version. In such cases, you can modify the registry to block the vulnerability; see the vulnerability testing documentation for details.<br>
+III. IIS Settings (including IIS 4.0 and IIS 5.0)<br>
+<br>
+Install only the essential services in the Option Pack. It is recommended not to install features such as Index Server, FrontPage Server Extensions, and sample WWW sites (NT). Make similar settings in Windows 2000.<br>
+Note: Many security risks in IIS are caused by some of the other features. If you are only setting up a WWW site, you need to install only the essential services, such as WWW service and FTP service, thereby reducing the opportunities for hackers to exploit these vulnerabilities.<br>
+<br>
+Stop the default FTP site, default Web site, and administrative Web site, and create new WWW service and FTP service in a new directory.<br>
+Note: The default website and administrative website contain a large number of files with security vulnerabilities, which can easily give hackers opportunities to attack. For specific vulnerabilities, see the attached security document. Therefore, they must be disabled. At the same time, services should be established in a new directory. This directory must never be placed under InetPub\wwwroot; it is best to place it on a different partition.<br>
+<br>
+Delete unnecessary IIS extension mappings. It is best to remove the .IDC, .HTR, .STM, .IDA, and .HTW application mappings. If .shtml, .shtm, etc. are not used, they should also be removed.<br>
+Note: The above application mappings have many security risks. Method: NT (same for 2000): Web Site —— Properties —— Home Directory —— Configuration —— Application Mappings<br>
+<br>
+After installing a new Service Pack, IIS application mappings should be reconfigured.<br>
+Note: After installing a new Service Pack, some application mappings will reappear, resulting in security vulnerabilities. This is a point that administrators tend to overlook.<br>
+<br>
+Set the IP denial access list<br>
+Note: For WWW services, addresses suspected of attacking the site can be denied; especially for FTP services, if only your own company uploads files, you can allow only your company&rsquo;s IPs to access the FTP service, greatly improving security.<br>
+<br>
+Prohibit anonymous access to the FTP service<br>
+Explanation: If anonymous access to the FTP service is allowed, the anonymous account may be exploited to obtain more information, thereby causing harm to the system.<br>
+<br>
+It is recommended to use the W3C extended log file format, recording the client IP address, username, server port, method, URI stem, HTTP status, and user agent every day, and to review the logs daily. (It is best not to use the default directory; it is recommended to change to a different logging path, and at the same time set the access permissions for the logs so that only the administrator and system have Full Control.)<br>
+Explanation: As an important measure, this can both reveal signs of attack and allow preventive measures to be taken, and can also serve as evidence of an attack.<br>
+<br>
+Carefully set the access permissions for WEB site directories. Under normal circumstances, do not grant directories write and directory browsing permissions. Grant only script permissions to the .ASP file directory, and do not grant execute permissions.<br>
+Explanation: Directory access permissions must be set carefully; otherwise they will be exploited by hackers.<br>
+IV. ASP Programming Security:<br>
+<br>
+Security is not only the concern of network administrators; programmers must also pay attention to certain security details and develop good security habits. Otherwise, they will give hackers an opportunity to exploit. At present, ASP programs on most websites have various security vulnerabilities of one kind or another, but if attention is paid when writing programs, they can still be avoided.<br>
+<br>
+Programs involving usernames and passwords should preferably be encapsulated on the server side, and appear in ASP files as little as possible. Usernames and passwords used for database connections should be granted the minimum privileges.<br>
+Note: Usernames and passwords are often what hackers are most interested in. If the source code is seen through some means, the consequences are serious. Therefore, their occurrences in ASP files should be minimized as much as possible. Usernames and passwords that appear frequently can be written into an include file placed in a relatively hidden location. If a database connection is involved, ideally it should only be granted the privilege to execute stored procedures; never directly grant that user the privileges to modify, insert, or delete records.<br>
+<br>
+For ASP pages that require authentication, the filename of the previous page can be tracked, so that only sessions transferred from the previous page can read this page.<br>
+Note: Most ASP programs that require authentication currently add a judgment statement at the top of the page, but this is not enough; a hacker may bypass the authentication and enter directly, so it is necessary to track the previous page. For specific vulnerabilities, see the attached vulnerability document.<br>
+<br>
+Prevent ASP homepage .inc file leakage<br>
+When an ASP-based homepage is still under construction and has not yet completed final debugging, it may be automatically added as a search object by some search engines. If someone uses a search engine to look up these web pages at this time, they will obtain the location of the relevant files and be able to view in the browser details of the database location and structure, revealing the complete source code.<br>
+Solution: Programmers should thoroughly debug web pages before publishing them;Security experts need to secure ASP include files so that external users cannot view them. First, encrypt the contents of .inc files; second, you can also use .asp files instead of .inc files so that users cannot directly view the source code of the files from the browser. The filenames of .inc files should not use system defaults or names with special meanings that are easy for users to guess; try to use random English letters.<br>
+<br>
+<br>
+Note that some ASP editors automatically back up ASP files, which creates a vulnerability where they can be downloaded<br>
+In some tools for editing ASP programs, when an ASP file is created or modified, the editor automatically creates a backup file. For example, UltraEdit will back up a .bak file: if you create or modify some.asp, the editor automatically generates a file called some.asp.bak. If you do not delete this bak file, an attacker can directly download the some.asp.bak file, and thus the source program of some.asp will be downloaded.<br>
+<br>
+In ASP programs that handle input boxes such as message boards and BBS, it is best to block HTML, JavaScript, and VBScript statements. Unless there are special requirements, you can restrict input to only letters and numbers and block special characters. At the same time, limit the length of input characters. Moreover, input validity checks should be performed not only on the client side but also in server-side programs.<br>
+Note: Input boxes are a target exploited by hackers; they can use input script languages and the like to cause damage to users&rsquo; clients.If the input field involves data queries, they may use special query inputs to obtain more database data, or even the entire table. Therefore, the input field must be filtered. However, if input validity checks are performed only on the client side to improve efficiency, they may still be bypassed, so a check must also be performed again on the server side.<br>
+<br>
+<br>
+Preventing the vulnerability where an ACCESS mdb database may be downloaded<br>
+When using ACCESS as the backend database, if someone knows or guesses the path and database name of the server&rsquo;s ACCESS database through various methods, they can download the ACCESS database file, which is very dangerous.<br>
+Solution:<br>
+(1) Give your database file a complex, unconventional name and place it under several directories. By &ldquo;unconventional,&rdquo; for example: if there is a database that stores information about books, do not name it &ldquo;book.mdb&rdquo;; give it a strange name, such as d34ksfslf.mdb, and then place it under several levels of directories such as ./kdslf/i44/studi/, so that it becomes much harder for hackers to obtain your ACCESS database file by guessing.<br>
+(2) Do not write the database name in the program. Some people like to write the DSN in the program, for example:<br>
+DBPath = Server.MapPath(&ldquo;cmddb.mdb&rdquo;)<br>
+conn.Open &ldquo;driver={Microsoft Access Driver (*.mdb)};dbq=&rdquo; &amp; DBPath<br>
+If someone ever gets hold of the source code, the name of your ACCESS database will be completely exposed. Therefore, it is recommended that you set up a data source in ODBC and then write this in your program:<br>
+conn.open &ldquo;shujiyuan&rdquo;<br>
+(3) Use ACCESS to encode and encrypt the database file. First, select &ldquo;Tools-&gt;Security-&gt;Encrypt/Decrypt Database, select the database (e.g., employer.mdb), then click OK, and a &ldquo;Save Database As After Encryption&rdquo; window will appear; save it as: employer1.mdb. Then employer.mdb will be encoded and saved as employer1.mdb..<br>
+Note that the above actions do not set a password on the database; they merely encode the database file, in order to prevent others from using other tools to view the contents of the database file.<br>
+Next, we encrypt the database. First, open the encoded employer1.mdb, and when opening it, choose the &ldquo;Exclusive&rdquo; mode. Then select &ldquo;Tools-&gt;Security-&gt;Set Database Password&rdquo; from the menu, and enter the password. This way, even if someone else obtains the employer1.mdb file, without the password they will be unable to view employer1.mdb.<br>
+V. SQL SERVER Security<br>
+<br>
+SQL SERVER is the most widely used database system on the NT platform, but its security issues must also be taken seriously. Databases often contain the most valuable information, and once the data is stolen, the consequences are unimaginable.<br>
+<br>
+Update patches in a timely manner.<br>
+Note: Like NT, many of SQL SERVER&rsquo;s vulnerabilities are remedied by patches. It is recommended to test on a test machine before installing patches, and to back up the target server&rsquo;s data in advance.<br>
+<br>
+Give SA a complex password.<br>
+Note: SA has full permissions to operate the SQL SERVER database. Unfortunately, some network administrators are not familiar with databases, and the task of creating databases is left to programmers, who often focus only on writing SQL statements themselves and are unfamiliar with SQL SERVER database management. This can very likely result in an empty SA password. This is a serious threat to database security. There are not a few sites with this hidden danger at present.<br>
+<br>
+Strictly control the permissions of database users. Do not readily grant users direct query, update, insert, or delete permissions on tables; instead, you can grant users permission to access views and only permission to execute stored procedures.<br>
+Note: If users have direct operation permissions on tables, there is a risk of data being damaged.<br>
+<br>
+Formulate a complete database backup and recovery strategy.<br>
+VI. Security of PCANYWHERE:<br>
+<br>
+Currently, PCANYWHERE is the most popular remote control tool based on NT and 2000, and security issues likewise require attention.<br>
+<br>
+It is recommended to use a separate username and password, preferably with encryption. Never use the same username and password as the NT administrator, and do not use a password integrated with NT.<br>
+Note: The PCANYWHERE password is the first gateway to remote control. If it is the same as NT&rsquo;s, the security barrier is lost. Once breached, there is no security to speak of. If a separate password is used, even if PCANYWHERE is breached, NT still has a password barrier.<br>
+Install a newer version in a timely manner.</p>
+<p>Compiled by: WarnRay (Chinaboy)</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/53.html"><span>← Newer</span>Implementing Private Key Encryption of Chinese and English Text with VB6</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/55.html"><span>Older →</span>History and Goals of the EJB Architecture</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/198.html">Basic Knowledge for Website Standards Refactoring</a><span>→</span></li>
+    <li><a href="../../info/archives/197.html">Linux Primer: CentOS, Ubuntu, Gentoo</a><span>→</span></li>
+    <li><a href="../../info/archives/677.html">The Death of an Indie Mobile Game Developer</a><span>→</span></li>
+    <li><a href="../../info/archives/656.html">10 Android Apps Developers and Designers Should Install</a><span>→</span></li>
+    <li><a href="../../info/archives/634.html">Programmers and Painters</a><span>→</span></li>
+    <li><a href="../../info/archives/632.html">10 most important things 10 years of software development taught me</a><span>→</span></li>
+    <li><a href="../../info/archives/554.html">Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship.</a><span>→</span></li>
+    <li><a href="../../info/archives/553.html">Are you the world&#39;s best developer?</a><span>→</span></li>
+    <li><a href="../../info/archives/552.html">Three Things a Computer Science Program Should Teach</a><span>→</span></li>
+    <li><a href="../../info/archives/388.html">Five Common Tips for .htaccess Files</a><span>→</span></li>
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/383.html">Fourteen Practical MySQL Query Statements</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

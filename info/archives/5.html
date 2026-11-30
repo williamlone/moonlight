@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="On the Internet, we encounter countless forms every day, and we also notice that most of them do not prevent users from submitting the same form multiple times. …">
+  <meta name="author" content="William Long">
+  <title>How to prevent the same form from being submitted multiple times | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/5.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="How to prevent the same form from being submitted multiple times | Web &amp; Business">
+  <meta property="og:description" content="On the Internet, we encounter countless forms every day, and we also notice that most of them do not prevent users from submitting the same form multiple times. …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/5.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to prevent the same form from being submitted multiple times</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>How to prevent the same form from being submitted multiple times</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-01-13">January 13, 2007</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>On the Internet, we encounter countless forms every day, and we also notice that most of them do not prevent users from submitting the same form multiple times. The lack of such a restriction can sometimes produce unexpected results, such as duplicate subscriptions to a mailing service or duplicate voting.</p>
+<p>This article introduces a simple method for preventing users from submitting the same form multiple times during the current session in an ASP application. It mainly consists of four subroutines. In relatively simple applications, you only need to place this code in an include file and reference it directly; for more complex environments, we offer some improvement suggestions at the end of the article.</p>
+<p>I. Basic Working Process</p>
+<p>Below we discuss these four subroutines in turn.</p>
+<p>(1) Initialization</p>
+<p>Here we need to store two variables in the Session object, of which:</p>
+<p>(i) Each form corresponds to a unique identifier called a FID; to make this value unique, a counter is used.</p>
+<p>(ii) Whenever a form is successfully submitted, its FID must be stored in a Dictionary object.</p>
+<p>We use a dedicated procedure to initialize the above data. Although each subroutine will call it later, it actually executes only once per session:</p>
+<p>Sub InitializeFID()<br>
+If Not IsObject(Session(&ldquo;FIDList&rdquo;)) Then<br>
+Set Session(&ldquo;FIDList&rdquo;</p>
+<p>)=Server.CreateObject(&ldquo;Scripting.Dictionary&rdquo;)<br>
+Session(&ldquo;FID&rdquo;)=0<br>
+End If<br>
+End Sub</p>
+<p>(II) Generate a unique identifier for the form</p>
+<p>The following function, GenerateFID(), is used to generate a unique identifier for the form. The function first increments the FID value by 1, then returns it:</p>
+<p>Function GenerateFID()<br>
+InitializeFID<br>
+Session(&ldquo;FID&rdquo;) = Session(&ldquo;FID&rdquo;) + 1<br>
+GenerateFID = Session(&ldquo;FID&rdquo;)<br>
+End Function</p>
+<p>(III) Register the submitted form</p>
+<p>When the form is successfully submitted, register its unique identifier in the Dictionary object:</p>
+<p>Sub RegisterFID()<br>
+Dim strFID<br>
+InitializeFID<br>
+strFID = Request(&ldquo;FID&rdquo;)<br>
+Session(&ldquo;FIDlist&rdquo;).Add strFID, now()<br>
+End Sub</p>
+<p>(IV) Check whether the form has been submitted repeatedly</p>
+<p>Before formally processing the form submitted by the user, you should check in the Dictionary object whether its FID has already been registered. The following CheckFID() function performs this task; if it has already been registered, it returns FALSE, otherwise it returns TRUE:</p>
+<p>Function CheckFID()<br>
+Dim strFID<br>
+InitializeFID<br>
+strFID = Request(&ldquo;FID&rdquo;)<br>
+CheckFID = not Session(&ldquo;FIDlist&rdquo;).Exists(strFID)<br>
+End Function</p>
+<p>II. How to use</p>
+<p>The above functions need to be used in two places, namely when the form is generated and when the result is processed. Assume that the above four subroutines have been placed in the include file Forms.inc. The following code decides, based on the FID value, whether to generate the form or process the form result. The processing procedure it describes is suitable for most ASP applications:</p>
+<p>&lt; %Option Explicit%&gt;<br>
+&lt; !&ndash;#include file=&ldquo;forms.inc&rdquo;&ndash;&gt;</p>
+<HTML>   
+< HEAD>   
+< TITLE>Form Submission Test< /TITLE>   
+< /HEAD   
+< BODY>   
+< %   
+If Request("FID") = "" Then   
+GenerateForm   
+Else   
+ProcessForm   
+End If   
+%>   
+< /BODY>   
+< /HTML> 
+<p>GenerateForm is responsible for generating the form, and the form should contain a hidden FID, such as:</p>
+<p>&lt; %<br>
+Sub GenerateForm()<br>
+%&gt;<br>
+&lt; form action=&quot;&lt; %=Request.ServerVariables(&ldquo;PATH_INFO&rdquo;)%&gt;&quot; method=GET&gt;<br>
+&lt; input type=hidden name=FID value=&quot;&lt; %=GenerateFID()%&gt;&quot;&gt;<br>
+&lt; input type=text name=&ldquo;param1&rdquo; value=&quot;&quot;&gt;<br>
+&lt; input type=submit value=&ldquo;OK&rdquo;&gt;<br>
+&lt; /form&gt;<br>
+&lt; %<br>
+End Sub<br>
+%&gt;</p>
+<p>ProcessForm is responsible for handling the content submitted through the form, but before processing it, CheckFID() should be called first to check whether the current form has already been submitted. The code is something like:<br>
+&lt; %<br>
+Sub ProcessForm()<br>
+If CheckFID() Then<br>
+Response.Write &ldquo;The content you entered is&rdquo; &amp; Request.QueryString(&ldquo;param1&rdquo;)<br>
+RegisterFID<br>
+Else<br>
+Response.Write &ldquo;This form can only be submitted once!&rdquo;<br>
+End If<br>
+End Sub<br>
+%&gt;</p>
+<p>III. Restrictions and Improvement Measures</p>
+<p>Above we introduced a method for restricting the same form from being submitted multiple times during the current session.In practical applications, improvements may be needed from multiple aspects, for example:</p>
+<p>⑴ Check the validity of the user&rsquo;s input data before registering the form ID, so that when the data is invalid, the user can press the &ldquo;Back&rdquo; button to return and resubmit the same form after correcting it.</p>
+<p>⑵ This kind of restriction on form submission can only be effective during the current session at most. If this restriction is required to span multiple sessions, then Cookies or a database would need to be used to save the relevant data.</p>
+<p>⑶ This method is not secure. It is only intended to prevent accidental operations and cannot prevent skilled users from intentionally submitting the same form multiple times.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/4.html"><span>← Newer</span>A few lines of code to prevent duplicate form submission</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/6.html"><span>Older →</span>Progress bar functionality in ASP</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+    <li><a href="../../info/archives/292.html">The Top Ten Most Widely Used JavaScript Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/289.html">Encryption and Anti-Encryption of Java Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/288.html">Implementing a Digital Signature System in Java</a><span>→</span></li>
+    <li><a href="../../info/archives/281.html">Current Status and Prospects of PHP Development Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/273.html">Java Will Become Oracle&#39;s Ace Product</a><span>→</span></li>
+    <li><a href="../../info/archives/189.html">Solution to garbled Chinese email subject lines when sending UTF-8 encoded emails with PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/159.html">Five Development Points Every PHP Developer Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/83.html">PHP String Operations Beginner&#39;s Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/58.html">EJB Programming Model</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

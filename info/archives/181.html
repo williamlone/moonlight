@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Author: DeLaJSR, Source: &ldquo;Electronic Game Software&quot;Compared to the performance specifications of the Wii console itself, Nintendo spared no effort in …">
+  <meta name="author" content="William Long">
+  <title>Introduction to the Working Principles of the Wii Remote | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/181.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Introduction to the Working Principles of the Wii Remote | Web &amp; Business">
+  <meta property="og:description" content="Author: DeLaJSR, Source: &ldquo;Electronic Game Software&quot;Compared to the performance specifications of the Wii console itself, Nintendo spared no effort in …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/181.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/news.html">news</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Introduction to the Working Principles of the Wii Remote</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/news.html">news</a></p>
+    <h1>Introduction to the Working Principles of the Wii Remote</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-07-02">July 2, 2008</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Author: DeLaJSR, Source: &ldquo;Electronic Game Software&quot;Compared to the performance specifications of the Wii console itself, Nintendo spared no effort in promoting the Wii&rsquo;s primary controller, the Wii Remote (hereinafter referred to as Wiimote or controller). In terms of appearance, the Wiimote is not based on a traditional gamepad design, but instead adopts a design similar to a one-handed remote control, measuring 148 mm in length, 36.2 mm in width, and 30.8 mm in thickness. The Wiimote does not connect to the console via a cable, but rather connects wirelessly through the Bluetooth protocol, and the console can use up to 4 Wiimotes simultaneously. The Wiimote features a left-right symmetrical design, so using it with either hand will not cause any discomfort.</p>
+<p>The design of the Wiimote underwent some changes from its announcement at the Game Developers Conference to E3 2006. First, the length of the controller increased, a speaker was added near the center position, the B button was made more like a trigger, and the long-used Start and Select buttons were changed to the &ldquo;+&rdquo; plus button and the &ldquo;-&rdquo; minus button. The &ldquo;a&rdquo; and &ldquo;b&rdquo; buttons were also replaced by the &ldquo;1&rdquo; button and the &ldquo;2&rdquo; button respectively, and the indicators on the controller&rsquo;s code indicator lights were changed from 1234 to GC-style &ldquo;?&rdquo;, &ldquo;??&rdquo;, &ldquo;???&rdquo;, and &ldquo;????&rdquo;. In addition, the controller interface and some button pattern designs were also changed to some extent.</p>
+<p>According to the current design, the buttons on the Wiimote include:</p>
+<p>The D-pad, A button, B button (trigger), 1 button, 2 button and other operation buttons, as well as the &ldquo;+&rdquo; button, &ldquo;-&rdquo; button, &ldquo;Home&rdquo; button, and &ldquo;SYNC&rdquo; button (located beneath the battery compartment) and other function buttons.</p>
+<p>As a wireless controller, it cannot draw power from the console, so the Wiimote requires batteries to operate. According to available information, with two AA alkaline batteries, the Wiimote can operate for 60 hours when using only the motion sensing system, and 30 hours when the pointing function is also in use.</p>
+<p>The Wiimote also has a built-in 6KB &ldquo;non-volatile memory&rdquo; (contents are retained when power is off), used for storing and transferring Mii data (a built-in Wii feature that lets players customize their own faces and avatars); 4,000 bytes of it can also be used to save settings such as controls for a single game. However, it can only store settings for one game at a time, so the settings are automatically overwritten when switching games.</p>
+<p>Although Nintendo exhibited blue and black Wiimotes at trade shows such as E3, at launch the Wii (including the Wiimote) will only be available in white, with other colors of the Wii and controllers to be released gradually afterward.</p>
+<p>The following introduces the features of the Wiimote. First, the motion sensing and pointing capabilities: the sensors in the Wiimote allow the console to detect changes in the controller&rsquo;s movement along the X, Y, and Z axes. In addition, the Wiimote controller has an optical sensor, which, combined with the Sensor Bar (hereinafter referred to as the sensor), gives the Wiimote its pointing capability. The sensor is about 20cm long, with four infrared LEDs (light-emitting diodes) at each end used to calibrate the Wiimote. When in use, the sensor needs to be placed parallel above or in front of the display device and kept facing the player. The maximum effective distance is 5 meters, which I believe will not be a limitation for most players. Through these designs and devices, the Wii can precisely detect the controller&rsquo;s pointing on the screen as well as its movement, acceleration, and tilt along the three axes. Although the Wiimote controller&rsquo;s pointing design is similar to that of a light gun, unlike traditional light guns, which can only be used on cathode-ray tube televisions, the Wiimote can work with all kinds of TVs and even projectors.</p>
+<p>In addition to motion sensing and pointing, the Wiimote also has a vibration function. The Wiimote also has a speaker, which can be used to produce corresponding sound effects when the player shoots or swings a sword.</p>
+<p>Combining these features, operating the Wiimote allows players to personally enjoy brand-new gaming experiences such as sword swinging, fishing, and shooting. As one of the console&rsquo;s standard accessories, the Wiimote can also be purchased separately, with retail prices in Japan and the United States of 3,800 yen and $39.99, equivalent to about 260 yuan and 320 yuan RMB.</p>
+<p>Although the Wiimote is powerful, its one-handed operation and other design choices inevitably impose certain limitations. That is why an expansion port is provided at its bottom, through which many accessories can be connected to extend the Wiimote&rsquo;s functionality. The Nunchuk (hereinafter referred to as the &ldquo;nunchaku&rdquo;) was Nintendo&rsquo;s first released Wiimote accessory and is also one of the standard accessories of the Wii console. In terms of dimensions, the Nunchuk is approximately 113 mm long, 38.2 mm wide, and 37.5 mm thick. The Nunchuk&rsquo;s structure is relatively simple, featuring only one analog stick and two buttons, of which the lower, trigger-like one is the Z button and the other is the C button. Using the Nunchuk and Wiimote together is also the standard control scheme for almost all Wii games.</p>
+<p>Similar to the Wiimote, the Nunchuk also has built-in motion sensing, but unlike the former, the latter only senses displacement along three spatial axes and does not detect tilt or similar orientations. Some players may ask: does the presence or absence of tilt detection make any difference or have any impact? Here it is necessary to explain the relevant principle (not the specific implementation method, but a model established to help players understand):</p>
+<p>Suppose there is a point in 3D space. If we move this point, its coordinate values on the XYZ axes of space will change, but no matter in which direction we rotate or tilt this point, its coordinate values will not change, because a point actually has no volume, let alone any concept of &ldquo;rotation&rdquo; or &ldquo;tilt.&rdquo;</p>
+<p>Changing the conditions: suppose there are two points in space at a fixed distance from each other. For ease of understanding, consider the line connecting the two points as a line segment. In most cases, when we move or tilt this line segment, the coordinate values of at least one of the two points will change.But if we use this line segment itself as the axis and rotate the line segment (figuratively speaking, like turning a motorcycle handlebar), the coordinate values of the two endpoints (and even all points) of the line segment will not change.</p>
+<p>However, if what exists in space is three points that are not on a single straight line but have fixed relative positions, connecting the three points produces a triangle. No matter how we move or rotate this triangle, it is impossible for all three points&rsquo; coordinate values to remain unchanged.</p>
+<p>If we place the so-called &ldquo;points&rdquo; into a game controller as reference points for motion sensing, changes in the controller&rsquo;s position can be detected. But it is evident that, apart from the &ldquo;triangle&rdquo; approach, both the &ldquo;point&rdquo; approach and the &ldquo;line segment&rdquo; approach have certain limitations, and the Nunchuk belongs precisely to the &ldquo;point&rdquo; approach. Relatively speaking, the Wiimote and the PS3 controller are more advanced, as both adopt the &ldquo;triangle&rdquo; approach. Therefore, although the Nunchuk has motion sensing capability, the lack of tilt detection makes ideas such as using it to control a game character&rsquo;s forward movement unfeasible (unless you hold the Nunchuk and run forward).</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WordPress.html" rel="tag">WordPress</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/180.html"><span>← Newer</span>Chinese Software Cries Collectively</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/182.html"><span>Older →</span>Windows Server 2003 can shut down without filling in the comment field.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/436.html">WordPress URL Migration Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/192.html">Implementation of Three-Level Caching in WordPress MU</a><span>→</span></li>
+    <li><a href="../../info/archives/152.html">WordPress Chinese Usage Guide</a><span>→</span></li>
+    <li><a href="../../info/archives/139.html">4 WordPress Plugins That Effectively Increase Your Blog&#39;s Comment Count</a><span>→</span></li>
+    <li><a href="../../info/archives/121.html">Top Ten WordPress Video Plugins</a><span>→</span></li>
+    <li><a href="../../info/archives/742.html">Common Jargon in the Internet Industry</a><span>→</span></li>
+    <li><a href="../../info/archives/740.html">Li Xingping: The Number One Webmaster in China</a><span>→</span></li>
+    <li><a href="../../info/archives/689.html">Qiushi: Be Wary of Negative Energy Online; &#34;Three-Low&#34; Netizens Should Cut Off the Internet</a><span>→</span></li>
+    <li><a href="../../info/archives/679.html">Sex Workers Earned Millions from Silicon Valley Men</a><span>→</span></li>
+    <li><a href="../../info/archives/652.html">Super Store Manager&#39;s Dilemma: Sales Increased 20-Fold in a Year but No Repeat Customers</a><span>→</span></li>
+    <li><a href="../../info/archives/651.html">The Era of E-commerce Brands Has Arrived: How Much Do You Know About the Five Major Platforms?</a><span>→</span></li>
+    <li><a href="../../info/archives/618.html">Li Yanhong Talks Humorously About Competition Among Internet Giants</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="On December 13, 2010, Baidu launched a similar image search feature—&ldquo;Baidu Image Recognition&rdquo; (shitu.baidu.com). Conventional image search finds …">
+  <meta name="author" content="William Long">
+  <title>Analysis of Baidu Image Search Principles and Speculation on Its Development Direction | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/486.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Analysis of Baidu Image Search Principles and Speculation on Its Development Direction | Web &amp; Business">
+  <meta property="og:description" content="On December 13, 2010, Baidu launched a similar image search feature—&ldquo;Baidu Image Recognition&rdquo; (shitu.baidu.com). Conventional image search finds …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/486.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Analysis of Baidu Image Search Principles and Speculation on Its Development Direction</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Analysis of Baidu Image Search Principles and Speculation on Its Development Direction</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2011-02-06">February 6, 2011</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>On December 13, 2010, Baidu launched a similar image search feature—&ldquo;Baidu Image Recognition&rdquo; (shitu.baidu.com). Conventional image search finds relevant image resources on the Internet by entering keywords, whereas Baidu Image Recognition enables users to search for other image resources on the Internet similar to a given image by uploading an image or entering the image&rsquo;s URL address, and it can also find information related to that image.</p>
+<p>Baidu&rsquo;s similar image search and recognition feature provides two search methods: one is to directly upload a local image, and the other is to enter the image&rsquo;s URL address. In either case, the test results show that the response is very fast.</p>
+<p>To this end, the author conducted tests on several images to &ldquo;superficially&rdquo; analyze the technology behind Baidu Image Recognition.</p>
+<p>Black-and-white image test</p>
+<p>For black-and-white images, the recognition results are the same. (Situations such as a small amount of data cannot be ruled out.)</p>
+<p>Testing different file formats</p>
+<p>This mainly targets testing GIF animations; the test result is that they can be searched. Baidu should first have staticized the image, or taken the first frame.</p>
+<p>Testing files of different sizes</p>
+<p>In addition, among the test images, images of different sizes appear in the search results, which indicates that Baidu performs pixel-point matching and has a fixed number of sampling points.</p>
+<p>Testing a black-and-white grid</p>
+<p>In this image, the left side is the search item and the right side is the result; the recognition feature can also find images that use this image as the background.</p>
+<p>Simple inference:Step one: Black-and-white image. Color images are converted to black-and-white, and the black-and-white differences are expanded through technology.</p>
+<p>Step two: Point sampling. Different values are assigned according to different grayscale levels and stored in matrix form. The more points sampled, the more precise the image; otherwise, it is less precise.</p>
+<p>Step three: Based on the user&rsquo;s search, find exact-match, partial-match, and surrounding-match (background image) images.</p>
+<p>Speculation on Baidu&rsquo;s future development directions</p>
+<p>Determine the photo type, and build different models (matrices) according to different types to determine the image type.</p>
+<p>Color and black-and-white can be well separated.</p>
+<p>Accurately determine GIF frames.</p>
+<p>Extend to images related to the image.</p>
+<p>Search for videos based on images.</p>
+<p>Image search results are still not ideal and have a lot of room for improvement. Below are several relatively professional image search engines.</p>
+<p>One: <a href="http://tineye.com/" target="_blank" rel="noopener noreferrer">http://tineye.com/</a>
+</p>
+<p>Tineye is a typical reverse image search engine. Enter an image from your local hard drive or enter an image URL, and it will automatically help you search for similar images. The search accuracy is relatively satisfactory.</p>
+<p>Two: <a href="http://www.gazopa.com/" target="_blank" rel="noopener noreferrer">http://www.gazopa.com/</a>
+</p>
+<p>GazoPa does not search images based on keywords, but searches through certain features of the image itself (such as color, shape, and other information).GazoPa has three search methods:</p>
+<p>The first is the traditional method of searching for images by keywords.</p>
+<p>The second is the innovative method of searching for images by images.</p>
+<p>The third is searching for images by hand-drawn sketches, which is actually not very useful.</p>
+<p>The fourth is searching for videos by video thumbnails.</p>
+<p>III. <a href="http://similar-images.googlelabs.com/" target="_blank" rel="noopener noreferrer">http://similar-images.googlelabs.com/</a>
+</p>
+<p>Google Labs Similar Images Search: After entering a keyword, such as “lake”, on the returned page, click &ldquo;Similar images&rdquo; below an image, and the Google Similar Images search engine will instantly find all similar images and display them for the user to view. Its accuracy and similarity rate are relatively high.</p>
+<p>IV. <a href="http://www.picitup.com/" target="_blank" rel="noopener noreferrer">http://www.picitup.com/</a>
+</p>
+<p>Picitup is a professional image search engine that has just entered public beta. It is very powerful and supports Chinese keyword searches, making it a good choice for image enthusiasts in China.</p>
+<p>V. <a href="http://www.tiltomo.com/" target="_blank" rel="noopener noreferrer">http://www.tiltomo.com/</a>
+</p>
+<p>Tiltomo is a search tool developed by Flickr, mainly used to maintain Flickr&rsquo;s own image database. Its search algorithm is mainly based on similar thematic styles or similar tones and textures.</p>
+<p>VI. <a href="http://labs.ideeinc.com/upload/" target="_blank" rel="noopener noreferrer">http://labs.ideeinc.com/upload/</a>
+</p>
+<p>Byo image search searches for similar images based on the image you upload; the algorithm is mainly based on color, and also includes theme and style.</p>
+<p>VII. <a href="http://cn.bing.com/" target="_blank" rel="noopener noreferrer">http://cn.bing.com/</a>
+</p>
+<p>Live.com allows you to perform a keyword search first and then carry out a similarity search. You can find similar images for any image in the Live index, but the search results do not look very precise.</p>
+<p>VIII. <a href="http://www.xcavator.net" target="_blank" rel="noopener noreferrer">http://www.xcavator.net</a>
+</p>
+<p>Xcavator is very similar to Live.com: you first need to enter a keyword, then pick an image from the search results, and search based on the characteristics of that image.</p>
+<p>IX. <a href="http://www.incogna.com" target="_blank" rel="noopener noreferrer">http://www.incogna.com</a>
+</p>
+<p>Incogna&rsquo;s search speed is very fast, and it is mainly based on similarity in color and shape.</p>
+<p>X. <a href="http://www.terragalleria.com" target="_blank" rel="noopener noreferrer">http://www.terragalleria.com</a>
+</p>
+<p>Terragalleria is mainly based on visual similarity and does not take the content of the image into consideration.</p>
+<p>Source: Keyi Network Author: Yijian Qingcheng</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Baidu.html" rel="tag">Baidu</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/485.html"><span>← Newer</span>JD.com Battles Dangdang</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/487.html"><span>Older →</span>Facebook&#39;s Prospects in the Chinese Market Are Bleak</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/704.html">5 Reasons to Choose Baidu Recommendation Tool</a><span>→</span></li>
+    <li><a href="../../info/archives/662.html">Baidu Share: 6 Secrets You Didn&#39;t Know</a><span>→</span></li>
+    <li><a href="../../info/archives/703.html">Original projects are a pie in the sky that Baidu paints for webmasters.</a><span>→</span></li>
+    <li><a href="../../info/archives/702.html">Is Baidu encouraging original content? Are you ready?</a><span>→</span></li>
+    <li><a href="../../info/archives/678.html">A Former Baidu Employee Recalls Baidu&#39;s Chaos</a><span>→</span></li>
+    <li><a href="../../info/archives/675.html">Some thoughts on the Baidu certification exam</a><span>→</span></li>
+    <li><a href="../../info/archives/674.html">How Baidu Determines User Stickiness</a><span>→</span></li>
+    <li><a href="../../info/archives/625.html">SEO for Google and Baidu Search Engines</a><span>→</span></li>
+    <li><a href="../../info/archives/622.html">Baidu Hot Search List&#39;s &#34;New Words of the World&#34;</a><span>→</span></li>
+    <li><a href="../../info/archives/618.html">Li Yanhong Talks Humorously About Competition Among Internet Giants</a><span>→</span></li>
+    <li><a href="../../info/archives/586.html">More on Baidu</a><span>→</span></li>
+    <li><a href="../../info/archives/579.html">Baidu partners with CATA to crack down on fake flight ticket information</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

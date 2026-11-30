@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editor&rsquo;s note: The original author, Alan Skorkin, is a software developer who shares his insights on software development on his blog, where many …">
+  <meta name="author" content="William Long">
+  <title>Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship. | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/554.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship. | Web &amp; Business">
+  <meta property="og:description" content="Editor&rsquo;s note: The original author, Alan Skorkin, is a software developer who shares his insights on software development on his blog, where many …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/554.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/review.html">review</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship.</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/review.html">review</a></p>
+    <h1>Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship.</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2011-06-11">June 11, 2011</time>
+      <span aria-hidden="true">·</span>
+      11 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Editor&rsquo;s note: The original author, Alan Skorkin, is a software developer who shares his insights on software development on his blog, where many excellent articles can be found; this is another one of them. Alan believes that <strong>reading excellent code is a shortcut to improving a developer&rsquo;s cultivation.</strong> The full text follows.</p>
+<p>It suddenly occurred to me that many programmers hate reading code. Come on, admit it! Everyone loves writing code; writing code is fun. On the other hand, reading code is not easy either. Not only is it not easy, but it is also extremely tedious—let&rsquo;s face this fact. Any code that isn&rsquo;t yours is just not that great. (Although we don&rsquo;t say it out loud, we all think so.) Even the code you wrote yourself just a few hours ago will look pretty bad. The longer the time passes, the worse it looks. So why should you waste time looking at other people&rsquo;s crappy code when you could spend that time writing your own excellent code? Actually, we can give it a try: come back and look a few hours later to see whether your code is still as excellent as before. If you cannot absorb the experiential knowledge of the master predecessors, then you will never become a master. One way to become a master is to find a master and get them to pour out everything they know. Is that possible? Of course it&rsquo;s possible—the chance isn&rsquo;t great, though; you&rsquo;d have to be extremely lucky. But you don&rsquo;t need to be very lucky, because we are fortunate to be in a profession filled with master-level knowledge and skills, waiting for us to draw on and absorb—these things are right there in the code they wrote. All you have to do is read the code. Of course, this may take quite a lot of time; after all, no one is sitting there explaining it to you. But the effectiveness of this method is still very high.</p>
+<p>For example, to become an outstanding carpenter, you need to observe a large number of well-structured pieces of furniture.I love reading code, and my intuition tells me that you will also benefit greatly from it. Although the reading process is annoying and tedious, its rewards are well worth your effort. Speaking of this, if you want to become an outstanding writer, will you focus on writing? You may have already tried, but you have not gotten very far. Most great writers are also voracious readers; this is a universal fact. Before you can write anything presentable, you need to read other great writers, absorb different styles, look at what predecessors have already tried, and draw the essence from them. Your knowledge will gradually grow, your own work will eventually reveal a bit of maturity, and you will also find a &ldquo;feel.&rdquo; Writing code is no different from writing. If you have never read any outstanding code, why do you expect to be able to write decent code yourself? You clearly should not. For programmers, reading outstanding code is as important as writers reading excellent books.</p>
+<p>Even if all of this cannot convince you, here is an undeniable fact. Being good at reading code is crucial to your survival as a professional developer. Today, any project of a certain scale is the result of a team. Therefore, you usually have to deal with, modify, and extend a large amount of code that you did not write. As a result, reading code may be the most commonly used and most useful skill you can master. Get through this difficulty and master it well.</p>
+<p><strong>How to read code? Like some people do……</strong></p>
+<p>I have lost count of how many times I have seen programmers (with their mice) scrolling up and down through unfamiliar code, only for expressions of displeasure to appear on their faces a few minutes later. Soon they announce that the code is not worth reading, why waste time? We will just have to solve the problem some other way. I am not sure what they were expecting—to absorb the meaning of the code through osmosis, or to gain enlightenment by staring at it intently? You cannot read code just by staring at it for a long time; you have to understand it and make it your own. Here are some techniques I like to use. This is not an exhaustive list, but I have found some of them particularly useful.</p>
+<ul>
+<li><strong>1. Try your best to build and run the code.</strong> This is usually a simple step, as you are looking at runnable code (as opposed to random code). However, this is not always the case. By building and executing the code, you can learn a great deal about the upper-level code structure. Speaking of working code, are you very familiar with how to build your current project? Although builds are often very complex, you can learn a lot by building and producing executable code.</li>
+<li><strong>2. Do not focus only on details.</strong> The first thing you should do is find the structure and style of the code you are reading. First skim through the code and try your best to understand what the different code sections are meant to do. This will familiarize you with the upper-level structure of the entire codebase, and you will also get a sense of some of the design ideas behind the code you are working with (good architecture, spaghetti code, etc.). At this point, you can find the entry point (whatever it is—the main function, a servlet, a controller, etc.) and see how the code branches from there.Don&rsquo;t spend too much time on this; as you become more familiar with the code, you can come back and check at any time.</li>
+<li>
+<ol start="3">
+<li><strong>Make sure you understand all the constructs.</strong> Unless you happen to be the chief expert in the programming language being used, there are probably things the language can do that you don&rsquo;t yet know about. As you browse the code, note down all the constructs you may not be familiar with. If there are many unfamiliar constructs, the next step you need to take is quite obvious. If you don&rsquo;t know what the code is supposed to do, you won&rsquo;t get very far. Even if there are only a few constructs you&rsquo;re unfamiliar with, you should dig deeper. You are now exploring things in your programming language that you didn&rsquo;t know before, and for that I&rsquo;d gladly spend a few hours reading code.</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li><strong>Now that you have a good understanding of most constructs, it&rsquo;s time to do some random deep dives.</strong> Just like step 2, start browsing the code, but this time pick some random functions or classes and start examining them line by line in detail. This is where the hard work begins, but it&rsquo;s also where you&rsquo;ll achieve your main success. The ideas here will form your mental model of the codebase you&rsquo;re examining. Don&rsquo;t spend too long on this either, but before moving on, try your best to absorb some substantial blocks of code as much as possible. You can also come back to this step repeatedly at any time, and each time you&rsquo;ll understand more context and gain more.</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li><strong>Without a doubt, there will be things that confuse you in the previous steps, so this is the best time to do some testing.</strong> When testing, you may have less trouble, and at the same time you&rsquo;ll be able to understand the code.I have always found it strange that developers ignore a well-written and comprehensive set of test code, yet strive to read and understand certain code. Of course, sometimes there are no tests.</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li><strong>If you say there are no tests, then it sounds like it&rsquo;s time to write tests.</strong> (Writing tests) has many benefits: it helps your own understanding, helps you improve the codebase, and you can write code while reading code—this is the time for you to step up and do something. Even if tests already exist, you can usually write some tests, and you will always benefit. Test code usually requires thinking about problems in a different way, and concepts that were previously unclear to you will also become clearer.</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li><strong>Extract peculiar code and make it a separate program.</strong> I find reading code a very interesting exercise, even just for a change of pace. Even if you don&rsquo;t understand the underlying details of the code, you may know what some code is trying to do at a higher level. Why not extract some specific functions and make them into standalone programs? When you are running a small piece of code, debugging is also simpler. Conversely, it may also require some extra steps to understand the code you are looking at.</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li><strong>Is the code unclean? Does it smell?</strong> Why not refactor it? I don&rsquo;t suggest you rewrite the entire codebase, but refactoring part of the code really helps you rise to a higher level of understanding. Take the functions you understand and turn them into independent functions. Before you know it, the original large function looks manageable, and you can modify it in your mind. Refactoring allows you to make the code your own without completing a rewrite.If you have good tests, that helps with refactoring, but even if you don&rsquo;t have good tests, extract the functions you&rsquo;re sure about and write tests for them. Even if the tests seem completely inadequate, as a developer you have to learn to trust your skills—sometimes you just have to buckle down and do it (refactor). (If you must refactor, you can usually always restore the code to its original state.)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li><strong>If nothing else helps, find a companion to read code with.</strong> Perhaps you&rsquo;re not the only one who can benefit from this code, so find someone and read the code together. But don&rsquo;t pick an expert—they&rsquo;ll explain everything to you from the top-level structure, and you&rsquo;ll miss the subtle nuances you&rsquo;d learn by examining the code in detail yourself. However, if that doesn&rsquo;t work and you still can&rsquo;t understand it, sometimes the best thing you can do is ask. Ask your colleagues, or if you&rsquo;re reading open-source code, ask someone on the internet. But remember, this is the last step, not the first.</li>
+</ol>
+</li>
+</ul>
+<p>If I&rsquo;m pressed for time and need to understand some code quickly and reasonably, and I could only pick one of the above steps, I&rsquo;d choose &ldquo;refactoring&rdquo; (i.e., step 8). You won&rsquo;t understand very much, but what you do grasp, you&rsquo;ll remember firmly. In short, there&rsquo;s one thing you need to keep in mind. If you&rsquo;re new to a significant codebase, you can&rsquo;t understand it immediately. It takes days, weeks, and months of dedicated effort—accept this fact. Even with an expert by your side, the time can&rsquo;t be noticeably shortened (.</p>
+<p>However, when it comes to codebases, if you can patiently and methodically read (and write) code, you will eventually become familiar with every aspect of the project, and you can become a master. Or you avoid reading code and often seek someone to explain things to you. I know which kind of person I will be.<strong>Seek opportunities to read code – don&rsquo;t miss them</strong></p>
+<p>We love writing new code because this time we can handle the problem correctly. Well, maybe not this time, but definitely next time. The fact is, you often improve your skills, but you never handle the problem properly. That is where the value of writing new code lies—you can experience and hone your skills—but reading and playing with code written by others is (if no more valuable) just as valuable. You not only gain some valuable technical knowledge from it, but also domain knowledge, and domain knowledge is usually still more valuable (after all, code is the ultimate form of documentation).</p>
+<p>Even if the code is written mysteriously with no conventions whatsoever, it still has value. You know the code I&rsquo;m talking about—it looks almost obscure, but not intentionally so (for some reason, Perl code is often like this). Whenever I see code like that, I think to myself: imagine it as something you can only learn after you decipher it. Yes, it is a major pain, but accept it—sometimes you yourself will write that kind of confusing code for trivial reasons (denial is useless, you know it&rsquo;s true). Well, if you spend some time reading code like that, you are more likely to eventually write the same kind of code. It&rsquo;s not that you will write that kind of code, but you have the ability to write that kind of code.Finally, attitude is usually the most important thing (editor&rsquo;s note: attitude is everything). If you view reading code as tedious daily work, then it is (tedious work), and you will avoid it, but if you view it as an opportunity, then good things will eventually come.</p>
+<p>Original English author: <a href="http://www.skorks.com/2010/05/why-i-love-reading-other-peoples-code-and-you-should-too/" target="_blank" rel="noopener noreferrer">Alan Skorkin</a>
+ Chinese compilation: <a href="http://www.jobbole.com/" target="_blank" rel="noopener noreferrer">Bole</a>
+ Online</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/553.html"><span>← Newer</span>Are you the world&#39;s best developer?</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/555.html"><span>Older →</span>Chinese-style Open Platforms</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/677.html">The Death of an Indie Mobile Game Developer</a><span>→</span></li>
+    <li><a href="../../info/archives/632.html">10 most important things 10 years of software development taught me</a><span>→</span></li>
+    <li><a href="../../info/archives/553.html">Are you the world&#39;s best developer?</a><span>→</span></li>
+    <li><a href="../../info/archives/552.html">Three Things a Computer Science Program Should Teach</a><span>→</span></li>
+    <li><a href="../../info/archives/306.html">Introduction to Common Open Source Software License Agreements</a><span>→</span></li>
+    <li><a href="../../info/archives/305.html">Intellectual Property Issues with Open Source Software Licenses</a><span>→</span></li>
+    <li><a href="../../info/archives/656.html">10 Android Apps Developers and Designers Should Install</a><span>→</span></li>
+    <li><a href="../../info/archives/634.html">Programmers and Painters</a><span>→</span></li>
+    <li><a href="../../info/archives/388.html">Five Common Tips for .htaccess Files</a><span>→</span></li>
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/383.html">Fourteen Practical MySQL Query Statements</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

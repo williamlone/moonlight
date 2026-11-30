@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Original author: Anne Zelenka
+Original link: Six Myths about AjaxTranslator: Thunder, Loud Rain, Small DropsOriginal publication date: December 5, 2006
+What …">
+  <meta name="author" content="William Long">
+  <title>Six Misconceptions About Ajax | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/95.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Six Misconceptions About Ajax | Web &amp; Business">
+  <meta property="og:description" content="Original author: Anne Zelenka
+Original link: Six Myths about AjaxTranslator: Thunder, Loud Rain, Small DropsOriginal publication date: December 5, 2006
+What …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/95.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/design.html">design</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Six Misconceptions About Ajax</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/design.html">design</a></p>
+    <h1>Six Misconceptions About Ajax</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-10-14">October 14, 2007</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Original author: Anne Zelenka<br>
+Original link: <a href="http://redmonk.com/anne/2006/12/05/six-myths-about-ajax/" target="_blank" rel="noopener noreferrer">Six Myths about Ajax</a>
+<br>
+Translator: <a href="http://www.yeeyan.com/space/show/thunder" target="_blank" rel="noopener noreferrer">Thunder, Loud Rain, Small Drops</a>
+</p>
+<p><strong>Original publication date: December 5, 2006</strong></p>
+<p>What exactly is Ajax? Is it a method that is not so easy to master but can increase a website&rsquo;s interactivity? Is it the cornerstone of Web 2.0? Or is it just another fad in web development? Like the once-popular blinking text, &ldquo;splash&rdquo; pages (Translator: Splash page - an introductory homepage for a website made with Flash animation or a large image, often with a small button saying &ldquo;Skip intro&rdquo; or &ldquo;Enter directly&rdquo;), and the use of rounded corners (Translator: see the top of the YeeYan homepage, haha), except this time with more dynamism?</p>
+<p>Let&rsquo;s look at several myths about Ajax, part the fog, and uncover the truth.</p>
+<p>**Myth One: AJAX is the abbreviation of Asynchronous JavaScript and XML.**When you write this word, you should spell it with capital letters, otherwise you will look very ignorant.</p>
+<p>In fact, according to the introduction by <a href="http://adaptivepath.com/publications/essays/archives/000385.php" target="_blank" rel="noopener noreferrer">Jesse James, the creator of the term Ajax</a>
+, Ajax is not just an acronym. It is a whole formed by a series of technologies combined in a specific way. It includes JavaScript, CSS, DOM, and the use of the XMLHttpRequest object for data transfer between client and server. The data format transmitted from the server to the client is not necessarily XML; it can also be JSON (objects in JavaScript) or other data formats. In short, the data transfer is small and incremental (translator&rsquo;s note: rather than the traditional refreshing of the entire page). So, if you want to show off that you are a technical expert who really understands this, use Ajax, not AJAX. You can decide for yourself whether you want to show off.</p>
+<p><strong>Misconception 2: Look at Gmail and Google Map—Ajax will make your website more usable.</strong></p>
+<p>In fact, using Ajax may make your website more usable, but it may also make your website annoyingly difficult to use.The newly designed Yahoo TV program listing is just such a <a href="http://decafbad.com/blog/2006/12/02/yahoo-tv-refreshed-redux-and-rejected" target="_blank" rel="noopener noreferrer">negative example</a>
+. (Translator&rsquo;s note: The negative reviews of the new Yahoo TV program listing mainly argue that Ajax&rsquo;s pagination feature makes usability worse than the original listing of all TV programs on a single page—for example, you can no longer search within a single page—even though the pagination feature itself is beautifully done.)</p>
+<p><strong>Misconception Three: Ajax is just window dressing—merely looking cool on the surface and offering visual effects.</strong></p>
+<p>In fact, if designed and implemented correctly, Ajax web applications should have better scalability than traditional CGI-type web applications that rely primarily on server-side processing (such as ASP.NET or Java Server Pages, JSP), and should let users experience faster response times.For technical details, please refer to  <a href="http://www-128.ibm.com/developerworks/java/library/wa-ajaxarch/" target="_blank" rel="noopener noreferrer">Part One on Ajax and REST</a>
+ written by Bill Higgins of IBM (Translator: <a href="http://www.zhuaxia.com/groups/show/web20/recommends" target="_blank" rel="noopener noreferrer">you are welcome to translate this article</a>
+). This is my summary: In traditional CGI-type web applications with server-side processing as the main body, the client does not preserve (the execution) state (Stateless), and state preservation is entirely carried out by the server (Stateful server). This means that the results produced by the server (Translator: for example, data dynamically read from a database) can only be used once and cannot be cached for reuse. This breaks the scalability principle in the REST architecture. Ajax, however, can preserve state on the client side, thereby enabling commonly used resources, such as reused data and source code (Translator: this should refer to Javascript), to be effectively cached and reused.</p>
+<p><strong>Misconception Four: Ajax is difficult for ordinary web developers to master</strong></p>
+<p>Ajax is indeed not easy. But the difficulty of using it is gradually decreasing.Several factors contribute to the difficulty of implementing Ajax: support for compatibility across different browsers, the inadequacy of development tools, and the requirement for developers to shift their mindset—from network applications that were primarily server-side processing in the past to new applications that preserve state on the client side and upload data incrementally. However, as Ajax becomes increasingly widespread, many development tool and platform providers as well as open-source software developers are striving to address this issue. Here are several tools useful to Ajax developers: <a href="http://code.google.com/webtoolkit/" target="_blank" rel="noopener noreferrer">Google Web Toolkit</a>
+ (for Java developers), <a href="http://dojotoolkit.org/" target="_blank" rel="noopener noreferrer">dojo</a>
+, a cross-browser platform, <a href="http://script.aculo.us/" target="_blank" rel="noopener noreferrer">script.aculo.us</a>
+, which excels at providing visual effects, and <a href="https://addons.mozilla.org/firefox/1843/" target="_blank" rel="noopener noreferrer">Firebug</a>
+ (a FireFox extension) for debugging JavaScript programs and monitoring XMLHttpRequest, among others.</p>
+<p><strong>Misconception 5: Ajax breaks the browser model</strong></p>
+<p>It is true that Ajax applications may cause browser usability problems, such as breaking the &ldquo;Back&rdquo; button, leaving users confused, or making a site completely unusable for users with disabilities. But traditional technologies can produce similar problems too: using frames or Flash often breaks the &ldquo;Back&rdquo; button as well; even without Ajax, poor design can leave users utterly bewildered; and even with the purest HTML, it is very difficult to make a site smoothly usable for users with disabilities. These are aspects that require conscious attention and learning—they are not problems that exist only in Ajax applications.</p>
+<p><strong>Misconception 6: Ajax is a key component of Web 2.0</strong>That depends on how you define Web 2.0. I believe the main difference between Web 2.0 and Web 1.0 lies primarily at the social level rather than the technical level. The most important paradigm shift from Web 1.0 to Web 2.0 is that Web 2.0 is a two-way web, a read-write web and a social web—not the web of &ldquo;let&rsquo;s open an online store.&rdquo; By this definition, we can implement Web 2.0 entirely without Ajax. Most blogs do not use Ajax; without Ajax, Wikipedia can still shine in all its glory;Social networking doesn&rsquo;t need Ajax either; Flickr is attractive because it is a social photo platform, not because of the DHTML technology it uses.</p>
+<p>**More Ajax-related resources (Translator&rsquo;s note: deep reading, recommendations and translations are suggested)**My personal favorite Ajax blogs are <a href="http://ajaxian.com/" target="_blank" rel="noopener noreferrer">Ajaxian</a>
+ and Shelley Power&rsquo;s “<a href="http://burningbird.net/technology/" target="_blank" rel="noopener noreferrer">Burningbird</a>
+” . Shelley&rsquo;s &ldquo;Adding Ajax&rdquo; will soon be published by O&rsquo;Reilly.This article was written with reference to Bill Higgins&rsquo; articles on Ajax and REST architecture ( <a href="http://www-128.ibm.com/developerworks/java/library/wa-ajaxarch/" target="_blank" rel="noopener noreferrer">Part 1</a>
+,  <a href="http://www-128.ibm.com/developerworks/java/library/wa-ajaxarch2.html" target="_blank" rel="noopener noreferrer">Part 2</a>
+) (Translator: <a href="http://www.zhuaxia.com/groups/show/web20/recommends" target="_blank" rel="noopener noreferrer">Already recommended, welcome to translate this article</a>
+).</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Tech.html" rel="tag">Tech</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/94.html"><span>← Newer</span>The Secret of Google Adsense</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/96.html"><span>Older →</span>How to Add a &#34;Search This Site&#34; Feature to Your Website</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/742.html">Common Jargon in the Internet Industry</a><span>→</span></li>
+    <li><a href="../../info/archives/685.html">Observations on the Ecology of China&#39;s Hacker Industry</a><span>→</span></li>
+    <li><a href="../../info/archives/684.html">Hacker Stories: Panda Burning Incense Is Third-Rate</a><span>→</span></li>
+    <li><a href="../../info/archives/672.html">Kai-Fu Lee: Why Do American Internet Companies Fail in China?</a><span>→</span></li>
+    <li><a href="../../info/archives/637.html">We are in the midst of another Big Bang.</a><span>→</span></li>
+    <li><a href="../../info/archives/627.html">Wang Xing&#39;s Internet Quotes</a><span>→</span></li>
+    <li><a href="../../info/archives/620.html">The Past and Present of Bitcoin</a><span>→</span></li>
+    <li><a href="../../info/archives/598.html">Fu Sheng&#39;s Oral Account of the History of 360 Security Guard: I Am Not Lin Biao</a><span>→</span></li>
+    <li><a href="../../info/archives/575.html">The &#34;poison&#34; of RSS: Fragmented time, low work efficiency and obsessive-compulsive disorder</a><span>→</span></li>
+    <li><a href="../../info/archives/555.html">Chinese-style Open Platforms</a><span>→</span></li>
+    <li><a href="../../info/archives/546.html">Hanwang as a company</a><span>→</span></li>
+    <li><a href="../../info/archives/543.html">Reflections on the IPO of Jiayuan</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

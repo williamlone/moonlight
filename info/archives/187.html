@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The most complete collection of Windows operating system network commands—master these and I believe you can definitely become an expert.
+PING for testing …">
+  <meta name="author" content="William Long">
+  <title>Common Network Commands and Detailed Command Explanations | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/187.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Common Network Commands and Detailed Command Explanations | Web &amp; Business">
+  <meta property="og:description" content="The most complete collection of Windows operating system network commands—master these and I believe you can definitely become an expert.
+PING for testing …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/187.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Common Network Commands and Detailed Command Explanations</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Common Network Commands and Detailed Command Explanations</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-07-20">July 20, 2008</time>
+      <span aria-hidden="true">·</span>
+      33 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The most complete collection of Windows operating system network commands—master these and I believe you can definitely become an expert.</p>
+<p><strong>PING for testing physical networks</strong><br>
+ping 192.168.0.8 -t ; the -t parameter waits for the user to interrupt the test</p>
+<p><strong>View DNS, IP, Mac, etc.</strong><br>
+A. Win98: winipcfg<br>
+B. Win2000 and above: Ipconfig/all</p>
+<p>C. NSLOOKUP: for example, to view Hebei&rsquo;s DNS<br>
+C:&gt;nslookup<br>
+Default Server: ns.hesjptt.net.cn<br>
+Address: 202.99.160.68</p>
+<blockquote>
+<p>server 202.99.41.2 then the DNS is changed to 41.2<br>
+pop.pcpop.com<br>
+Server: ns.hesjptt.net.cn<br>
+Address: 202.99.160.68</p>
+</blockquote>
+<p>Non-authoritative answer:<br>
+Name: pop.pcpop.com<br>
+Address: 202.99.160.212</p>
+<p>　<strong>Network Messenger</strong><br>
+Net send computer name/IP　* (broadcast) transmits content; note that it cannot cross network segments<br>
+net stop messenger stops the messenger service; you can also modify it in Control Panel - Services<br>
+net start messenger starts the messenger service</p>
+<p><strong>Probe the other party&rsquo;s computer name, the group and domain it belongs to, and the current username (the working principle of tracing)</strong><br>
+ping -a IP -t, displays only the NetBios name<br>
+nbtstat -a 192.168.10.146 is more comprehensive</p>
+<p><strong>netstat -a displays all ports currently open on your computer</strong><br>
+netstat -s -e displays your network data in more detail, including TCP, UDP, ICMP and IP statistics, etc.</p>
+<p><strong>Probe arpBinding (dynamic and static) list, displays all connections to my computer, showing the other party&rsquo;s IP and MAC address</strong><br>
+arp -a</p>
+<p><strong>On the proxy server side</strong><br>
+Bind IP and MAC addresses to prevent IP theft within the LAN!:<br>
+ARP -s 192.168.10.59 00-50-ff-6c-08-75<br>
+To unbind the IP address from the MAC address of the network adapter:<br>
+arp -d network adapter IP</p>
+<h2 id="share-name-type-used-as-comment"><strong>Hide your computer on the Network Neighborhood</strong> (so others can&rsquo;t see you!)<br>
+net config server /hidden:yes<br>
+net config server /hidden:no enables it<br>
+<strong>A few net commands</strong><br>
+A. Display the list of servers in the current workgroup with net view. When this command is used without options, it displays the list of computers on the current domain or network.<br>
+For example, to view the shared resources on this IP:<br>
+C:&gt;net view 192.168.10.8<br>
+Shared resources on 192.168.10.8<br>
+Share name Type Used as Comment</h2>
+<p>Website services Disk<br>
+The command completed successfully.</p>
+<p>B. View the list of user accounts on the computer: net user<br>
+C. View network connections: net use<br>
+For example: net use z: \192.168.10.8\movie maps the movie shared directory of this IP to local drive Z</p>
+<h2 id="computer-user-name-client-type-opens-idle-time">D. Record connections: net session<br>
+For example:<br>
+C:&gt;net session<br>
+Computer User name Client type Opens Idle time</h2>
+<p>\192.168.10.110 ROME Windows 2000 2195 0 00:03:12</p>
+<p>\192.168.10.51 ROME Windows 2000 2195 0 00:00:39<br>
+The command completed successfully.</p>
+<p><strong>Route Tracing Commands</strong><br>
+A. tracert pop.pcpop.com<br>
+B. pathping pop.pcpop.com — in addition to displaying the route, it also provides a 325-second analysis and calculates the percentage of packet loss.</p>
+<p><strong>Several Commands for Share Security</strong><br>
+A. View the shared resources on your machine: net share<br>
+B. Manually delete shares (you can write a bat file that runs automatically at startup to delete all shares!)<br>
+net share c$ /d<br>
+net share d$ /d<br>
+net share ipc$ /d<br>
+net share admin$ /d<br>
+Note there is a space after the $.<br>
+C. Add a share:<br>
+c:\net share mymovie=e:\downloads\movie /users:1<br>
+mymovie shared successfully.<br>
+At the same time, the number of connected users is limited to 1.</p>
+<p><strong>Setting a Static IP at the DOS Prompt</strong></p>
+<p>A. Set a static IP<br>
+CMD<br>
+netsh<br>
+netsh&gt;int<br>
+interface&gt;ip<br>
+interface ip&gt;set add &ldquo;Local Area Connection&rdquo; static IP address mask gateway<br>
+B. View IP settings<br>
+interface ip&gt;show address</p>
+<p><strong>Arp</strong><br>
+Displays and modifies entries in the “Address Resolution Protocol (ARP)” cache. The ARP cache contains one or more tables that are used to store IP addresses and their resolved Ethernet or Token Ring physical addresses. Each Ethernet or Token Ring network adapter installed on the computer has its own separate table. Used without parameters, the arp command displays help information.</p>
+<p>Syntax<br>
+arp [-a [InetAddr] [-N IfaceAddr]] [-g [InetAddr] [-N IfaceAddr]] [-d InetAddr [IfaceAddr]] [-s InetAddr EtherAddr [IfaceAddr]]</p>
+<p>Parameters<br>
+-a [InetAddr] [-N IfaceAddr]<br>
+Displays the current ARP cache tables for all interfaces. To display the ARP cache entry for a specific IP address, use arp -a with the InetAddr parameter, where InetAddr represents the specified IP address.To display the ARP cache table for a specified interface, use the -N IfaceAddr parameter, where IfaceAddr represents the IP address assigned to the specified interface. The -N parameter is case-sensitive.<br>
+-g [InetAddr] [-N IfaceAddr]<br>
+Same as -a.<br>
+-d InetAddr [IfaceAddr]<br>
+Deletes the specified IP address entry, where InetAddr represents the IP address. To delete an entry in the table for a specified interface, use the IfaceAddr<br>
+parameter, where IfaceAddr represents the IP address assigned to that interface. To delete all entries, use the asterisk (*) wildcard in place of InetAddr.<br>
+-s InetAddr EtherAddr [IfaceAddr]<br>
+Adds a static entry to the ARP cache that resolves the IP address InetAddr to the physical address EtherAddr. To add a static ARP cache entry to the table for a specified interface, use the IfaceAddr parameter, where IfaceAddr represents the IP address assigned to that interface.<br>
+/?<br>
+Displays help at the command prompt.<br>
+Remarks<br>
+IP addresses for InetAddr and IfaceAddr are expressed in dotted decimal notation.<br>
+The physical address EtherAddr consists of six bytes represented in hexadecimal notation and separated by hyphens (for example, 00-AA-00-4F-2A-9C).<br>
+Entries added with the -s parameter are static entries and do not time out in the ARP cache. If TCP/IP is terminated and then restarted, these entries are deleted. To create permanent static ARP cache entries, use the appropriate arp commands in a batch file and run that batch file at startup via the &ldquo;Task Scheduler.&rdquo;<br>
+This command is available only when the Internet Protocol (TCP/IP) is installed in Network Connections as a component of network adapter properties.<br>
+Example<br>
+To display the ARP cache table for all interfaces, type:</p>
+<p><strong>arp -a</strong></p>
+<p>To display the ARP cache table for the interface assigned the IP address 10.0.0.99, type:</p>
+<p>arp -a -N 10.0.0.99</p>
+<p>To add a static ARP cache entry that resolves the IP address 10.0.0.80 to the physical address 00-AA-00-4F-2A-9C, type:</p>
+<p>arp -s 10.0.0.80 00-AA-00-4F-2A-9C<br>
+<strong>At</strong><br>
+Schedules commands and programs to run on a computer at a specified time and date. The at command can be used only when the &ldquo;Schedule&rdquo; service is running. Used without parameters, at lists scheduled commands.</p>
+<p>Syntax<br>
+at [\ComputerName] [{[ID] [/delete] /delete [/yes]}]</p>
+<p>at [[\ComputerName] hours:minutes [/interactive] [{/every:date[,&hellip;] /next:date[,&hellip;]}] command]</p>
+<p>Parameters<br>
+\computername<br>
+Specifies a remote computer. If this parameter is omitted, at schedules commands and programs on the local computer.<br>
+<strong>ID</strong><br>
+Specifies the identification code assigned to a scheduled command.<br>
+/delete<br>
+Cancels a scheduled command. If ID is omitted, all scheduled commands on the computer are canceled.<br>
+/yes<br>
+Answers &ldquo;yes&rdquo; to all queries from the system when deleting scheduled events.</p>
+<p><strong>hours:minutes</strong><br>
+Specifies the time at which the command runs. The time is expressed in 24-hour format (that is, from 00:00 [midnight] to 23:59) as hours:minutes.<br>
+/interactive<br>
+Allows command to interact with the desktop of the user who is logged on at the time command runs.<br>
+/every:<br>
+Runs command on the specified day or days of the week or month (for example, every Thursday, or the third day of every month).</p>
+<p><strong>date</strong><br>
+Specifies the date on which to run the command. You can specify one or more days of the week (that is, type M, T, W, Th, F, S, Su) or one or more days of the month (that is, type a number from 1 to 31). Separate multiple date entries with commas. If date is omitted, at uses the current day of the month.<br>
+/next:<br>
+Runs command on the next occurrence of the specified date (for example, next Thursday).</p>
+<p><strong>command</strong><br>
+Specifies the Windows command, program (.exe or .com file), or batch program (.bat or .cmd file) to run. When the command requires a path as an argument, use an absolute path, that is, the entire path starting from the drive letter. If the command is on a remote computer, specify the universal naming convention (UNC) notation for the server and share name instead of a remote drive letter.<br>
+/?<br>
+Displays help at the command prompt.<br>
+Note<br>
+Schtasks is a more powerful superset command-line scheduling tool that contains all the functionality of the at command-line tool. For all command-line scheduled tasks, schtasks can be used instead of at. For more information about schtasks, see &ldquo;Related Topics.&rdquo;</p>
+<p>Using at<br>
+To use the at command, you must be a member of the local Administrators group.</p>
+<p>Loading Cmd.exe<br>
+At does not automatically load Cmd.exe (the command interpreter) before running the command. If no executable file (.exe) is being run, you must explicitly load Cmd.exe at the beginning of the command as shown below:</p>
+<p>cmd /c dir &gt; c:\test.out.</p>
+<p>Viewing scheduled commands<br>
+When at is used without command-line options, scheduled tasks appear in a table similar to the following format:</p>
+<p>Status ID Day Time Command Line<br>
+OK 1 Each F 4:30 PM net send group leads status due<br>
+OK 2 Each M 12:00 AM chkstor &gt;check.file<br>
+OK 3 Each F 11:59 PM backup2.bat<br>
+Contains identification number (ID)<br>
+When you use the at command with an identification number (ID) at the command prompt, information for a single task item is displayed in a format similar to the following:</p>
+<p>Task ID: 1</p>
+<p>Status: OK</p>
+<p>Schedule: Each F</p>
+<p>Time of Day: 4:30 PM</p>
+<p>Command: net send group leads status due After you schedule a command with at (especially a command with command-line options), check whether the command syntax was entered correctly by typing at without command-line options. If the information displayed in the &ldquo;Command Line&rdquo; column is incorrect, delete the command and retype it. If it is still incorrect, you can retype the command with fewer command-line options.</p>
+<p>　<strong>Viewing results</strong><br>
+Commands already scheduled with at run as background programs. The results of the run are not displayed on the computer. To redirect the output to a file, use the redirection symbol (&gt;). If you redirect the output to a file, whether you use at at the command line or in a batch file, you need to use the escape character (^) before the redirection symbol.For example, to redirect output to the Output.text file, type:</p>
+<p>at 14:45 c:\test.bat ^&gt;c:\output.txt</p>
+<p>The current directory for executing the command is the systemroot folder.</p>
+<p><strong>Changing the System Time</strong><br>
+After scheduling commands to run with the at command, if you change the computer&rsquo;s system time, you can synchronize the at scheduler with the modified system time by typing at without any command-line options.</p>
+<p><strong>Storing Commands</strong><br>
+Scheduled commands are stored in the registry. This way, if the &ldquo;Schedule&rdquo; service is restarted, scheduled tasks will not be lost.</p>
+<p><strong>Connecting to Network Drives</strong><br>
+For scheduled jobs that need to access the network, do not use redirected drives. The &ldquo;Schedule&rdquo; service may not be able to access these redirected drives, or these redirected drives may not be present if another user logs on while the scheduled task is running. Therefore, for scheduled jobs, use UNC paths. For example:</p>
+<p>at 1:00pm my_backup \server\share</p>
+<p>Do not use the following syntax (where x: ?Indicates a connection established by the user):</p>
+<p>at 1:00pm my_backup x:</p>
+<p>If an at command using a drive letter is scheduled to connect to a shared directory, an at command should be included to disconnect from the drive when use of that drive is finished. If the drive cannot be disconnected, the assigned drive letter will be unavailable at the command prompt.</p>
+<p><strong>Examples</strong><br>
+To display a list of scheduled commands on the Marketing server, type:</p>
+<p>at \marketing<br>
+To learn details about the command with ID 3 on the server Corp, type:</p>
+<p>at \corp 3<br>
+To schedule the net share command to run on the Corp server at 8:00 AM and redirect the list to the Corp.txt file on the Maintenance server (located in the Reports shared directory), type:</p>
+<p>at \corp 08:00 cmd /c &ldquo;net share reports=d:\marketing\reports &raquo; \maintenance\reports\corp.txt&rdquo;<br>
+To back up the Marketing server&rsquo;s hard drive to a tape drive at midnight every five days, first create a batch program named Archive.cmd (which contains the backup command), and then schedule the batch program to run by typing:</p>
+<p>at \marketing 00:00 /every:5,10,15,20,25,30 archive<br>
+To cancel all commands scheduled on the current server, clear the at schedule information as follows:</p>
+<p>at /delete<br>
+If the command to run is not an executable (.exe) file, use cmd /c before the command to load Cmd.exe as shown below:</p>
+<p>cmd /c dir &gt; c:\test.out.<br>
+<strong>Rsh</strong><br>
+Runs commands on a remote computer running the RSH service. Windows XP and Windows 2000 do not provide the RSH service. The Windows 2000 Server Resource Kit provides an RSH service named Rshsvc.exe. Use rsh without parameters to display help.</p>
+<p>Syntax<br>
+rsh [Host] [-l UserName] [-n] [Command]</p>
+<p>Parameters<br>
+Host<br>
+Specifies the remote computer on which to run command.<br>
+-l UserName<br>
+Specifies the user name to use on the remote computer. If omitted, the name of the currently logged-on user is used.<br>
+-n<br>
+Redirects the input of rsh to the NULL device. This prevents the display of command results on the local computer.<br>
+Command<br>
+Specifies the command to run.<br>
+/?<br>
+Displays help at the command prompt.<br>
+Remarks<br>
+Standard operation<br>
+The rsh command copies standard input to the remote command, copies the standard output of the remote command to its standard output, and copies the standard error of the remote command to its standard error. Rsh usually terminates when the remote command terminates.</p>
+<p><strong>Using redirection symbols</strong><br>
+For redirection to occur on the remote computer, enclose the redirection symbol (for example, &ldquo;&raquo;&rdquo;) in quotation marks. If you do not use quotation marks, redirection occurs on the local computer. For example, the following command appends the remote file “RemoteFile” to the local file “LocalFile”</p>
+<p>rsh othercomputer cat remotefile &raquo; localfile</p>
+<p>The following command appends the remote file Remotefile to the remote file otherremotefile:</p>
+<p>rsh othercomputer cat remotefile &ldquo;&raquo;&rdquo; otherremotefile</p>
+<p>Using rsh<br>
+When using a computer that is logged on to a domain and running Windows XP Professional, the domain&rsquo;s primary domain controller must be available to confirm the user name, or the rsh command will fail.</p>
+<p>.rhosts file<br>
+The .rhosts file typically permits network access to UNIX systems. The .rhosts file lists the names of computers that can access the remote computer and their associated login names. When you run the rcp, rexec, or rsh command on a remote computer with a properly configured .rhosts file, you do not need to provide login and password information for the remote computer.</p>
+<p>The .rhosts file is a text file in which each line is an entry. An entry consists of the local computer name, the local user name, and any comments about that entry. Each entry is separated by a tab or space, and comments begin with the symbol (#).For example:</p>
+<p>host7 #This computer is in room 31A</p>
+<p>The .rhosts file must be in the user&rsquo;s home directory on the remote computer. For detailed information about the specific behavior of the .rhosts file on the remote computer, see the documentation for the remote system.</p>
+<p>This command is available only when the Internet Protocol (TCP/IP) protocol is installed as a component of the network adapter properties in Network Connections.<br>
+Examples<br>
+To execute the telcon command on the remote computer vax1 with the name admin1, type:</p>
+<p>rsh vax1 -l admin1 telcon<br>
+<strong>Tftp</strong><br>
+Transfers files to and from a remote computer (especially one running UNIX) that is running the Trivial File Transfer Protocol (TFTP) service or daemon.</p>
+<p>Syntax<br>
+tftp [-i] [Host] [{get put}] [Source] [Destination]</p>
+<p>Parameters<br>
+-i<br>
+Specifies binary image transfer mode (also called octet mode). In binary image mode, files are transferred one byte at a time.Use this mode when transferring binary files. If -i is omitted, files are transferred in ASCII mode. This is the default transfer mode. This mode converts end-of-line (EOL) characters to the appropriate format for the specified computer. Use this mode when transferring text files. If the file transfer is successful, the data transfer rate will be displayed.<br>
+Host<br>
+Specifies the local or remote computer.<br>
+put<br>
+Transfers the Destination file on the local computer to the Source file on the remote computer. Because the TFTP protocol does not support user authentication, the user must log on to the remote computer, and the file must be writable on the remote computer.<br>
+get<br>
+Transfers the Destination file on the remote computer to the Source file on the local computer.<br>
+Source<br>
+Specifies the file to be transferred.<br>
+Destination<br>
+Specifies the location to which the file is transferred. If Destination is omitted, it is assumed to have the same name as Source.<br>
+/?<br>
+Displays help at the command prompt.<br>
+Remarks<br>
+Using the get parameter<br>
+If you transfer the file FileTwo on the local computer to the file FileOne on the remote computer, specify put. If you transfer the file FileTwo on the remote computer to the file FileOne on the remote computer, specify get.</p>
+<p>Windows XP or Windows 2000 does not provide a general-purpose TFTP server. The TFTP server service provided by Windows 2000 only provides remote boot functionality for Windows XP and Windows 2000 client computers.<br>
+This command is available only when the Internet Protocol (TCP/IP) protocol is installed as a component of network adapter properties in Network Connections.<br>
+Examples<br>
+To transfer the file Users.txt from the local computer to Users19.txt on the remote computer vax1, type:</p>
+<p>tftp vax1 put users.txt users19.txt<br>
+<strong>Nbtstat</strong><br>
+Displays NetBIOS over TCP/IP (NetBT) protocol statistics, NetBIOS name tables, and the NetBIOS name cache for the local computer and remote computers. Nbtstat can refresh the NetBIOS name cache and registered Windows Internet Name Service (WINS) names. Use nbtstat without parameters to display help.</p>
+<p>Syntax<br>
+nbtstat [-a RemoteName] [-A IPAddress] [-c] [-n] [-r] [-R] [-RR] [-s] [-S] [Interval]</p>
+<p>Parameters<br>
+-a remotename<br>
+Displays the NetBIOS name table of a remote computer, where RemoteName is the NetBIOS computer name of the remote computer. The NetBIOS name table is the list of NetBIOS names that correspond to NetBIOS applications running on that computer.<br>
+-A IPAddress<br>
+Displays the NetBIOS name table of a remote computer, specified by the IP address (in dotted decimal notation) of the remote computer.<br>
+-c<br>
+Displays the contents of the NetBIOS name cache, the NetBIOS name table, and the resolved addresses of each name.<br>
+-n<br>
+Displays the NetBIOS name table of the local computer. The status Registered indicates that the name is registered either by broadcast or with a WINS server.<br>
+-r<br>
+Displays NetBIOS name resolution statistics. On a Windows XP computer configured to use WINS, this parameter returns the number of names that have been resolved and registered using both broadcast and WINS.<br>
+-R<br>
+Clears the contents of the NetBIOS name cache and reloads from the Lmhosts file the entries marked with #PRE.<br>
+-RR<br>
+Releases and refreshes the NetBIOS names registered through WINS for the local computer.<br>
+-s<br>
+Displays NetBIOS client and server sessions and attempts to convert the destination IP address to a name.<br>
+-S<br>
+Displays NetBIOS client and server sessions, listing remote computers by IP address only.<br>
+Interval<br>
+Redisplays the selected statistics, pausing for the number of seconds specified in Interval between each display. Press CTRL+C to stop redisplaying statistics. If this parameter is omitted, netstat displays the current configuration information only once.<br>
+/?<br>
+Displays help at the command prompt.<br>
+Remarks<br>
+Nbtstat command-line parameters are case-sensitive.<br>
+The following table lists the column headings generated by Nbtstat. Heading Description<br>
+Input The number of bytes received.<br>
+Output The number of bytes sent.<br>
+In/Out Whether the connection is from the computer (outbound) or from another computer to the local computer (inbound).<br>
+Lift The time that a name table cache entry remains before it is purged.<br>
+Local Name The local NetBIOS name associated with the connection.<br>
+Remote Host Name or IP address associated with the remote computer.<br>
+&lt;03&gt; The last byte of the NetBIOS name converted to hexadecimal. Each NetBIOS name is 16 characters long. Since the last byte usually has special significance, the same name (differing only in the last byte) may appear several times on one computer. For example, &lt;20&gt; is a space in ASCII text.<br>
+Type Name type. A name can be a unique name or a group name.<br>
+Status Whether the NetBIOS service is running on the remote computer (&ldquo;registered&rdquo;), or whether the same service has been registered under the same computer name (&ldquo;conflict&rdquo;).<br>
+State The state of the NetBIOS connection.</p>
+<p>The following table lists the possible NetBIOS connection states. State Description<br>
+Connected A session has been established.<br>
+Associated The connection&rsquo;s endpoint has been created and associated with an IP address.<br>
+Listening The endpoint is available for inbound connections.<br>
+Idle The endpoint has been opened but cannot receive connections.<br>
+Connecting The session is in the connecting phase. In this phase, the name-to-IP-address mapping for the selected target is being resolved.<br>
+Accepting An inbound session is currently being accepted and will connect shortly.<br>
+Reconnecting The session will attempt to reconnect (if the first connection attempt fails).<br>
+Outbound The session is in the connection phase. A TCP connection is being created during this phase.<br>
+Inbound The inbound session is in the connection period.<br>
+Disconnecting The session is disconnecting.<br>
+Disconnected The local computer has disconnected and is waiting for confirmation from the remote system.</p>
+<p>This command is available only when the Internet Protocol (TCP/IP) protocol is installed as a component of the network adapter properties in Network Connections.<br>
+Example<br>
+To display the NetBIOS name table of the remote computer whose NetBIOS computer name is CORP07, type:</p>
+<p>nbtstat -a CORP07</p>
+<p>To display the NetBIOS name table of the remote computer assigned the IP address 10.0.0.99, type:</p>
+<p>nbtstat -A 10.0.0.99</p>
+<p>To display the NetBIOS name table of the local computer, type:</p>
+<p>nbtstat -n</p>
+<p>To display the contents of the local computer&rsquo;s NetBIOS name cache, type:</p>
+<p>nbtstat -c</p>
+<p>To clear the NetBIOS name cache and reload the entries marked #PRE in the local Lmhosts file, type:</p>
+<p>nbtstat -R</p>
+<p>To release and re-register NetBIOS names registered through the WINS server, type:</p>
+<p>nbtstat -RR</p>
+<p>To display NetBIOS session statistics by IP address every 5 seconds, type:</p>
+<p>nbtstat -S 5</p>
+<p><strong>Netstat</strong><br>
+Displays activeTCP connections, ports on which the computer is listening, Ethernet statistics, the IP routing table, IPv4 statistics (for the IP, ICMP, TCP, and UDP protocols), and IPv6 statistics (for the IPv6, ICMPv6, TCP over IPv6, and UDP over IPv6 protocols).When used without parameters, netstat displays active TCP connections.</p>
+<p>Syntax<br>
+netstat [-a] [-e] [-n] [-o] [-p Protocol] [-r] [-s] [Interval]</p>
+<p>Parameters<br>
+-a<br>
+Displays all active TCP connections as well as the TCP and UDP ports on which the computer is listening.<br>
+-e<br>
+Displays Ethernet statistics, such as the number of bytes and packets sent and received. This parameter can be combined with -s.<br>
+-n<br>
+Displays active TCP connections, but addresses and port numbers are expressed numerically only, and no attempt is made to determine names.<br>
+-o<br>
+Displays active TCP connections and includes the process ID (PID) for each connection. You can find the application based on the PID on the Processes tab in Windows Task Manager. This parameter can be combined with -a, -n, and -p.<br>
+-p Protocol<br>
+Shows connections for the protocol specified by Protocol. In this case, Protocol can be tcp, udp, tcpv6, or udpv6. If this parameter is used with -s to display statistics by protocol, Protocol can be tcp, udp, icmp, ip, tcpv6, udpv6, icmpv6, or ipv6.<br>
+-s<br>
+Displays statistics by protocol. By default, statistics are shown for the TCP, UDP, ICMP, and IP protocols. If the IPv6 protocol for Windows XP is installed, statistics are shown for the TCP over IPv6, UDP over IPv6, ICMPv6, and IPv6 protocols. You can use the -p parameter to specify a set of protocols.<br>
+-r<br>
+Displays the contents of the IP routing table. This parameter is equivalent to the route print command.<br>
+Interval<br>
+Redisplays the selected information every Interval seconds. Press CTRL+C to stop the redisplay of statistics. If this parameter is omitted, netstat prints the selected information only once.<br>
+/?<br>
+Displays help at the command prompt.<br>
+Remarks<br>
+Parameters used with this command must be prefixed with a hyphen (-) rather than a slash (/).<br>
+Netstat provides the following statistics:<br>
+Proto<br>
+The name of the protocol (TCP or UDP).<br>
+<strong>Local Address</strong></p>
+<p>The IP address of the local computer and the port number being used. If you do not specify the -n parameter, the name of the local computer that corresponds to the IP address and the port is displayed. If the port is not yet established, the port number is shown as an asterisk (*).</p>
+<p><strong>Foreign Address</strong><br>
+The IP address and port number of the remote computer to which the socket is connected. If the -n parameter is not specified, the name corresponding to the IP address and port is displayed. If the port has not yet been established, the port is displayed as an asterisk (*).</p>
+<p>(state)<br>
+Indicates the state of the TCP connection. The possible states are as follows:</p>
+<p>CLOSE_WAIT</p>
+<p>CLOSED</p>
+<p>ESTABLISHED</p>
+<p>FIN_WAIT_1</p>
+<p>FIN_WAIT_2</p>
+<p>LAST_ACK</p>
+<p>LISTEN</p>
+<p>SYN_RECEIVED</p>
+<p>SYN_SEND</p>
+<p>TIMED_WAIT</p>
+<p>For information about TCP connection states, see RFC 793.</p>
+<p>This command is available only when the Internet Protocol (TCP/IP) is installed as a component of network adapter properties in Network Connections.<br>
+Examples<br>
+To display Ethernet statistics and statistics for all protocols, type:</p>
+<p>netstat -e -s</p>
+<p>To display statistics for the TCP and UDP protocols only, type:</p>
+<p>netstat -s -p tcp udp</p>
+<p>To display active TCP connections and process IDs every 5 seconds, type:</p>
+<p>nbtstat -o 5</p>
+<p>To display active TCP connections and process IDs in numeric form, type:</p>
+<p>nbtstat -n –o</p>
+<p><strong>Runas</strong><br>
+Allows a user to run a specified tool and program with different permissions than those provided by the user&rsquo;s current logon.</p>
+<p>Syntax<br>
+runas [{/profile　/noprofile}] [/env] [/netonly] [/smartcard] [/showtrustlevels] [/trustlevel] /user:UserAccountName program</p>
+<p>Parameters<br>
+/profile<br>
+Loads the user&rsquo;s profile. /profile is the default value.<br>
+/no profile<br>
+/noprofile Specifies not to load the user&rsquo;s profile. This makes the application load faster, but can also cause errors in some applications.<br>
+/env<br>
+Specifies the current network environment to use instead of the user&rsquo;s local environment.<br>
+/netonly<br>
+Indicates that the specified user information is for remote access only.<br>
+/smartcard<br>
+/smartcard Indicates whether the credentials are provided by a smart card.<br>
+/showtrustlevels<br>
+Lists the /trustlevel switch options.<br>
+/trustlevel<br>
+Specifies the authorization level at which the application runs. Use /showtrustlevels to view the available trust levels.<br>
+/user:UserAccountName<br>
+Specifies the name of the user account under which to run the program. The user account should be in the format user@domain or domain\user.<br>
+program<br>
+Specifies the program or command to run using the account specified in /user.<br>
+/?<br>
+Displays help at the command prompt.<br>
+Remarks<br>
+Administrators can use a limited-privilege account to perform routine, non-administrative tasks, and use a more privileged account only when performing specific administrative tasks.To complete such tasks without logging off and logging back on, you can log on with a regular account and then use the runas command to run tools that require greater privileges.<br>
+For examples of how to use the runas command, see “Related Topics.”<br>
+Although runas is typically used by the Administrator account, it is not limited to the Administrator account. Any user with multiple accounts can use alternate credentials to run programs, MMC consoles, or “Control Panel” items with runas.<br>
+If you want to use the Administrator account on the computer, for /user:, type one of the following parameters:<br>
+/user:AdministratorAccountName@ComputerName</p>
+<p>/user:ComputerName\AdministratorAccountName</p>
+<p>If you want to use this command as a domain administrator, type one of the following parameters:<br>
+/user:AdministratorAccountName@DomainName</p>
+<p>/user:DomainName\AdministratorAccountName</p>
+<p>The runas command allows you to run programs (*.exe), saved MMC consoles (*.msc), shortcuts to programs and saved MMC consoles, and Control Panel items. When you are logged on to the computer as a member of another group (for example, the Users or Power Users group), you can run as an administrator.<br>
+You can use the runas command to start any program, MMC console, or Control Panel item. As long as the appropriate user account and password information is provided, the user account has the ability to log on to the computer, and the program, MMC console, Control Panelitems are available both in the system and for that user account.<br>
+The runas command allows you to manage servers in other domains (the computer running the tool and the server to be managed are in different domains).<br>
+If you try to use runas to start a program, MMC console, or Control Panel item from a network location, it may fail because the credentials used to connect to the network share differ from those used to start the program. The latter credentials may not be able to access the same network share.<br>
+Some items, such as the Printers folder and desktop items, are opened indirectly by Windows 2000 and cannot be started using the runas command.<br>
+If the runas command fails, it may be because the RunAs service is not running or the user account used is invalid. To check the status of the RunAs service, in Computer Management, click Services and Applications, and then click Services. To test a user account, try logging on to the appropriate domain with that account.<br>
+Examples<br>
+To start an instance of the Windows 2000 command prompt as an administrator on the local computer, type:</p>
+<p>runas /user:localmachinename\administrator cmd<br>
+When prompted by the system, type the administrator password.</p>
+<p>To start an instance of the &ldquo;Computer Management&rdquo; snap-in using the domain administrator account named companydomain\domainadmin, type:</p>
+<p>runas /user:companydomain\domainadmin &ldquo;mmc %windir%\system32\compmgmt.msc&rdquo;<br>
+When prompted, type the account password.</p>
+<p>To start an instance of &ldquo;Notepad&rdquo; using the domain administrator account user in the domain named domain.microsoft.com, type:</p>
+<p>runas /user:user@domain.microsoft.com &ldquo;notepad my_file.txt&rdquo;<br>
+When prompted, type the account password.</p>
+<p>To start an instance of a command prompt window, a saved MMC console, a Control Panel item, or a program that administers another server, type:</p>
+<p>runas /netonly /user:domain\username &ldquo;command&rdquo;<br>
+domain\username must be a user with sufficient permissions to administer the server. When prompted, type the account password.Route<br>
+Displays and modifies entries in the local IP routing table. Used without parameters, route displays help.</p>
+<p>Syntax<br>
+route [-f] [-p] [Command [Destination] [mask Netmask] [Gateway] [metric Metric]] [if Interface]]</p>
+<p>Parameters<br>
+-f<br>
+Clears the routing table of all entries that are not primary routes (routes with a netmask of 255.255.255.255), loopback network routes (routes with a destination of 127.0.0.0 and a netmask of 255.255.255.0), or multicast routes (routes with a destination of 224.0.0.0 and a netmask of 240.0.0.0). If this is used in combination with one of the commands (such as add, change, or delete), the table is cleared before running the command.<br>
+-p<br>
+When used with the add command, specifies that the route is added to the registry and initialized in the IP routing table when TCP/IP protocol starts. By default, routes added are not saved when TCP/IP protocol starts. When used with the print command, displays the list of persistent routes. All other commands ignore this parameter.The location where persistent routes are stored in the registry is HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\PersistentRoutes.</p>
+<p>Command<br>
+Specifies the command to run. The following table lists the valid commands. Command Purpose<br>
+add Adds a route<br>
+change Modifies an existing route<br>
+delete Deletes a route<br>
+print Prints a route</p>
+<p><strong>route commands</strong><br>
+routing ip add/delete/set/show interface Adds, deletes, configures, or displays general IP routing settings on the specified interface.<br>
+routing ip add/delete/set/show filter Adds, deletes, configures, or displays IP packet filters on the specified interface.<br>
+routing ip add/delete/show boundary Adds, deletes, or displays multicast boundary settings on the specified interface.<br>
+routing ip add/set ipiptunnel Adds or configures an IP-in-IP interface.<br>
+routing ip add/delete/set/show rtmroute Adds, configures, or displays non-persistent Routing Table Manager routes.<br>
+routing ip add/delete/set/show persistentroute Add, delete, configure, or display persistent routes.<br>
+routing ip add/delete/set/show preferenceforprotocol Add, delete, configure, or display the preference for routing protocols.<br>
+routing ip add/delete/set/show scope Add, delete, or display multicast scopes.<br>
+routing ip set/show loglevel Configure or display the global IP logging level.<br>
+routing ip show helper Display all Netsh utility subcontexts for IP.<br>
+routing ip show protocol Display all running IP routing protocols.<br>
+routing ip show mfe Display multicast forwarding entries.<br>
+routing ip show mfestats Display multicast forwarding entry statistics.<br>
+routing ip show boundarystats Display IP multicast boundaries.<br>
+routing ip show rtmdestinations Display the destinations in the routing table manager routing table.<br>
+routing ip show rtmroutes Display the routes in the routing table manager routing table.<br>
+routing ip nat set/show global Configure or display global Network Address Translation (NAT) settings.<br>
+routing ip nat add/delete/set/show interface Add, delete, configure, or display NAT settings for a specified interface.<br>
+routing ip nat add/delete addressrange Add or delete an address range in the NAT interface public address pool.<br>
+routing ip nat add/delete addressmapping Add or delete a NAT address mapping.<br>
+routing ip nat add/delete portmapping Add or delete a NAT port mapping.<br>
+routing ip autodhcp set/show global Configure or display global DHCP allocator parameters.<br>
+routing ip autodhcp set/show interface Configure or display DHCP allocator settings for a specified interface.<br>
+routing ip autodhcp add/delete exclusion Add or delete an exclusion range in the DHCP allocator address range.<br>
+routing ip dnsproxy set/show global Configure or display global DNS proxy parameters.<br>
+routing ip dnsproxy set/show interface Configure or display the DNS proxy parameters for a specified interface.<br>
+routing ip igmp set/show global Configure or display global IGMP settings.<br>
+routing ip igmp add/delete/set/show interface Add, delete, configure, or display IGMP on a specified interface.<br>
+routing ip igmp add/delete staticgroup Add or delete a static multicast group for a specified interface.<br>
+routing ip igmp show grouptable Display the IGMP host group table.<br>
+routing ip igmp show ifstats Display IGMP statistics for each interface.<br>
+routing ip igmp show iftable Display the IGMP host groups for each interface.<br>
+routing ip igmp show proxygrouptable Display the IGMP group table for IGMP proxy interfaces.<br>
+routing ip igmp show rasgrouptable Display the group table for the Internet interfaces used by the remote access server.<br>
+routing ip ospf set/show global Configure or display global OSPF settings.<br>
+routing ip ospf add/delete/set/show interface Add, delete, configure, or display OSPF on a specified interface.<br>
+routing ip ospf add/delete/set/show area Add, delete, configure, or display an OSPF area.<br>
+routing ip ospf add/delete/show range Add, delete, configure, or display a range on a specified OSPF area.<br>
+routing ip ospf add/delete/set/show virtif Add, delete, configure, or display an OSPF virtual interface.<br>
+routing ip ospf add/delete/show neighbor Add, delete, configure, or display an OSPF neighbor.<br>
+routing ip ospf add/delete/show protofilter Add, delete, configure, or display the routing information source for OSPF external routes.<br>
+routing ip ospf add/delete/show routefilter Add, delete, configure, or display the route filtering for OSPF external routes.<br>
+routing ip ospf show areastats Displays OSPF area statistics.<br>
+routing ip ospf show lsdb Displays the OSPF link state database.<br>
+routing ip ospf show virtifstats Displays OSPF virtual link statistics.<br>
+routing ip relay set global Configures the global settings of the &ldquo;DHCP relay agent.&rdquo;<br>
+routing ip relay add/delete/set interface Adds, deletes, or configures &ldquo;DHCP relay agent&rdquo; settings on a specified interface.<br>
+routing ip relay add/delete dhcpserver Adds or deletes the IP address of a DHCP server in the DHCP server address list.<br>
+routing ip relay show ifbinding Displays the IP address binding of an interface.<br>
+routing ip relay show ifconfig Displays the &ldquo;DHCP relay agent&rdquo; configuration for each interface.<br>
+routing ip relay show ifstats Displays DHCP statistics for each interface.<br>
+routing ip rip set/show global Configure the global RIP settings for IP.<br>
+routing ip rip add/delete/set/show interface Add or configure IP RIP settings on a specified interface.<br>
+routing ip rip add/delete peerfilter Add or delete a RIP peer filter.<br>
+routing ip rip add/delete acceptfilter Add or delete a RIP route filter in the accepted route list.<br>
+routing ip rip add/delete announcefilter Add or delete a RIP route filter in the announced route list.<br>
+routing ip rip add/delete/show neighbor Add or delete a RIP neighbor.<br>
+routing ip rip set/show flags Configure advanced IP RIP settings on a specified interface.<br>
+routing ip rip show globalstats Display global RIP parameters.<br>
+routing ip rip show ifbinding Display the IP address binding of an interface.<br>
+routing ip rip show ifstats Displays RIP statistics for each interface.</p>
+<p><strong>IPX netsh routing commands</strong><br>
+routing ipx add/set staticroute Adds or configures a static IPX route in the IPX routing table.<br>
+routing ipx add/set staticservice Adds or configures a static SAP service in the SAP service table.<br>
+routing ipx add/set filter Adds or configures an IPX packet filter on the specified interface.<br>
+routing ipx add/set interface Enables IPX routing on a demand-dial interface, or configures IPX settings on the specified interface.<br>
+routing ipx set global Configures global IPX routing settings.<br>
+routing ipx rip add/set filter Adds and configures RIP route filters.<br>
+routing ipx rip set global Configures global IPX RIP settings.<br>
+routing ipx rip set interface Configures IPX RIP settings on the specified interface.<br>
+routing ipx sap add/set filter Adds or configures a SAP service filter.<br>
+routing ipx sap set global Configures global IPX SAP settings.<br>
+routing ipx sap set interface Configures IPX SAP settings on a specified interface.<br>
+routing ipx netbios add nbname Adds a static NETBIOS name to the IPX NetBIOS name table.<br>
+routing ipx netbios set interface Configures NetBIOS over IPX settings on a specified interface.</p>
+<p><strong>WINS NetSh Commands</strong><br>
+list Lists all available WINS commands.<br>
+dump Dumps the WINS server configuration to command output.<br>
+add name Registers a name on the server. For details, type add name /?<br>
+add partner Adds a replication partner to the server. For details, type add partner /?<br>
+add pngserver Adds to the Persona Non Grata server list of the current server. For details, type add pngserver /?<br>
+check database checks the consistency of the database. For detailed information, type check database /?<br>
+check name checks the list of name records for a group of WINS servers. For detailed information, type check name /?<br>
+check version checks the consistency of version numbers. For detailed information, type check version /?<br>
+delete name deletes a registered name from the server database. For detailed information, type delete name /?<br>
+delete partner deletes a replication partner from the replication partners list. For detailed information, type delete partner /?<br>
+delete records deletes or logically deletes all records or a group of records from the server. For detailed information, type delete records /?<br>
+delete owners deletes the owner list and its records. For detailed information, type delete owners /?<br>
+delete pngserver deletes all or selected Persona Non Grata servers from the list. For detailed information, type delete pngserver /?<br>
+init backup backs up the WINS database. For detailed information, type init backup /?<br>
+init import Imports data from the Lmhosts file. For more information, type init import /?<br>
+init pull Starts the &ldquo;pull&rdquo; trigger and sends it to another WINS server. For more information, type init pull /?<br>
+init pullrange Starts a range of records from another WINS server and reads the records. For more information, type init pullrange /?<br>
+init push Starts the &ldquo;push&rdquo; trigger and sends it to another WINS server. For more information, type init push /?<br>
+init replicate Replicates the database with replication partners. For more information, type init replicate /?<br>
+init restore Restores the database from a file. For more information, type init restore /?<br>
+init scavenge Cleans the server&rsquo;s WINS database. For more information, type init scavenge /?<br>
+init search Searches the server&rsquo;s WINS database. For more information, type init search /?<br>
+reset statistics Resets the server&rsquo;s statistics. For more information, type reset statistics /?<br>
+set autopartnerconfig Sets the automatic replication partner configuration information for the server. For detailed information, please enter set autopartnerconfig /?<br>
+set backuppath Sets the backup parameters for the server. For detailed information, please enter set backuppath /?<br>
+set burstparam Sets the burst handling parameters for the server. For detailed information, please enter set autopartnerconfig /?<br>
+set logparam Sets the database and event logging options. For detailed information, please enter set logparam /?<br>
+set migrateflag Sets the migration flag for the server. For detailed information, please enter set migrateflag /?<br>
+set namerecord Sets the interval and timeout values for the server. For detailed information, please enter set namerecord /?<br>
+set periodicdbchecking Sets the periodic database checking parameters for the server. For detailed information, please enter set periodicdbchecking /?<br>
+set pullpartnerconfig Sets the configuration parameters for the specified “pull” partner. For detailed information, please enter set pullpartnerconfig /?<br>
+set pushpartnerconfig Sets the configuration parameters for the specified “push&quot; partner configuration parameters. For detailed information, type set pushpartnerconfig /?<br>
+set pullparam Sets the server&rsquo;s default &ldquo;pull&rdquo; parameters. For detailed information, type set pullparam /?<br>
+set pushparam Sets the server&rsquo;s default &ldquo;push&rdquo; parameters. For detailed information, type set pushparam /?<br>
+set replicateflag Sets the server&rsquo;s replication flag. For detailed information, type set replicateflag /?<br>
+set startversion Sets the database&rsquo;s starting version ID. For detailed information, type set startversion /?<br>
+show browser Displays the [1Bh] records of all active domain master browsers. For detailed information, type show browser /?<br>
+show database Displays the databases and records of the specified server. For detailed information, type show database /?<br>
+show info Displays configuration information. For detailed information, type show info /?<br>
+show name Displays detailed information about a specific record in the server. For detailed information, type show name /?<br>
+show partner Displays the server&rsquo;s &ldquo;pull&rdquo; or &ldquo;&ldquo;push&rdquo; (or &ldquo;push/pull&rdquo;) partner. For detailed information, type show partner /?<br>
+show partnerproperties Displays the default partner configuration. For detailed information, type show partnerproperties /?<br>
+show pullpartnerconfig Displays the configuration information for &ldquo;pull&rdquo; partners. For detailed information, type show pullpartnerconfig /?<br>
+show pushpartnerconfig Displays the configuration information for &ldquo;push&rdquo; partners. For detailed information, type show pushpartnerconfig /?<br>
+show reccount Displays the number of records owned by the specified server. For detailed information, type show reccount /?<br>
+show recbyversion Displays the records owned by the specified server. For detailed information, type show recbyversion /?<br>
+show server Displays the currently selected server. For detailed information, type show server /?<br>
+show statistics Displays statistics for the WINS server. For detailed information, type show statistics /?<br>
+show version Displays the current version counter value of the WINS server.For detailed information, please enter show version /?<br>
+show versionmap displays the mapping of owner IDs to &ldquo;maximum number of versions.&rdquo; For detailed information, please enter show versionmap /?<br>
+Interface commands<br>
+interface set/show interface enables, disables, connects, disconnects, and displays the configuration of demand-dial interfaces.<br>
+interface set/show credentials configures or displays the user name, password, and domain on a demand-dial interface.</p>
+<p>Source: eNet Forum</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Internet.html" rel="tag">Internet</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/186.html"><span>← Newer</span>The Battle of Twitter</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/188.html"><span>Older →</span>Four Reasons Why Websites Don&#39;t Make Money</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/347.html">The differences between the three properties for obtaining a user&#39;s IP address</a><span>→</span></li>
+    <li><a href="../../info/archives/184.html">How to Solve the Problem of Inaccessible BlogSpot</a><span>→</span></li>
+    <li><a href="../../info/archives/176.html">10 Tips for Using Google Reader</a><span>→</span></li>
+    <li><a href="../../info/archives/175.html">Basic Software Installation and Uninstallation on Linux</a><span>→</span></li>
+    <li><a href="../../info/archives/174.html">Use the PING command to easily diagnose TCP/IP faults</a><span>→</span></li>
+    <li><a href="../../info/archives/145.html">Ten Coolest Uses of Del.icio.us</a><span>→</span></li>
+    <li><a href="../../info/archives/741.html">The History of the Battle for the &#34;Iron Throne&#34; of China&#39;s Internet</a><span>→</span></li>
+    <li><a href="../../info/archives/694.html">Internet thinking or thinking internet</a><span>→</span></li>
+    <li><a href="../../info/archives/692.html">Ten Reasons Why Shanghai&#39;s Internet Industry Can&#39;t Beat Beijing&#39;s</a><span>→</span></li>
+    <li><a href="../../info/archives/641.html">Eight years at Cisco: heaven or hell?</a><span>→</span></li>
+    <li><a href="../../info/archives/639.html">The world has become the world of the Internet.</a><span>→</span></li>
+    <li><a href="../../info/archives/638.html">What will be the next to be affected by the Internet revolution?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

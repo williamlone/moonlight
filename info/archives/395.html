@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Poppen.de is a social networking site in Germany. Compared to Facebook and Flickr, it is a relatively small website, but it has a very good architecture that …">
+  <meta name="author" content="William Long">
+  <title>Case Study Analysis of PHP Large-Scale Website Architecture | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/395.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Case Study Analysis of PHP Large-Scale Website Architecture | Web &amp; Business">
+  <meta property="og:description" content="Poppen.de is a social networking site in Germany. Compared to Facebook and Flickr, it is a relatively small website, but it has a very good architecture that …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/395.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Case Study Analysis of PHP Large-Scale Website Architecture</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Case Study Analysis of PHP Large-Scale Website Architecture</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-04-14">April 14, 2010</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Poppen.de is a social networking site in Germany. Compared to Facebook and Flickr, it is a relatively small website, but it has a very good architecture that integrates many technologies, such as Nginx, MySQL, CouchDB, Erlang, Memcached, RabbitMQ, PHP, Graphite, Red5, and Tsung.</p>
+<p>Statistics</p>
+<p>2 million registered users;</p>
+<p>20,000 concurrent users;</p>
+<p>200,000 private messages per day;</p>
+<p>250,000 logins per day;</p>
+<p>The project team has 11 developers, two designers, and two system administrators;</p>
+<p>Business model</p>
+<p>The website adopts a freemium model, and users can use any of the following services for free:</p>
+<p>Search for other users;</p>
+<p>Send messages to friends;</p>
+<p>Upload photos and videos;</p>
+<p>Find friends;</p>
+<p>Video chat;</p>
+<p>More…</p>
+<p>However, if users want to enjoy unlimited message sending and photo uploading, they must pay for different types of membership services as needed. The same strategy applies to video chat and other website services.</p>
+<p>Toolbox</p>
+<p>Nginx</p>
+<p>All services on Poppen.de are based on the Nginx service.</p>
+<p>At the front end, two Nginx servers handle a peak load of 150,000 requests per minute, each machine already four years old with only one CPU and 3GB RAM. Poppen.de has three independent image servers, with three Nginx servers serving 80,000 requests per minute for *.bilder.poppen.de.A cool design in the Nginx architecture is that many requests are handled by Memcached, so requests fetch content from the cache without needing to directly access the PHP machines. For example, the user profile page is content that requires intensive processing by the website; if the user profile page is fully cached on Memcached, then requests fetch the content directly from Memcached. Poppen.de&rsquo;s Memcached can handle 8,000 requests per minute.</p>
+<p>The architecture has three Nginx image servers providing local image caching. Users upload images to a central file server. When an image is requested from one of these three Nginx servers, if the image does not exist locally on that server, it is downloaded from the central file server to that server for caching and serving. This load-balanced distributed image server architecture design can reduce the load on the primary storage device.</p>
+<p>PHP-FPM</p>
+<p>The website runs on PHP-FPM. There are 28 PHP machines with dual CPUs and 6GB of memory, each running 100 PHP-FPM worker threads. It uses PHP 5.3.x with APC enabled. PHP 5.3 can reduce CPU and memory usage by more than 30%.The program code is developed based on the Symfony 1.2 framework. First, it allows the use of external resources; second, it can improve project development progress; and at the same time, using a well-known framework makes it easier for new developers to join the team. Although nothing is perfect, many benefits can be gained from the Symfony framework, allowing the team to focus more energy on the business development of Poppen.de.</p>
+<p>Website performance optimization uses XHProf, a class library open-sourced by Facebook. This framework is very easy to customize and configure, and can cache most high-cost server computations.</p>
+<p>MySQL</p>
+<p>MySQL is the website&rsquo;s primary RDBMS. The website has several MySQL servers: one 4-CPU, 32GB server stores user-related information, such as basic information and photo description information. This machine has been in use for 4 years, and the next step is to replace it with a shared cluster. At present, the design is still based on this system to simplify data access code. Data partitioning is performed according to user ID, because most information on the website is user-centered, such as photos, videos, and messages.</p>
+<p>There are three servers providing user forum services in a master-slave-slave configuration. One slave server is responsible for storing the website&rsquo;s custom messages, which now number 250 million. Another four machines are in a master-slave configuration relationship.</p>
+<p>In addition, four machines are configured as an NDB cluster specifically serving write-intensive data, such as user visit statistics.</p>
+<p>The data table design avoids join operations as much as possible and caches as much data as possible. Of course, the structured normalization of the database has been completely broken.Therefore, to make searching easier, the database design created data mining tables.</p>
+<p>Most tables are MyISAM tables, which can provide fast lookups. The problem now is that more and more tables have become fully table-locked. Poppen.de is considering migrating to the XtraDB storage engine.</p>
+<p>Memcached</p>
+<p>Memcached is used quite extensively in the website architecture, with more than 45 GB of cache and 51 nodes. It caches Session sessions, view caches, and function execution caches, among other things. There is a system in the architecture that can automatically update the cache when records are modified. A possible future approach to improving cache updates is to use the new Redis Hash API or MongoDB.</p>
+<p>RabbitMQ</p>
+<p>RabbitMQ began to be used in the architecture in mid-2009. This is a very good messaging solution that is easy to deploy and integrate into this architecture. Two RabbitMQ servers run behind LVS. Last month, more things were integrated into the queue, meaning that at the same time 28 PHP servers process 500,000 requests per day. Logs, email notifications, system messages, image uploads, and more are sent to this queue.</p>
+<p>Integrate queue messages using the fastcgi_finish_request() function in PHP-FPM, which can send messages to the queue asynchronously. When the system needs to send an HTML or JSON response to the user, it calls this function, so the user does not have to wait for the PHP script to finish cleaning up.</p>
+<p>This system can improve architecture resource management.For example, during peak hours the service can handle 1,000 login requests per minute. This means 1,000 concurrent updates to the user table to save the user&rsquo;s login time. Because a queue mechanism is used, these queries can be run in reverse order. If processing speed needs to be increased, you only need to add more queue workers, or even add more servers to the cluster, without modifying any configuration or deploying new nodes.</p>
+<p>CouchDB</p>
+<p>Log storage: CouchDB runs on a single machine. On this machine, logs can be queried/grouped by module/action, or by error type, and so on. This is very useful for locating problems. Before using the log aggregation service CouchDB, we had to log in to each PHP server one by one and try to analyze logs to locate problems, which was very troublesome. Now all logs are centralized in a queue and saved to CouchDB, allowing centralized problem inspection and analysis.</p>
+<p>Graphite</p>
+<p>The website uses Graphite to collect and aggregate real-time information. From each module/action request to Memcached hits and misses, RabbitMQ status monitoring, and Unix load, and so on. The Graphite service averages 4,800 update operations per minute. Practice has proven that it is very useful for monitoring what is happening on the website. Its simple text protocol and graphing capabilities make it easy to plug into any system that needs monitoring.</p>
+<p>One cool thing is that Graphite is used to monitor two versions of the website at the same time. In January, a new version of the Symfony framework was deployed, and the previous code was deployed as a backup. This means the website may face performance issues.Therefore, Graphite can be used to compare the two versions online.</p>
+<p>It was found that the Unix load on the new version was higher, so XHProf was used to perform a performance analysis on the two versions to identify the problem.</p>
+<p>Red5</p>
+<p>The website also provides users with two types of video services: one is videos uploaded by users themselves, and the other is video chat, where users interact and share videos. By mid-2009, it was providing 17TB of traffic service to users every month.</p>
+<p>Tsung</p>
+<p>Tsung is a distributed benchmark analysis tool written in Erlang. On the Poppen.de website, it is mainly used for HTTP benchmark analysis and comparative analysis between MySQL and other storage systems (XtraDB). The traffic of the main MySQL server was recorded with a system and then converted into Tsung benchmark sessions. Then the traffic was replayed, and Tsung generated thousands of concurrent users to access the laboratory servers. In this way, the experimental environment could be very close to the real scenario.</p>
+<p>memcache, mysql, and Nginx have always been used in the company&rsquo;s projects. I have not come into contact with the others. In current projects, when stress testing reaches more than 1,000 concurrent users, various problems arise. I do not know when I will have the opportunity to come into contact with such a huge system architecture.</p>
+<p>PHP and its accompanying set of tools now support many awesome websites. An architecture like Facebook&rsquo;s can also be implemented with PHP. There is great potential.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Webmaster.html" rel="tag">Webmaster</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/394.html"><span>← Newer</span>Google Decides What People Read</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/396.html"><span>Older →</span>Website numbers you may not know</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/65.html">Several ASP Methods for Dynamically Generating XML Documents</a><span>→</span></li>
+    <li><a href="../../info/archives/12.html">Tips and Tricks for Improving ASP Page Display Speed</a><span>→</span></li>
+    <li><a href="../../info/archives/740.html">Li Xingping: The Number One Webmaster in China</a><span>→</span></li>
+    <li><a href="../../info/archives/724.html">14 Healthy Lifestyle Details Every Webmaster Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/709.html">Five Online Backup Solutions and Analysis of Their Advantages</a><span>→</span></li>
+    <li><a href="../../info/archives/706.html">Why can&#39;t webmasters &#34;survive&#34; anymore?</a><span>→</span></li>
+    <li><a href="../../info/archives/693.html">What channels are available for defending rights after being infringed upon on the Internet?</a><span>→</span></li>
+    <li><a href="../../info/archives/665.html">The Impact of the New Domain Name Policy on Domain Name Registrants</a><span>→</span></li>
+    <li><a href="../../info/archives/664.html">Webmaster Story: The Experience of Having a Website Domain Stolen</a><span>→</span></li>
+    <li><a href="../../info/archives/648.html">How to Properly Launch Website Analytics Work</a><span>→</span></li>
+    <li><a href="../../info/archives/642.html">23 Free Website Status Monitoring Services</a><span>→</span></li>
+    <li><a href="../../info/archives/635.html">Revealing the Four Major Hacker Factions</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

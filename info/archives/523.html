@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="At this year&rsquo;s Shenzhen IT Summit, there was no difference from last year: the three giants of China&rsquo;s Internet industry held a symposium in …">
+  <meta name="author" content="William Long">
+  <title>About Baidu&#39;s Algorithms and Strategies | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/523.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="About Baidu&#39;s Algorithms and Strategies | Web &amp; Business">
+  <meta property="og:description" content="At this year&rsquo;s Shenzhen IT Summit, there was no difference from last year: the three giants of China&rsquo;s Internet industry held a symposium in …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/523.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/review.html">review</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">About Baidu&#39;s Algorithms and Strategies</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/review.html">review</a></p>
+    <h1>About Baidu&#39;s Algorithms and Strategies</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2011-04-04">April 4, 2011</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>At this year&rsquo;s Shenzhen IT Summit, there was no difference from last year: the three giants of China&rsquo;s Internet industry held a symposium in Shenzhen, summed up the past, looked ahead to the future, exchanged their own insights, and then interacted with their many fans. That was it.</p>
+<p>Last year, a fairly senior audience member asked Robin Li. He said, &ldquo;Robin Li, I think there is still a relatively big gap between Baidu and Google. To use a not entirely appropriate analogy, Google is like a Mercedes-Benz, while Baidu is like a Zhonghua sedan. As far as the most ordinary search is concerned, Baidu&rsquo;s gap is still quite obvious. You can compare them by searching on Baidu and then searching on Google. I am not a cynical youth; cynical youths may support you more. Many of my applications are also related to my actual projects. This is my personal experience. What do you think about this? Do you have any way to catch up with Google? Google has only moved its headquarters away; everything else is still there. Google is indeed still quite strong. It is a Mercedes-Benz, and to put it bluntly, you are a Zhonghua.&rdquo;</p>
+<p>Fortunately, I am not Baidu&rsquo;s CEO; otherwise, I really would not know how to answer. Of course, I am not Robin Li either, because he knows how to answer.</p>
+<p>Let&rsquo;s look at how our Robin Li answered: &ldquo;The Internet, including search, is a kind of service. No matter how much technology this service contains, the final judgment still comes from the market and users. Search engine services are free; everyone can use whichever they like. Even if you go to Hong Kong, you can still use it. If more people use it, that shows you are doing well; if fewer people use it, that shows you are not doing well. That is my answer. Thank you!&rdquo;</p>
+<p>This answer is still very good. Of course, thanks must go to that gentleman for asking such a good question. This question and answer highlight Baidu&rsquo;s algorithm and strategy.</p>
+<p>First of all, one thing can be made clear: Baidu&rsquo;s algorithm is indeed not as good as Google&rsquo;s, and this is beyond doubt. If this makes anyone who holds a patriotic mindset and believes Baidu represents China uncomfortable, they can ignore it. Second, Baidu has more users than Google, and this is also beyond doubt. Many people may ask, since Google is better than Baidu, why does Baidu have more users than Google? This brings us to our national conditions. It is said that China has 400 million netizens, and I think this number is plausible, but what do these 400 million netizens do online every day? To put it directly, what do they search for on search engines every day? You might say: How would I know? Right, you don&rsquo;t know, but Baidu knows. How does Baidu know? Because Baidu has Baidu Zhidao, so it knows (this sentence is purely a joke). Because Baidu is a search engine company, many netizens use it every day to search for what they want to find. Since it knows what netizens are looking for, how could it not know what to do? So Baidu is very clever and knows what to do.</p>
+<p>There used to be a joke like this: Baidu it and it&rsquo;s Baidu Zhidao; Google it and it&rsquo;s still Baidu Zhidao, so you might as well just Baidu it. There was also a funny video, an advertisement in which Baidu attacked Google: &ldquo;I know what you don&rsquo;t know.&rdquo; I believe many people have seen it; those who haven&rsquo;t can search for it on Baidu. In this video, Baidu seriously played a trick on Google.</p>
+<p>So is Baidu really like what it says: &ldquo;I know, you don&rsquo;t know&rdquo;? Actually, it just knows what to do. So what does it do?From the perspective of a search engine, let&rsquo;s first talk about three Baidu products:</p>
+<p>Baidu Zhidao (Baidu Knows)—I guess everyone knows this one. For example, sometimes we search Baidu for questions like &ldquo;what should I do if I can&rsquo;t sleep,&rdquo; and Baidu always seems to know.</p>
+<p>Baidu Baike (Baidu Encyclopedia)—this is no stranger to anyone either. For example, when we don&rsquo;t understand something or someone new, Baidu Baike always tells you in detail.</p>
+<p>Baidu Tieba (Baidu Post Bar)—this largest Chinese community is truly impressive. Some popular threads can build extremely tall towers, for example: &ldquo;Warmly Celebrate the Japan Earthquake.&rdquo;</p>
+<p>So when we use Baidu search, we always feel that Baidu really understands us, and that basically any question can be resolved on Baidu. Returning to the previous question: how does Baidu make up for its technical shortcomings? Actually, this is exactly its approach. Because it is Baidu, it knows what netizens want to search for every day, what they want to know, and what questions they have, so it categorizes these questions and places them in these sections, then gives these sections very high weight, so the search results basically rank at the front. That is why we feel Baidu understands search very well. This is Baidu&rsquo;s cleverness: it not only greatly compensates for its search shortcomings, but also solves the puzzling troubles of the vast number of netizens, and moreover gains their praise—killing three birds with one stone.</p>
+<p>But we may wonder: can just these few sections solve netizens&rsquo; problems on a search engine? The answer is obviously no. These few sections can only solve some common problems for netizens. Beyond these problems, compared with Google&rsquo;s search results, Baidu still suffers from serious technical shortcomings. Those demanding netizens have experienced this deeply—for example, the guy who asked Robin Li a question at the summit.But as the largest Chinese search engine, this is obviously unacceptable. Yet technology isn&rsquo;t so easy to solve—since they don&rsquo;t have the technology, what can they do? Baidu is truly clever. In reality, so-called search quality means ranking every page and every position according to excellent rules. Baidu doesn&rsquo;t have that technology and can&rsquo;t do it, but they can&rsquo;t bear the loss of face by not doing it. So what did Baidu do? As a search engine, Baidu knows that when people search for something, as long as one or two results are useful, that&rsquo;s enough—the rest are just there to fill the space. Put the useful one in first place, and wouldn&rsquo;t that be OK? So Baidu figured that rather than improving search quality, it would be better to just change the number-one ranking. As long as the first result is correct, who cares about the rest? And achieving this is much easier than improving search quality, so that&rsquo;s what Baidu did, and gave it a nice-sounding name—yes, the famous &ldquo;框计算&rdquo; (Box Computing). This Box Computing is not only much smarter than the previous approach of patching their flaws with their own products, but also—those earlier sections, aside from bringing in traffic, didn&rsquo;t bring in much revenue. Baidu&rsquo;s revenue mainly comes from mixing Baidu Promotion into organic rankings, and now, if you combine this Box Computing with that promotion, what wonderful revenue that would bring.</p>
+<p>Speaking of this, let&rsquo;s look back at Li Yanhong&rsquo;s outstanding performance at the summit this year. How was it outstanding? I think you know—Baidu Wenku. Li Yanhong&rsquo;s answer was as firm as ever. Recalling what was said above, it&rsquo;s obvious that Baidu Wenku is also one of Baidu&rsquo;s strategies. In China, truly no one understands netizens better than Baidu—they know what we need, so right after Baidu Wenku was launched, it was immediately warmly welcomed by everyone. But unfortunately, this kind of practice of benefiting oneself at others&rsquo; expense doesn&rsquo;t work.Baidu believed that with the support of so many netizens and its relationship with the government, it could win more than it lost, just like with Baidu MP3. However, no matter how many paid posters Baidu hired to spread rumors or how many connections it pulled, the will of the people and the side of justice will not allow you to act recklessly. As one of the three giants of China&rsquo;s Internet industry, acting so shamelessly—where does that leave the rest of us in the Internet business? How are we supposed to face this?</p>
+<p>Source: Reader submission, Author: Wen Wen Er Ya</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Baidu.html" rel="tag">Baidu</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/522.html"><span>← Newer</span>Baidu Lives On as Always</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/524.html"><span>Older →</span>Two Short Stories About &#34;Silent Users&#34; and &#34;Points Product Design&#34;</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/703.html">Original projects are a pie in the sky that Baidu paints for webmasters.</a><span>→</span></li>
+    <li><a href="../../info/archives/678.html">A Former Baidu Employee Recalls Baidu&#39;s Chaos</a><span>→</span></li>
+    <li><a href="../../info/archives/675.html">Some thoughts on the Baidu certification exam</a><span>→</span></li>
+    <li><a href="../../info/archives/528.html">A Letter from an SEO Practitioner to Mr. Robin Li</a><span>→</span></li>
+    <li><a href="../../info/archives/522.html">Baidu Lives On as Always</a><span>→</span></li>
+    <li><a href="../../info/archives/519.html">Six Deep Crises Facing Baidu</a><span>→</span></li>
+    <li><a href="../../info/archives/504.html">Baidu&#39;s Achilles&#39; Heel</a><span>→</span></li>
+    <li><a href="../../info/archives/493.html">Baidu: I&#39;m the big brother, not &#34;Duniang&#34;</a><span>→</span></li>
+    <li><a href="../../info/archives/481.html">&#34;Baidu Piracy&#34; Is Baidu&#39;s Only Irreplaceable Product</a><span>→</span></li>
+    <li><a href="../../info/archives/457.html">How Baidu Wins in China</a><span>→</span></li>
+    <li><a href="../../info/archives/242.html">&#34;Yanhong, Please Step Down&#34; — Baidu&#39;s Myriad Faces as Seen by a Departing Employee</a><span>→</span></li>
+    <li><a href="../../info/archives/235.html">Guo Jianlong shares his views on the Baidu report</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

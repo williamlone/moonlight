@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This article provides an overview of Enterprise JavaBeans (EJB) technology, aiming to help readers quickly understand the basic concepts. Part 1 covers the …">
+  <meta name="author" content="William Long">
+  <title>History and Goals of the EJB Architecture | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/55.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="History and Goals of the EJB Architecture | Web &amp; Business">
+  <meta property="og:description" content="This article provides an overview of Enterprise JavaBeans (EJB) technology, aiming to help readers quickly understand the basic concepts. Part 1 covers the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/55.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">History and Goals of the EJB Architecture</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>History and Goals of the EJB Architecture</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-06-14">June 14, 2007</time>
+      <span aria-hidden="true">·</span>
+      17 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This article provides an overview of Enterprise JavaBeans (EJB) technology, aiming to help readers quickly understand the basic concepts. Part 1 covers the history of EJB technology along with some of its goals, advantages, and techniques. For the sake of brevity and clarity, only selected key elements of EJB technology are discussed. Please note that although EJB components rely on some underlying Java services (such as Java Transaction Service), using EJB components and understanding their benefits does not require knowledge of these related technologies.</p>
+<p>Enterprise JavaBeans technology has been well received since its introduction in March 1998. The following passage is one example:</p>
+<p>“Since its introduction more than two years ago, Enterprise JavaBeanstm technology has maintained unprecedented momentum among both platform vendors and enterprise development teams. This is because the EJBTM server-side component model simplifies the development of middleware components that are transactional, scalable, and portable. Enterprise JavaBeans servers reduce the complexity of developing middleware by providing automatic support for middleware services (such as transaction processing, security, database connectivity, and others).” (Sun Microsystems website)</p>
+<p>The name Enterprise JavaBeans capitalizes on the reputation of Java beans — portable, reusable Java software components.</p>
+<p>Enterprise JavaBeans technology extends the Java component concept from the client domain to the server domain: this is a significant step in the growth of Java technology, enabling it to evolve into a robust, scalable environment capable of supporting mission-critical enterprise information systems.
+Java Applications on the Server</p>
+<p>One reason the Java programming language initially gained favor among Web developers was its support for downloadable Java programs called applets. Support for applets was built into version 1.0 of the Java Development Kit (JDK) in the form of the Applet class. In the version 1.0 timeframe, Java development centered on applets and applications. Java books based on JDK version 1.0 described Java programming from the perspective of applets and applications:</p>
+<p>“A Java program consists of one of more class definitions, each compiled into its own .class file of Java virtual machine object code. One of these classes must define a method called main(), which is where the program starts running. To invoke a Java program, you run the Java interpreter java and specify the name of the class that contains the main() method. Note that a Java applet is not an application —It is a Java class that is loaded and run by an already running Java application (such as a Web browser or applet viewer).&quot; (See Java in a Nutshell by Flanagan)</p>
+<p>Java applications can run on servers, but regardless of whether in a client-server environment or a Web-based environment, the JDK does not provide interfaces or packages that dedicate Java applications to server machines. Recognizing Java&rsquo;s potential as a server language in the Web environment, Sun Microsystems wrote the Java Servlet specification. In many respects servlets are similar to applets; they are Java programs designed specifically to run on Web server machines:</p>
+<p>&ldquo;A servlet is a Web component managed by a container that can generate dynamic content. A servlet is a small, platform-independent Java class that is compiled into architecture-neutral bytecode, which can be dynamically loaded onto a web server and run by that web server. A servlet interacts with Web clients through a request-response model implemented by a servlet container. This request-response model is built on the behavior of the Hypertext Transfer Protocol (HTTP).&rdquo; (See &ldquo;Java Servlet API Specification&rdquo; by JavaSoft))</p>
+<p>The idea of running small user programs on multiple servers under the control of a single web server is not new — Common Gateway Interface (CGI) programs (often called CGI scripts) have been serving this role for some time and have driven the popularity of the Web. But Java servlets can accomplish this with greater efficiency and portability, and thus can be expected eventually to replace CGI programs. Software that provides a runtime environment for servlets (commonly called a servlet engine) can be added to existing web servers that do not themselves support Java executable programs.</p>
+<p>The emergence of Java servlets opened up new avenues for application programmers to use Java to create web applications. However, servlets alone cannot provide a complete model for true enterprise computing. CGI applications themselves are often not complete applications; when handling information requests received from users on web browsers, CGI is merely an intermediate step in the overall process. For example, a common use of CGI applications is to access databases. When used for this task, CGI programs provide a way to connect a user&rsquo;s data request to the enterprise database that can satisfy that request. CGI programs often act as middleware, receiving requests from web browsers, determining which computing resources must be invoked to satisfy those requests, and sending responses back to the browser. Java servlets, like CGI programs, are best suited to serving as the middle-tier component that connects front-end web requests with back-end data resources.</p>
+<p>Three-Tier Architecture</p>
+<p>The evolution of Web programming toward server-side Java applications has also brought about an evolution in architecture, moving away from the conventional client-server two-tier model toward a three-tier approach. The two-tier model was once innovative because it offloaded some computing tasks from the main processor to smart clients. A conventional LAN-based database application is an example, where the database manager server software resides on a dedicated server machine, and users access the database through client code on their workstations. As the client-server model matured into practical use, concerns arose about server scalability and the size and complexity of client code. Thus a three-tier architecture was proposed to avoid the perceived weaknesses of the two-tier model and to enable the Web to become a computing platform:</p>
+<p>“Many people&hellip; assert that the traditional client/server two-tier architecture will not scale well, because the number of user connections and data accesses cannot be predicted, and there are also some system management problems. To address the limitations of the two-tier architecture, many development communities are moving toward a three-tier architecture. This architecture can be roughly defined as: a presentation layer on the client tier, a middle server, and some kind of database at the back end. The purpose of this approach is to alleviate code bloat on the client or database server, centralize the management of business logic, and use the database more flexibly, rather than relying solely on stored procedures and triggers.” (See Kim&rsquo;s “Looking for a 3-Tier App Builder?”))</p>
+<p>A three-tier structure model is usually imagined as having a Web browser as the client tier. Because the Web browser has the potential to become a truly universal client, it has conceptually replaced the &ldquo;fat client&rdquo; of the two-tier structure. If the browser is recognized as the standard thin client for Web application architecture, what happens to the functionality that previously resided in the fat client of the two-tier model? Now, application-specific functionality is not ported back to the server (such as the database manager), but is intentionally placed on a new middle tier. The middle tier supports application server software, which is a form of middleware that sits between the minimal functionality of the thin client on the first tier and the rich functionality of the server-side business systems on the third tier. Because the three-tier architecture is closely related to the Web processing model, middle-tier application servers are often regarded as a functional extension of the Web server. Existing Web applications that use CGI programs to pass user requests from Web browsers to non-Web-based business systems and return responses to the browser are one implementation of the three-tier model. The gradual migration of these applications to servlet technology demonstrates that the three-tier model is being strengthened.</p>
+<p>JavaBeans Components</p>
+<p>The JavaBeans specification introduces the concept of &ldquo;component software&rdquo; into the realm of Java programming. Components are self-contained, reusable software units; JavaBeans components, in turn, can be visually assembled into Java programs using visual application development tools.</p>
+<p>The JavaBeans specification provides Java developers with a way to &ldquo;componentize&rdquo; their Java classes:
+Beans are Java classes that can be manipulated in a visual builder tool and composed together into applications. Any Java class that has some convention for its properties and event interfaces can be a Bean. (See JavaSoft, &ldquo;Using the Beans Development Kit 1.0&rdquo;)</p>
+<p>If software reuse is a good idea, then should every Java class be a Java bean? If a Java class meets certain criteria, it is suitable for the role of a bean:</p>
+<p>Before developing any new software, it is worth considering whether to develop it in the form of a JavaBean. If a software module is to be both visually manipulable and customizable to achieve certain effects, then such a software module may be suitable for making into a JavaBean. To help you determine whether the software you are going to develop should be a JavaBean, assuming it should be written in Java, please ask yourself the following questions and make decisions accordingly:</p>
+<p>Do you intend to make it reusable? Or, will it be reusable?</p>
+<p>Do you want to use it together with other reusable Java components?</p>
+<p>Do you anticipate using it in an IDE tool?</p>
+<p>If the answers to the above questions are all affirmative, it should be developed as a JavaBean. (See &ldquo;JavaBeans Guidelines&rdquo; on developerWorks.)</p>
+<p>The JavaBean concept was created to support reusable components in the Java programming environment. It is a general design approach applicable to Java programs running on client or server machines. Because of the emphasis on visual builder tools, and because many Java beans are graphical user interface (GUI) components, JavaBean components may be regarded as a client-side technology. However, Java beans are not required to be visual, and they can also be used in server environments.</p>
+<p>Java classes coded as Java beans typically have the following characteristics:</p>
+<p>Use design patterns. These patterns are coding conventions for methods and interfaces.</p>
+<p>Support visual software development tools. Classes must expose their variables (called properties), methods, and events.</p>
+<p>Can be customized. Customization includes the ability to support default property editors or to provide a single customization rule. Customization enables developers to change a bean&rsquo;s behavior without changing the source code.</p>
+<p>Support introspection. This refers to exposing properties, methods, and events to other classes, which can be accomplished through design patterns or by creating a BeanInfo class.</p>
+<p>Are persistent.</p>
+<p>This allows a bean to be customized in a visual builder and then saved in its customized state.
+Java 2 Platform, Enterprise Edition</p>
+<p>Sun Microsystems initiated a technological innovation called the Java 2 Platform, Enterprise Edition (J2EE), aimed at extending the scope of the Java platform to large-scale server environments:</p>
+<p>“On April 12, 1997, Sun announced an innovation for developing a Java platform for enterprise environments. Using the open Java Community Process, Sun facilitated the development of a set of standard Java extensions called the Enterprise Java API. These application programming interfaces (APIs) provide vendor-independent programming interfaces for the implementation of a wide variety of middleware. The centerpiece of the Enterprise Java API is the Enterprise JavaBeans API, which defines a server-side component model for Java application servers, as well as a vendor-independent programming interface.” (See Thomas, “Java 2 Platform, Enterprise Edition: Ensuring Consistency, Portability, and Interoperability”)</p>
+<p>J2EE provides the working environment for Enterprise JavaBeans technology. In fact, Sun envisioned several software technologies as such building blocks that would enable large enterprises to migrate mission-critical business systems to the Java environment, and Enterprise JavaBeans technology is merely one of these technologies. EJB components are defined by their own specification, but EJB technology is not a standalone technology.</p>
+<p>It is built on top of other Java technologies, which are jointly specified by Sun and other IT companies, and which together provide the content of this framework, known as the Java 2 Platform, Enterprise Edition.
+J2EE includes the following technologies:</p>
+<p>Enterprise JavaBeans (EJB) technology</p>
+<p>Java Interface Definition Language (IDL)</p>
+<p>Java Message Service (JMS) API</p>
+<p>Java Naming and Directory Interface (JNDI)</p>
+<p>Java Remote Method Invocation (RMI) and Object Serialization</p>
+<p>Java Servlet API</p>
+<p>Java Transaction API (JTA)</p>
+<p>Java Transaction Service (JTS)</p>
+<p>JavaServer Pages (JSP) technology</p>
+<p>JDBC database access API</p>
+<p>Participating in this enterprise Java framework does not mean that each technology depends on all the others. Individual specification documents state the dependencies of each technology.For example, the Enterprise JavaBeans specification 1.0 release specified the relevance to JNDI when locating individual components, and the relevance to JTA when starting and stopping transactions in programming.</p>
+<p>Design goals of EJB technology</p>
+<p>The first version of the EJB specification was published in draft form in December 1997 and released as version 1.0 in March 1998. The specification authors set the following goals for the EJB architecture:</p>
+<p>The Enterprise JavaBeans architecture will be the standard component architecture for building distributed object-oriented business applications in the Java programming language. By combining components developed with tools provided by different vendors, the Enterprise JavaBeans architecture will make it possible to build distributed applications.</p>
+<p>The Enterprise JavaBeans architecture will make writing applications easy: application developers will not need to understand the low-level details of transaction and state management, multithreading, resource sharing, and other complex low-level APIs. However, expert programmers will be allowed direct access to low-level APIs.</p>
+<p>Enterprise JavaBeans applications will follow the Java programming language&rsquo;s &ldquo;write once, run anywhere&rdquo; principle. EJB components can be developed once and then deployed on multiple platforms without the need to recompile or modify the source code.</p>
+<p>The Enterprise JavaBeans architecture will address the development, deployment, and operation aspects of the enterprise application lifecycle.</p>
+<p>The Enterprise JavaBeans architecture will define conventions that enable tools from multiple vendors to develop and deploy components that can interoperate at runtime.</p>
+<p>The Enterprise JavaBeans architecture will be compatible with existing server platforms. Vendors will be able to extend their existing products to support Enterprise JavaBeans components.</p>
+<p>The Enterprise JavaBeans architecture will be compatible with other APIs written in the Java programming language.</p>
+<p>The Enterprise JavaBeans architecture will provide interoperability between EJB components and applications written in non-Java programming languages.</p>
+<p>The Enterprise JavaBeans architecture will be compatible with CORBA.</p>
+<p>Benefits of Using EJB Technology</p>
+<p>What benefits do these design goals bring to enterprises and developers? Listed below are the benefits that can be expected from adopting an Enterprise JavaBeans environment:</p>
+<p>EJB components make writing applications simpler. Although the EJB architecture is complex, application developers generally no longer have to write code for accessing system services. A system component called the EJB container makes system services available to EJB components.</p>
+<p>Server-side business logic can be ported. In addition to the portability inherent in the Java language, the EJB architecture also provides a standardized application programming interface between beans and the containers that support them. This enables developers to port beans from one operating environment to another without having to rewrite their source code.</p>
+<p>Server-side applications can be assembled from existing software components, just as client-side applications can be assembled from existing Java beans, thereby enabling software reuse.</p>
+<p>The EJB architecture has built-in support for typical enterprise-level system services, including distributed objects, transaction processing, databases, security, and global naming.</p>
+<p>Multiple IT vendors have adopted the EJB architecture, owing to the promise that customers will be able to purchase software components—such as EJB components, containers, and EJB servers—from their chosen vendors, and owing to the promise that products from different vendors will be interoperable as long as they conform to the EJB architecture.</p>
+<p>Applications built with EJB components can be ported from one server to another, thereby supporting scalability, because in the EJB model, individual software components are strictly separated.</p>
+<p>The EJB architecture protects existing IT investments by allowing existing information systems and assets to be &ldquo;wrapped&rdquo; in these applications without requiring customers to replace their existing technology.</p>
+<p>In fact, enterprises that store data in relational databases already have a rudimentary entity bean waiting to be accessed through the EJB shell.
+A Closer Look at JNDI</p>
+<p>Enterprise JavaBeans components use the Java Naming and Directory Interface (JNDI) to access various directory services. JNDI is divided into two parts: the application programming interface (API) and the service provider interface (SPI):</p>
+<p>“The JNDI architecture consists of the JNDI API and the JNDI SPI. The JNDI API allows Java applications to access a variety of naming and directory services. The JNDI SPI is designed to be used by providers of any kind of service (including directory service providers). This enables a wide variety of directory and naming services to be plugged in transparently to Java applications using the JNDI API. (See JavaSoft, ”JNDI: Java Naming and Directory Interface“)</p>
+<p>The JNDI API is not tied to any particular naming or directory technology, nor to any vendor&rsquo;s directory service, and therefore it contributes to the portability of EJB components.For example, clients can choose from a variety of different technologies to provide directory services for their EJB applications, including:</p>
+<p>LDAP: Sun&rsquo;s LDAP service provider supports versions 2 and 3 of the LDAP protocol.</p>
+<p>NIS: Sun provides an NIS service provider (NIS stands for Network Information Service, formerly known as Yellow Pages).</p>
+<p>COS naming: Sun&rsquo;s COS naming service provider provides access to the CORBA naming service.</p>
+<p>File system: Sun provides a service provider for accessing the file system.</p>
+<p>RMI registry: Sun provides a service provider for the RMI registry.</p>
+<p>Novell: Several service providers offer access to the NDS directory service as well as to NetWare 3X connection libraries, the Novell file system, and other Novell services (such as extended NCP).</p>
+<p>Although the JNDI specification is vendor-neutral, it should not be assumed that an application server implementing the JNDI interface must necessarily be able to access service provider code from multiple vendors.</p>
+<p>The key concepts of the JNDI naming architecture include:</p>
+<p>Bindings between objects and names.</p>
+<p>Several sets of bindings called naming contexts.</p>
+<p>Naming systems, i.e., several groups of naming contexts.</p>
+<p>Namespaces, referring to all names in a naming system.</p>
+<p>Names are classified as atomic names, compound names, and composite names.</p>
+<p>Atomic names are indivisible and can be bound to an object. Compound names are combinations of atomic names, while composite names span multiple naming systems.
+Naming contexts are particularly important: all naming operations are performed on context objects, and the name resolution process always starts from the initial naming context.</p>
+<p>How do EJB applications use JNDI? The primary use of JNDI is to retrieve references to EJB components. Because the EJB framework is a distributed object framework, EJB applications should not assume the location of EJB components. JNDI is a mechanism for obtaining an initial reference to a bean. When a bean is installed on an enterprise bean server, a software component called the EJB container is responsible for creating the individual name-object bindings so that the required Java class files can use this bean. Applications use JNDI&rsquo;s lookup method to retrieve object references, as shown in the following example:</p>
+<p>Context initialContext = new InitialContext();</p>
+<p>CartHome cartHome = javax.rmi.PortableRemoteObject.narrow(initialContext.lookup(&ldquo;applications/shopping_cart&rdquo;), CartHome.class);</p>
+<p>The application is responsible for knowing the external name by which it references an enterprise bean and for obtaining a reference to that bean through JNDI.</p>
+<p>A Closer Look at JTA</p>
+<p>In addition to JNDI, the Enterprise JavaBeans architecture also uses the Java Transaction API (JTA). Because transactions are important for maintaining data integrity and reliability, support for transaction processing is a fundamental part of the EJB architecture. If an enterprise application is distributed, transaction processing becomes even more important:</p>
+<p>“The concept of a transaction is an important programming paradigm whose purpose is to simplify the structure of applications that require both reliability and availability, especially those that need to access shared data concurrently. The concept of a transaction was first used in business applications, where it was used to protect data in centralized databases. Later, the concept of a transaction was extended to the broader context of distributed computing. Today, it is widely recognized that transactions are the key to building reliable distributed applications.” (See the Object Management Group&rsquo;s “Transaction Service Specification.”)</p>
+<p>A transaction is sometimes described as a unit of work with the following characteristics:</p>
+<p>Atomicity — if interrupted by a failure, all results are undone</p>
+<p>Consistency —</p>
+<p>The characteristic that the results of a transaction remain unchanged
+Isolation — intermediate states are invisible to other transactions</p>
+<p>Durability — the results of a completed transaction are persistent</p>
+<p>A transaction can be terminated in two ways: committing a transaction makes all its changes permanent, while rolling back a transaction undoes all its changes.</p>
+<p>The Object Management Group (OMG) created a specification for an object-oriented transaction service, namely the Object Transaction Service (OTS). OTS is the foundation of the transaction service within the EJB architecture. The following transaction specifications are those adopted for the transaction model used by enterprise beans:</p>
+<p>OMG&rsquo;s Object Transaction Service (OTS)</p>
+<p>Sun Microsystems&rsquo; Transaction Service (JTS)</p>
+<p>Sun Microsystems&rsquo; Java Transaction API (JTA)</p>
+<p>The Open Group&rsquo;s (X/Open) XA interface</p>
+<p>This language-independent object transaction service provides the basic concepts, definitions, and functionality for a robust distributed transaction service.</p>
+<p>Java Transaction Service is the Java mapping of OTS, defined in the two packages org.omg.CosTransactions and org.omg.CosTSPortability.</p>
+<p>JTS provides support for services such as transaction demarcation and transaction context propagation. JTS functionality is accessed by applications through the Java Transaction API.
+The Java Transaction API specifies the various high-level interfaces between the transaction manager and the other system components involved in a distributed transaction, such as applications, application servers, and resource managers. JTA functionality allows transactions to be managed by the application itself, by the application server, or by an external transaction manager. The JTA interfaces are contained in the two packages javax.transaction and javax.transaction.xa.</p>
+<p>The XA interface defines the contract between a resource manager and an external transaction manager in a distributed transaction environment. An external transaction manager can coordinate transactions across multiple resources. The Java mapping of XA is contained in the Java Transaction API.</p>
+<p>Author: Ken Nordby, IBM Software Engineer</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/54.html"><span>← Newer</span>Solutions for Building a Secure Web Site Based on NT/2000</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/56.html"><span>Older →</span>Java JSP White Paper</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+    <li><a href="../../info/archives/292.html">The Top Ten Most Widely Used JavaScript Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/289.html">Encryption and Anti-Encryption of Java Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/288.html">Implementing a Digital Signature System in Java</a><span>→</span></li>
+    <li><a href="../../info/archives/281.html">Current Status and Prospects of PHP Development Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/273.html">Java Will Become Oracle&#39;s Ace Product</a><span>→</span></li>
+    <li><a href="../../info/archives/189.html">Solution to garbled Chinese email subject lines when sending UTF-8 encoded emails with PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/159.html">Five Development Points Every PHP Developer Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/83.html">PHP String Operations Beginner&#39;s Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/58.html">EJB Programming Model</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

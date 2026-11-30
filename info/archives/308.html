@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Every time a mobile hard drive is plugged into a USB port, it auto-plays. This is especially troublesome when the drive has multiple partitions, since each one …">
+  <meta name="author" content="William Long">
+  <title>Nine Ways to Prevent Windows AutoPlay | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/308.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Nine Ways to Prevent Windows AutoPlay | Web &amp; Business">
+  <meta property="og:description" content="Every time a mobile hard drive is plugged into a USB port, it auto-plays. This is especially troublesome when the drive has multiple partitions, since each one …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/308.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Nine Ways to Prevent Windows AutoPlay</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Nine Ways to Prevent Windows AutoPlay</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-07-23">July 23, 2009</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Every time a mobile hard drive is plugged into a USB port, it auto-plays. This is especially troublesome when the drive has multiple partitions, since each one must be manually closed one by one, making the steps extremely tedious. The auto-play feature of mobile hard drives can also trigger viruses, allowing them to rapidly infect a clean computer. Is there any way to disable auto-play while also blocking virus intrusion? Currently, nine methods are known to solve this problem, and all of them are simple operations that anyone can quickly master.</p>
+<p>Method 1: The Shift key</p>
+<p>This method has been in use since Windows 98. Simply hold down the Shift key while plugging in the mobile hard drive, and auto-play will not be triggered.</p>
+<p>Method 2: Group Policy prevention method</p>
+<p>In Group Policy, under &ldquo;Computer Configuration → Windows Settings → Security Settings → Software Restriction Policies → Additional Rules,&rdquo; right-click to add a path and file name, such as g:\*.exe, to prevent exe files from running automatically.</p>
+<p>Method 3: Group Policy disable method</p>
+<p>When the Panda Burning Incense virus was at its most prevalent, some people had already started using &ldquo;Group Policy&rdquo; to disable the auto-run feature of mobile hard drives or flash drives (Figure 1). The specific method: In the &ldquo;Start → Run&rdquo; dialog box, type &ldquo;gpedit.msc&rdquo; to open the &ldquo;Group Policy&rdquo; window. In the left window under &ldquo;Local Computer Policy,&rdquo; expand &ldquo;Computer Configuration →Management Template → System”, then in the right pane under the “Settings” heading, double-click “Turn off Autoplay”. Under the “Settings” item, select the “Enabled” radio button, then in the “Turn off Autoplay” box click “All drives”.Tip 4: Immunization program method</p>
+<p>Download the Autorun immunization archive, copy the immunization program from the archive to the root directory of the flash drive, and run the program. It will automatically create a folder in the flash drive containing an undeletable autorun.ini, so that autorun viruses can no longer intrude.</p>
+<p>Tip 5: Disable service method</p>
+<p>In “My Computer”, right-click and select “Manage”. In the opened “Computer Management”, find “Services and Applications → Services” (Figure 2), then in the right pane find the “Shell Hardware Detection” service. This service provides notifications for autoplay hardware events. Under “Status”, select “Stop”, then change the “Startup type” to “Disabled” or “Manual”.</p>
+<p>Tip 6: Disk operation method</p>
+<p>This method is mainly used in the Windows XP operating system, and its effect is excellent. Specific method: Open &ldquo;My Computer&rdquo;, right-click the drive letter for which you want to disable the AutoPlay feature, select &ldquo;Properties&rdquo;, and in the pop-up window select the &ldquo;AutoPlay&rdquo; tab. Here, users can set different actions for five types of content: &ldquo;Music files&rdquo;, &ldquo;Pictures&rdquo;, &ldquo;Video files&rdquo;, &ldquo;Mixed content&rdquo;, and &ldquo;Music CD&rdquo;. Simply select &ldquo;Take no action&rdquo; for all of them to disable the autorun feature. This method can be applied to all drive devices (hard drives, flash drives, portable hard drives, optical drives).</p>
+<p>Tip 7: Registry method</p>
+<p>Type &ldquo;regedit&rdquo; in the &ldquo;Run&rdquo; box to open the Registry Editor, then expand to HKEY_CURRENT_USER→Software→Microsoft→Windows→CurrentVersion→Policies→Explorer. In the right pane, find &ldquo;NoDriveTypeAutoRun&rdquo;. This key determines whether the autorun feature is executed on optical discs or hard drive partitions.</p>
+<p>The above value &ldquo;0&rdquo; indicates the device is running, and &ldquo;1&rdquo; indicates the device is not running. Simply change the value of the drive you do not want to auto-run to &ldquo;1&rdquo;.</p>
+<p>Tip 8: The software method</p>
+<p>Tweak UI (download) is a software product from Microsoft that can be used on any Windows operating system (Figure 3). With the Tweak UI software, you can control whether all drive letters have the auto-play feature.</p>
+<p>Tip 9: The virus warning method</p>
+<p>Write the same autorun.inf file into the root directory of the drive letter, and place an icon ico file in the root directory as well. The file contents are:</p>
+<p>[autorun]</p>
+<p>icon=name.ico (name is the image name)</p>
+<p>If one day you find that the drive letter&rsquo;s icon has changed, you may have been infected.</p>
+<p>Source: Computer News</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Windows.html" rel="tag">Windows</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/307.html"><span>← Newer</span>Facebook Acquires FriendFeed, Taking Aim at Google</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/309.html"><span>Older →</span>The Founders of Tencent</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/311.html">Microsoft-provided update to disable autorun from USB drives</a><span>→</span></li>
+    <li><a href="../../info/archives/231.html">Locking Your Computer with Ctrl&#43;Alt&#43;Del in Windows XP</a><span>→</span></li>
+    <li><a href="../../info/archives/228.html">23 Tips to Build a Blazing-Fast Windows XP</a><span>→</span></li>
+    <li><a href="../../info/archives/195.html">Solve the issue of the optical mouse staying lit after the computer shuts down</a><span>→</span></li>
+    <li><a href="../../info/archives/190.html">The five most commonly used key combinations by computer experts</a><span>→</span></li>
+    <li><a href="../../info/archives/71.html">Computer learning websites</a><span>→</span></li>
+    <li><a href="../../info/archives/549.html">Windows Starts Cross-Platform Plan</a><span>→</span></li>
+    <li><a href="../../info/archives/199.html">A Brief Analysis of the Differences Between Mac and Windows</a><span>→</span></li>
+    <li><a href="../../info/archives/182.html">Windows Server 2003 can shut down without filling in the comment field.</a><span>→</span></li>
+    <li><a href="../../info/archives/30.html">Using VB to Windows-ize Command-Line Software</a><span>→</span></li>
+    <li><a href="../../info/archives/704.html">5 Reasons to Choose Baidu Recommendation Tool</a><span>→</span></li>
+    <li><a href="../../info/archives/690.html">Why can&#39;t phone junk be cured?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

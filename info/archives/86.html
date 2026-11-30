@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This article is a partial excerpt of collected materials, posted for the purpose of facilitating discussion. Some of the content may already be outdated or …">
+  <meta name="author" content="William Long">
+  <title>Software Dongle Encryption and Decryption | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/86.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Software Dongle Encryption and Decryption | Web &amp; Business">
+  <meta property="og:description" content="This article is a partial excerpt of collected materials, posted for the purpose of facilitating discussion. Some of the content may already be outdated or …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/86.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Software Dongle Encryption and Decryption</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Software Dongle Encryption and Decryption</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-09-17">September 17, 2007</time>
+      <span aria-hidden="true">·</span>
+      52 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This article is a partial excerpt of collected materials, posted for the purpose of facilitating discussion. Some of the content may already be outdated or unsuitable for current applications. I hope you will take what is useful and make up for what is lacking as you read&hellip;</p>
+<p>This article will start from the basics, from understanding how a software dongle works to hand-making a software dongle, to introducing past and current protection measures for software dongles, and then to how to improve them on the current basis so that their protection functions are more complete. After that, it will explain in detail, from both software and hardware aspects, how software-side and hardware-side experts decrypt software dongles. Throughout the article I will cite a large number of examples so that you can understand it well.</p>
+<p>Because I am not a computer major and the knowledge I have learned is very shallow, I can only learn while asking for advice, and can only use my spare time to improve this article, so I will keep revising it [I do not want to post every article separately, as that affects the beauty of the layout; it is enough to summarize related things together], striving for comprehensiveness, detail, and completeness.</p>
+<h1 id="heading">======================================</h1>
+<p>======================================<br>
+Table of Contents</p>
+<p>Introduction to software dongles (understanding software dongles, the development process of software dongles, types, characteristics, weaknesses, performance determination&hellip;)<br>
+Making software dongles (the structure and composition of encryption dongles, microcontroller principles, production&hellip;)<br>
+A brief introduction to software dongle encryption and decryption technology&hellip;<br>
+Software dongle encryption technology ([Details] starting from software, starting from hardware, some examples&hellip;)<br>
+Software dongle decryption technology ([Details] starting from software, starting from hardware, some examples&hellip;)</p>
+<h1 id="heading-1">======================================</h1>
+<p>======================================<br>
+Introduction to Software Dongles</p>
+<ol>
+<li>Getting to know software dongles. [First, I will give a brief introduction to software dongles; later we will provide a detailed explanation of the encryption and decryption of various software dongles.]</li>
+</ol>
+<p>A software dongle is a software protection device that plugs into the parallel port of a microcomputer. It consists of two parts: the host checking program and the key (also called the encryption box). The host checking program is part of the encryption code mentioned earlier, and the encryption box is used to store the password. Generally speaking, when the software dongle is plugged into the parallel port, it does not affect the normal operation of the printer. The common appearance of a software dongle encryption box is like two D-sub 25-pin connectors, one male and one female, connected back-to-back; the male connector (DB25/M) plugs into the parallel port, and the female connector (DB25/F) can connect to the printer, equivalent to the original parallel port. The entire software dongle hardware circuit board is inside this encryption box of about 5 centimeters square.</p>
+<p>The pins between the male connector (DB25/F) on the circuit board are in one-to-one correspondence and directly connected, to ensure that the function of the parallel port remains unchanged.Devices that store passwords or perform signal encryption transformations, along with other auxiliary components, are connected across these 25 lines, and applications communicate and verify with them in specific ways. Apart from certain poorly designed cases, they generally do not affect the normal operation of the printer, nor are they affected by it when the printer is working.</p>
+<p>To prevent programs from being illegally copied, the encryption protection measures taken generally include two parts. First, there must be a carrier for storing password data, namely the key; second, there is the host verification program embedded in the application, namely the encryption code. The key should be guaranteed to be difficult to decrypt and copy; for example, when a disk is generally used for encryption, the encrypted portion cannot be copied with ordinary tools. In addition, when the verification program reads the password using special methods, the password should be easily readable without affecting the normal execution of the application. When it is found that the password is incorrect or the key does not exist, the host is made to hang, restart, or adopt other measures.</p>
+<h1 id="heading-2">======================================</h1>
+<p>The &ldquo;eras&rdquo; the software dog has gone through</p>
+<p>The software dog has gone through several generations, and by early 2001 it had already developed to the fourth generation.</p>
+<p>The first generation was the memory-type encryption lock. This is the encryption lock with the longest history; internally it only has a storage body, and manufacturers can only read from and write to the lock. The device in the software dog that performs signal encryption transformations at most simply uses some resistors, diodes, etc., and the verification method is also relatively simple, making it very easy to be decrypted. A common example is the original Jintiandi &ldquo;software dog&rdquo;, Shensi Luoke&rsquo;s Keypro type, Rainbow&rsquo;s Cplus, etc. The main feature of this type of lock is that the manufacturer can pre-set their own confidential data into the lock, and then randomly read it when the software runs, thus preventing crackers from decrypting by simply repeating parallel port data. However, crackers can solve it by further analyzing the data patterns, which is what is commonly called &ldquo;port&rdquo;-level data analysis. The principle of this type of dongle is very simple, and it is a product that is being gradually phased out. However, its raw material cost is extremely low, and even at a very low price it still yields good profits. Encryption vendors are generally unwilling to give up this type of lock; and many manufacturers, due to cost reasons, have no choice but to adopt it, so this type of lock still has a certain market share;</p>
+<p>The second generation is the dongle with an undisclosed algorithm. A microcontroller, the so-called built-in CPU, is added inside the hardware, and vendors mainly use the algorithm function for encryption. Dongles usually also add some auxiliary functions, such as countdown counters, remote upgrades, etc. The dongle uses low-power TTL, CMOS and other logic components, performs some encryption work on the circuit, and requires one more step than first-generation dongles during verification, so the difficulty of cracking naturally increases. Common ones include Shensi Luoke&rsquo;s &ldquo;Shensi I&rdquo; type, Rainbow Technologies&rsquo; SuperPro and Weigou, ALADDIN&rsquo;s MemoHASP, etc. Using a microcontroller, the data communication between the software and the lock establishes a security protocol, and the data is all encrypted, making it difficult for crackers to analyze the data content and patterns. Therefore, data analysis for this type of lock no longer stays at the &ldquo;port&rdquo; level; crackers turn to the &ldquo;function&rdquo; level, that is, analyzing the function calls in the software.To resist data analysis at the functional layer, this kind of dongle adopted a strategy that combines both &ldquo;software&rdquo; and &ldquo;hardware.&rdquo;</p>
+<p>The &ldquo;software&rdquo; part refers to software work such as anti-tracking within the driver and shell encryption, making it difficult for crackers to emulate at the functional layer. Everyone relies on a precise understanding of the ** operating system and microcomputer system. No one can gain a decisive victory, and the result is that encrypted drivers keep being updated and expanding.</p>
+<p>The &ldquo;hardware&rdquo; part is the algorithmic functionality inside the dongle, which greatly increases the difficulty of cracking and is a weapon in the hands of the encryptor. However, the encryptor can only set the parameters of the algorithm—that is, how many algorithms are available for selection—while the content of the algorithm is unknown. This limits vendors&rsquo; use of the algorithm: either pre-record the algorithm results and then verify them when the software runs (using a code table), or transform at least twice within the software and then compare whether the results are consistent. If a cracker intercepts this data, statistical analysis can potentially achieve the goal of cracking.</p>
+<p>Third-generation dongles, the so-called &ldquo;programmable&rdquo; dongles. In early 1999, Beijing SenseLock and others introduced third-generation dongles; the introduction of the &ldquo;programmable&rdquo; dongle concept was a step forward in software encryption technology. The original design intent of the &ldquo;programmable&rdquo; dongle was to allow users to &ldquo;migrate&rdquo; important code or modules from the software into the encryption protection device for execution, achieving a truly seamless link between the software and the dongle. However, due to cost constraints, several early &ldquo;programmable&rdquo; dongles used low-end microcontrollers, which gave &ldquo;programmable&quot;This created significant limitations, mainly in: 1. insufficient complexity of algorithm transformation, 2. small instruction encoding space, 3. small program area space. These limitations made it impossible for users to implement ideal high-strength encryption schemes using &ldquo;programmable&rdquo; dongles. Software dongles adopted programmable devices such as PAL (Programmable Array Logic), PEEL (Programmable Electrically Erasable Logic Device), and GAL (Generic Array Logic), but the most popular device at the time was probably the serially read/write EEPROM (Serial Electrically Erasable PROM). Due to the flexibility of password programming and the convenience of inserting checks into programs after being made into keys, these devices greatly increased the difficulty of decryption. From a usage perspective, logic devices such as PAL, PEEL, and GAL can only read data and cannot write data at any time, making password resetting rather troublesome; whereas EEPROM chips can be read and written freely, offering considerable flexibility when used in software dongles—for example, a separate password can be set for each individual dongle to increase the difficulty of decryption; additionally, in terms of the electrical performance of EEPROM devices, they are also very suitable for software dongles; therefore, this type of device has been widely applied in the design of software dongles and was the preferred chip for software dongle makers at the time. It can be read and written like ordinary RAM memory (except that reading and writing are serial), and even after power-off it can retain data unchanged. The commonly used EEPROM model is 93C46, which is 64×The 16-bit structure means that a 93C46 has a capacity of 64 16-bit units, and data is processed 16 bits at a time. Some 93C46 chips, such as those from Microchip, ATMEL, CSi and other brands, can be switched between 128×8-bit and 64×16-bit modes, which makes software dongle production more flexible and improves the encryption effect. Of course, some people also use larger-capacity 93C56 or 93C66 chips, or smaller-capacity EEPROM chips such as 93C06 or 93C26. Because the software dongle is plugged into the microcomputer&rsquo;s parallel port, the checking program reads and writes the EEPROM through the parallel port&rsquo;s I/O address. The specific read/write method depends on the hardware circuit and the EEPROM timing; therefore, ordinary checking programs are designed for a particular hardware circuit. However, these programs are largely the same and broadly similar.</p>
+<p>The fourth-generation software dongle builds on the third generation by adding a microcontroller chip, such as the PIC16C5X. This chip contains a specific algorithm program that can encrypt and transform the key data read out, in order to counter logic analyzers. It can be said that with the development of the fourth generation, the software dongle had already become very mature. On this basis, various software dongle development companies added their own circuit designs, forming their own product characteristics.</p>
+<p>The dongles commonly seen are mainly “foreign dongles” (overseas dongles) and “local dongles” (domestically made dongles). Here, “foreign dongles” mainly refer to the American Rainbow and the Israeli HASP, while “local dongles”The main ones are Jintiandi (now a joint venture with Rainbow Technologies of the US, called Rainbow Technologies), Sisheng, and Jianshi. Overall, &ldquo;foreign dogs&rdquo; are not as good as &ldquo;local dogs&rdquo; in &ldquo;soft&rdquo; aspects such as software interfaces, packing, and anti-tracing, but in terms of hardware they are absolutely &ldquo;uncrackable&rdquo; (or rather, extremely difficult to crack); whereas &ldquo;local dogs&rdquo; are absolutely world-class in &ldquo;soft&rdquo; aspects—many techniques such as noise, self-detection, variable algorithms, and code table transformation are all quite advanced—but their hardware is inferior to foreign products, and anyone with even modest microcontroller skills can replicate it.</p>
+<p>Dog technology is developing rapidly now, with different types for different application scenarios, such as:</p>
+<p>Strong Dog: A high-strength encryption solution with freely definable algorithms<br>
+Micro Dog: A high-strength encryption solution for microcontroller environments<br>
+USB Dog: A fully compatible product of the Micro Dog for USB interfaces<br>
+Software Dog: A low-cost encryption solution for stand-alone environments<br>
+Network Dog: An encryption solution for network environments<br>
+Card Dog: An encryption solution for network environments</p>
+<p>A brief introduction to several common software dogs on the market</p>
+<p>Rainbow Technologies: Should be considered the leader in China, with products from the first generation to the fourth generation, but its main product is still the third-generation Micro Dog (TD-MH). This generation of products includes an interference chip that can generate useless interference signals at any time, more effectively countering logic analyzers;</p>
+<p>Although there is a powerful fourth-generation dongle (CS-QA), it seems to have quite a few problems, so the USB interface encryption lock that was released is still compatible with the micro dongle. Rainbow Technologies&rsquo; encryption strength is not high, and the simplest cracking method is to casually buy a dongle and then copy it into the dongle to be cracked.
+SenseLock: It is also relatively well-known. By early 2001, its main product was the fourth-generation SenseLock III encryption dongle. Its feature is that users can define their own algorithms inside the dongle, which greatly strengthens its protection capability, but its CPU functionality is not powerful enough, there are vulnerabilities in the algorithm, and it provides only one encryption method, so it can also be broken, and the original dongle can also be hardware-copied. Products encrypted with this type of dongle include Pkpm structural calculation software, Analyst stock software, Yuanfang CAD software, and so on.<br>
+The n-order black-box model method of SenseLock III:<br>
+The n-order black-box model method of SenseLock III is not simple memorization; rather, through the unique fully programmable capability of SenseLock III, the SenseLock III lock presents the characteristics of a high-order black-box control model for input and output. Each time the calling code runs, it uses the storage inside the lock as operational variables and parameters, and changes the state of the lock to affect subsequent calls. The user-defined code has no manual or characteristics whatsoever, and even two identical calls may return different useful results. This is what is unique about SenseLock III.<br>
+The above encryption examples do not require the encryptor to find complex and unpredictable functional relationships for transplantation.<br>
+If a 0-order black-box model is adopted, then input and output have a direct corresponding relationship y=f(x1,x2), where x1 and x2 are the current inputs and y is the current output. At this time, if the functional relationship is simple, it is very easy for decrypters to crack, for example by using iterative methods, interpolation methods, and table-lookup methods to approximate it;This forces encryptors to seek complex functions to prevent decryption and emulation by decryptors. However, resource limitations within the dongle make software transplantation nearly impossible. Now, by adopting an n-order black-box model, the correspondence between input and output is complicated: yn=f(yn-1,yn-2,yn-3,&hellip;,y1,xn1,xn2), where y1, y2, &hellip;, yn-1 are the outputs or hidden results from the previous n-1 calls, and xn1, xn2 are the input parameters of the current (nth) call.<br>
+Faced with such complex relationships, if a decryptor simply cancels any intermediate call, subsequent results may become erroneous. Even simple functional relationships can be hidden by this high-order black-box process to the point of being difficult to infer. In this way, with the help of the high-order black-box model method, it is easy to find formulas or functions in application software that can be used as encryption targets.<br>
+The n-order black-box model method can also use the code table method during its application, for example, the first call in the example.<br>
+However, with such a code table method, different encryption points are interrelated and must be decrypted as a whole, which greatly increases encryption strength. When using the traditional 0-order black-box model, different encryption points are not interrelated and only need to be broken and decrypted individually; its complexity cannot compare with the n-order black-box model. For relatively complex functions, although there are not enough resources within the dongle, encryption processing can still be carried out through the n-order model method. We can reduce complex functions into combinations of simple function operations, for example: y=(a-b)*(a+b)+c can first calculate (a-b) and (a+b), then multiply the results and add c.<br>
+Strictly speaking, an n-order model is unsolvable (at least in current theory, and Shen Si would do well to remember this), because the n-th output depends on the previous n-1 inputs and outputs, and the previous n-1 outputs may be partially or fully hidden, so the n-th output cannot be inferred. At the very least, inferring the output produced by n-1 inputs represents a qualitative leap in complexity over the output produced by a single input.<br>
+Shen Si III has a complete instruction set and can implement n-order or arbitrary-order black-box models through programming. Each call is interrelated, and intermediate results can be absolutely hidden. As long as it is used properly, it is theoretically unsolvable (my theory is that nothing is unsolvable</p>
+<p>Feitian: a newly rising company whose main products are ROCKEY-IV and compatible USB dongles. Its technical support is relatively good and its features are numerous. Its shell encryption program is quite good. For encryption, the main functions used are function No. 8 (seed code) and functions No. 14, 15, and 16 (all custom algorithms). Its custom algorithms are better than Shen Si&rsquo;s products and have “no” vulnerabilities (theoretically speaking at present). If used well for encryption, it is extremely difficult to pj. But most developers are very lazy; for example, they only use function No. 8 (seed code) for encryption.</p>
+<p>There are many companies that make and sell software dongles; you only need to pay attention to the advertisements in computer magazines to learn about them. In addition to the above features, the software dongles produced by various companies generally have some additional functions designed to attract users, mainly some utility software, but their core technologies are largely the same.</p>
+<h1 id="heading-3">======================================</h1>
+<p>General Features of Hardware Dongles</p>
+<ol>
+<li>It does not occupy the parallel port, because although it is plugged into the parallel port, it also provides a parallel port identical to the original one.</li>
+<li>The software has anti-decryption capabilities and can resist tracking by various debugging tools.</li>
+<li>One dongle, one password, or one circuit — software and hardware cannot be interchanged, just like one lock and one key.</li>
+<li>It provides programming interfaces for various languages and a set of practical tools, making it convenient for users to embed encryption modules in their own developed programs.</li>
+<li>It provides an encryption tool for executable files, so that users can encrypt existing products.</li>
+</ol>
+<h1 id="heading-4">======================================</h1>
+<p>Shortcomings of Current Mainstream Software Encryption Locks</p>
+<p>For software encryption protection products, what users care about most is the effectiveness of encryption, as well as product compatibility and stability. The hardware of the main software encryption locks currently on the market all contain a microcontroller, the so-called built-in CPU, and software vendors mainly use algorithm functions for encryption. Encryption locks usually also add some auxiliary functions, such as countdown counters and remote upgrades. The main products of this type of encryption lock include Rainbow Technologies&rsquo; &ldquo;MicroDog&rdquo; and &ldquo;SuperPro&rdquo;, &ldquo;SenseLock&rsquo;s Sense I and III&rdquo;, ALADDIN&rsquo;s HASP3 and HASP4, etc. Through analysis of these software locks, it is believed that from a security perspective they have at least three fatal weaknesses:</p>
+<p>Weakness 1: Significant flaws in design principles<br>
+Current mainstream dongle hardware provides read, write, and algorithm transformation functions, and the algorithm transformation relationships are difficult to crack and exhaustively enumerate. However, the biggest flaw of this type of dongle is that the algorithm is not disclosed to software vendors; the transformation algorithm inside the lock is already fixed at the factory, and the software encryptor can only set the algorithm&rsquo;s parameters. This limits the vendor&rsquo;s use of the algorithm: either pre-record the algorithm results and then verify them when the software runs (using a code table), or transform at least twice in the software and then compare whether the results are consistent; if a cracker intercepts this data, through statistics and analysis, the goal of cracking can be achieved.</p>
+<p>Weakness 2: The dongle is limited by processing capability and cannot provide strong protection for software<br>
+Several &ldquo;programmable&rdquo; dongles have been launched on the market one after another. The biggest feature of this type of dongle is that it allows users to design their own dedicated algorithms. The emergence of &ldquo;programmable&rdquo; dongles was indeed a step forward in software encryption technology. SenseLock&rsquo;s &ldquo;Sense III&rdquo; and Feitian&rsquo;s &ldquo;Rockey4&rdquo; both belong to this category of products.<br>
+However, due to cost constraints, this type of dongle can often only use a general-purpose 8-bit microcontroller costing 10 to 20 RMB or an ASIC chip of the same grade as the core microprocessor.The processing and computing capability of this kind of low-end microcontroller is quite weak, which creates significant limitations for &ldquo;programmable&rdquo; dongles, mainly manifested in: 1. insufficient complexity of algorithm transformation, 2. relatively small instruction encoding space, 3. relatively small program area space. These limitations make it fundamentally impossible for users to implement ideal high-strength encryption schemes using &ldquo;programmable&rdquo; dongles.</p>
+<p>Weakness 3: The hardware itself has weak resistance to malicious attacks<br>
+With the development of integrated circuit design and production technology, the core chip hardware of security products is increasingly likely to be subjected to attacks. Typical hardware attack methods include electronic probing attacks (such as SPA and DPA) and physical attacks (probing, such as using SiShell technology). Below we provide a brief analysis of this aspect.<br>
+The principle of electronic probing (SPA and DPA) attack technology is: a microcontroller chip is an active electronic component, and when it executes different instructions, the corresponding electrical power consumption changes accordingly. By using special electronic measuring instruments and mathematical statistical techniques to detect and analyze these changes, specific key information in the microcontroller can be obtained.<br>
+Physical attack methods include: directly analyzing and reading the chip&rsquo;s internal memory or other logic through a scanning electron microscope; reading memory contents through test probes; directly accessing data in memory or the processor through interfaces that cannot be accessed externally (such as manufacturer test points); and activating the microcontroller&rsquo;s test functions, etc.<br>
+Since general-purpose low-end microcontrollers are not positioned for manufacturing security products and do not provide targeted means of defense against physical attacks, it is relatively easy to directly read the data in memory through electronic probing (SPA and DPA) attacks.Although most ordinary microcontrollers have a fuse-blowing protection feature to protect the code inside the chip, such chips are widely used and shipped in large volumes. With commissioned processing between manufacturers and frequent technology transfers, it has become relatively easy to exploit design loopholes in downloading programs to such chips, using the manufacturers&rsquo; chip test interfaces to read out information through special programming timings and data readout.</p>
+<p>ASIC chips are fully customized according to user requirements and are produced in small batches. Because they use special logic circuits and do not readily expose test function interfaces, as long as a system developed on their basis does not store important information or is not used in high-level security scenarios, it can still defend against physical attacks under ordinary circumstances.</p>
+<h1 id="heading-5">======================================</h1>
+<p>Dongle Performance Evaluation</p>
+<p>Dongles are very small, yet they contain rich technical content. Generally, we analyze dongle performance from three aspects:</p>
+<p>The first is the encryption principle, or what functions the dongle has. This is often developed in response to certain decryption methods, and it is where creativity is most needed. Domestic products have consistently been sufficiently competitive with foreign products in this regard.</p>
+<p>The second is the dongle&rsquo;s reliability, stability, compatibility, transparency, and so on. These are the basic requirements for a dongle, but achieving them completely is not easy, especially the issues of compatibility and transparency. Encryption vendors have rich experience in this area, but no one can guarantee 100%.Transparency is a rather special metric for dongles. Since the dongle works on the parallel port (printer port), and the parallel port may also host other devices such as printers, plotters, hard drives, optical drives, etc., if the dongle interferes with the normal operation of the original devices, its transparency is not good enough. Complete transparency is difficult to achieve, and ordinary encryption vendors do not guarantee the dongle&rsquo;s transparency with respect to parallel-port hard drives, optical drives, and similar devices.</p>
+<h1 id="the-last-aspect-is-the-dongles-ease-of-learning-and-ease-of-use">The last aspect is the dongle&rsquo;s ease of learning and ease of use.</h1>
+<p>======================================</p>
+<p>A brief introduction to software dongle encryption and decryption technology</p>
+<p>The technologies involved in encryption and decryption can be said to be all-encompassing. The basics include assembly language, debugging tools, operating systems, etc., and some basic knowledge of cryptography is also needed. A certain understanding of data structures, compiler principles, and the like will be even more helpful. Of course, this is not to say that without these foundations one cannot do encryption well. When using an encryption dongle, much of the work has already been completed by the encryption vendor. In fact, as long as the encryptor has some basic understanding of &ldquo;randomness,&rdquo; he can accomplish very excellent encryption. This randomness is somewhat different from randomness in the general sense; what is emphasized here is &ldquo;unpredictability.&rdquo; If the decryptor can predict the data returned by the encryption dongle, he can use a program to replace the dongle in returning it, and the software will be unable to know whether the dongle truly exists—that is, it has been decrypted. This is what we commonly call &ldquo;emulation,&rdquo; which in cryptography is an impersonation attack.Therefore, an important approach to encryption is to make it appear to the decryptor that the lock&rsquo;s input and output data have strong randomness. At present, the most urgent problem to solve in encryption design is the construction of randomness.</p>
+<p>People often encrypt in this way: repeatedly checking the data inside the lock within the software, and using very complex checking methods, such as inserting some operations or junk programs in between. The encryption workload is huge, and they think, &ldquo;Isn&rsquo;t checking the lock that many times enough?&rdquo; But in the eyes of the decryptor, this is trivial—as long as the regularity of the data returned by the lock is discovered, that is enough to decrypt it, and there is no need to pay any attention to how the software uses it. The failure of this kind of encryption lies in the fact that it only uses some read operations and does not create randomness in the returned data. Then, would it work to expand the storage capacity of the encryption lock or perform some write operations? Obviously, the randomness is still too poor. Because of this, first-generation encryption locks are hard-pressed to handle real encryption work. Also because of this, the previously flourishing software encryption technologies have been difficult to develop further. This reminds us that if the encryption principle is unreasonable, no matter how large the encryption workload is, it is futile.</p>
+<p>Using algorithmic transformation can enhance randomness, but some people encrypt in this way: extensively calling algorithmic transformations within the software, with a large amount of transformed data (that is, a very large algorithm code table), yet it is still easily decrypted. Why? Is it because the algorithm was broken? No. In the eyes of the decryptor, this encryption method is no different from the previous one. As long as the data content of each transformation is recorded, if the software calls the algorithm again with the same data, the decryptor will naturally know what data should be returned. The reason for the failure is that the content of the code table is fixed and has been exhaustively enumerated by the decryptor, so it does not constitute randomness. This shows that anything that can be exhaustively enumerated does not possess randomness. Then how can exhaustive enumeration be prevented?Since the encryptor himself does not know the algorithm equation, this is actually impossible to achieve. However, we can create many brute-force difficulties for the decryptor. We know that as long as the decryptor catches it even once, the data will no longer serve any encryption purpose. Therefore, we must not let the software exhaust all the code tables in a single run. In addition, we can use some random numbers for transformation, which tests the decryptor&rsquo;s ability to distinguish. This is a highly technical problem that requires considerable effort, but it does indeed contribute to encryption strength.</p>
+<p>If the encryptor knows the algorithm content while the decryptor does not, then any data can be used to access the algorithm function of the dongle, and the decryptor will be unable to brute-force it. Third-generation &ldquo;programmable&rdquo; dongles can realize this idea.</p>
+<p>With the emergence of third-generation dongles, another topic needs to be added, namely the functions of the dongle. If the decryptor can analytically derive the internal functions of the dongle through mathematical methods, it can be &ldquo;emulated.&rdquo; How should the dongle&rsquo;s functions be designed to resist cracking? This involves a bit of cryptography. For ordinary encryptors, it is enough to be able to mix different types of operations. For first- and second-generation dongles, the decryptor has no need to analyze how the program uses the data returned by the dongle (the emulation approach). For third-generation dongles, however, this method often becomes the decryptor&rsquo;s only hope—hoping to infer the dongle&rsquo;s internal functions by tracing the usage of the data returned by the dongle. At this point, almost any means that can reduce the readability of the program will improve the encryption effect, such as program junk, repeated data movement, embedded assembly, inserted floating-point operations, and so on. This is very appealing: even if you have just understood encryption, you can still make decryption experts run around in circles.</p>
+<h1 id="encrypters-are-often-far-less-professional-than-decrypters-with-the-development-of-the-internet-decryption-techniques-are-spreading-at-an-ever-faster-rate-which-poses-greater-challenges-to-encryption">Encrypters are often far less professional than decrypters. With the development of the Internet, decryption techniques are spreading at an ever faster rate, which poses greater challenges to encryption.</h1>
+<p>======================================</p>
+<p>Dongle encryption technology [detailed]</p>
+<p>Software dongles employ various encryption techniques. The more advanced encryption techniques currently available include the following:</p>
+<p>AS technology: API function calls combined with SHELL wrapper encryption—even if the wrapper is broken, the encrypted program still cannot run normally.<br>
+Anti-tracing:<br>
+a. Data exchange random noise technology: effectively counters attacks from logic analyzers and various debugging tools.<br>
+b. Maze technology: incorporates a large number of conditional jump distractions between the program entry and exit, dynamically changing the execution order to enhance the dongle&rsquo;s anti-tracing capability.<br>
+Anti-sharing: can counter parallel-port sharing devices at the hardware level; the developer chooses whether to allow dongle sharing.<br>
+Password: the software developer can set a 32-bit password; if the password is wrong, the storage area cannot be read or written.<br>
+Time gate: some dongles have an internal time gate, and various operations must be completed within a specified time. When the dongle operates normally, the time required is very short, but when being traced, it takes longer; if the specified time is exceeded, the dongle will return an erroneous result.<br>
+Microcontroller: the hardware has a built-in microcontroller, and the firmware-cured microcontroller software ensures that it cannot be read externally, thereby ensuring the dongle cannot be cloned.<br>
+Memory: provides 20 bytes of power-down retained memory for developers to store key data, configuration parameters, and other information.</p>
+<p>Broadly speaking, there are many decryption methods that start from the software side. In response to this situation, people have also developed many effective anti-decryption measures. Here, we list some commonly used measures to prevent software tracking and decryption:</p>
+<ol>
+<li>Calculate the program execution time and determine whether the program&rsquo;s execution time is too long;</li>
+<li>Disable keyboard interrupts in critical program sections and check whether keyboard interrupts have been enabled;</li>
+<li>Disable display output and print output in critical program sections;</li>
+<li>Perform several software dog checks in the software;</li>
+<li>Encode and encrypt important parts of the program, and decrypt them only at runtime;</li>
+<li>Modify the breakpoint interrupt function;</li>
+<li>Use divide-by-zero interrupts or overflow interrupts to detect whether the program is being traced;</li>
+<li>Use clock interrupts to detect whether the program is being traced;</li>
+<li>Call INT 7 in the program;</li>
+<li>Do not write the program in a highly structured way; include more &ldquo;nonsense&rdquo;;</li>
+<li>Use several encryption methods in combination;</li>
+<li>Use BITSHELL, produced by the Yellow Rose Software Production Group, as an outer layer of protection;<br>
+&hellip;&hellip; &hellip;&hellip;<br>
+======================================<br>
+======================================<br>
+Starting from the Software</li>
+</ol>
+<p>Appendix: Introduction to BITSHELL, an Anti-Tracking and Anti-Decryption Shell Program<br>
+I. System Overview</p>
+<p>BITSHELL is a software encryption system capable of anti-tracking and anti-decryption, primarily used to protect the legitimate rights and interests of software developers by preventing unauthorized copying, algorithm analysis, and object code disassembly. It was extracted from BITLOK at the request of advanced developers and is a system designed specifically to provide piracy protection for application software. Application software developers can fully exercise their ingenuity to write either elegant or complex programs, and with BITSHELL&rsquo;s protection, they need not worry about competitors performing reverse analysis on commercial software. Application software developers can also design their own anti-copy media (encryption cards, dongles, etc.) and then use BITSHELL for outer-layer protection, thereby eliminating concerns about code that accesses the anti-copy media being intercepted. Application software developers can also purchase commercial encryption cards, dongles, etc., secretly access the encryption card or dongle within the application system, and use BITSHELL for outer-layer protection to prevent code that accesses the anti-copy media from being intercepted.</p>
+<p>Main functions and performance are as follows:</p>
+<p>Ever-Changing Encryption Schemes<br>
+Contains twenty randomly selectable encryption algorithms, constructing ever-changing anti-tracking and anti-decryption schemes, particularly suitable for encrypting software with multiple independently executable programs.</p>
+<p>Advanced and powerful anti-tracing technology<br>
+It adopts original world-leading technologies such as encrypted virtual machines and multi-level indirect addressing with multi-chain decryption, and combines them with traditional encryption methods to provide powerful dynamic anti-tracing capabilities. It prevents deciphering by various software and hardware debuggers. It not only guards against internationally common debuggers such as Soft-ICE, Turbo Debugger, Symdeb, etc., but also focuses on defending against various specialized debuggers developed in China.</p>
+<p>High reliability, good compatibility, and the widest range of use<br>
+Software encrypted by BITSHELL1.0 runs day and night on more than 600,000 machines and has undergone the broadest and most rigorous testing. BITSHELL2.0 has equally reliable performance; encrypted software can run normally on machines of various brands and models and is compatible with various popular DOS systems.</p>
+<p>Comprehensive functions and easy to use<br>
+It can encrypt various executable files with overlay modules and is especially suitable for encrypting various database application systems compiled with Clipper, FoxPro, etc.</p>
+<p>It provides an OBJ embedded encryption module. In this way, users can also add an encryption module to the source program and associate it with the shell portion, effectively increasing the difficulty of deciphering.</p>
+<p>It can customize a dedicated BITSHELL anti-tracing and anti-deciphering system for users to meet their unique needs.</p>
+<p>II. Quick Start</p>
+<p>BITSHELL has undergone rigorous user testing, and the author has carefully refined and repeatedly revised it. The current version is extremely easy to use.Ensure that the BITSHELL hard disk or network installation has been successful, or that the BITSHELL source disk is in the floppy drive. The encryption method is as follows:</p>
+<p>BITSHELL&lt;source file&gt;&lt;target file&gt;</p>
+<p>For example:<br>
+To encrypt TEST.EXE into TESTOK.EXE, enter the following command:</p>
+<p>BITSHELL TEST.EXE TESTOK.EXE</p>
+<p>To encrypt TEXE.EXE without retaining the unencrypted program, enter the following command.</p>
+<p>III. **Operation Guide</p>
+<ol>
+<li>Detailed description of BITSHELL parameters</li>
+</ol>
+<p>BITSHELL can use the KEY environment variable to set some parameters, which simplifies usage. The setting method is as follows:</p>
+<p>SET KEY=[SCHEMExx,][STAY,][CHECKOVL]</p>
+<p>The meanings of the BITSHELL parameters are as follows:</p>
+<p>(1) Parameter SCHEMExx: if given, the specified transformation algorithm is used according to the user&rsquo;s requirements; otherwise, one encryption algorithm is selected at random. BITSHELL 2.0 has 20 algorithms to choose from.</p>
+<p>Each algorithm has its own characteristics. Some have high encryption difficulty but long decryption time; such algorithms are suitable for encrypting important software whose code is not particularly large, such as algorithms three and twelve. Others have moderate encryption difficulty but fast decryption speed, such as algorithm one, and are suitable for encrypting large software.Each user can choose according to their own needs, for example, using different algorithms to encrypt different versions, or different algorithms to encrypt different programs. For instance, selecting algorithm 15 yields SCHEME15, selecting algorithm 19 yields SCHEME19, and so on.</p>
+<p>(2) The STAY parameter is used to select whether the monitoring program stays resident after the encryption program finishes executing. The default value is not to keep the monitoring program resident.</p>
+<p>If encrypting a program compiled by FoxPro, the parameter SET KEY=STAY must be added to monitor overlay modules.</p>
+<p>(3) The CHECKVOL parameter, if the program being encrypted contains overlay modules, is used to select whether to check overlay modules. For software compiled with CLIPPER, setting this parameter during encryption is very necessary. The default value is not to check overlay modules.</p>
+<p>The BITSHELL parameters are all optional; if not set, they all have corresponding default values. The default settings are:</p>
+<p>(1) SCHEME randomly selects an algorithm</p>
+<p>(2) Do not keep the detection program resident (for encrypting software compiled by FoxPro, set to resident detection)</p>
+<p>(3) Do not check overlay modules</p>
+<ol start="2">
+<li>Using BITSHELL</li>
+</ol>
+<p>The BITSHELL commercial disk is encrypted, and users can install it on a NOVELL network server for use; the source disk cannot be copied. If you only need to use it temporarily once, you can also skip installation and place the BITSHELL source disk directly into the floppy drive for use. Method:</p>
+<p>BITSHELL<source program>[<target program></p>
+<p>If no target program is specified, the encrypted result directly overwrites the source program. The algorithm used for encryption can be set via the environment variable KEY.</p>
+<p>For example: ①BITSHELL C:TEST.EXE<br>
+②BITSHELL TEST.EXE SAMPLE.EXE<br>
+③A:BITSHELL D:TEST.EXE C:TEST.EXE</p>
+<p>Here <source program> is the pathname of the program to be encrypted. The source file must be an executable file with a COM or EXE extension. If <target program> is omitted, encryption is performed directly on <source program>. If you want to keep the unencrypted program, do not omit <target program>, and make sure the source program name differs from the target program name.</p>
+<p>[Notes]<br>
+（1）The BITSHELL system itself is encrypted and cannot be copied.<br>
+（2）Software encrypted by BITSHELL can be copied, distributed, and run freely, unless the encrypted program has its own anti-copy media.<br>
+（3）Software encrypted by BITSHELL cannot be restored to its unencrypted state.<br>
+（4）Software encrypted by BITSHELL cannot be traced or disassembled.</p>
+<p>IV. Advanced BITSHELL Techniques</p>
+<ol>
+<li>Embedded protection measures in the source program</li>
+</ol>
+<p>After software developers complete their software development, they link the following functions into key locations.</p>
+<p>After a successful link, use BITSHELL.EXE to encrypt the user&rsquo;s software. When this encrypted software runs, it can detect whether the program has been decrypted or modified, so as to take corresponding countermeasures, such as refusing to execute and so on.
+Users can refer to the following process for encryption:</p>
+<p>(1) Write and debug your own software (SAMPLE.C) until it passes.</p>
+<p>SAMPLE.C<br>
+#include&lt;stdio.h&gt;<br>
+main()<br>
+{<br>
+printf(&ldquo;This is my sample program! \n&rdquo;;<br>
+}</p>
+<p>(2) Call the encryption function at important places in SAMPLE.C.</p>
+<p>SAMPLE.C<br>
+#include&lt;stdio.h&gt;<br>
+main()<br>
+{<br>
+/* Insert BITSHELL function call */<br>
+id (BL_ComeIn()==0)<br>
+{<br>
+printf(&ldquo;Error! \n&rdquo;<br>
+return(255);<br>
+}<br>
+printf(&ldquo;Thin is my sample program! \n&rdquo;;}</p>
+<p>(3) After compiling SAMPLE.C into SAMPLE.OBJ, link SAMPLE.OBJ and BLOBJ.OBJ into SAMPLE.EXE.<br>
+QCL /AL SAMPLE.C BLOBJ.OBJ</p>
+<p>(4) Encrypt with BITSHELL by typing the command:<br>
+BITSHELL SAMPLE.EXE SALE.EXE<br>
+The software encryption process is now complete!<br>
+If the encrypted program SALE.EXE is decrypted or modified, an error message will be displayed and the program will exit.</p>
+<ol start="2">
+<li>Notes on using BITSHELL<br>
+Do not use PKLITE, LZEXE or EXEPACK to compress commercial programs.<br>
+High-level language programmers are advised, where possible, to modify the startup code of the programming language used, changing the program&rsquo;s entry point to avoid interception. To identify BITSHELL&rsquo;s embedded module within the program, random calls are best used.</li>
+</ol>
+<p>During encryption, specify parameters using environment variables. When producing a batch of software, use the same transformation algorithm; should the software have vulnerabilities, a new version can switch to a different transformation algorithm. Placing the encrypted files on the hard disk can increase encryption speed. After encrypting very large files, compress them with PKZIP or similar and place them on the commercial software disk.</p>
+<ol start="3">
+<li>Precautions</li>
+</ol>
+<p>(1) When running the BITSHELL system, or running a program system encrypted by BITSHELL, if a resident-type debug tracer (such as Soft-ICE, GameBuster, etc.) is installed, please remove it first; otherwise the program will refuse to run, because this would be suspected of tracing and decryption.</p>
+<p>(2) Developers who use BITSHELL to encrypt commercial software must not provide any files or information on the BITSHELL system disk to end users in any way. Do not disclose the version, serial number, and transformation algorithm of the BITSHELL you use.</p>
+<p>V. Linkable functions provided by the system</p>
+<p>Function BL-ComeIn(BLOBJ.OBJ)&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;.[1]<br>
+C language description:<br>
+extern unsigned long BL_ComeIn(void);<br>
+Description:<br>
+This function can be used to determine whether the anti-tracing program has been run, and it also returns the PSP segment address of the program and the machine&rsquo;s ROM checksum for further checking by the user program. This is a function related to the encryption shell, so that the user program can be integrated with the encryption software. Do not make the judgments on the PSP segment address and ROM checksum too close together.<br>
+Entry parameters: none<br>
+Exit parameters: if an error occurs, return 0FFFFFFFFH;<br>
+(DX:AX=0FFFFFFFFH)<br>
+if successful, return an unsigned long word.<br>
+Among them:<br>
+The low byte is the ROM checksum, and the high word is the PSP segment address.<br>
+(AL = ROM checksum, DX = PSP segment address)<br>
+Note: ROM checksum calculation method:<br>
+Accumulate bytes starting at ROM (0xF000:0xE000), with a length of 0x100.<br>
+Method for obtaining the PSP segment address:<br>
+MOV AH,62H<br>
+INT 21H<br>
+BX is the PSP segment address of the program.<br>
+Calling recommendation:<br>
+Do not check this function on every run; call this function at an appropriate frequency and in key places.</p>
+<p>C Usage Example:<br>
+/*<br>
+* function:BL_ComeIn<br>
+*/</p>
+<p>extern unsigend long far BL_ComeIn(void);<br>
+/* Error return 0xFFFFFFFF,Success Return<br>
+* Lo Byte is checksum,Hi Word is PSP segment<br>
+*/</p>
+<p>void My_BL_ComeIn()<br>
+{<br>
+unsigned long ComeIn;<br>
+unsigned short int ROM_CheckSum;<br>
+unsigned int PSPsegment;</p>
+<p>ComeIn=BL_ComeIn();<br>
+if (ComeIn==0xffffffff)<br>
+{<br>
+printf(&quot;\nERROR:not loaded from BITSHELL shell ! \n&rdquo;;<br>
+{<br>
+else<br>
+{<br>
+ROM_CheckSum=ComeIn&amp;0xff;<br>
+PSPsegment =ComeIn&gt;&gt;16;<br>
+printf(&ldquo;nBITSHELL On Entry:\N&rdquo;;<br>
+printf(&ldquo;ROM checksum is %x\nh&rdquo;,ROM_CheckSum);<br>
+printf(&ldquo;PSP segment is %xh\n&rdquo;,PSPsegment);
+inregs.h.ah=0x62;<br>
+intdos(&amp;inregs,$outregs);<br>
+printf(&ldquo;n This program PSP segment is %xh\n&rdquo;,outregs.x.bx);<br>
+{<br>
+{</p>
+<p>V. A Simple Example</p>
+<p>Here let us look together at the situation of a program after being encrypted by BITSHELL.<br>
+Using an extremely simple example, use DEBUG to generate a TEST.COM file:</p>
+<p>C:&amp;gt;DEBUG<br>
+-A<br>
+876B:0100 MOV AL,0<br>
+876B:1012 MOV DX,260<br>
+876B:0105 OUT DX,AL<br>
+876B:0106 INT 20<br>
+8760:0108<br>
+-RCX<br>
+CX 0000<br>
+:8<br>
+-N TEST.COM<br>
+-W<br>
+Writing 00008 bytes<br>
+-Q</p>
+<p>Use BITSHELL to encrypt TEST.COM:</p>
+<p>C:&amp;gt;</p>
+<p>BITSHELL TEST.COM<br>
+BITSHELL (tm) Version 2.01<br>
+Copyright (c) 1989-1995 by Yellow Rose SoftWare Workgroup
+Scheme 6 (CodeKey shift repeated)</p>
+<p>9K<br>
+Total encryption size is 9K</p>
+<p>Encryption completed successfully.</p>
+<p>Now use DEBUG to examine the encrypted TEST.COM:</p>
+<p>C:\DEBUG TEST.COM<br>
+-R<br>
+AX=0000 BX=0000 CX=4CBC DX=0000 SP=00C0 BP=0000 SI=0000 DI=0000<br>
+DS=877C ES=877C SS=878C CS=878C IP=021C NV UP EI PL NZ NA PO NC<br>
+878C:021C FA CLI<br>
+-U<br>
+878C:021C FA CLI<br>
+878C:021D 8CCC MOV SP,CS<br>
+878C:021F 8ED4 MOV SS,SP<br>
+878C:0221 BC4D25 MOV SP,254D<br>
+878C:</p>
+<p>0224 9C PUSHF<br>
+878C:0225 51 PUSH CX<br>
+878C:0226 52 PUSH DX</p>
+<p>878C:0227 56 PUSH SI<br>
+878C:0228 57 PUSH DI<br>
+878C:0229 55 PUSH BP<br>
+878C:022A 0E PUSH CS<br>
+878C:022B 1F POP DS<br>
+878C:022C 2E CS:<br>
+878C:022D 8C061000 MOV[0010],ES<br>
+878C:0231 2E CS:<br>
+878C:0232 C606480080 MOV BYTE PTR [0048],80<br>
+878C:0237 0E PUSH CS<br>
+878C:0238 07 POP ES<br>
+878C:0239 BEAD24 MOV SI,24AD<br>
+-U</p>
+<p>&hellip;&hellip; &hellip;&hellip;</p>
+<p>-Q</p>
+<p>As you can see, after encryption the TEST.COM file has grown considerably longer; this is because a shell has been wrapped around the outside of the program.</p>
+<p>At the same time, you have also discovered that the encrypted program cannot be decompiled; if you trace it further, you will find that the encrypted program can no longer be traced. If you have Turbo Debugger or Soft-ICE on hand, they are also ineffective.
+It seems that this is a fairly good encryption tool, especially since the functions it provides can be embedded in the source code and, in conjunction with the software dongle, achieve an encryption effect that combines internal and external protection. You might as well give it a try.</p>
+<h1 id="heading-6">======================================</h1>
+<p>Although there are so many encryption methods, the law is one foot high and the Way is ten feet higher. With the development of encryption technology, decryption technology has also flourished further. Currently available decryption tools include SOURCE, DEBUG, SYMDEB, TURBO DEBUG, SOFT-ICE, TRW2000, and so on. These tools are more powerful one after another, and on top of that there are so many &ldquo;professional&rdquo; decryption experts that any encryption technology seems to be easily cracked in their hands. After all this, you may be thinking, haven&rsquo;t you still failed to ultimately solve the problem of software encryption? Yes—after all, encryption and decryption are a unity of opposites. The advantage of a certain stage can only be seen in which side has played a new move first. No one dares to say that his encryption method cannot be cracked by others, or that he can crack any encryption method. Seen this way, the work we do is only about minimizing the possibility of being decrypted, in order to gain time for the next step of development.</p>
+<p>Software decryption is about finding a way to break the encrypted code. In the specific case of a software dongle, this means locating the checking routine and then killing it. Therefore, if we perform the check several times in different places in the application, we can make the decryptor waste more time. This is very convenient for software dongles with fast I/O rates; unlike floppy-disk encryption, checking is neither time-consuming nor inconvenient.</p>
+<p>A good programmer will design a program to be simple and easy to understand, and structured, but this also makes things easier for the decryptor. So the program should not be written too regularly, and some &ldquo;nonsense&rdquo; should also be added to interfere with the decryptor.</p>
+<p>Another method that does not destroy the program&rsquo;s structure and does not require writing &ldquo;nonsense&rdquo; but can effectively interfere with the decryptor and increase the difficulty and complexity of decryption is to rewrite all subroutines as macros. The assembled program then becomes strings of instructions whose structure is very hard to discern; the data entering and leaving the stack, the various passed parameters, and the storage and retrieval of temporary values in registers are far apart, with deep nesting, making analysis very troublesome. The access routines of third-generation software dongles were all written entirely in this way.</p>
+<p>Many developers of software encryption technology have a headache over Soft-ICE because its decryption capabilities are too powerful. However, as long as you call INT 7 in your program, you can prevent it from tracing. You might as well give it a try.</p>
+<p>When using decryption tools to trace a program, the execution time is obviously longer than usual. In addition, keyboard input is generally used for operation, and the display or printer is used for output, so methods such as execution-time checks, disabling keyboard interrupts in critical program sections, and disabling display or printer output (modifying the INT 10H or INT 17H interrupts) are all good approaches. For example, the method used in third-generation dongle programming:</p>
+<p>&hellip;&hellip; &hellip;&hellip;<br>
+&hellip;&hellip; &hellip;&hellip;<br>
+;&hellip;&hellip;&hellip;&hellip;&hellip;.MACRO&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;<br>
+;. Timing anti-tracing .<br>
+;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+; Save time<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+TimeSave macro<br>
+ifndef debug-Time<br>
+push ds<br>
+push cs:[_const_word_0_]<br>
+pop ds ;ds=0000H<br>
+push ds:[046ch] ;Save the clock count value<br>
+pop cs:start_time ;Save to start_time<br>
+pop ds<br>
+endif<br>
+endm<br>
+;<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+;Check the program execution time; if it exceeds 5 seconds, the host is suspended<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+TimeTest macro<br>
+ifndef debug_Time<br>
+push es<br>
+push ax<br>
+push cs:{_const_word_0_]<br>
+pop es ;es=0000H<br>
+mov ax,es:[46ch] ;get the new time count value<br>
+sub ax,cs:start_time;<br>
+cmp ax,18*5 ;does the execution time exceed 5 seconds?<br>
+ja $+4 ;if yes, the host is suspended<br>
+pop ax<br>
+pop es<br>
+endif<br>
+endm<br>
+;<br>
+;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;MACRO&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;.<br>
+;. Keyboard anti-tracing .<br>
+;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;<br>
+;<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+; Disable keyboard interrupt<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+KbdOff macro<br>
+ifndef debug-Kbd<br>
+mov cs:_tmpB_,al ; Save al<br>
+mov al,02h ; Disable keyboard interrupt<br>
+out 21h,al<br>
+mov al,cs:_tmpB_ ; Restore al<br>
+endif<br>
+endm<br>
+;<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+;<br>
+; Check keyboard interrupt; if enabled, the host is suspended<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+KbdTest_jmp macro<br>
+ifndef debug_Kbd<br>
+push ax<br>
+in al,21h<br>
+test al,02h ; Is keyboard interrupt enabled?<br>
+jz $+3 ; If yes, suspend<br>
+pop ax<br>
+endif<br>
+endm<br>
+;<br>
+&hellip;&hellip; &hellip;&hellip;<br>
+&hellip;&hellip; &hellip;&hellip;</p>
+<p>In addition, if we encode the critical parts of the program and decode them at runtime, this also increases the difficulty of decryption, because the decryptor must understand the encoding and decoding rules in order to modify the executable file, and encryptors generally do not disclose these rules.</p>
+<p>The combination of multiple software encryption methods, as well as the cross-use of several encryption techniques, is enough to make many decryptors give up in the face of difficulties. Because one must understand the principles of all encryption techniques before decryption is possible, this increases the difficulty—after all, not many people can master various encryption methods. For example, some combine software dongle encryption technology with disk encryption technology.</p>
+<h1 id="heading-7">======================================</h1>
+<p>Starting from Hardware</p>
+<p>The circuitry of a software dongle should not be made too straightforward; otherwise it is not conducive to encryption. Here we will discuss how to increase the complexity of software dongles and strengthen the confidentiality functions of hardware circuits.</p>
+<p>When discussing second-generation software dongles, we said that they were actually just a few simple AND/OR logic gates, which have now been phased out. Now we will combine them with EEPROM and, through variations, form a relatively complex third-generation software dongle, thereby increasing the difficulty of decryption.</p>
+<p>Because the CAL chip itself has encryption functionality, it is also often used in combination with EEPROM to make complex software dongles. Moreover, due to the flexibility of its internal logic configuration, the difficulty of decryption has increased many times over.</p>
+<p>Decrypters who want to imitate the encryption box must first obtain an EEPROM of the same model. Therefore, we should try to use EEPROM models that are generally unavailable on the market, which can also serve the purpose of confidentiality. In addition, if a special 93CX6 series is used, the fact that special 93CX6 chips from different manufacturers have different characteristics can be exploited to strengthen the hardware encryption function.</p>
+<p>Below we give two specific examples to illustrate this (using the 93C46 model as an example).</p>
+<p>Example 1: Add a NOT gate to the circuit to change the polarity of a certain pin of the 93C46. Low-power chips should be used in the circuit as much as possible, so a CMOS-type 74HC04 NOT gate is used here for implementation.</p>
+<p>This inverts the CS signal based on the previous example. Readers can also appropriately add some useless resistors, capacitors and other components to confuse decrypters. At the same time, we also need to modify the corresponding program so that the original control of the CS signal is also inverted.</p>
+<p>&hellip;&hellip; &hellip;&hellip;<br>
+&hellip;&hellip; &hellip;&hellip;<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;[+]<br>
+; Set the EEPROM chip select CS to high level, i.e., select the EEPROM (-AUTO FEED line inverted<br>
+; then connected to CS)<br>
+; When the hardware circuit changes, this part of the program should be modified accordingly<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;[+]<br>
+SetCS macro<br>
+push ax<br>
+CtrlPort ; select control port<br>
+in al,dx<br>
+; and al,not,02h ; make the -AUTO FEED line output<br>
+; high level<br>
+or al,02h ; make the -AUTO FEED line output<br>
+; low level<br>
+KbdTest_Add_AL ; check keyboard interrupt, if enabled<br>
+; then change the al value<br>
+out dx,al<br>
+_CtrlPort ; select data port<br>
+pop ax<br>
+endm<br>
+;<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+; Set the EEPROM chip select CS to low level, i.e. deselect the EEPROM (-AUTO FEED line inverted<br>
+; and then connected to CS)<br>
+; When the hardware circuit changes, this part of the program should be modified accordingly<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+ClearCS macro<br>
+push ax<br>
+CtrlPort ; select controller<br>
+in al,dx<br>
+or al,02h ;Make -AUTO FEED line output<br>
+; set to low level<br>
+and al,not 02h; set to high level<br>
+KbdTest_Add_0w ; check keyboard interrupt, if enabled<br>
+; then change the value of _const_word_0_<br>
+out dx,al<br>
+_CtrlPort ; select data port<br>
+pop ax<br>
+endm<br>
+;<br>
+&hellip;&hellip; &hellip;&hellip;<br>
+&hellip;&hellip; &hellip;&hellip;</p>
+<p>Example 2: Add a NOR gate to the circuit so that two parallel port signal lines must be used to obtain one 93CX control line. Here a CMOS-type 74HC02 NOR gate is used.</p>
+<p>This builds on the previous example by controlling the CS signal with two port lines (D2 and D3). You can also appropriately add some useless resistors, capacitors, and other components to confuse would-be decrypters. At the same time, we also need to modify the corresponding program so that CS is high only when both D2 and D3 are low.</p>
+<p>&hellip;&hellip; &hellip;&hellip;<br>
+&hellip;&hellip; &hellip;&hellip;<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+; Set the EEPROM chip select CS to high level, i.e., select the EEPROM (CS is connected after the NOR of the D2 and D3 lines)<br>
+; When the hardware circuit changes, this part of the program should be modified accordingly<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+SetCS macro<br>
+push ax<br>
+in al,dx ; fetch data from the data port<br>
+and al,not,0ch ; set both D2 and D3 lines to output low level<br>
+KbdTest_Add_AL ; check keyboard interrupt; if enabled,<br>
+; then change the al value<br>
+out dx,al<br>
+pop ax<br>
+endm<br>
+;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash;[+]<br>
+ClearCS macro<br>
+push ax<br>
+in al,dx ; fetch data from the data port<br>
+or al,08h ; set D2=0, D3=1<br>
+KbdTest_Add_0W ; check keyboard interrupt; if enabled<br>
+;Then change the _const_word_0_ value<br>
+out dx,al<br>
+pop ax<br>
+endm<br>
+&hellip;&hellip; &hellip;&hellip;<br>
+&hellip;&hellip; &hellip;&hellip;</p>
+<h1 id="heading-8">======================================</h1>
+<p>Appendix: Fourth-Generation Software Dog Encryption Technology</p>
+<p>Earlier we introduced the use and production of software dogs from the first generation to the third generation. However, all these software dogs are based on the premise that others will not think of such an approach. Once someone decrypts one and distributes it, its protective effect is greatly diminished. Anyone who can obtain the same chip can counterfeit an identical software dog. Even if you add some TTL and CMOS logic devices, or even add PAL, PEEL, GAL, or add some useless resistors and capacitors, it is still confined to simple logic variations and interference techniques. For those &ldquo;professional decryption experts,&rdquo; it can still easily be treated as a black box: find a storage oscilloscope or logic analyzer, or a logic analysis card, record all the operation signals between the computer and the software dog, and then use a microcontroller to simulate all the operation signals exactly. One can even design a learning-type software dog, like the learning-type universal remote controls on the market, to learn the operation signals of the original software dog. Truly, while the priest climbs a foot, the devil climbs ten.</p>
+<p>Does this mean that the software dongle is now useless? Not exactly—it simply needs to be taken to a higher level: designing the software dongle with a microcontroller. At present, many software companies have adopted this new type of software dongle for encryption and protection across their product lines.</p>
+<p>What are the advantages of making a software dongle with a microcontroller? The main one is that the communication method between the host&rsquo;s stored program and the encryption box can be designed arbitrarily, unlike third-generation software dongles, which are relatively fixed. This multiplies the difficulty of decryption and cracking. For example, against attempts to imitate the software dongle by simulation, we can use a specific algorithm for communication, so that the signals recorded each time by an oscilloscope or logic analyzer are different, making it hard for others to simulate your software dongle. As another example, to counter learning-type software dongles, we can define several communication methods, normally using only one, and under certain conditions a special communication method appears, which also expires after a while—making it very difficult to record all the communication methods.</p>
+<p>Having said all that, how exactly should such a software dongle be made? Can any microcontroller be used? No. As mentioned earlier, the software dongle obtains its power by &ldquo;stealing power,&rdquo; so when choosing a microcontroller, you must first ensure that its power consumption is relatively low and that it is suitable for working on the parallel port. Second, the microcontroller&rsquo;s instruction set should be simple and its functionality relatively powerful, making it suitable for a software dongle. Finally, the microcontroller itself should have built-in ROM and encryption capability, to simplify the circuit and prevent unauthorized copying. There are many microcontrollers that meet these requirements, such as NEC&rsquo;s MPD7554 and Microchip&rsquo;s PIC16C5X series, among others.</p>
+<p>Design Philosophy of Fourth-Generation Software Dongle Hardware</p>
+<p>Now, we present an example of a fourth-generation software dongle for your reference. We use the PIC16C54 in combination with the 93C46 for the design.</p>
+<p>Pin 9 (DATA7) of the parallel port (DP25) is used as the primary power supply, while pin 16 (-INIT) serves as the auxiliary power supply. This approach prevents the PIC16C54&rsquo;s power from fluctuating intermittently due to changes in DATA7. The output at the -INIT pin is very weak, so to reduce power consumption, when DATA7 is LOW, the PIC16C54&rsquo;s oscillation frequency is lowered to below 100 kHz. This is achieved through the control of resistor R2. When DATA7 is HIGH, R1 and R2 are in parallel, the total resistance is less than 100K ohms, and the oscillation frequency is greater than 100 kHz; when DATA7 goes LOW, R1 is disconnected from R2, the total resistance equals 100K ohms, and the oscillation frequency drops below 100 kHz, putting the PIC16C54 into a low-power state. The RTCC pin of the PIC16C54 is used to monitor the -STROBE pin of the parallel port. Because when a negative pulse appears on -STROBE, it indicates that data is about to be sent from the parallel port to the printer, so the software dongle must not operate at this time. RA0 is used to monitor the -SLCTIN pin of the parallel port; when -SLCTIN is HIGH, the printer will not operate, and this is a suitable time to communicate with the software dongle.</p>
+<p>In our circuit, we use the 93C46, but it is not mandatory. Its purpose is to record data such as passwords and serial numbers. If an OTP type is used, each chip itself can store a different password, making an external memory unnecessary;</p>
+<p>But in mass production of MASK, it is necessary; otherwise, all software dongles would be identical, which would violate the principles of encryption.
+The fourth-generation software dongle has nothing much to change in terms of hardware circuitry—at most it can imitate the approach of the third-generation software dongle—but on the software side, because a microcontroller is used, one can freely exercise one&rsquo;s ingenuity.</p>
+<ol start="2">
+<li>A software design for the fourth-generation software dongle</li>
+</ol>
+<p>(1) It can work only when DATA7 and -SLCTIN are HIGH.<br>
+(2) During operation, if -STROBE has a negative pulse, the software dongle stops working.<br>
+(3) Establish a 128-BYTE circular password table, with the first BYTE sent out through the data port as the starting point of the password, and use BIT2 to determine whether the password to be verified is seven times or eight times.<br>
+(4) The data is sent out through the data port, and the value obtained by XORing the previous and next data is the data to be transmitted.<br>
+(5) After all passwords are verified correctly, there is a negative pulse of about 100ms on the -SLCTIN pin, and in serial mode, the next password in the password table is read back from the -ACK pin on the rising edge for the PC to verify.</p>
+<p>According to this principle, we can unload a fairly good software dongle program, enough to give decrypters a headache for a long time. Friends I am fooling might as well write one themselves and try to decrypt it.</p>
+<p>This is a relatively good solution to the decryption problem in current software dongle encryption technology. It is generally impossible for others to imitate your software dongle unless they find a tool to read out the program code in the microcontroller.</p>
+<p>Security features of the new-generation dongle built around smart card technology (Introduction to the new-generation dongle)</p>
+<p>IC smart cards are widely used in important fields vital to the national economy and people&rsquo;s livelihood, such as the military, finance, and insurance, thanks to their reliable security performance. The new-generation high-strength encryption products built around smart card technology therefore also possess extremely superior security performance.</p>
+<p>Improvement one: Important software code is completely migrated to run inside the hardware<br>
+In the new dongle-based software protection scheme, the key code and data of the PC-side application software &ldquo;disappear&rdquo; and are securely migrated into the dongle hardware for protection. When needed, the application software can use a function-call engine to instruct the dongle to run the key code and data in the hardware and return the results, thereby still completing all the functions of the entire software. Since no copies of this code and data exist on the PC side, decrypters have no way to guess the algorithm or steal the data, thus guaranteeing the security of the entire software system to the greatest extent possible.<br>
+The new-generation dongle utilizing smart card technology can provide a total of up to 32~64K bytes of program and data space, enough to hold nearly ten thousand lines of C language code.</p>
+<p>Improvement two: Powerful computing and processing capability<br>
+The new-generation dongle utilizing smart card technology has powerful computing and data processing capabilities and can support floating-point math libraries, mathematical function libraries, security service libraries, standard input and output libraries, and more; these play a crucial role in improving encryption strength.</p>
+<p>Improvement 3: Smart card chips offer extremely high security<br>
+Smart card chips have a very high level of integration. Unlike ordinary low-end microcontrollers, smart card chips can only be supplied by professional security chip manufacturers that have passed testing and certification by international security organizations (EAL 4+ and IT SEC certification).<br>
+Smart card chips can effectively resist electronic probing attacks (SPA and DPA) and physical attacks (SiShell), and they provide comprehensive security protection measures at the hardware design stage. Developed by chip manufacturers, they make it impossible to monitor the sequence of instructions executed inside the chip by generating extra noise and interference signals, or by adding filter circuits to eliminate noise, plus several protective layers and the use of special materials (materials sensitive to electron beams). At the same time, smart card chips provide a hardware random number generator; under the control of the CPU, the random numbers generated during each data transmission between the chip and the outside world can ensure that data will not be repeated.<br>
+To ensure the reliability and availability of smart card chips, the international authoritative technical standards organization ISO has specially formulated a testing standard—ISO/IEC 10373, which explicitly specifies the testing requirements for smart cards under ultraviolet light, X-rays, and electromagnetic fields. In 1999, ISO introduced a new standard for security chip technology, ISO/IEC 15408, which sets clear requirements for the anti-physical-attack capabilities of smart card chips.</p>
+<p>Smart card chips that meet the above standards have the following anti-physical-attack features:</p>
+<p>◆ By blowing the fuse, the test function can no longer be activated (the test function is a function provided by smart card chip manufacturers for comprehensive testing of smart card chips; this function poses a relatively large ** risk to smart card chips, and the inability to activate the test function will greatly improve the security of smart card chips);<br>
+◆ High/low voltage detection; low clock operating frequency detection;<br>
+◆ Prevention of address and data bus interception;<br>
+◆ Logical protection of physical memory (access passwords, etc.);<br>
+◆ Physical protection layers for the bus and memory, etc.</p>
+<p>In addition, smart card chips also have some security features that are extremely useful for software protection:</p>
+<p>Chip self-locking function — software access to the chip is first protected by a PIN code, and the number of PIN code attempts can be set by the software developer. When an illegal user conducts a dictionary attack, if the number of attempts exceeds the set value, the chip will lock itself, and all external ** operations on the chip will be stopped.<br>
+Globally unique serial number — smart card chips have a globally unique serial number that cannot be changed. This can eliminate the possibility of impersonation and also enable effective management of issued products. If the software developer cooperates with an encryption technology provider, it can obtain a special serial number range control service, which can almost fundamentally solve the problem of hardware copying and counterfeiting.<br>
+Hardware random number generator (white noise technology) — used to generate high-strength random numbers.In addition to being required for generating keys in symmetric algorithms, random numbers have very important and widespread applications in the field of secure encryption. Therefore, having a high-strength random number generator built into the hardware itself is of great significance for security.<br>
+The hardware clock timer — is an essential function in commonly used software protection methods such as software timing and anti-tracking.</p>
+<p>Improvement Four: The Core of Smart Card Technology — the COS Operating System<br>
+COS (Card Operating System) is stored on the smart card chip and is a relatively small but very complete and rigorously designed system. COS manages every action of the smart card. Apart from the portion of the smart card system&rsquo;s overall security guaranteed by the chip design and manufacturing vendor, most of it is implemented by the COS developer.<br>
+COS is mainly divided into four parts: communication management, file management, security management, and application management. The International Organization for Standardization (ISO) has already made fairly detailed specifications for the physical and electrical characteristics and application standards of smart cards — ISO7816. The electrical specifications for information exchange between smart cards and the outside world, as well as command formats, are specified in detail in ISO7816-3 &amp; 4.<br>
+Developing a COS system involves considerable difficulty and workload, requiring substantial investment of manpower and resources; any chip control system rapidly developed without following standards is very likely to have design flaws that could lead to enormous security risks. Products assembled using COS systems from third-party vendors, since their core technology is unlikely to be fully mastered and controlled by the encryption lock vendor, have their system security dependent on the third-party COS vendor, thereby also increasing the user&rsquo;s security risk.<br>
+Therefore, when utilizing smart card technology to develop software encryption and protection products, in terms of security, efficiency, stability, reliability, and other aspects, the core COS system must have independent copyright and fully comply with the international standard ISO7816.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Resource.html" rel="tag">Resource</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/85.html"><span>← Newer</span>Special characters in regular expressions</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/87.html"><span>Older →</span>Database Design Experience</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/216.html">Top 10 Blogger Inspiration Collection Pages</a><span>→</span></li>
+    <li><a href="../../info/archives/169.html">10 Excellent Free Website Statistics and Analysis Tools</a><span>→</span></li>
+    <li><a href="../../info/archives/160.html">31 Free Online Tools for Testing Various Aspects of Your Website&#39;s Performance</a><span>→</span></li>
+    <li><a href="../../info/archives/155.html">Recommended Websites for Individual Webmasters in 2007</a><span>→</span></li>
+    <li><a href="../../info/archives/131.html">Gmail tools and plugins</a><span>→</span></li>
+    <li><a href="../../info/archives/108.html">Web 2.0 open-source programs</a><span>→</span></li>
+    <li><a href="../../info/archives/93.html">A List of the Best Open Source Software</a><span>→</span></li>
+    <li><a href="../../info/archives/70.html">Internet Terminology 101</a><span>→</span></li>
+    <li><a href="../../info/archives/265.html">100 Top Websites Recommended by The Guardian</a><span>→</span></li>
+    <li><a href="../../info/archives/165.html">25 Websites You Can&#39;t Live Without</a><span>→</span></li>
+    <li><a href="../../info/archives/162.html">Some Very Good Free Photoshop Plugins</a><span>→</span></li>
+    <li><a href="../../info/archives/161.html">10 Best Free Photoshop Plugins</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

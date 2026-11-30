@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The following is a Chinese guide to using WordPress written by Huang Jing. It is the most detailed Chinese explanation of WordPress I have ever seen. Friends …">
+  <meta name="author" content="William Long">
+  <title>WordPress Chinese Usage Guide | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/152.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="WordPress Chinese Usage Guide | Web &amp; Business">
+  <meta property="og:description" content="The following is a Chinese guide to using WordPress written by Huang Jing. It is the most detailed Chinese explanation of WordPress I have ever seen. Friends …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/152.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">WordPress Chinese Usage Guide</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>WordPress Chinese Usage Guide</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-04-05">April 5, 2008</time>
+      <span aria-hidden="true">·</span>
+      32 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The following is a Chinese guide to using WordPress written by <a href="http://www.topdig.net/blog/alexhuang.org" target="_blank" rel="noopener noreferrer">Huang Jing</a>
+. It is the most detailed Chinese explanation of WordPress I have ever seen. Friends who are about to use or are already using WordPress should not miss it. <strong>The full text is as follows</strong>: From September of this year until now, I have been using WordPress for about 3 months. I will now summarize some of my experiences in using it in several parts: introduction, installation, general use, themes, plugins, code modification, and so on. <strong>1. Introduction</strong><br>
+<a href="http://wordpress.org/" target="_blank" rel="noopener noreferrer">WordPress</a>
+ is one of the best free personal content (Blog) publishing platforms in the world, and its download count is about to exceed 1,000,000 (for detailed data, please refer to <a href="http://wordpress.org/download/counter/" target="_blank" rel="noopener noreferrer">WordPress Download Counter</a>
+).It is built using the classic PHP+MySQL combination, both of which are open-source software. <a href="http://www.php.net/" target="_blank" rel="noopener noreferrer">PHP</a>
+ is used to write the corresponding operation code and generate pages, while the <a href="http://www.mysql.com/" target="_blank" rel="noopener noreferrer">MySQL</a>
+ database is used to store the content published and edited by users.</p>
+<p>Wordpress is not large; the zip archive of the latest stable version 1.5.2 is only about 360KB, so if you have a fast broadband connection, you can download it in just a few seconds. Correspondingly, the software has few developers as well—only two main programmers, namely <a href="http://boren.nu/" target="_blank" rel="noopener noreferrer">Ryan Boren</a>
+ from Dallas, USA, and the young handsome guy <a href="http://photomatt.net/" target="_blank" rel="noopener noreferrer">Matthew Mullenweg</a>
+ from Austin, Texas (generally called Matt).The former is an engineer at the networking hardware giant <a href="http://www.cisco.com/" target="_blank" rel="noopener noreferrer">Cisco Systems</a>
+, who takes pleasure in developing free software. The latter mainly works for the well-known IT media outlet <a href="http://www.cnet.com/aboutcnet/" target="_blank" rel="noopener noreferrer">CNet Networks</a>
+ and also runs his own consulting firm (<a href="http://mobiusltd.com/" target="_blank" rel="noopener noreferrer">Mobius Limited</a>
+), occasionally doing some brokerage business as well. Developing WordPress is, in fact, merely their hobby.</p>
+<p>“Small as the sparrow is, it has all the vital organs” — WordPress is just such a small sparrow. With it, you can:</p>
+<ul>
+<li>
+<ol>
+<li>Publish, categorize, and archive posts.</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Support RSS output in various forms such as posts, comments, and categories.</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Provide the ability to add and categorize links.</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Support comment management and anti-spam features.</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Supports direct editing and modification of the style (<a href="http://www.w3.org/Style/CSS/" target="_blank" rel="noopener noreferrer">CSS</a>
+) and the program itself (PHP).</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Outside the Blog system, conveniently add required pages.</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>By configuring various parameters, make your Blog more personalized.</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Generate static HTML pages (requires <a href="http://httpd.apache.org/docs/1.3/mod/mod_rewrite.html" target="_blank" rel="noopener noreferrer">mod_rewrite</a>
+ support).</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>By selecting different themes, conveniently change the display effect of pages.</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>By adding plugins, various special features can be provided.</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>Supports <a href="http://www.movabletype.org/trackback/" target="_blank" rel="noopener noreferrer">Trackback</a>
+ and <a href="http://www.hixie.ch/specs/pingback/pingback-1.0" target="_blank" rel="noopener noreferrer">pingback</a>
+.</li>
+</ol>
+</li>
+<li>
+<ol start="12">
+<li>Support import functionality for certain other blog software and platforms.</li>
+</ol>
+</li>
+<li>
+<ol start="13">
+<li>Support multiple users.</li>
+</ol>
+</li>
+</ul>
+<p>These features are already sufficient to meet the vast majority of needs for individual users, and for small and medium-sized enterprises, it is also a capable tool for building content or information publishing platforms.<br>
+Personally, I believe that compared with other blog publishing software, the main advantages of WordPress lie in:</p>
+<ul>
+<li>Simplest installation.</li>
+<li>Very good Web standards support.</li>
+<li>Relatively simple to use.</li>
+<li>Rich themes and plugins. Therefore, you can easily create your preferred blog display effects and features, making it simple while also more beautiful and powerful.</li>
+<li>Feature settings are relatively appropriate and reasonable, unlike some software that has many useless features.</li>
+<li>Code modification is relatively convenient and easy.</li>
+</ul>
+<p>It is precisely for these reasons that I ultimately chose WordPress.</p>
+<p><strong>2. Installation</strong><br>
+<a href="http://wordpress.org/" target="_blank" rel="noopener noreferrer">WordPress</a>
+ installation is very simple. If everything goes smoothly, it only takes a few minutes to complete. Of course, proper preliminary preparation is a necessary prerequisite here.<br>
+In order to place your WordPress files, you must first find a suitable host.Whether you set it up yourself or rent it from a service provider doesn&rsquo;t really matter. (Only the latter case is covered here.)<br>
+As mentioned in the earlier introduction, WordPress is built with <a href="http://www.php.net/" target="_blank" rel="noopener noreferrer">PHP</a>
+ + <a href="http://www.mysql.com/" target="_blank" rel="noopener noreferrer">MySQL</a>
+, so its installation has a basic requirement for the host: the host must support PHP version 4.1 or higher and MySQL version 3.23.23 or higher.Additionally, the host&rsquo;s <a href="http://httpd.apache.org/" target="_blank" rel="noopener noreferrer">Apache</a>
+ (the most popular web server on Earth, similar to Microsoft&rsquo;s IIS - <a href="http://www.microsoft.com/WindowsServer2003/iis/" target="_blank" rel="noopener noreferrer">Internet Information Services</a>
+) should ideally also support the mod_rewrite feature, so that various specified forms of <a href="http://codex.wordpress.org/Using_Permalinks" target="_blank" rel="noopener noreferrer">Permalink</a>
+ (a static HTML-style page address) can be generated, making it easier for search engines to find and for users to use. Otherwise, the page link format can only be like my Blog&rsquo;s, such as <code>http://alexhuang.org/?p=1</code>. Of course, this does not affect its normal use.</p>
+<p>If you don&rsquo;t have too many requirements for permalinks, then the <a href="http://www.edong.com/" target="_blank" rel="noopener noreferrer">K300 virtual hosting</a>
+ provided by <a href="http://www.edong.com/" target="_blank" rel="noopener noreferrer">edong</a>
+ would be a good choice. Based on my current experience, I&rsquo;m quite satisfied with it. This hosting space has a total capacity of 300M, of which 100M is for the database (WordPress only stores textual XHTML code in the database, so this is completely sufficient). The PHP version is 4.3.11 and the MySQL version is 3.23.28, both meeting WordPress&rsquo;s requirements. The annual cost is 300 yuan, which is a fairly reasonable price compared to other service providers. The speed is decent, and the stability is quite good as well.<br>
+After purchasing the hosting, you can log in to the management page, and then through the MySQL database panel settings, define your own database. Its name, along with your username and password, are all up to you. These three things are very important, so be sure to write them down.<br>
+Next, you can go to <a href="http://wordpress.org/download/" target="_blank" rel="noopener noreferrer"><strong>here</strong></a>
+ to download the latest version of the WordPress package and proceed with the formal installation.<br>
+First, use decompression software such as <a href="http://www.win-rar.com/" target="_blank" rel="noopener noreferrer">WinRAR</a>
+ to extract the package.</p>
+<p>Then, locate the wp-config-sample.php file in the extracted directory and open it with a text editor such as Notepad.<br>
+The next step is the most critical one, namely filling in your MySQL database information, which is defined by you in the settings panel provided by your virtual hosting service provider. At the top of the wp-config-sample.php file, you will find code similar to the following:</p>
+<ol>
+<li>// ** MySQL settings ** //</li>
+<li>define(&lsquo;DB_NAME&rsquo;, &lsquo;wordpress&rsquo;);    // Replace wordpress with your MySQL database name</li>
+<li>define(&lsquo;DB_USER&rsquo;, &lsquo;username&rsquo;);    // Replace username with your MySQL database username</li>
+<li>define(&lsquo;DB_PASSWORD&rsquo;, &lsquo;password&rsquo;); // password is your MySQL database password</li>
+<li>define(&lsquo;DB_HOST&rsquo;, &rsquo;localhost&rsquo;);    // Generally, this line does not need to be modified
+Simply fill in the relevant information according to the requirements stated in Chinese above. Use &ldquo;Save As&rdquo; to rename the wp-config-sample.php file to wp-config.php and save it.</li>
+</ol>
+<p>After modifying the files, use FTP software such as <a href="http://filezilla.sourceforge.net/" target="_blank" rel="noopener noreferrer">Filezilla</a>
+ to upload the entire extracted directory to the WordPress directory on your virtual host. The service provider will supply you with the information needed for uploading, such as the host IP address, username, and password. As for how to use an FTP client, I won&rsquo;t go into detail here. The WordPress directory is up to you—it can be the root directory or a new directory you define yourself, and it will determine the address through which your blog is accessed. If I place it in the root directory, I can access my blog at <code>http://alexhuang.org/</code>. If I place it in a directory such as /blog/, then accessing this blog requires entering <a href="http://alexhuang.org/blog/" target="_blank" rel="noopener noreferrer">http://alexhuang.org/blog/</a>
+ (of course, this restriction can be changed through settings in the admin panel).</p>
+<p>The final step of the installation is to obtain your WordPress username and password. Enter the URL of the install.php file in the address bar. It is located in the wp-admin subdirectory under your WordPress directory, so the general form is http://wordpress-directory/wp-admin/install.php.This installation file will generate a username and password for you. With them, you can enter the WordPress administration panel to perform the relevant operations, and you will have the highest level of permissions. This password is extremely important, so be sure to remember it. Of course, you can also change the password to a string you like after logging in.<strong>Note:</strong></p>
+<blockquote>
+<p>Of course, there is also a third way to use WordPress more conveniently, and that is to find a blog service provider based on the WordPress platform. After you register, you can immediately experience the fun of using WordPress.I still recommend a few such service providers to everyone:</p>
+<ul>
+<li><a href="http://wordpress.com/" target="_blank" rel="noopener noreferrer">wordpress.com</a>
+ (run by the WordPress team itself)</li>
+<li><a href="http://wordpress.com.cn/" target="_blank" rel="noopener noreferrer">wordpress.com.cn</a>
+ (seems to be made domestically, I tried it and it&rsquo;s okay)</li>
+<li><a href="http://blogsome.com/" target="_blank" rel="noopener noreferrer">blogsome.com</a>
+ (my favorite to use in the past)</li>
+</ul>
+</blockquote>
+<p><strong>3. General Usage</strong><br>
+Earlier, I spent a certain amount of space on <a href="http://wordpress.org/" target="_blank" rel="noopener noreferrer">Wordpress</a>
+&rsquo;s <a href="http://alexhuang.org/?p=158" target="_blank" rel="noopener noreferrer">origin and purpose</a>
+, as well as <a href="http://alexhuang.org/?p=160" target="_blank" rel="noopener noreferrer">installation</a>
+. Next, I will provide a more detailed explanation of its usage, and this content will be the focus of this series of articles.</p>
+<p>Wordpress is divided into the front end and the back end. To get a preliminary impression, you can click <strong><a href="http://wordpress.org/about/screenshots/" target="_blank" rel="noopener noreferrer">here</a>
+</strong> to first look at the screenshots provided on its official website. The front end is what all users can see, that is, the final external presentation of your Blog, such as how <a href="http://alexhuang.org/" target="_blank" rel="noopener noreferrer">my Blog</a>
+ appears before you at this moment. The back end is open only to administrators and registered users with certain permissions, and all Wordpress management is carried out in the back end.</p>
+<p>Enter &ldquo;your domain/wp-admin/&rdquo; or &ldquo;your domain/wp-admin/index.php&rdquo; in the address bar, such as <a href="http://alexhuang.org/wp-admin/" target="_blank" rel="noopener noreferrer">http://alexhuang.org/wp-admin/</a>
+ or <a href="http://alexhuang.org/wp-admin/index.php" target="_blank" rel="noopener noreferrer">http://alexhuang.org/wp-admin/index.php</a>
+. Fill in your username and password to enter the main page of your Wordpress backend management interface. Of course, you can also enter a more specific address to go directly to the corresponding functional module in the backend management interface. For example, &ldquo;your domain/wp-admin/post.php&rdquo; (to write an article directly), &ldquo;your domain/wp-admin/themes.php&rdquo; (to manage themes directly), &ldquo;your domain/wp-admin/link-manager.php&rdquo; (to manage links directly), etc. In addition, if you are an administrator or a registered user, you can also click &ldquo;Site Admin&rdquo; on the frontend page (when your username and password have been remembered by the system) or &ldquo;Login&rdquo; (when you have logged out or your username and password have not yet been remembered by the system) to enter the backend management interface. To see roughly what the main page of the Wordpress backend management interface looks like, please click <strong><a href="http://wordpress.org/about/shots/1.5/dashboard.png" target="_blank" rel="noopener noreferrer">here</a>
+</strong> to view it.</p>
+<p>After entering the main page of the WordPress admin interface, you will see a main menu at the very top. Through it, you can complete the main management tasks for WordPress. Since this section contains a lot of content, I decided to divide it into seven parts based on categories similar to those of the WordPress admin main interface, namely:</p>
+<ul>
+<li>
+<ol>
+<li>Write</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Manage</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Links</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Presentation</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Plugins</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Users</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Options</li>
+</ol>
+</li>
+</ul>
+<p>In the following articles, I will introduce them one by one in order.<br>
+<strong>Recommendation:</strong></p>
+<blockquote>
+<p><a href="http://orderedlist.com/wordpress-plugins/wp-tiger-administration/" target="_blank" rel="noopener noreferrer">Tiger Style Administration</a>
+ is a very nice WordPress admin interface conversion plugin. It can transform your initial admin interface into the style of the operating system used by Apple computers. It is very beautiful, and friends who like it can give it a try.</p>
+</blockquote>
+<p><strong>3.1 Writing Posts</strong><br>
+First, you can click <a href="http://wordpress.org/about/shots/1.5/new-post.png" target="_blank" rel="noopener noreferrer"><strong>here</strong></a>
+ to get a preliminary impression of the <a href="http://wordpress.org/" target="_blank" rel="noopener noreferrer">WordPress</a>
+ post editing page.<br>
+The page for writing posts mainly has four areas.At the top is the menu for selecting other function pages in the WordPress admin panel. In the middle, on the left, is the editing area for writing posts, and to its right is the content category selection area, which you can use to select the appropriate category for the post you are currently writing. At the very bottom is where you select parameters for the current post and add user-defined content. If you have selected &ldquo;Advanced Controls&rdquo; (advanced editing page), below it you will also see the final display effect of the post currently being edited on the Front-End, which is consistent with what external users see.</p>
+<p>Among the four areas, the selection menu has already been mentioned earlier. Content category selection is also very simple; you can decide according to your own situation. What needs to be mentioned is that you can select one category or multiple categories. Below it there are also three options, including &ldquo;Allow Comments&rdquo; (whether to allow comments), &ldquo;Allow Pings&rdquo; (whether to allow this post to Ping the posts it points to), and &ldquo;Password&rdquo; (set a password for this post; only those who have this password can edit it)<br>
+The use of the editing area and the user-defined area is relatively more complex, so a bit more introduction is needed.<br>
+At the very top of the editing area, the &ldquo;Title&rdquo; field is used to fill in your post title.</p>
+<p>Further down, depending on whether you choose &ldquo;Simple Controls&rdquo; (general editing page) or &ldquo;Advanced Controls&rdquo; (Advanced Editing Page) and differs. Its settings will be discussed later. Since the Advanced Editing Page contains all the options and functions of the general editing page, our introduction here will be based on it.</p>
+<p>Below &ldquo;Title&rdquo; is the &ldquo;Excerpt&rdquo; area, which is used to write an excerpt for your article. It is used to display relevant content when readers subscribe to and browse articles in excerpt mode. The settings for these will be introduced later. Of course, you can also skip writing an excerpt, and this will not affect the article in any way. In fact, WordPress comes with an excerpt extraction feature that executes when necessary, though its content may not be as accurate as one you write yourself.<br>
+Moving further down, we reach the most important part of the article editing page, &ldquo;Post&rdquo;—the article content editing area. Its size can be configured, which we will discuss later. The key point here is &ldquo;Quick Tags,&rdquo; which are quite helpful for writing your articles.</p>
+<p>The content of each WordPress article is composed of standard XHTML language, and these tags correspond to the respective tag functions.They are:</p>
+<ul>
+<li>B - Bold text</li>
+<li>i - Italic text</li>
+<li>link - Add a link</li>
+<li>B-Quote - Quoted text</li>
+<li>del - Add strikethrough to text</li>
+<li>ins - Add underline to text</li>
+<li>img - Add an image</li>
+<li>ul - Define a bulleted list</li>
+<li>ol - Define a numbered list</li>
+<li>li - Define a list item</li>
+<li>code - Set text to code style</li>
+<li>more - Add a note</li>
+<li>look up - Search within the article</li>
+<li>Close Tags - Close open tags (doesn&rsquo;t seem to work?)</li>
+</ul>
+<p>Of course, the functionality of these tags is still fairly limited. Therefore, to achieve more features, such as inserting Flash objects, you&rsquo;d better further study some knowledge of XHTML. However, for writing general content, it is already sufficient. It&rsquo;s worth special mention that the final display effect of the article is mainly controlled by the core stylesheet under the theme (usually called style.css).</p>
+<p>Below the editing area is where you select parameters and set custom content. These options include:</p>
+<ul>
+<li><strong>Post Status</strong>: The current status of the post. It can be “Published (&ldquo;已发布&rdquo;), &ldquo;Draft&rdquo; (&ldquo;草稿&rdquo;), &ldquo;Private&rdquo; (personal diary; if you choose this status, only the author can see the post)</li>
+<li><strong>Send Trackbacks To</strong>: With this, you can send a notification to a specified address while publishing the post. For example, when you cite an article from someone&rsquo;s blog and want to let them know, you can use this feature.</li>
+<li><strong>Post Slug</strong>: When you use the Permalinks feature (mentioned earlier, it requires <a href="http://www.apache.org/" target="_blank" rel="noopener noreferrer">Apache</a>
+&rsquo;s <a href="http://httpd.apache.org/docs/1.3/mod/mod_rewrite.html" target="_blank" rel="noopener noreferrer">mod_rewrite</a>
+; anyway, <a href="http://www.edong.com/" target="_blank" rel="noopener noreferrer">edong</a>
+ does not support it, so I have never experienced it), WordPress will generate for each of your posts something like &ldquo;Your domain/year/month/day/article-title/“ such a static HTML address (of course, you can also define how to generate permalinks yourself). When you want to use your own specified content to replace the last segment of characters in the permalinks, you need to specify a Post Slug, so that the permalinks generated by WordPress take the form of “your domain/year/month/day/post-slug/“. Therefore, it can be seen that the main purpose of Post Slug is to form a more reasonable and more personalized static link address for each article. The Slug string is best composed of English letters or Arabic numerals; support for Chinese is probably not very good.</li>
+<li><strong>Post author</strong>: The article author; whoever logs in and edits this article is the default author. When there are multiple registered users, the corresponding author can be selected.</li>
+<li><strong>Edit Time</strong>: By default, the system&rsquo;s current time is used as the posting time. But you can also modify it according to your own needs, for example, setting the time earlier, so that the article is inserted into the corresponding position in the article collection at the time you specify.</li>
+<li><strong>Custom Field(s)</strong>: User-defined area. The content of this section is relatively complex, and it will change according to the plugins you add. It includes two parts, namely “Key“(Custom field name) and &ldquo;Value&rdquo;. By default, only &ldquo;enclosure&rdquo; is available, which lets you define which resources (such as music) are included in your post. Of course, WordPress allows users to add new fields themselves—for example, the <a href="http://www.technorati.com/" target="_blank" rel="noopener noreferrer">Technorati</a>
+ section beneath each of my posts is defined here. The specific usage will be explained later.</li>
+</ul>
+<p>Once you have finished editing a post for the first time, click the &ldquo;Publish&rdquo; button to publish it, or click &ldquo;Save&rdquo; to simply save it. When re-editing, clicking &ldquo;Save&rdquo; will update the post content. By default, WordPress generates a unique, sequentially ordered ID for each post, and you can access it via a URL of the form &ldquo;yourdomain/?p=[post ID]&rdquo;. For example, the current post is &ldquo;<code>http://alexhuang.org/?p=169</code>&rdquo;.</p>
+<p><strong>3.2 Content Management (Manage)</strong></p>
+<p>Click &ldquo;Manage&rdquo; on the main menu to enter the content management page. Of course, you can also type &ldquo;your domain/wp-admin/edit.php&rdquo; in the address bar to access this page directly.<br>
+The management page also contains multiple subpages; click the corresponding links at the top of the page to enter them. By default, there are six items: &ldquo;Posts&rdquo;, &ldquo;Pages&rdquo;, &ldquo;Categories&rdquo;, &ldquo;Comments&rdquo;, &ldquo;Awaiting Moderation&rdquo;, and &ldquo;Files&rdquo;. In addition, if you have installed certain plugins, corresponding options for managing them may also be added here.</p>
+<p><strong>3.2.1 Post Management (Posts)</strong><br>
+When you open the content management page, the post management page is displayed by default. To make it easy to find the post you want to edit, a post search (Search Post) function has been added at the top of the page, along with an option to browse posts by specified month (Browse Month).Because as you write for longer, your posts may become more numerous, making it harder to find the article you want to edit. These two features are specially designed to provide users with more convenience.<br>
+Further down, WordPress will display a detailed list of post information according to your requirements, with each post occupying one row. This information, from left to right, includes:</p>
+<p>Unique ID (ID), last updated time (When), title (Title), categories the post belongs to (Categories), number of comments on the post (Comments), author (Author). At the far right of each row, there are three action buttons for that post, namely:</p>
+<ul>
+<li>View - Go directly back to the Front-End to display the final rendered result of that post.</li>
+<li>Edit - Enter the post editing page, which is almost identical to the post writing page described earlier, except that the post is no longer written from scratch but modified on an existing basis. Therefore, I will not go into further detail here; just refer to my earlier article.</li>
+<li>Delete - Delete that post.</li>
+</ul>
+<p>If there are relatively many posts specified for listing and one page is not enough to display them (the default is 15 posts of information per page), then a link called “Previous Entries“ will also appear at the very bottom of the post management page, allowing you to view information for more posts.<br>
+<strong>3.2.2 Managing Independent Pages (Pages)</strong></p>
+<p>Click the Pages item at the very top of the content management page to enter the independent page management interface. Writing and managing independent pages is very similar to writing and managing posts, so we won&rsquo;t repeat it here—I&rsquo;m sure everyone can draw inferences from one instance.<br>
+<strong>3.2.3 Managing Content Categories (Categories)</strong></p>
+<p>Content categorization is a way to better organize posts. It not only makes it easier for authors to manage their own posts, but also makes it more convenient for readers to read the content they like.<br>
+WordPress provides a convenient categorization feature. On the content category management page, there is an &ldquo;Add New Category&rdquo; area. Fill in the category name (Name), select the parent category (Category Parent), fill in the category description (Description, optional), and then click the &ldquo;Add Category&rdquo; button to complete adding a content category—very simple. Once categories are added, you can conveniently use them on the post writing page.<br>
+On the content category management page, category information is displayed in a manner similar to the post information on the post management page.Each category occupies one row, and from left to right they are:</p>
+<ul>
+<li>Category unique identifier (ID)</li>
+<li>Category name (Name)</li>
+<li>Category description (Description)</li>
+<li>Number of posts under the category (# Posts)</li>
+<li>Edit button (Edit) - Clicking it will take you to the category editing page, which is similar to the content in the “Add a new category“ area, except that there is an additional Category Slug option. You can enter a string here; its specific function is unknown, but it should be used in the permalinks feature to generate the subdirectory for that category. Ultimately, it generates a static HTML page similar to “your domain/[category slug]/[post slug]“.</li>
+<li>Delete button (Delete)</li>
+</ul>
+<p><strong>3.2.4 Comment Management (Comments)</strong><br>
+Comments are feedback from readers after reading your articles (of course, there are also spam comments, such as advertisements), and they are an important means for Blog authors to interact with readers.<br>
+At the very top of the comment management page, there is a search area where you can conveniently find the comments you want to manage directly.<br>
+Below it, there are two options used to request that Wordpress list the comment management page in a specified way, among which “View Mode“Comments are listed in a way that displays comments and action options one by one downward, while &ldquo;Mass Edit Mode&rdquo; is similar to the post management page, displaying the corresponding comments in a table, with each comment occupying one row.</p>
+<p>Depending on the comment listing method you use, the information displayed by the system and the operations available for them will also differ slightly. The information about comments roughly includes:</p>
+<ul>
+<li>Commenter (Name)</li>
+<li>Commenter email (E-Mail)</li>
+<li>Commenter IP address (IP)</li>
+<li>Excerpt of the comment content (Comment Excerpt)</li>
+<li>Time of the comment (displayed only in &ldquo;View Mode&rdquo;)</li>
+</ul>
+<p>The corresponding operations include:</p>
+<ul>
+<li>Edit comment (Edit Comment)</li>
+<li>Delete comment (Delete Comment)</li>
+<li>Edit the post being commented on (Edit Post, supported only in &ldquo;View Mode&rdquo;)</li>
+<li>View the post being commented on (View Post, supported only in &ldquo;View Mode&rdquo;)</li>
+<li>View the comment on the front end (View button, supported only in &ldquo;Mass Edit Mode&rdquo;)</li>
+<li>Delete multiple posts (check the checkbox before each comment, then press the &ldquo;Delete Checked Comments&rdquo; (only supported in &ldquo;Mass Edit Mode&rdquo;)</li>
+</ul>
+<p>In &ldquo;View Mode&rdquo;, click &ldquo;Edit Comment&rdquo;; in &ldquo;Mass Edit Mode&rdquo;, click the &ldquo;Edit&rdquo; button. Either way, you will immediately enter the comment editing page, where you can modify:</p>
+<ul>
+<li>The commenter&rsquo;s name (Name)</li>
+<li>The commenter&rsquo;s email address (E-Mail)</li>
+<li>The unique resource identifier left by the commenter (URI)</li>
+<li>The comment content itself (Comment)</li>
+<li>The comment status (Comment Status), including &ldquo;Approved&rdquo; (allow this comment to be published), &ldquo;Moderated&rdquo; (awaiting review, will not be displayed), &ldquo;Spam&rdquo; (spam comment, will not be displayed)</li>
+<li>The comment time (Edit Time)</li>
+<li>Delete this comment (Delete Comment)</li>
+</ul>
+<p>After making changes, click the &ldquo;Edit Comment&rdquo; button to finish modifying that comment.</p>
+<p><strong>3.2.5 Awaiting Moderation</strong></p>
+<p>This is a feature provided by WordPress to prevent spam comments and unwanted advertisements. Its settings are configured in the &ldquo;Options&rdquo; module. For example, you can specify that if a comment contains more than five links, it will be provisionally flagged as spam (the specific settings will be discussed later). When WordPress detects a corresponding spam comment, it will not display that comment directly on the front-end page, but instead places it here for management. These comments must be approved by you before they are displayed. Of course, you can also conveniently edit or delete them. The operations are similar to comment management.</p>
+<p><strong>3.2.6 Files</strong><br>
+System files here refer to WordPress&rsquo;s core files, including the PHP program files used by the program itself, themes, plugins, etc., CSS style definition files, and other editable files. On the system file management page, you can perform the most low-level operations on WordPress. If you do not understand XHTML, CSS, PHP, or JavaScript, it is recommended that you do not come here.<br>
+If you believe you are capable of modifying and editing these files, then there is no need for me to introduce the contents of this page, because you should be able to understand them.After all, there are only two buttons:</p>
+<ul>
+<li>Update File - Update the file you are currently editing</li>
+<li>Edit File - Select the file you want to edit by directly entering its URL address. If you are not sure where the address is, you can open your FTP client to check.</li>
+</ul>
+<p><strong>3.3 Link Management (Links)</strong><br>
+Click the “Links“ item on the admin panel to enter the WordPress link management interface. At the top of this interface, there are four major items, which are:</p>
+<ul>
+<li>Manage Links - Manage existing links (the default item of the link management interface).</li>
+<li>Add Link - Add a link.</li>
+<li>Link Categories - Link category management.</li>
+<li>Import - Links - Import links. You can import from the corresponding blog service providers and OPML files.</li>
+</ul>
+<p>Below, the first three items above are introduced respectively.</p>
+<p>At the top of the <strong>link management interface</strong>, there are two drop-down list boxes, namely “Show Links in Category“ (display links in a specified category) and “Order By“ (in what way the displayed links are sorted). After selecting, click “Show“button, WordPress will display the link in the corresponding manner according to your choice, making it convenient for you to manage.</p>
+<p>Links are displayed in a list format, with each link on one row. From left to right, the columns show the link&rsquo;s Name, URI, Category, relationship (rel), whether it contains an image (Image), visibility (Visible), and the available operations, generally Edit and Delete. To the right of each link there is also a checkbox; combined with the function options in the &ldquo;Manage Multiple Links&rdquo; area at the bottom, users can conveniently perform operations on multiple links at once.</p>
+<p>The most important part of link management is the setting (editing) of links and link categories, so this deserves focused explanation.<br>
+Clicking &ldquo;Add Link&rdquo; at the top of the page or the &ldquo;Edit&rdquo; button to the right of a listed link will both take you to the <strong>link add (edit) page</strong>. From top to bottom, its options include:</p>
+<ul>
+<li>URI - The link address.</li>
+<li>Link Name - The name of the link.</li>
+<li>Short Description - A brief description of the link.</li>
+<li>Category - The category the link belongs to.</li>
+</ul>
+<p>The above four items are the basic information. Once filled in, you can click &quot;</p>
+<p>Add Link &ldquo;(Save Changes)&rdquo; to add (save) the link.Of course, WordPress also provides more abundant options, which are:</p>
+<ul>
+<li>rel - The relationship between this link and you. It is automatically generated based on your selections in the XFN Creator.</li>
+<li>XFN (XHTML Friends Network) Creator - Defines your relationship with this link. It can be Friendship, Family, and many other options.</li>
+<li>Image URI - Adds an image link.</li>
+<li>RSS URI - Defines the RSS address of this link.</li>
+<li>Notes - A detailed description of the link.</li>
+<li>Rating - The link rating.</li>
+<li>Target - How the link opens. _blank (opens in a new page), _top (opens in a new page at the top level), none (no selection, opens in the current page)</li>
+<li>Visible - Whether the link is visible.</li>
+</ul>
+<p>After filling everything in, click &ldquo;Add Link&rdquo; (&ldquo;Save Changes&rdquo;) below to add (save) this information.</p>
+<p>The <strong>Link Categories management page</strong> is divided into two parts: the top lists the status of each link category, and the bottom provides a convenient area for adding new links.</p>
+<p>The content covered in the upper and lower sections is similar, so I&rsquo;ll discuss them together:- Name - The link category name.</p>
+<ul>
+<li>ID - The ID of the link category. It is a number automatically generated by WordPress.</li>
+<li>Show - Display options for this link category. Image (links in this category contain images), Description (displays the description of links in this category, below each link. Generally unnecessary, because WordPress adds the description to the link&rsquo;s title attribute), Rating (displays the rating of links in this category), Updated (displays whether links in this category have been updated)</li>
+<li>Sort Order - The sorting method for links in this link category, which can be any of the six values mentioned above. The default is ascending order; selecting Descending switches it to descending order.</li>
+<li>Limit - Limits the number of links in this link category.</li>
+<li>Toggle - This is a rather special property. When selected, if a new link is added to this category, the other links become invisible. Generally there is no need to select it.</li>
+<li>Before Link, Between Link and Description, After Link - These three values generally do not need to be modified. They are necessary settings for the theme when displaying link content. To change them, you must also modify the corresponding CSS file in the theme.</li>
+</ul>
+<p>After filling in the parameters, click Add Category to add a new link category.The edit page for link categories is similar to the add page, so we won&rsquo;t elaborate further.</p>
+<p><strong>3.4 Display Effects, i.e., Themes</strong> (Presentation, also known as Theme, hereinafter referred to as Theme)<br>
+Click on the &ldquo;Presentation&rdquo; item on the main admin interface to enter the WordPress theme management page.</p>
+<p>The theme management interface has only two parts - Themes (<strong>theme selection</strong>) &amp; Theme Editor, and by default the first part opens. Here, you can choose which theme to use as the final display effect (style) of your Blog. Apart from a few two or three default themes, all other themes are obtained by yourself through channels such as the Internet, and then uploaded to the designated theme directory on the host (usually &ldquo;your domain/wordpress directory/wp-content/themes&rdquo;) using an FTP client software, after which they can be seen in the theme management interface. They will all be listed one by one, and clicking &ldquo;Select&rdquo; to the right of a theme completes the selection of that theme. The currently used theme will be marked as &ldquo;Active Theme&rdquo;.</p>
+<p><strong>Theme Editor</strong> is a tool provided by WordPress that allows users to modify a specified theme themselves. In the upper-left corner of the interface, you can select the theme you want to edit. Once selected, WordPress will list all the files corresponding to that theme on the right side of the interface—generally PHP or CSS files. Click on these file names, and they will be loaded into the editing area on the left. Here, you can freely modify the code of these files, and then click the “Update File“ button to save your changes.</p>
+<p>If you want to get <strong>more theme resources</strong>, you can click the links below:</p>
+<ul>
+<li><a href="http://wordpress.org/extend/themes/" target="_blank" rel="noopener noreferrer">WordPress Official Recommended Themes</a>
+</li>
+<li><a href="http://themes.wordpress.net/" target="_blank" rel="noopener noreferrer">themes.wordpress.net</a>
+(<strong>Highly Recommended</strong>)</li>
+<li><a href="http://www.alexking.org/index.php?content=software/wordpress/themes.php" target="_blank" rel="noopener noreferrer">Alex Theme Directory</a>
+</li>
+<li><a href="http://www.bloggingpro.com/wordpress-theme-gallery/" target="_blank" rel="noopener noreferrer">Blogging Pro Theme Gallery</a>
+</li>
+<li><a href="http://www.google.com/search?q=wordpress&#43;theme" target="_blank" rel="noopener noreferrer">Wordpress+Theme</a>
+ (Google)</li>
+</ul>
+<p><strong>3.5 Plugins</strong><br>
+If themes extend the display effects of Wordpress, then plugins extend the application functionality of Wordpress. Through themes and plugins, Wordpress can become both beautiful and powerful, truly becoming an excellent content publishing tool.<br>
+The plugin management page is very similar to the theme management page, and also has only two parts, namely Plugins (<strong>Plugin Selection</strong>) &amp;The Plugin Editor also opens the first section by default. On the plugin selection page, plugins are listed row by row, with related information including the plugin name (Plugin), version (Version), author (Author), description (Description), and currently available actions (Action). Clicking the button on the right completes the activation (Activate) or deactivation (Deactivate) of the corresponding plugin. Of course, as with themes, for WordPress to detect the plugins, you first need to use an FTP client to upload them to the designated plugin directory on your host (usually “your domain/wp directory/wp-content/plugins/“).</p>
+<p><strong>Plugin Editor</strong> is a tool provided by WordPress that makes it easy for users to modify plugins. Its interface is also very similar to the theme editing page. The main program files of each plugin are listed on the right side of the interface, usually PHP files; clicking the corresponding file name loads it into the editing area on the left. Here, you can freely modify the code of these files, and then click the “Update File“ button to save your changes.<br>
+Finally, it is worth mentioning that:</p>
+<ul>
+<li>Unlike themes, multiple plugins can be activated at the same time, whereas only one theme can be active at any given time.</li>
+<li>Some plugins add pages in WordPress for defining or managing those plugins. These added pages are usually located under the &ldquo;Manage&rdquo; or &ldquo;Options&rdquo; categories in the main admin interface. For example, WordPress Database Backup adds a Backup options page under the &ldquo;Manage&rdquo; page. Technorati Tagging adds a Technorati Tagging options page under the Options page, and so on.</li>
+</ul>
+<p>To get <strong>more plugin resources</strong>, you can click the following links:</p>
+<ul>
+<li><a href="http://wp-plugins.net/" target="_blank" rel="noopener noreferrer">WP-Plugins.net</a>
+</li>
+<li><a href="http://dev.wp-plugins.org/wiki/PluginDirectory" target="_blank" rel="noopener noreferrer">Plugin Directory</a>
+ (WP-Plugins.org)</li>
+<li><a href="http://www.google.com/search?q=wordpress&#43;plugin" target="_blank" rel="noopener noreferrer">Wordpress+Plugin</a>
+ (Google)</li>
+</ul>
+<p><strong>3.6 User Management</strong> (Users)<br>
+Wordpress allows multiple users to operate it, including publishing posts, managing posts and categories, modifying settings, and so on. The setting and management of user levels (permissions) is done on the user management page.</p>
+<p>The user management page contains two option tabs, Your Profile and Authors &amp; Users (user management). Each is explained below.<br>
+On the <strong>Your Profile</strong> page, you can fill in some descriptive information about yourself, including:</p>
+<ul>
+<li>First name - your &ldquo;given name&rdquo;, such as Alex.</li>
+<li>Last name - your &ldquo;surname&rdquo;, such as Huang.</li>
+<li>Nickname - nickname.</li>
+<li>How to display name - specifies how your name is displayed in Wordpress.</li>
+<li>E-mail - your email.</li>
+<li>Website - your website.</li>
+<li>ICQ, AIM, MSN IM, Yahoo IM: Your instant messaging (IM) account numbers.</li>
+<li>Profile - Your personal profile.</li>
+<li>New Password - Your new password.</li>
+</ul>
+<p>After filling in the fields, click the “Update Profile“ button below and you&rsquo;re done.</p>
+<p>On the <strong>Authors &amp; Users</strong> page, you can manage users. This mainly involves adding new users and assigning users a certain level (Promote or increase/decrease levels). Adding a user is very simple: just fill in the Nickname, First Name, Last Name, E-mail, Website, and Password (remember to enter it twice) fields in the “Add New User“ section below, then click the “Add User“ button and you&rsquo;re done.<br>
+Of course, users can also join the current Blog&rsquo;s activities by registering themselves, provided that the administrator has checked “Anyone can register“ (checked means selected) in the Membership item on the General page under Options in the backend main management interface (menu).</p>
+<p>When assigning levels (permissions) to users, there are two scenarios:</p>
+<ul>
+<li>Users with a level of zero (including new users) - These users are listed separately by WordPress and displayed below the Authors section. Since their user level is zero, their management capabilities in WordPress are very limited; apart from logging in, viewing posts, and editing their own profile, they have almost no other permissions. If you want to give them more room to operate, you first need to click the Promote button to add them to the Authors group. At this point, their level will increase from 0 to 1, giving them the most basic ability to publish posts.</li>
+<li>Users with a level greater than zero - These users are listed in the Authors section at the top of the Authors &amp; Users page, one per row. Each user has a Level value, and a &ldquo;-&rdquo; and &ldquo;+&rdquo; appear on either side of this value. Clicking them will decrease or increase the user&rsquo;s level accordingly.</li>
+</ul>
+<p><strong>Additional content:</strong><br>
+<strong>Explanation of user levels and their corresponding permissions</strong> (Source: <a href="http://wiki.wordpress.org/?pagename=User%20Levels" target="_blank" rel="noopener noreferrer">Wordpress Wiki - User Levels</a>
+)<br>
+User levels (permissions) are represented by an integer between 0 and 10; the larger the number, the higher the level. The administrator (Admin) holds the highest level - 10.</p>
+<p>A user with a higher level can edit or modify the posts and settings of users with a lower level. Generally speaking, the main differences are seen among users with levels between 0 and 5, while users with levels between 6 and 10 have almost no difference in their control over the system—only the displayed level ranking differs.<br>
+Below is an explanation of the permissions for each user level between 0 and 5:<br>
+<strong>user level 0:</strong></p>
+<ul>
+<li>menu = * My Profile * View site * Logout</li>
+<li>Can login</li>
+<li>Can see existing posts.</li>
+<li>Own posts have (non-functioning) edit/delete buttons</li>
+<li>Can edit own profile.</li>
+</ul>
+<p><strong>user level 1:</strong></p>
+<ul>
+<li>menu = * Post / Edit * My Profile * View site * Logout</li>
+<li>Can post.</li>
+<li>Can edit/delete own posts.</li>
+<li>Can edit/delete comments on own posts</li>
+</ul>
+<p><strong>user level 2:</strong></p>
+<ul>
+<li>menu = * Post / Edit * My Profile * View site * Logout</li>
+<li>ca- promote/demote/delete lesser team member in the range 0 - (your level - 1)</li>
+</ul>
+<p><strong>user level 3:</strong></p>
+<ul>
+<li>menu = * Post / Edit * Team * Options * Categories * Template * My Profile * View site * Logout</li>
+<li>cannot edit the template (ML removed from menu)</li>
+<li>can add/edit/delete categories</li>
+<li>cannot edit options (ML removed from menu)</li>
+<li>cannot see team members login name!</li>
+</ul>
+<p><strong>user level 4:</strong></p>
+<ul>
+<li>menu = * Post / Edit * Team * Options * Categories * Template * My Profile * View site * Logout</li>
+<li>can see team members login name!</li>
+<li>can edit options</li>
+<li>can edit template</li>
+</ul>
+<p><strong>user level 5:</strong></p>
+<ul>
+<li>menu = * Post / Edit * Team * Options * Categories * Template * Manage Links * My Profile * View site * Logout</li>
+<li>Can edit timestamps</li>
+<li>can edit links (default value)</li>
+</ul>
+<p><strong>3.7 Options</strong><br>
+The Options module is where the WordPress system itself is configured. It contains numerous options, and the more important ones are described below.<br>
+<strong>General</strong><br>
+Here, you can configure some basic information about your blog, such as its name, description, address, WordPress installation address, email address, and so on. You can also specify in Membership whether anyone can register, and whether users must be logged in to post comments. At the bottom of the page are settings for time format, calendar display, and other such options.</p>
+<p><strong>Writing</strong><br>
+The Writing settings are used to configure the environment for writing posts in WordPress. They include:</p>
+<ul>
+<li>Whether to open the editor page in Simple controls or Advanced controls.</li>
+<li>The size of the editing area (number of rows).</li>
+<li>Whether to convert emoticons and automatically match XHTML tags.</li>
+<li>The default category for posts.</li>
+<li>The editing permissions of newly registered users, and so on.</li>
+</ul>
+<p>Here, you can also configure options for publishing posts via e-mail.<br>
+<strong>Reading</strong></p>
+<p>These settings mainly govern how WordPress publishes posts. The main options include:</p>
+<ul>
+<li>How many posts, or how many days&rsquo; worth of posts, to display per page.</li>
+<li>For subscribed users, how many recent posts to publish, and whether to publish as excerpts or full text.</li>
+<li>The encoding method for posts. (Default is UTF-8)</li>
+</ul>
+<p><strong>Discussion</strong></p>
+<p>The main options in Discussion settings are:</p>
+<ul>
+<li>Whether to allow Pingbacks and Trackbacks.</li>
+<li>Whether to allow comments.</li>
+<li>In which cases to email notify the author: when someone comments, when there are comments awaiting moderation.</li>
+<li>In which cases to make comments visible: after the administrator approves, the commenter has filled in their name and email address, and the commenter must have had a comment previously approved for publication by the administrator.</li>
+<li>In which cases comments must first await administrator moderation: when the number of links in a comment exceeds a certain number (an integer), when a comment contains certain words.</li>
+<li>Blacklist. (Comments from these people will not be published directly)</li>
+</ul>
+<p><strong>Permalinks</strong> (static page generation method)<br>
+You can set your desired static page structure in the Structure box and Category base box. For details, please see <a href="http://codex.wordpress.org/Using_Permalinks" target="_blank" rel="noopener noreferrer">here</a>
+.</p>
+<p><strong>Miscellaneous</strong></p>
+<p>This category of settings mainly includes: whether to allow file uploads to the host, the storage directory for uploaded files, size limits for uploaded files, format settings for uploaded files, the user level required to have upload permissions, and so on.</p>
+<p><strong>4. Conclusion:</strong><br>
+This concise guide to using WordPress ends here, covering a total of 10 parts. For everyone&rsquo;s convenience in reading, I may next compile them into complete documents in several formats, including HTML, Word, PDF, TXT, and others. As for more advanced usage techniques, I won&rsquo;t go into detail here, but I think they should include modifying and creating themes, modifying and creating plugins, modifying and configuring system files (especially template tags [<a href="http://wiki.wordpress.org/?pagename=TemplateTags" target="_blank" rel="noopener noreferrer">Template Tags</a>
+]), and so on. Interested readers can visit the <a href="http://wordpress.org/" target="_blank" rel="noopener noreferrer">official WordPress website</a>
+ to learn more about this.</p>
+<p>Finally, I wish everyone a smoother and better journey along the path of blogging.<br>
+<strong>(The End)</strong></p>
+<p>Author: <a href="http://www.topdig.net/blog/alexhuang.org" target="_blank" rel="noopener noreferrer">Huang Jing</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WordPress.html" rel="tag">WordPress</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/151.html"><span>← Newer</span>The 25 Best Blogs About Blogging from Abroad</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/153.html"><span>Older →</span>Regular troops, don&#39;t look down on &#34;small workshop websites.&#34;</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/121.html">Top Ten WordPress Video Plugins</a><span>→</span></li>
+    <li><a href="../../info/archives/436.html">WordPress URL Migration Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/192.html">Implementation of Three-Level Caching in WordPress MU</a><span>→</span></li>
+    <li><a href="../../info/archives/181.html">Introduction to the Working Principles of the Wii Remote</a><span>→</span></li>
+    <li><a href="../../info/archives/139.html">4 WordPress Plugins That Effectively Increase Your Blog&#39;s Comment Count</a><span>→</span></li>
+    <li><a href="../../info/archives/704.html">5 Reasons to Choose Baidu Recommendation Tool</a><span>→</span></li>
+    <li><a href="../../info/archives/690.html">Why can&#39;t phone junk be cured?</a><span>→</span></li>
+    <li><a href="../../info/archives/662.html">Baidu Share: 6 Secrets You Didn&#39;t Know</a><span>→</span></li>
+    <li><a href="../../info/archives/648.html">How to Properly Launch Website Analytics Work</a><span>→</span></li>
+    <li><a href="../../info/archives/642.html">23 Free Website Status Monitoring Services</a><span>→</span></li>
+    <li><a href="../../info/archives/587.html">Use Page Speed Online to Improve Website Speed</a><span>→</span></li>
+    <li><a href="../../info/archives/548.html">Quick setup after reinstalling Firefox</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

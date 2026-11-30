@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Although IE8 is already here and performing well—surpassing 12 million downloads in 8 hours, far exceeding Firefox&rsquo;s 8 million downloads in 24 hours.But …">
+  <meta name="author" content="William Long">
+  <title>10 tips to help you master IE6 | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/261.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="10 tips to help you master IE6 | Web &amp; Business">
+  <meta property="og:description" content="Although IE8 is already here and performing well—surpassing 12 million downloads in 8 hours, far exceeding Firefox&rsquo;s 8 million downloads in 24 hours.But …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/261.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/design.html">design</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">10 tips to help you master IE6</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/design.html">design</a></p>
+    <h1>10 tips to help you master IE6</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-03-02">March 2, 2009</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Although IE8 is already here and performing well—surpassing 12 million downloads in 8 hours, far exceeding Firefox&rsquo;s 8 million downloads in 24 hours.But for the entire Internet, IE6 is still the browser with the most users. Setting aside what IE6 is like, making Web presentation better is both a responsibility and a demonstration of ability. If you are still helpless against the various problems that arise with IE6, let me walk you through  10 Fixes That Solve IE6 Problems from SitePoint. Learn these 10 methods, and you will be able to solve most IE6 problems.</p>
+<p><img src="http://lh4.ggpht.com/_b8ebAUuMFFU/Scjsy5Z8qyI/AAAAAAAAAtc/WbJzm3Iy2N0/s800/IE6.png" alt="ie6" loading="lazy">
+</p>
+<h3 id="1-use-a-doctype">1. Use a DOCTYPE</h3>
+<p>You need to add a DOCTYPE declaration at the very top of your HTML page. Of course, the strict version is recommended, for example:</p>
+<p><code>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.01//EN&quot;    &quot;http://www.w3.org/TR/html4/strict.dtd&quot;&gt;</code></p>
+<p>Or, the !DOCTYPE for XHTML pages:</p>
+<p><code>&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.0 Strict//EN&quot;    &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd&quot;&gt;</code></p>
+<p>The last thing you want is for IE6 to enter quirks mode—it already has enough quirks as it is.</p>
+<h3 id="2-set-position-relative">2. Set position: relative</h3>
+<p>Setting <code>position:relative</code> solves more than one problem, especially when alignment is needed. Obviously, you need to understand that absolute positioning is relative. Perhaps, because you didn&rsquo;t set it, you have no idea where things have flown off to. For example, you designed an image before each article, and in the end, you find only one image on the page—perhaps they are overlapping.</p>
+<h3 id="3-set-displayinline-on-floated-elements">3. Set display:inline on floated elements</h3>
+<p>This stems from the famous IE6 double margin bug. For example, if you set a DIV to float and set <code>margin-left:5px;</code>, in IE6 it will very likely become <code>margin-left:10px</code>. Here, setting  <code>display:inline；</code> on the floated element solves the problem.</p>
+<h3 id="4-set-haslayout-on-elements">4. Set hasLayout on elements</h3>
+<p>Many IE6 (or IE7) problems can be solved by setting the hasLayout value.(If you don&rsquo;t know what hasLayout is, see <a href="http://haslayout.net/" target="_blank" rel="noopener noreferrer">here</a>
+)</p>
+<p>The simplest way to set the hasLayout value for an element is to add a CSS height or width to it (of course, zoom can also be used, but that is not part of CSS). Setting a specific value is recommended, but sometimes you may not necessarily know the height, and here you may use <code>height:1%</code>. If the parent element does not have a height set, the physical height of the element will not change, but it will already have the hasLayout property.</p>
+<h3 id="5-fix-the-problem-of-repeated-characters">5. Fix the problem of repeated characters</h3>
+<p>Complex layouts can cause text inside some floated elements to appear below the clearing position. This is a strange problem, and the following can help you fix it:</p>
+<ul>
+<li>Make sure the floated element has <code>display:inline;</code> set</li>
+<li>Use <code>margin-right:-3px;</code> in the floated element</li>
+<li>Add an IE comment after the last element of the floated element, for example:
+<code>&lt;!--[if !IE]&gt;把你的注释放这里</code>… <code>&lt;![endif]–&gt;</code>- Add a DIV to the last element (set its width to 90% or a similar height)
+<strong>UPDATE:</strong> The simplest method is to delete all comments.</li>
+</ul>
+<p>You can find more explanations about this at positioniseverything.net.</p>
+<h3 id="6-only-use-hover-on-a-tags-ie6-only-supports-hover-styles-on-a-tags">6. Only use hover on <code>&lt;a&gt;</code> tags; IE6 only supports hover styles on <code>&lt;a&gt;</code> tags</h3>
+<p>Of course, you can still solve this with JS. However, this relates to accessibility issues. It is recommended not to place important content in hover effects implemented with JS.</p>
+<h3 id="7-use-importantor-advanced-selectors-to-target-ie-browsers">7. Use <code>!important</code> or advanced selectors to target IE browsers</h3>
+<p>For example, min-height can avoid using CSS hacks for IE compatibility.</p>
+<p><code>#element {    min-height: 20em;    height: auto !important;    height: 20em; /* 让IE6显示这个高度 */    }</code></p>
+<p>IE6 cannot correctly recognize min-height. You can set a fixed height and let IE6 interpret it as 20em. Even so, it will still change its height as the content size expands. Another approach is to use advanced selectors:</p>
+<p><code>#element {    min-height: 20em;    height: 20em;    }    /* 忽略 IE6 */    #element[id] {    height: auto;    }</code></p>
+<h3 id="8-avoid-proportionally-determined-dimensions">8. Avoid proportionally determined dimensions</h3>
+<p>Proportions will make IE6 go haywire unless you add an exact height to the parent element. Otherwise, add <code>!important</code> to the others, for example:</p>
+<p><code>body{    margin: 2% 0 !important;    margin: 20px 0; /* IE6 可读 */    }</code></p>
+<h3 id="9-test-early-test-often">9. Test early, test often</h3>
+<p>Don&rsquo;t forget to test early and test often, unless your work is already complete. Otherwise, you may spend even more time solving IE6 problems. Generally speaking, if your website performs well in IE6 and Firefox, then other browsers probably won&rsquo;t have any major issues. (At least that&rsquo;s my own experience.)</p>
+<h3 id="10-refactor-your-code">10. Refactor your code</h3>
+<p>In many cases, solving a problem may take more time than refactoring your code. For example, last time I wrote a channel page for the company, I didn&rsquo;t test IE6 performance while building it, which led to many strange problems recently because the layout was relatively complex. Later, I simply refactored the code. It took 2 days. I think that if I had tried to fix the problems instead, I might not have been able to finish it in 2 days.(<a href="http://www.happinesz.cn/archives/1028/" target="_blank" rel="noopener noreferrer">via</a>
+)</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/IE.html" rel="tag">IE</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/260.html"><span>← Newer</span>Top 10 Essentials for Mastering PHP</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/262.html"><span>Older →</span>Front-End Development Handbook for Everyone (Including Tools, Websites, Experience, etc.)</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/111.html">Pagination Control When Printing HTML Pages in IE</a><span>→</span></li>
+    <li><a href="../../info/archives/515.html">Not everyone can build a browser.</a><span>→</span></li>
+    <li><a href="../../info/archives/505.html">Microsoft releases the latest version of IE9</a><span>→</span></li>
+    <li><a href="../../info/archives/256.html">Microsoft will officially release the IE8 browser tonight, including the Simplified Chinese version.</a><span>→</span></li>
+    <li><a href="../../info/archives/194.html">How to configure automatic configuration script settings in Internet Explorer</a><span>→</span></li>
+    <li><a href="../../info/archives/183.html">Changes to Web Content Zone Security Settings in IE6</a><span>→</span></li>
+    <li><a href="../../info/archives/156.html">Make IE downloads multi-threaded</a><span>→</span></li>
+    <li><a href="../../info/archives/143.html">Two Tips for IE7</a><span>→</span></li>
+    <li><a href="../../info/archives/113.html">Keyboard shortcuts for Internet Explorer</a><span>→</span></li>
+    <li><a href="../../info/archives/31.html">Implementing Autocomplete for Text Boxes in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/27.html">My Own IE — Creating a Browser with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/715.html">The &#34;Three Solitary Swords&#34; of Article Writing</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

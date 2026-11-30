@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Are you also working hard to improve the performance of your ASP applications? Be careful not to focus only on the performance of database access and COM …">
+  <meta name="author" content="William Long">
+  <title>Tips and Tricks for Improving ASP Page Display Speed | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/12.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Tips and Tricks for Improving ASP Page Display Speed | Web &amp; Business">
+  <meta property="og:description" content="Are you also working hard to improve the performance of your ASP applications? Be careful not to focus only on the performance of database access and COM …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/12.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Tips and Tricks for Improving ASP Page Display Speed</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Tips and Tricks for Improving ASP Page Display Speed</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-02-03">February 3, 2007</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Are you also working hard to improve the performance of your ASP applications? Be careful not to focus only on the performance of database access and COM components——for users, the display speed of Web pages is equally important. This article introduces several techniques for improving page display speed and some issues that must be noted.</p>
+<p>When arranging the layout of a Web page, one of the most commonly used methods is to define the page structure with HTML tables. For example, suppose a Web page consists of a navigation bar at the top and two columns below it——the left column is a navigation bar, and the right column is the area where the actual content is placed. For such a page, we can use a large table with two rows and two columns for layout: in the first row, merge the two columns and place the top navigation table; in the second row, place a table displaying navigation buttons in the left column, and use another table in the right column to display the actual content of the page. Using this method of nesting tables within tables for layout can achieve very good results.</p>
+<p>If the browser finds a TABLE tag in the page, it will not display this table until it receives the corresponding closing tag &lt; /TABLE &gt;. Therefore, if the entire page is placed in one large table, the entire page will not be displayed until the browser downloads the &lt; /TABLE &gt; tag of this large table. When displaying a page with a very large amount of content (for example, search results or a product catalog on an e-commerce website), the delayed display of the table will cause the display of the entire page to stall.</p>
+<p>To avoid this situation, we should divide the page into multiple smaller and independent table areas.</p>
+<p>In this way, the browser can display each table immediately after its HTML code is downloaded. For the viewer, the page will gradually appear on the screen part by part. More importantly, this kind of page starts displaying on the screen much faster than the previous approach of waiting for the entire page to download before displaying it.
+For the example introduced earlier, instead of using a single large table for page layout, we use three independent tables: the first table displays the navigation bar at the top of the page, made wide enough to display the page content and with its &lt; TABLE &gt;&lt; /TABLE &gt; tag pair given in full; the second table is placed at the lower-left position of the first table, aligned to the left; the last table is located to the right of the second table and is used to hold the page content. Since each part is now an independent table, the browser will display any part immediately once its code has been downloaded. Therefore, the navigation bars at the top and on the left of the page will appear faster than the rest of the page. This avoids making viewers wait for a long time in front of a blank page, and instead gives them the impression that the page has already begun downloading and that the entire page will soon appear on the screen.</p>
+<p>Just as closing the TABLE tag as early as possible enables the browser to quickly display the data in a table, there are two other tags that can also be used in this way to improve display speed: the &lt; OPTION &gt; tag used to create list boxes and the &lt; LI &gt; tag used to create unordered lists.</p>
+<p>ASP programmers often need to access a database to retrieve data and then use the &lt; OPTION &gt; tag to construct a list box.</p>
+<p>Simply modifying the code to close the &lt; OPTION &gt; tag can make the browser display the page faster.
+For example, the following code was originally used:</p>
+<p>Do while not objRS.EOF</p>
+<p>strOptionList = strOptionList &amp; &ldquo;&lt; OPTION VALUE=&rdquo;&quot;&quot; &amp; objRS(&ldquo;ID&rdquo;) &amp;  &quot;&quot;&quot; &gt;&quot; &amp; objRS(&ldquo;ProductName&rdquo;)</p>
+<p>objRS.MoveNext</p>
+<p>Loop</p>
+<p>Response.Write &ldquo;&lt; SELECT SIZE=&ldquo;&ldquo;1&quot;&rdquo; &gt;&rdquo; &amp; strOptionList &amp; &ldquo;&lt; /SELECT &gt;&rdquo;</p>
+<p>Now only one line of code needs to be changed:</p>
+<p>Do while not objRS.EOF</p>
+<p>strOptionList = strOptionList &amp; &ldquo;&lt; OPTION VALUE=&rdquo;&rdquo;&quot; &amp; objRS(&ldquo;ID&rdquo;) &amp; &quot;&quot;&quot; &gt;&quot; &amp; objRS(&ldquo;ProductName&rdquo;) &amp; &ldquo;&lt; /OPTION &gt;&rdquo;</p>
+<p>objRS.MoveNext</p>
+<p>Loop</p>
+<p>Response.Write &ldquo;&lt; SELECT SIZE=&ldquo;&ldquo;1&quot;&rdquo; &gt;&rdquo; &amp; strOptionList &amp; &ldquo;&lt; /SELECT &gt;&rdquo;</p>
+<p>If the code originally used is as follows:</p>
+<p>&lt; UL &gt;</p>
+<p>&lt; LI &gt;Apple</p>
+<p>&lt; LI &gt;Orange</p>
+<p>&lt; LI &gt;Banana</p>
+<p>&lt; /UL &gt;</p>
+<p>Then change it to:</p>
+<p>&lt; UL &gt;</p>
+<p>&lt; LI &gt;Apple&lt; /LI &gt;</p>
+<p>&lt; LI &gt;Orange&lt; /LI &gt;</p>
+<p>&lt; LI &gt;Banana</LI ></p>
+<p>&lt; /UL &gt;</p>
+<p>After these changes, the browser will display the page faster.</p>
+<p>Source: ComputerWorld</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Webmaster.html" rel="tag">Webmaster</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/11.html"><span>← Newer</span>Methods to Prevent ASP Session Loss</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/13.html"><span>Older →</span>Using ASP to Create an Installation Wizard Homepage</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/395.html">Case Study Analysis of PHP Large-Scale Website Architecture</a><span>→</span></li>
+    <li><a href="../../info/archives/65.html">Several ASP Methods for Dynamically Generating XML Documents</a><span>→</span></li>
+    <li><a href="../../info/archives/740.html">Li Xingping: The Number One Webmaster in China</a><span>→</span></li>
+    <li><a href="../../info/archives/724.html">14 Healthy Lifestyle Details Every Webmaster Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/709.html">Five Online Backup Solutions and Analysis of Their Advantages</a><span>→</span></li>
+    <li><a href="../../info/archives/706.html">Why can&#39;t webmasters &#34;survive&#34; anymore?</a><span>→</span></li>
+    <li><a href="../../info/archives/693.html">What channels are available for defending rights after being infringed upon on the Internet?</a><span>→</span></li>
+    <li><a href="../../info/archives/665.html">The Impact of the New Domain Name Policy on Domain Name Registrants</a><span>→</span></li>
+    <li><a href="../../info/archives/664.html">Webmaster Story: The Experience of Having a Website Domain Stolen</a><span>→</span></li>
+    <li><a href="../../info/archives/648.html">How to Properly Launch Website Analytics Work</a><span>→</span></li>
+    <li><a href="../../info/archives/642.html">23 Free Website Status Monitoring Services</a><span>→</span></li>
+    <li><a href="../../info/archives/635.html">Revealing the Four Major Hacker Factions</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JavaServer PagesTM (JSP) technology provides a simple and fast way to create Web pages that display dynamically generated content. The design purpose of JSP …">
+  <meta name="author" content="William Long">
+  <title>Java JSP White Paper | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/56.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Java JSP White Paper | Web &amp; Business">
+  <meta property="og:description" content="JavaServer PagesTM (JSP) technology provides a simple and fast way to create Web pages that display dynamically generated content. The design purpose of JSP …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/56.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Java JSP White Paper</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Java JSP White Paper</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-06-17">June 17, 2007</time>
+      <span aria-hidden="true">·</span>
+      15 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>JavaServer PagesTM (JSP) technology provides a simple and fast way to create Web pages that display dynamically generated content. The design purpose of JSP technology is to make it easier and faster to build Web-based applications that can work with a variety of Web servers, application servers, browsers, and development tools.</p>
+<p>This white paper provides a comprehensive overview of JSP technology, describing its development background and the overall goals of this technology. At the same time, in a simple example, it also describes the key components of a page based on JavaTM technology.</p>
+<p>Developing Web-based Applications: Background</p>
+<p>In the short history of the World Wide Web, it has evolved from a network that mostly displayed static information to an infrastructure for trading stocks and purchasing books. Across a wide variety of applications, there appears to be no limit to the Web-based clients that may be used.</p>
+<p>Browser-based client applications have several advantages over traditional client/server-based applications. These advantages include nearly unlimited client access and greatly simplified application deployment and management (to update an application, administrators only need to change one server-based program rather than thousands of applications installed on clients). As a result, the software industry is rapidly moving toward building multi-tier applications with browser-based clients.</p>
+<p>These rapidly growing and sophisticated Web-based applications require improvements in development technology. Static HTML is a good choice for displaying relatively static content;</p>
+<p>The new challenge lies in creating interactive web-based applications in which page content is based on user requests or system state rather than predefined text.
+An early solution to this problem was the use of the CGI-BIN interface; developers wrote separate programs related to the interface, as well as web-based applications, and the latter invoked the former through the web server. This approach had serious scalability problems——each new CGI required a new process on the server. If multiple users accessed the program concurrently, these processes would consume all available resources of the web server, and system performance would degrade to an extremely low level.</p>
+<p>Some web server vendors have attempted to simplify the development of web applications by providing &ldquo;plug-ins&rdquo; and APIs for their servers. These solutions are tied to specific web servers and cannot solve the problem of solutions spanning multiple vendors. For example, Microsoft&rsquo;s Active Server PagesTM (ASP) technology makes it easier to create dynamic content on web pages, but it can only work on Microsoft&rsquo;s IIS and Personal Web Server.</p>
+<p>Other solutions also exist, but none can be easily mastered by an ordinary page designer. For example, technologies such as Java Servlets can make it easy to write server-side code for interactive applications in the Java language.A Java Servlet is a Java technology-based program that runs on the server side (unlike an Applet, which runs in the browser). Developers can write such a Servlet to receive HTTP requests from a Web browser, dynamically generate a response (possibly by querying a database to fulfill the request), and then send a response containing an HTML or XML document to the browser.</p>
+<p>With this approach, the entire Web page must be produced within the Java Servlet. If a developer or Web administrator wants to adjust the page display, they have to edit and recompile the Java Servlet, even if it is already logically functional. With this approach, generating pages with dynamic content still requires application development skills.</p>
+<p>Clearly, what is needed is an industry-wide solution for creating dynamic content pages. This solution will address the limitations of the current approach, namely:</p>
+<p>Ability to run on any Web or application server</p>
+<p>Separation of application logic from page display</p>
+<p>Ability to develop and test quickly</p>
+<p>Simplification of the process of developing Web-based interactive applications</p>
+<p>JavaServer Pages (JSP) technology was designed to meet these requirements. The JSP specification is the result of extensive collaboration among Web server, application server, transaction system, and development tool vendors.Sun Microsystems Inc. developed this specification to integrate and balance the existing technologies and tools that support the Java programming environment (for example, Java Servlet and JavaBeansTM). The result is a new approach to developing Web-based applications that gives page designers using component-based application logic powerful capabilities.</p>
+<p>The JavaServer Pages Technical Approach to Web Application Development</p>
+<p>In developing the JSP specification, Sun Microsystems Inc. collaborated with many leading Web server, application server, and development tool vendors, as well as a wide variety of experienced development communities. The result is a development approach that balances portability and ease of use for application and page developers.</p>
+<p>JSP technology accelerates the development of dynamic Web pages in several ways:</p>
+<p>Separating content generation from presentation</p>
+<p>Using JSP technology, Web page developers can use HTML or XML tags to design and format the final page. JSP tags or scriptlets are used to generate the dynamic content on the page (content that varies according to the request, such as requesting account information or the price of a particular bottle of wine). The logic that generates the content is encapsulated in tags and JavaBeans components and bundled in scriptlets, with all scripts running on the server side.If the core logic is encapsulated in tags and Beans, then others, such as web administrators and page designers, can edit and use JSP pages without affecting the generation of content.</p>
+<p>On the server side, the JSP engine interprets JSP tags and small scripts, generates the requested content (for example, by accessing JavaBeans components, using JDBCTM technology to access databases, or including files), and sends the result back to the browser in the form of HTML (or XML) pages. This helps authors protect their own code while guaranteeing full usability on any HTML-based web browser.</p>
+<p>Emphasis on reusable components</p>
+<p>The vast majority of JSP pages rely on reusable, cross-platform components (JavaBeans or Enterprise JavaBeansTM components) to perform the more complex processing required by the application. Developers can share and exchange components that perform common operations, or make these components available to more users or client groups. The component-based approach accelerates the overall development process and enables various organizations to strike a balance between their existing skills and development efforts that optimize results.</p>
+<p>Using tags to simplify page development</p>
+<p>Web page developers are not all programmers familiar with scripting languages. JavaServer Page technology encapsulates many of the functions needed for dynamic content generation in easy-to-use, JSP-related XML tags. Standard JSP tags can access and instantiate JavaBeans components, set or retrieve component properties, download Applets, and perform functions that are otherwise more difficult and time-consuming to code.</p>
+<p>JSP technology is extensible through the development of customized tag libraries. In the future, third-party developers and others can create their own tag libraries for commonly used functionality. This enables Web page developers to work with familiar tools and components that perform specific functions just like tags.</p>
+<p>JSP technology can be easily integrated into a variety of application architectures to leverage existing tools and techniques, and extends to support enterprise-level distributed applications. As part of the Java technology family and a component of Java 2 (Enterprise Edition architecture), JSP technology can support highly complex Web-based applications.</p>
+<p>Since the built-in scripting language of JSP pages is based on the Java programming language, and all JSP pages are compiled into Java Servlets, JSP pages enjoy all the benefits of Java technology, including robust memory management and security.</p>
+<p>As part of the Java platform, JSP possesses the Java programming language&rsquo;s &ldquo;write once, run anywhere&rdquo; characteristic. As more and more vendors add JSP support to their products, you can use the servers and tools of your choice, and changing tools or servers does not affect the current application.</p>
+<p>When integrated with the Java 2 Platform, Enterprise Edition (J2EE) and Enterprise JavaBean technology, JSP pages will provide enterprise-level scalability and performance, which is essential for deploying Web-based applications in virtual enterprises.</p>
+<p>What does a JSP page look like?</p>
+<p>The JSP page looks like a standard HTML and XML page, with additional elements that the JSP engine can process and extract. Typically, JSP elements create text that is inserted into the final page.</p>
+<p>Using examples is the best way to describe JSP technology. The following JSP page is very simple; it prints the year and the day of the current month, and welcomes you with &ldquo;Good Morning&rdquo; or &ldquo;Good Afternoon&rdquo; depending on the time.</p>
+<p>This page combines ordinary HTML with a large number of JSP elements.</p>
+<p>A call to the clock JavaBeans component</p>
+<p>An include of an external file (for copyright information)</p>
+<p>JSP expressions and scripts</p>
+<HTML>
+<p>&lt;%@ page language==&ldquo;java&rdquo; imports==&ldquo;com.wombat.JSP.*&rdquo; %&gt;</p>
+<H1>Welcome</H1>
+<P>Today is </P>
+<p>&lt;jsp:useBean id==&ldquo;clock&rdquo; class==&ldquo;calendar.jspCalendar&rdquo; /&gt;</p>
+<UL>
+<LI>Day: <%==clock.getDayOfMonth() %>
+<LI>Year: <%==clock.getYear() %>
+</UL>
+<p>&lt;% if (Calendar.getInstance().get(Calendar.AM_PM) ==== Calendar.AM) { %&gt;</p>
+<p>Good Morning</p>
+<p>&lt;% } else { %&gt;</p>
+<p>Good Afternoon</p>
+<p>&lt;% } %&gt;</p>
+<p>&lt;%@ include file==&ldquo;copyright.html&rdquo; %&gt;</p>
+</HTML>
+<p>This page contains the following components:</p>
+<p>A JSP directive that passes information to the JSP engine. In this example, the first line specifies the location of some Java programming language extensions that the page will access. Directives are set within the &lt;%@ and %&gt; tags.</p>
+<p>Static template data: Any markup that the JSP engine does not recognize will be sent along with the resulting page. Typically, this markup is HTML or XML. In the example above, this includes the unordered list (UL) and H1 tags.</p>
+<p>JSP actions or tags: These are typically implemented as standard or custom tags and have XML tag syntax. In this example, the jsp:useBean tag instantiates the server-side Clock JavaBean.</p>
+<p>An expression: The JSP engine evaluates everything between the &lt;%= and %&gt; markers. In the above list items, the Day and Year property values of the Clock component are returned as strings and inserted into the JSP file as output. In the above example, the first list item is the day, and the second is the year.</p>
+<p>Scriptlets are small scripts that execute functionality not supported by tags or that tie everything together. The built-in scripting language of JSP 1.0 software is based on the Java language. The scriptlet in the above example determines whether it is morning or afternoon and welcomes the user accordingly.</p>
+<p>This example may be small, but technically it is not. From a business perspective, critical processing can be encapsulated in server-side components, and Web developers can easily access this information using familiar syntax and tools. Java-based scriptlets provide a flexible way to perform other functions without requiring an extended scripting language. The page as a whole is readable and understandable, which makes it easier to find or prevent problems and</p>
+<p>share work.</p>
+<p>Some of these components are described in more detail below.</p>
+<p>JSP Directives</p>
+<p>JSP pages use JSP directives to pass instructions to the JSP engine.</p>
+<p>This includes:
+JSP page directives convey page-related information, such as buffer and thread information or error handling.</p>
+<p>Language directives specify the scripting language, as well as all extensions.</p>
+<p>Include directives (shown in the example above) can be used to include an external document within a page. A good example is a copyright document or a company information document——storing that document in a central location and including it in pages is easier than updating it in each JSP page. Of course, the included file may also be another JSP file.</p>
+<p>Tag library directives indicate a custom tag library that the page can call.</p>
+<p>JSP Tags</p>
+<p>The vast majority of JSP processing is accomplished through XML-based tags related to JSP. JSP 1.0 contains a large number of standard tags, which as core tags include:</p>
+<p>jsp:useBean This tag declares the use of a JavaBeans component instance. If an instance of the component does not exist, the JavaBeans component will instantiate and register this tag.</p>
+<p>jsp:setProperty This tag sets the value of a property in a component instance.</p>
+<p>jsp:getProperty This tag retrieves the value of a property of a component instance, converts it to a string, and places it into the implicit object &ldquo;out&rdquo;.</p>
+<p>jsp:include</p>
+<p>jsp:forward</p>
+<p>Version 1.1 will contain more standard tags.</p>
+<p>The advantage of identifiers is that they are easy to use and share across applications. The real power of identifier-based syntax comes from the development of customer identifier libraries, enabling tool vendors or others to create and dispatch identifiers for specific requirements.</p>
+<p>Scripting Elements</p>
+<p>JSP pages can contain small scripts within the page, called scriptlets. A scriptlet is a code fragment that is executed during request processing. Scriptlets can be combined with static elements in the page (as in the example above) to create dynamically generated pages.</p>
+<p>Scripts are described between the &lt;% and %&gt; markers. Everything between these markers is executed by the scripting language engine, which in our example is the Java virtual machine on the host.</p>
+<p>The JSP specification supports all commonly used scripting elements, including expressions and declarations.</p>
+<p>Application Model of JSP Pages</p>
+<p>JSP pages are executed by a JSP engine, which is installed on a Web server or an application server that uses JSP. The JSP engine accepts client requests for JSP pages and generates responses containing JSP pages to the client.</p>
+<p>JSP pages are typically compiled into Java Servlets. The latter is a standard Java extension, described in more detail at <a href="http://www.java.sun.com" target="_blank" rel="noopener noreferrer">www.java.sun.com</a>
+. Page developers have access to the full Java application environment to take advantage of the extensibility and portability of Java technology.When a JSP page is called for the first time, if it does not already exist, it is compiled into a Java Servlet class and stored in the server&rsquo;s memory. This enables very fast responses to subsequent calls to that page. (This avoids the problem of CGI-BIN spawning a new process for each HTTP request, or the runtime syntax analysis caused by server-side includes.)</p>
+<p>JSP pages can be incorporated into many different application architectures or models. JSP pages can be used in combinations composed of different protocols, components, and formats. The following subsections describe some possible scenarios.</p>
+<p>A Simple Application</p>
+<p>In a simple implementation, the browser directly calls a JSP page, and the JSP page itself generates the requested content (possibly invoking JDBC to retrieve information directly from a database). The JSP page can invoke JDBC or Java BlendTM components to generate results and create standard HTML, which is sent back to the browser as the result.</p>
+<p>This model essentially replaces the CGI-BIN concept with JSP pages (compiled into Java Servlets). This approach has the following advantages:</p>
+<p>Simple and fast programming</p>
+<p>Page authors can easily generate dynamic content based on requests and resource states</p>
+<p>This structure works well for many applications, but it cannot scale to large numbers of concurrent Web-based clients accessing scarce enterprise resources, because each client must establish or share a connection to the available content resources.</p>
+<p>For example, if a JSP page accesses a database, it may create many database connections, which will affect database performance.</p>
+<p>A Flexible Application Using Java Servlets</p>
+<p>In another possible configuration, a web-based client may make a request directly to a Java Servlet, which generates dynamic content, bundles the results into a result object, and invokes a JSP page. The JSP page accesses the dynamic content from that object and sends the results (such as HTML) back to the browser.</p>
+<p>This approach creates more reusable components that can be shared among applications and can serve as part of a larger application. However, scalability issues still exist when handling connections to enterprise resources such as databases.</p>
+<p>Scalable Processing Using Enterprise JavaBean Technology</p>
+<p>JSP pages can also serve as a middle tier in an Enterprise JavaBean (EJB) architecture. In this case, JSP pages and back-end resources interact through EJB components.</p>
+<p>EJB components manage access to back-end resources, thereby providing scalable performance for numerous concurrent users. For e-commerce or other applications, EJB manages transactions and potential security. This simplifies JSP pages. This model is supported by the Java 2 Enterprise Edition (J2EE) platform.</p>
+<p>Integration of JSP Pages with XML Technology</p>
+<p>JSP pages can be used to generate XML and HTML pages.</p>
+<p>For simple XML generation, developers can include XML identifiers and static template portions of JSP pages. For dynamic XML generation, server-based objects and customized identifiers that generate XML output are used.</p>
+<p>JSP pages are not incompatible with XML tools. Although Sun designed the JSP specification so that JSP pages are easy for creators even when manipulated by hand, the JSP specification also provides a mechanism for creating an XML version of any JSP page. Through this approach, XML tools can author and manipulate JSP pages.</p>
+<p>By converting JSP identifiers and elements into XML-compatible counterparts, XML-based tools can be used to manipulate JSP pages. For example, scripts can be enclosed in &lt;% and %&gt;, or in the XML-tag-based <a href="#ZgotmplZ">jsp:scriptlet</a>
+ and &lt;/jsp:scriptlet&gt;. In fact, it is possible to convert a JSP page into an XML page through the following simple steps, which include:</p>
+<p>Add a JSP root element</p>
+<p>Convert elements and directives into XML-compatible counterparts</p>
+<p>Create CDATA elements for other elements on the page (usually non-JSP)</p>
+<p>Through this XML-compatible approach, designers who create HTML pages still have an easy-to-use environment for quickly creating dynamic Web pages, while XML-based tools and services can integrate with JSP pages and work with JSP-compatible servers.</p>
+<p>The Future of JSP Technology</p>
+<p>JSP technology is designed as an open, extensible standard for building dynamic Web pages. Developers can use JSP pages to create portable Web applications that run on different Web and application servers for different situations, regardless of which authoring tools are chosen to suit their own circumstances and needs.</p>
+<p>Through cooperation with industry leaders, Sun ensures that the JSP specification is open and portable. They can be written and deployed anywhere using any client and server platform. In the future, tool vendors and other companies will extend the platform&rsquo;s capabilities by providing customized tag libraries for specialized functions.</p>
+<p>Version 1.0 of the JSP specification is the first step toward an open, industry-standard approach to dynamic Web page generation. Version 1.0 establishes the foundation for this approach through a core set of tags, implicit objects, and the basic functionality needed to begin creating dynamic Web pages. Several Web server, application server, and development tool vendors are already adding JSP 1.0 support to their products, so the industry already has initial, immediate support.</p>
+<p>Version 1.1, to be completed in late 1999, extends this version through greater XML support, customized tags, and integration with J2EE. Moreover, vendors may optionally extend and expand the basic, required functionality in the JSP specification. JSP engines can powerfully support multiple scripting languages and object models. As the industry expands and uses JSP technology&rsquo;s capabilities, Sun is also committed to ensuring that JSP technology maintains its inherent portability across platforms and servers.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/55.html"><span>← Newer</span>History and Goals of the EJB Architecture</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/57.html"><span>Older →</span>Java JDBC Overview</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+    <li><a href="../../info/archives/292.html">The Top Ten Most Widely Used JavaScript Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/289.html">Encryption and Anti-Encryption of Java Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/288.html">Implementing a Digital Signature System in Java</a><span>→</span></li>
+    <li><a href="../../info/archives/281.html">Current Status and Prospects of PHP Development Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/273.html">Java Will Become Oracle&#39;s Ace Product</a><span>→</span></li>
+    <li><a href="../../info/archives/189.html">Solution to garbled Chinese email subject lines when sending UTF-8 encoded emails with PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/159.html">Five Development Points Every PHP Developer Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/83.html">PHP String Operations Beginner&#39;s Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/58.html">EJB Programming Model</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

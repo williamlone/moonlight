@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Installing and uninstalling software on Linux has always been a difficult problem for many new users. In Windows, we can use the installer/uninstaller that …">
+  <meta name="author" content="William Long">
+  <title>Basic Software Installation and Uninstallation on Linux | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/175.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Basic Software Installation and Uninstallation on Linux | Web &amp; Business">
+  <meta property="og:description" content="Installing and uninstalling software on Linux has always been a difficult problem for many new users. In Windows, we can use the installer/uninstaller that …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/175.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Basic Software Installation and Uninstallation on Linux</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Basic Software Installation and Uninstallation on Linux</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-06-14">June 14, 2008</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Installing and uninstalling software on Linux has always been a difficult problem for many new users. In Windows, we can use the installer/uninstaller that comes with the software or the &ldquo;Add/Remove Programs&rdquo; feature in the Control Panel. Similarly, Linux has a powerful software installation and uninstallation tool called RPM. It can be used to build, install, query, update, and uninstall software. This tool is used from the command line. Type rpm at the Shell prompt to get help information for this command.</p>
+<p><strong>Software Installation</strong></p>
+<p>There are two main forms of software installation on Linux. The first type of installation file is named xxx.tar.gz; the other type of installation file is named xxx.i386.rpm. Software distributed in the first form is mostly released as source code; the second form is distributed directly as binaries.</p>
+<p>For the first type, the installation method is as follows:</p>
+<ol>
+<li>First, copy the installation file to your directory. For example, if you are logged in as root, copy the software to /root.</li>
+</ol>
+<p>#cp xxx.tar.gz /root</p>
+<ol start="2">
+<li>Since the file is compressed and packaged, you should decompress it. The command is:</li>
+</ol>
+<p>#tar xvzf filename.tar.gz If it is in filename.tar.bz2 format, you should use tar jxvf filename.tar.bz2 to decompress it</p>
+<ol start="3">
+<li>After executing this command, the installation file will be decompressed into the current directory according to its path.</li>
+</ol>
+<p>You can use the ls command to see the decompressed files. Usually among the files produced after decompression there is a file called &ldquo;Install&rdquo;. This file is a plain text file that describes in detail how to install the software package.4. Execute an executable script program named configure produced after decompression. It is used to check whether the system has the libraries required for compilation, and whether the versions of the libraries meet the needs of compilation and other system information required for installation. It prepares for the subsequent compilation work. The command is: #./configure</p>
+<p>If you want to install the software to a specified directory, you should use #./configure &ndash;prefix=/your specified directory. For example, if I want to install mlterm into the /opt/mlterm directory, I should enter the following</p>
+<p>#./configure &ndash;prefix=/opt/mlterm</p>
+<ol start="5">
+<li>
+<p>After the check passes, a MakeFile file for compilation will be generated. At this point, you can begin compiling. The compilation process takes different amounts of time depending on the size of the software and the performance of the computer. The command is: #make.</p>
+</li>
+<li>
+<p>After successful compilation, type the following command to begin installation:</p>
+</li>
+</ol>
+<p>#make install</p>
+<ol start="7">
+<li>After installation is complete, you should clear the temporary files generated during compilation and the files generated during configuration. Type the following commands:</li>
+</ol>
+<p>#make clean</p>
+<p>#make distclean</p>
+<p>At this point, the software installation is finished.</p>
+<p>For the second type, its installation method is much simpler.Just like the first method, copy the installation file to your directory. Then use rpm to install the file. The command is as follows:</p>
+<p>#rpm -i filename.i386.rpm</p>
+<p>rpm will automatically unpack the installation file, install the software to the default directory, and register the software&rsquo;s installation information in the rpm database. The purpose of the parameter i is to make rpm enter installation mode.</p>
+<p><strong>Uninstalling Software</strong></p>
+<ol>
+<li>Software is mainly uninstalled using rpm. To uninstall software, you first need to know the name under which the package is registered in the system. Type the command:</li>
+</ol>
+<p>#rpm -q -a</p>
+<p>to query all the software packages currently installed on the system.</p>
+<ol start="2">
+<li>Once you have determined the name of the software to uninstall, you can begin actually uninstalling it. Type the command:</li>
+</ol>
+<p>#rpm -e [package name]</p>
+<p>to uninstall the software. The purpose of the parameter e is to make rpm enter uninstall mode. It uninstalls the software package named [package name]. Since various software packages in the system have dependencies on one another, if the software cannot be uninstalled due to dependencies, rpm will give a prompt and stop the uninstallation. You can use the following command to ignore dependencies and start uninstalling directly:</p>
+<p>#rpm -e [package name] -nodeps</p>
+<p>Uninstalling while ignoring dependencies may cause some other software in the system to become unusable.</p>
+<p>What if you want to know where the rpm package was installed?</p>
+<p>You should use #rpm -ql [package name]</p>
+<ol start="3">
+<li>How do I uninstall software installed from a source package?</li>
+</ol>
+<p>It is best to read the README and INSTALL files; generally they explain this, but most software does not provide an uninstall method for source packages; we can find the software&rsquo;s installation point and delete it. It mainly depends on where you installed it.</p>
+<p>For example:</p>
+<p>If you specify a directory when installing the software, this problem won&rsquo;t be difficult either;</p>
+<p>For example, installing gaim from a source package:</p>
+<p>#./configure &ndash;prefix=/opt/gaim</p>
+<p>#make</p>
+<p>#make install</p>
+<p>If installing mlterm:</p>
+<p>#./configure &ndash;prefix=/opt/mlterm</p>
+<p>#make</p>
+<p>#make install</p>
+<p>Just specify that all software installed from source packages be installed in the /opt directory, and then you&rsquo;ll know where it is;</p>
+<p>If you want to delete it, just delete the corresponding software directory;</p>
+<p>Some software requires running make uninstall in the extracted installation directory, and that uninstalls it.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Internet.html" rel="tag">Internet</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/174.html"><span>← Newer</span>Use the PING command to easily diagnose TCP/IP faults</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/176.html"><span>Older →</span>10 Tips for Using Google Reader</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/347.html">The differences between the three properties for obtaining a user&#39;s IP address</a><span>→</span></li>
+    <li><a href="../../info/archives/187.html">Common Network Commands and Detailed Command Explanations</a><span>→</span></li>
+    <li><a href="../../info/archives/184.html">How to Solve the Problem of Inaccessible BlogSpot</a><span>→</span></li>
+    <li><a href="../../info/archives/176.html">10 Tips for Using Google Reader</a><span>→</span></li>
+    <li><a href="../../info/archives/174.html">Use the PING command to easily diagnose TCP/IP faults</a><span>→</span></li>
+    <li><a href="../../info/archives/145.html">Ten Coolest Uses of Del.icio.us</a><span>→</span></li>
+    <li><a href="../../info/archives/741.html">The History of the Battle for the &#34;Iron Throne&#34; of China&#39;s Internet</a><span>→</span></li>
+    <li><a href="../../info/archives/694.html">Internet thinking or thinking internet</a><span>→</span></li>
+    <li><a href="../../info/archives/692.html">Ten Reasons Why Shanghai&#39;s Internet Industry Can&#39;t Beat Beijing&#39;s</a><span>→</span></li>
+    <li><a href="../../info/archives/641.html">Eight years at Cisco: heaven or hell?</a><span>→</span></li>
+    <li><a href="../../info/archives/639.html">The world has become the world of the Internet.</a><span>→</span></li>
+    <li><a href="../../info/archives/638.html">What will be the next to be affected by the Internet revolution?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

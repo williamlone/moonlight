@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content=" Introduction Many developers and users are looking for convenient ways to access databases from Java programs. Since Java is robust, secure, easy to use, easy …">
+  <meta name="author" content="William Long">
+  <title>Java JDBC Overview | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/57.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Java JDBC Overview | Web &amp; Business">
+  <meta property="og:description" content=" Introduction Many developers and users are looking for convenient ways to access databases from Java programs. Since Java is robust, secure, easy to use, easy …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/57.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Java JDBC Overview</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Java JDBC Overview</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-06-20">June 20, 2007</time>
+      <span aria-hidden="true">·</span>
+      16 min read
+    </p>
+  </header>
+
+  <div class="post-content"><ol>
+<li>Introduction</li>
+</ol>
+<p>Many developers and users are looking for convenient ways to access databases from Java programs. Since Java is robust, secure, easy to use, easy to understand, and can be automatically downloaded from the network, it has become a good language foundation for developing database applications. It offers many of the advantages of C, C++, Smalltalk, BASIC, COBOL, and 4GLs. Many companies have already begun work on connecting Java with DBMSs.</p>
+<p>Many Java application developers hope to be able to write programs independent of any particular DBMS, and we also believe that a DBMS-independent interface will make connecting to a wide variety of DBMSs as convenient as possible and development faster. So we think it is very meaningful to define a general SQL database access framework that provides a uniform interface on top of various database connection modules. This allows programmers to deal with a single database interface, makes database-independent Java tools and products possible, and enables developers of database connections to offer a wide variety of connection solutions. We see an urgent task for us to define a general, low-level Java DataBase Connectivity (JDBC) API that supports basic SQL functionality.</p>
+<p>Fortunately, we do not have to design a SQL API from scratch. We can build our work on the X/Open SQL CLI (Call Level Interface) (which is also the basis of Microsoft&rsquo;s ODBC).</p>
+<p>Our main task is to define a natural Java interface to connect with the basic abstraction layers and concepts defined in X/Open CLI.</p>
+<p>It is very important that the JDBC API gains support from database vendors, connectivity vendors, ISVs, and application developers. We believe that building our work on the ODBC abstraction layer will make JDBC more easily accepted by everyone. Moreover, from a technical standpoint, ODBC is a good foundation for our design work.</p>
+<p>Because ODBC is a C language interface, using ODBC directly in Java is inappropriate. Calling C code from Java has many inconveniences in terms of security, robustness, ease of implementation, portability, and so on. It prevents many of Java&rsquo;s advantages in these areas from being realized.</p>
+<p>We have already implemented an API built on ODBC in the short term. In the long term, we can provide implementations through other means.</p>
+<ol>
+<li>
+<ol>
+<li>Notes</li>
+</ol>
+</li>
+</ol>
+<p>We are very grateful to the many early workers in the fields of databases, database connectivity, and database tools. They provided excellent comments and suggestions for the early drafts of JDBC. Their work has played an invaluable role in this specification.</p>
+<ol start="2">
+<li>Goals and Philosophy</li>
+</ol>
+<p>This section describes the goals and philosophy that guided the development of this API.</p>
+<ol start="2">
+<li>
+<ol>
+<li>SQL-Level API</li>
+</ol>
+</li>
+</ol>
+<p>Our primary goal is to define a &ldquo;call-level&rdquo; SQL interface for Java.</p>
+<p>This means that our primary focus is on executing raw SQL statements and retrieving results. We anticipate that higher-level APIs will also be defined, and these may be built on top of the lower-level interfaces.
+These higher-level interfaces include directly and transparently mapping table data into Java classes, representing more general queries with syntax trees, and embedding SQL syntax within Java.</p>
+<p>We hope that a large number of application development tools will use our API. However, we also hope that programmers will be able to use our API, especially since at present there is no other means (presumably meaning database access means) in Java.</p>
+<ol start="2">
+<li>
+<ol start="2">
+<li>SQL Compliance</li>
+</ol>
+</li>
+</ol>
+<p>Database systems support various SQL syntaxes and semantics, and they are inconsistent with each other in relatively advanced features such as outer joins and embedded procedures, although we can hope that over time these parts of SQL can become standardized. At the same time, we adopt the following attitude and position:</p>
+<p>In fact, an application query need not even be SQL, or it may be a specialized derivative of SQL, e.g. for document or image queries, designed for specific DBMSs.</p>
+<p>In order to pass JDBC compliance tests and to be called &ldquo;JDBC COMPLIANT &quot; we require that a driver support at least ANSI SQL-2 Entry Level. This gives applications that want wide portability a guaranteed least common denominator. We believe ANSI SQL-2 Entry Level is reasonably powerful and is reasonably widely supported today.</p>
+<p>JDBC allows query expressions to be passed directly to the underlying data driver, so that a program can obtain as much SQL functionality as possible, but the query may be rejected by the DBMS. In fact, a program&rsquo;s query may not even be SQL, or may be a special evolution of SQL, for example: text or graphical queries designed for a specific database.</p>
+<p>In order to pass the JDBC compliance test and be able to be called JDBC compliant, we require that a driver support at least the ANSI SQL-2 standard. This gives applications that want wide portability a guaranteed least common denominator (the original text of this sentence is: This gives applications that want wide portability a guaranteed least common denominator.).</p>
+<p>We believe that ANSI SQL-2 is powerful enough and sufficiently supported.
+2.3. JDBC must be buildable on top of existing database interfaces</p>
+<p>We must be able to ensure that the JDBC SQL API can be built on top of ordinary SQL APIs, especially ODBC. These requirements have already influenced some parts of this specification, particularly the handling of OUT parameters and large data blocks.</p>
+<p>2.4. It must be ensured that this interface remains consistent with the rest of the Java system</p>
+<p>The positive response to Java has already been very enthusiastic. To a large extent, this is because the language standard and the standard runtime library are regarded as consistent, simple, and powerful. We will do our utmost to provide this Java database interface, which will build on the existing style of the Java core and further strengthen it.</p>
+<ol start="2">
+<li>
+<ol start="5">
+<li>Keep it simple</li>
+</ol>
+</li>
+</ol>
+<p>We would prefer to keep this base API as simple as possible, at least initially. In general we would prefer to provide a single mechanism for performing a particular task, and avoid providing duplicate mechanisms. We will extend the API later if any important functionality is missing.</p>
+<p>We will strive to keep the basic API as simple as possible, at least initially. Generally speaking, we hope to provide only one approach for accomplishing each specific task, and avoid providing multiple approaches. If some important functionality is missing, then we will extend this API at a later time.</p>
+<ol start="2">
+<li>
+<ol start="6">
+<li>Maintain strong, static typing as much as possible</li>
+</ol>
+</li>
+</ol>
+<p>We hope to keep this JDBC API as strongly typed as possible, so that as much type information as possible can be expressed statically. This allows as many errors as possible to be discovered at compile time.</p>
+<p>Since SQL itself is dynamically typed, we may encounter type mismatch problems while the program is running.</p>
+<p>For example, when a programmer expects SELECT to return an integer, but what is actually returned is the string &ldquo;foo&rdquo;. But we still want programmers to express clearly at compile time the type they expect, so that we can perform as many static checks as possible. We also want to be able to support dynamic type interfaces when necessary (see Chapter 4).
+2. 7. Keep common tasks simple</p>
+<p>We want common tasks to be simple, while uncommon tasks remain feasible.</p>
+<p>A common task is when a programmer executes a simple SQL statement with no parameters (for example: SELECT, INSERT, UPDATE, DELETE), and then (for example, for SELECT) processes the returned tuples with simple types. A SQL statement with IN parameters is also common.</p>
+<p>A less common but still very important scenario is when a programmer uses SQL statements with INOUT and OUT parameters. We also need to support SQL statements that read and write multi-megabyte objects, and more special cases include a statement returning multiple result sets.</p>
+<p>We want the use of metadata to be minimal, something that only experienced programmers and development tools need to deal with. Metadata access functions and dynamic typed data access functions are at the end of this document; ordinary programmers need not concern themselves with these chapters.</p>
+<ol start="2">
+<li>
+<ol start="8">
+<li>Different functionality is implemented by different methods (functions) (&ldquo;methods&quot;The original text is: method, this translation is the same as VB&rsquo;s)</li>
+</ol>
+</li>
+</ol>
+<p>One interface design style is to use very few procedures and provide many control flags passed as parameters, so that they can be used to influence a wide range of various behaviors, to express different functions. This tends to use many methods, but each method is relatively easy to understand.</p>
+<p>Generally speaking, Java core classes use different methods (method). The main advantage of this approach is that programmers who are just starting to learn the basic interface do not need to be troubled by the parameters associated with complex functions. We strive to adopt the same strategy in the JDBC interface. Generally speaking, use different methods rather than different flags and multi-purpose methods.</p>
+<ol start="3">
+<li>Interface Overview</li>
+</ol>
+<p>The interface is divided into two levels: one is the JDBC API for programmers, and the other is the underlying JDBC Driver API.</p>
+<p>3.1. JDBC API</p>
+<p>The JDBC API is described as a set of abstract Java interfaces, enabling applications to open a connection to a database, execute SQL statements, and process the results.</p>
+<p>The most important interfaces are:</p>
+<p>java.sql.DriverManager handles the loading of drivers and provides support for creating new database connections.</p>
+<p>java.sql.Connection represents a connection to a specific database.</p>
+<p>java.sql.Statement represents a specific container for executing SQL statements against a specific database.</p>
+<p>java.sql.ResultSet controls access to the row data of a specific statement.</p>
+<p>Among them, java.sql.Statement has two subtypes:</p>
+<ol>
+<li>
+<p>java.sql.PreparedStatement is used to execute precompiled SQL statements.</p>
+</li>
+<li>
+<p>java.sql.CallableStatement is used to execute calls to embedded procedures within a database.</p>
+</li>
+</ol>
+<p>The following sections provide more description of how JDBC operates, with the complete definition found in Chapter 13. In addition, Chapter 15 describes how the system obtains database metadata information.</p>
+<ol start="3">
+<li>
+<ol start="2">
+<li>JDBC Driver API</li>
+</ol>
+</li>
+</ol>
+<p>java.sql.Driver is fully defined in Chapter 9. Most JDBC drivers only need to implement the abstract classes defined by these JDBC APIs. In particular, all drivers must provide implementations of java.sql.Connection, java.sql.Statement, java.sql.PreparedStatement, and java.sql.ResultSet. If the target DBMS provides embedded procedures with OUT parameters, then the java.sql.CallableStatement interface must also be provided.</p>
+<p>Each database driver must provide a class: java.sql.Driver so that the system can be managed by java.sql.DriverManager.
+One obvious driver is to provide a JDBC implementation on top of ODBC, thereby providing a JDBC-ODBC bridge to the ODBC interface, as shown in the previous figure. Since JDBC is placed after ODBC, it is simple and efficient to implement.</p>
+<p>Another useful driver directly accesses a database-independent network protocol. It is desirable to publish a protocol that allows multiple server implementations, for example on ODBC or a specific DBMS (although there are already some products using fixed protocols, we do not intend to standardize them).</p>
+<ol start="4">
+<li>JDBC Usage Scenarios</li>
+</ol>
+<p>Before looking at specifics of the JDBC API, an understanding of typical use scenarios is helpful. There are two common scenarios that must be treated differently for our purposes: applets and applications.</p>
+<p>Before looking at the JDBC API, it is helpful to understand the typical usage scenarios.</p>
+<p>There are usually two scenarios that must be treated separately: applets and applications.
+4.1. Applets</p>
+<p>The most widely used Java programs downloaded from the network today are applets, which serve as part of web files. Among them are database access applets and applets that can use JDBC to connect to databases.</p>
+<p>For example, a user might download an applet that displays a chart of historical stock prices. This applet retrieves historical stock prices from a relational database over the Internet.</p>
+<p>In the most common case, applets are used across untrusted boundaries—for example, obtaining these applets from another company or from the Internet. This situation is therefore called the &ldquo;Internet&rdquo; scenario. However, applets may also be downloaded over a local area network. In this case, the security of the client machine is still a concern.</p>
+<p>Typical applets differ from traditional database applications in several respects:</p>
+<p>1). Untrusted applets are strictly restricted in the operations they are allowed to perform. In particular, they are not permitted to access local files, nor are they allowed to establish network connections to arbitrary databases.</p>
+<p>2). With respect to identifying and connecting to databases on the network, applets in the Internet environment face new problems.</p>
+<p>3). When the database may be thousands of miles away from you, efficiency considerations also differ.Compared to a local area network, database applets on the Internet may encounter very different response times.</p>
+<ol start="4">
+<li>
+<ol start="2">
+<li>Application</li>
+</ol>
+</li>
+</ol>
+<p>Java can also be used to build ordinary applications, which are then used on client machines like regular applications. We believe that as development tools become more numerous and people begin to recognize the necessity of improving programming productivity, as well as other advantages of Java, this use of Java will become increasingly popular. In this approach, Java code is trusted and is permitted to read and write files, open network connections, and so on, just like other application code.</p>
+<p>Perhaps the most common use of these Java applications is within a company or on an Intranet, so they may be called the Intranet scenario. For example, a company may wish to use Java and its GUI component tools to build its collaborative software based on a collaborative data model. These applications will access data on a local area network or wide area network. Java applications can accomplish this.</p>
+<p>The Java application scenario and the Intranet scenario differ in many ways from the applet scenario. For example, the most natural way to identify a database is by using a database name, such as &ldquo;Customers&rdquo; and &ldquo;Personnel.&rdquo; Then the user hopes that the system can locate the specific machine, DBMS, JDBC driver, and Java application.</p>
+<ol start="4">
+<li>
+<ol start="3">
+<li>Other Scenarios</li>
+</ol>
+</li>
+</ol>
+<p>There are several other interesting scenarios:</p>
+<p>1).</p>
+<p>Trusted applets refer to those applets that have been deemed trustworthy by the Java Virtual Machine. They are considered trustworthy because they have matched a specific key, or because the user considers applets from a particular source to be trustworthy. In terms of security they are the same as applications, but in other respects (such as locating a database) they are similar to applets.
+2). Rather than reading from the DBMS server directly from the Java GUI using the client/server model, a three-tier access approach may be used. In this scenario, the Java application makes calls to middle-tier services, which reside on the network and which in turn call the database. These calls may be made via RPC (remote procedure call) or ORB (object request broker). In both cases, the middle tier is best implemented using an object variant. We expect the three-tier architecture to become increasingly common, because for MIS managers it offers the opportunity to explicitly define legal operations on a public database. At the same time, the three-tier architecture can provide many efficiency benefits.</p>
+<p>Currently the middle tier is generally implemented in languages such as C or C++. By translating Java bytecode into efficient machine code through optimizing compilers, the middle tier can also be implemented in Java. Java has many excellent features (robustness, security, multithreading) that can achieve the goals the middle tier needs to accomplish.</p>
+<ol start="5">
+<li>Security Considerations</li>
+</ol>
+<p>As a language on the network, JAVA must pay great attention to security considerations. Based on the above discussion, within the two main usage scenarios of JDBC, we must consider security issues:</p>
+<p>In the case of Java applications, the Java code is local, so it is also &ldquo;trusted&rdquo;</p>
+<p>Unverified Java applet code cannot access local data or other network data.</p>
+<p>5.1. JDBC and Unverified Applets</p>
+<p>JDBC must first comply with JAVA&rsquo;s general security rules. Additionally:</p>
+<p>JDBC must consider unverified applets as untrusted.</p>
+<p>JDBC must not allow untrusted applets to access local databases.</p>
+<p>A JDBC Driver that has been registered with the JDBC DriverManager can only access the data source it comes from.</p>
+<p>An applet can also only access data from the server from which it was downloaded.</p>
+<p>If the JDBC driver layer is fully confident that opening a connection to a database server will not cause authentication or permission issues (possibly caused by programs running on random hosts on the network), then it allows applets to open such connections. It is quite rare for database servers not to restrict access by IP address, mainly for illustrative purposes. (Be careful, I may have translated this paragraph backwards!!! Everyone look at the original text.))</p>
+<p>These restrictions are quite cumbersome. However, they are consistent with the restrictions on general applets, and there is no need for us to relax them.</p>
+<p>5.2. JDBC and Java Applications</p>
+<p>For a normal Java application (for example, one written entirely in Java code rather than an untrusted applet), JDBC will obtain the driver from the local classpath and allow the application to freely access files, remote servers, and so on.</p>
+<p>But as with applets, if for some reason an unverified sun.sql.Driver class is obtained from a remote source, then that driver can only work with code from the same location.</p>
+<p>5.3. The Driver&rsquo;s Security Responsibilities</p>
+<p>JDBC drivers may be used in a variety of situations, so driver developers should follow certain simple security rules to prevent applets from making unauthorized database connections.</p>
+<p>If all drivers were downloaded from the network like applets, these principles would be unnecessary, because the ordinary security rules would already restrict them. However, driver developers must remember that once their drivers become successful, users will install them on the local disk, and the drivers will then become a trusted part of the Java environment, so it must be ensured that they cannot be abused by visiting applets. We therefore encourage all driver developers to follow certain security principles.</p>
+<p>All these principles are applied when a connection is opened. This is precisely the moment when the driver and the virtual machine check whether the current caller can really connect to the specified database.</p>
+<p>Once a connection is established, no further checks are necessary.
+5.3.1. Be cautious when sharing TCP/IP connections</p>
+<p>If a JDBC driver attempts to open a TCP connection, that opening will be automatically checked by the Java security management mechanism. This mechanism checks whether there is an applet in the current call stack, and if so, restricts the set of machines it can access. So generally, a JDBC driver can leave the TCP connection check to the Java virtual machine.</p>
+<p>However, if a JDBC driver attempts to share a single TCP connection among multiple database connections, then the driver must itself be responsible for checking whether each caller is actually permitted to contact the target database. For example, if we open a TCP connection to the machine foobah for applet A, that does not mean applet B is automatically permitted to share this connection. Applet B may have no permission whatsoever to access the machine foobah. So before allowing a program to reuse an existing TCP connection, the JDBC driver must check through the security mechanism whether the current caller can access this connection. This functionality can be implemented with the following code.</p>
+<p>SecurityManager security = System.getSecurityManager();</p>
+<p>if (security != null)</p>
+<p>{</p>
+<p>security.checkConnect(hostName, portNumber);</p>
+<p>}</p>
+<p>If the connection is not allowed, the Security.checkConnect method will throw a java.lang.SecurityException.</p>
+<ol start="5">
+<li>
+<ol start="3">
+<li>
+<ol start="2">
+<li>Check all local file access</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<p>If a JDBC driver needs to access data on the local machine, it must ensure that the caller is permitted to open that file. For example:</p>
+<p>SecurityManager security = System.getSecurityManager();</p>
+<p>if (security != null)</p>
+<p>{</p>
+<p>security.checkRead(fileName);</p>
+<p>}</p>
+<p>If access to the specified file is not allowed, the Security.checkRead method will throw a java.lang.SecurityException.</p>
+<ol start="5">
+<li>
+<ol start="3">
+<li>
+<ol start="3">
+<li>Prepare for the worst</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<p>Some drivers may use native methods to bridge to the underlying database program. In such cases, it is difficult to determine which local files will be accessed by the underlying functions.</p>
+<p>In these environments, users must prepare for the worst and deny all database access initiated by downloaded applets, unless the driver can be completely certain that the access to be performed is safe.</p>
+<p>For example, a JDBC-ODBC bridge must check the name of the ODBC data source to ensure that the applet can only access its &ldquo;place of origin.&rdquo; If the host name of the data source cannot be determined from some names, then access can only be denied.</p>
+<p>To determine whether a current caller is a trusted application or an applet, the JDBC driver must be able to check whether the caller can write a random file:</p>
+<p>SecurityManager security = System.getSecurityManager();</p>
+<p>if (security != null)</p>
+<p>{</p>
+<p>security.checkWrite(&ldquo;foobaz&rdquo;);</p>
+<p>}</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/56.html"><span>← Newer</span>Java JSP White Paper</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/58.html"><span>Older →</span>EJB Programming Model</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+    <li><a href="../../info/archives/292.html">The Top Ten Most Widely Used JavaScript Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/289.html">Encryption and Anti-Encryption of Java Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/288.html">Implementing a Digital Signature System in Java</a><span>→</span></li>
+    <li><a href="../../info/archives/281.html">Current Status and Prospects of PHP Development Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/273.html">Java Will Become Oracle&#39;s Ace Product</a><span>→</span></li>
+    <li><a href="../../info/archives/189.html">Solution to garbled Chinese email subject lines when sending UTF-8 encoded emails with PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/159.html">Five Development Points Every PHP Developer Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/83.html">PHP String Operations Beginner&#39;s Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/58.html">EJB Programming Model</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

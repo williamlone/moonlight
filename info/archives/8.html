@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Since Microsoft introduced ASP technology, due to ASP&rsquo;s powerful capabilities in creating dynamic interactive sites and the simplicity of its code …">
+  <meta name="author" content="William Long">
+  <title>Using ASP on Linux | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/8.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Using ASP on Linux | Web &amp; Business">
+  <meta property="og:description" content="Since Microsoft introduced ASP technology, due to ASP&rsquo;s powerful capabilities in creating dynamic interactive sites and the simplicity of its code …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/8.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Using ASP on Linux</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Using ASP on Linux</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-01-22">January 22, 2007</time>
+      <span aria-hidden="true">·</span>
+      11 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Since Microsoft introduced ASP technology, due to ASP&rsquo;s powerful capabilities in creating dynamic interactive sites and the simplicity of its code writing, ASP has been extremely widely used in many Internet/Intranet/Extranet websites. In particular, website application systems involving database operations are even more inclined to adopt ASP technology. However, for well-known reasons, ASP can only work under Microsoft&rsquo;s own operating system platform and server software, that is, it can only be used in the Windows NT + IIS series or Windows 9X + PWS series, which determines the limitations of ASP applications. According to relevant data, websites using the Windows operating system platform and server software account for about 15%, which means that nearly 85% of websites will not be able to adopt ASP technology. In fact, many websites use operating systems and corresponding servers such as Unix, Linux, Soris, and Netware, which shows that ASP technology is indeed greatly limited in application.</p>
+<p>Recently, a software company named &ldquo;Halcycon&rdquo; not only recognized the advantages and limitations of ASP application systems, but also put forward the slogan &ldquo;ASP Anytime, Anywhere&rdquo; and developed an ASP script interpretation engine software called iASP (Instant ASP), enabling ASP to be used not only on websites using the Windows operating system platform and server software, but also on websites using other operating systems such as Unix, Linux, Soris, and Netware and corresponding servers.</p>
+<p>iASP fully inherits the advantages of ASP and is fully compatible with ASP, so ASP application systems can be almost directly ported to run in the iASP environment under non-Windows operating system platforms, making ASP application systems truly become a cross-platform Internet, Intranet or Extranet application system.
+Compared with ASP, iASP not only has advantages in supporting operating system platforms, but also has obvious advantages in using third-party components to build ASP application systems. iASP not only supports popular ActiveX components, but also supports popular Enterprise Java Beans components and CORBA-compatible components, thereby making ASP application systems more powerful and more widely applicable. In addition to MS Visual series development tools and Borland series development tools, Java series development tools can also be used, giving component developers more choices so that they can develop relevant components more conveniently.</p>
+<p>iASP has two versions, one suitable for the Windows operating system platform and server software, and the other suitable for Unix, Linux, Soris, Netware operating systems and corresponding server software. The current version of iASP is 1.0, and its development version can be found at “Halcycon”It can be downloaded for free from the software company&rsquo;s website. Its functionality is basically the same as the official version, with the difference being that the development version only supports two concurrent connections, so it can only be used for ASP learning and development or in relatively small Intranet LAN systems. Network developers who want to use ASP in Unix or Linux LAN environments might as well download one and give it a try. The file size is over 6 MB.</p>
+<p>Below are some of the author&rsquo;s experiences in installing and configuring iASP software when setting up an iASP development environment, hoping to serve as a reference for beginners so they can avoid detours and do more meaningful work.</p>
+<p>I. iASP Software Environment Requirements</p>
+<p>iASP software is written in the JAVA programming language and requires support from JDK 1.1.X or above, so the server system must have JDK 1.1.X or above pre-installed. JDK 1.1.X for the Linux platform can be downloaded at <code>http://xfer.nitric.com/pub/java-linux/</code>, and the download address for JDK 1.1.X based on the Windows 9X/NT platform is <code>ftp://202.103.111.173/Download/DEVELOP/JAVA/jdk1_1_1-win32-x86.exe</code>.</p>
+<p>II. System platforms and server software supported by the iASP installer</p>
+<p>iASP software is written in the JAVA programming language and, in principle, can run on all JAVA platforms. iASP can automatically configure server software so that it can use the iASP interpretation engine to interpret ASP pages; iASP can use the iASP Servlet interface developed by Halcycon Software to connect and communicate with the server, and can also use other Servlet interfaces to connect and communicate with the server. Below is a list of system platforms and server software that Halcycon Software&rsquo;s engineers and technicians have confirmed to be well supported.</p>
+<p>(1) Sun Solaris Sparc system platform</p>
+<ol>
+<li>Apache server software</li>
+</ol>
+<p>iASP can automatically configure six versions of Apache server software—1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, and 1.3.6—so that they use the iASP interpretation engine to interpret ASP pages; and it connects and communicates with them through the Servlet interface in iASP.</p>
+<ol start="2">
+<li>Netscape Fast Track (FT) and Enterprise Server (EP) server software</li>
+</ol>
+<p>iASP can automatically configure FT3.0.X, EP3.5.X, and EP3.6.X so that they use the iASP interpretation engine to interpret ASP pages; and it connects and communicates with them through the Servlet interface in iASP.</p>
+<ol start="3">
+<li>Sun Web Server 2.1 server software</li>
+</ol>
+<p>iASP can automatically configure Sun Web Server 2.1 server software to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the server software&rsquo;s Servlet interface.</p>
+<ol start="4">
+<li>Zeus server software</li>
+</ol>
+<p>iASP can automatically configure Zeus server software to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the Zeus and Apache JServ Servlet interfaces.</p>
+<p>(II) Sun Solaris Intel system platform</p>
+<ol>
+<li>Apache server software</li>
+</ol>
+<p>iASP can automatically configure six versions of Apache server software—1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, and 1.3.6—to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the Servlet interface in iASP.</p>
+<ol start="2">
+<li>Sun Web Server 2.1 server software</li>
+</ol>
+<p>iASP can automatically configure Sun Web Server 2.1 server software to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the server software&rsquo;s Servlet interface.</p>
+<ol start="3">
+<li>Zeus server software</li>
+</ol>
+<p>iASP can automatically configure Zeus server software to use the iASP interpretation engine to interpret ASP pages;and connect and communicate with it through the Zeus and Apache JServ Servlet interfaces.</p>
+<p>(3) Novell Netware system platform</p>
+<p>Netscape Fast Track (FT) and Enterprise Server (EP) server software</p>
+<p>iASP can automatically configure FT3.0.X and EP3.5.X to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with them through the Novell Servlet Gateway interface.</p>
+<p>(4) SCO Unixware system platform</p>
+<ol>
+<li>Apache server software</li>
+</ol>
+<p>iASP can automatically configure six versions of the Apache server software—1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, and 1.3.6—to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with them through the Servlet interface in iASP.</p>
+<ol start="2">
+<li>Netscape Fast Track (FT) and Enterprise Server (EP) server software</li>
+</ol>
+<p>iASP can automatically configure FT2.0.X to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the Servlet interface in iASP.</p>
+<p>(V) Linux Intel System Platform</p>
+<ol>
+<li>Apache Server Software</li>
+</ol>
+<p>iASP can automatically configure six versions of Apache server software—1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, and 1.3.6—so that they use the iASP interpretation engine to interpret ASP pages; it connects and communicates with them through the Servlet interface in iASP.</p>
+<ol start="2">
+<li>Zeus Server Software</li>
+</ol>
+<p>iASP can automatically configure Zeus server software so that it uses the iASP interpretation engine to interpret ASP pages; it connects and communicates with it through the Zeus and Apache JServ Servlet interfaces.</p>
+<p>(VI) Windows 9X/NT System Platform</p>
+<ol>
+<li>Apache Server Software</li>
+</ol>
+<p>iASP can automatically configure six versions of Apache server software—1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, and 1.3.6—so that they use the iASP interpretation engine to interpret ASP pages; it connects and communicates with them through the Servlet interface in iASP.</p>
+<ol start="2">
+<li>Netscape Fast Track (FT) and Enterprise Server (EP) Software</li>
+</ol>
+<p>iASP can automatically configure FT3.0.X, EP3.0.X, and EP3.6.X so that they use the iASP interpretation engine to interpret ASP pages; it connects and communicates with them through the Servlet interface in iASP.</p>
+<ol start="3">
+<li>Internet Information Server server software</li>
+</ol>
+<p>iASP can automatically configure the Internet Information Server server software to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the Servlet interface in iASP.</p>
+<ol start="4">
+<li>Lotus Domino server software</li>
+</ol>
+<p>iASP can automatically configure the Lotus Domino server software to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the Servlet interface native to the Lotus Domino server software.</p>
+<ol start="5">
+<li>Java Web Server server software</li>
+</ol>
+<p>iASP can automatically configure the Java Web Server server software to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the Servlet interface native to the Java Web Server server software.</p>
+<p>(7) HPUX system platform</p>
+<p>Zeus server software</p>
+<p>iASP can automatically configure the Zeus server software to use the iASP interpretation engine to interpret ASP pages, and connect and communicate with it through the Zeus and Apache JServ Servlet interfaces.</p>
+<p>(8) SGI System Platform</p>
+<p>Zeus Server Software</p>
+<p>iASP can automatically configure the Zeus server software to use the iASP interpretation engine to interpret ASP pages; and connect and communicate with it through the Zeus and Apache JServ Servlet interfaces.</p>
+<p>III. Building an ASP Application System Environment with iASP</p>
+<p>Assume that network protocols such as TCP/IP have been properly installed and configured on the system.</p>
+<p>Taking RedHat Linux 5.1 and Apache 1.3.3 server software as an example, the following discusses how to install and configure iASP to establish an ASP development and application environment.</p>
+<p>(1) Installing Apache 1.3.3 Server Software</p>
+<ol>
+<li>Uninstalling Apache 1.2.6 Server Software</li>
+</ol>
+<p>If the Apache server software currently in use is the one bundled with RedHat Linux 5.1, its version number is 1.2.6-4 (the version number of the Apache server software can be checked with the command httpd -v), which is not within the range of servers supported by the iASP automatic configuration program, so it needs to be uninstalled in order to reinstall Apache 1.3.X server software. In Package Management in the &ldquo;Control Panel,&rdquo; open Daemons under Network, select &ldquo;apache1.2.6-4&rdquo;, click Uninstall to uninstall it.</p>
+<ol start="2">
+<li>Install Apache 1.3.3 server software</li>
+</ol>
+<p>If you don&rsquo;t have Apache 1.3.X server software on hand, you can download apache_1.3.6.tar.gz from <code>http://apache.nextpath.com/dist/</code>.</p>
+<p>I have an Xteam Linux 1.0 CD on hand, which contains a distribution version of Apache 1.3.3 server software, located in the \xteam\pack directory on the CD, with the file name apache-1.3.3-1.i386.rpm. The installation can be completed with the command rpm -i /mnt/cdrom/xteam/pack/apache-1.3.3-1.i386.rpm.</p>
+<ol start="3">
+<li>Start Apache 1.3.3 server software</li>
+</ol>
+<p>You can use the command httpd to start Apache 1.3.3 server software.</p>
+<p>After starting the Apache 1.3.3 server software, you can use the Netscape Communicator browser to access the WWW service provided by the Apache 1.3.3 server software by means of <code>http://YourComputerName</code>, such as <code>http://localhost</code>. The default page is index.html, usually located in the “/home/ httpd/html” directory (this directory is Apache&rsquo;s WEB publishing directory, equivalent to c:\inetpub\wwwroot in IIS or PWS systems). The page&rsquo;s title is “It Worked”, indicating that Apache is already working properly and that you can proceed with the iASP configuration work.
+(2) Installing JDK1.1.X</p>
+<p>The operation of iASP depends on JDK1.1.X or a later version, and the system must have JDK installed.</p>
+<ol>
+<li>Determining the type of C runtime library</li>
+</ol>
+<p>The Linux/Unix versions of JDK generally come in two versions, libc5 and glibc, to accommodate different C runtime library versions in different Linux/Unix systems. Use the command “ls -l /lib/libc.so.*” to list the C runtime library files. If the character at the “*” position is “&ldquo;5&rdquo; indicates that the C runtime library type is libc5, while &ldquo;6&rdquo; indicates that the C runtime library type is glibc. The RedHat Linux 5.1 used by the author has a C runtime library type of glibc.</p>
+<ol start="2">
+<li>Installing JDK1.1.X</li>
+</ol>
+<p>The author downloaded the glibc version of JDK1.1.7 from <code>http://xfer.nitric.com/pub/java-linux/</code> and renamed it to jdk117.gz. Copy jdk117.gz to the /usr/local directory, enter the /usr/local directory, and use the command &ldquo;tar -xvzf jdk117.gz&rdquo; to extract the file, thus completing the installation of JDK1.1.7. The installation directory is /usr/local/jdk117_v1a.</p>
+<p>(3) Installing iASP</p>
+<p>The author downloaded the Linux/Unix version of iASP from <code>http://www.halcyonsoft.com/asp/iasp_fcs.tar.gz</code>, renamed it to iasp_lnx.gz, and copied it to /usr/local.</p>
+<p>Use the command &quot;</p>
+<p>Run &ldquo;tar -xvzf iasp_lnx.gz&rdquo; to extract the files, which will produce two files: install.sh and iasp.tar. Enter the /usr/local directory and run ./install.sh, then follow the installer prompts to complete the iASP installation. During installation, you need to specify the JDK BIN directory (/usr/local/jdk117_v1a/bin) and the iASP installation directory (/usr/local). After the installation process is complete, you will be asked whether to begin configuring the web server; the configuration process is discussed below—select &ldquo;N&rdquo; to finish the installation. At this point iASP is installed in the /usr/local/iasp directory, and the roles of five files are worth noting. connector.sh: starts the iASP automatic configuration wizard. start-server.sh: starts the iASP proxy server. stop-server.sh: shuts down the iASP proxy server. start-admin.sh: starts the iASP remote administration server. stop-admin.sh: shuts down the iASP remote administration server.
+(4) Configuring iASP</p>
+<ol>
+<li>Shut down the web server</li>
+</ol>
+<p>Before configuring iASP, you should first shut down the web server software. You can shut down the Apache 1.3.3 server software by any means.</p>
+<ol start="2">
+<li>Configure iASP</li>
+</ol>
+<p>The iASP configuration wizard can automatically configure Apache server software, Netscape Enterprise server software, and Internet Information Service server software, while Zeus and Sun Web Server server software do not require configuration. Under /usr/local/iasp, run ./connector.sh to start the iASP configuration wizard. Select &ldquo;Y&rdquo; to begin configuration; select the server software and version number (8: Apache 1.3.3), and the directory where the Apache configuration file httpd.conf is located (/etc/httpd/conf); other settings can remain unchanged (press Enter to use the default settings). When prompted whether to configure another server, select &ldquo;N&rdquo; to complete the configuration.</p>
+<p>(5) Test iASP</p>
+<ol>
+<li>Start the iASP server</li>
+</ol>
+<p>The iASP server is a Connector Proxy server software used to communicate with the server software. Enter XWindows, open an nxterm window, and under the directory /usr/local/iasp run ./start-server.sh to start the iASP Connector Proxy server program.</p>
+<ol start="2">
+<li>Test iASP</li>
+</ol>
+<p>Start the Apache 1.3.3 server software.</p>
+<p>Copy an ASP page file into the Apache page publishing directory “/home/httpd/html”, and access it using the Netscape Communicator browser.
+At this point, the Apache 1.3.3 server software can already use the iASP interpretation engine to interpret and execute ASP pages. Now it&rsquo;s your turn to freely unleash your intelligence and creativity.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/7.html"><span>← Newer</span>Using ASP Technology in Flash</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/9.html"><span>Older →</span>Restarting a Server Using ASP</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+    <li><a href="../../info/archives/292.html">The Top Ten Most Widely Used JavaScript Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/289.html">Encryption and Anti-Encryption of Java Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/288.html">Implementing a Digital Signature System in Java</a><span>→</span></li>
+    <li><a href="../../info/archives/281.html">Current Status and Prospects of PHP Development Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/273.html">Java Will Become Oracle&#39;s Ace Product</a><span>→</span></li>
+    <li><a href="../../info/archives/189.html">Solution to garbled Chinese email subject lines when sending UTF-8 encoded emails with PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/159.html">Five Development Points Every PHP Developer Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/83.html">PHP String Operations Beginner&#39;s Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/58.html">EJB Programming Model</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

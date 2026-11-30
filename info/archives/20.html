@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Using Visual Basic (hereinafter referred to as VB, version 6.0 SP4), you can quickly design standard-style Windows software, but to create a truly easy-to-use …">
+  <meta name="author" content="William Long">
+  <title>VB Program Interface Design Tips and Experiences | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/20.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="VB Program Interface Design Tips and Experiences | Web &amp; Business">
+  <meta property="og:description" content="Using Visual Basic (hereinafter referred to as VB, version 6.0 SP4), you can quickly design standard-style Windows software, but to create a truly easy-to-use …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/20.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">VB Program Interface Design Tips and Experiences</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>VB Program Interface Design Tips and Experiences</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-02-28">February 28, 2007</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Using Visual Basic (hereinafter referred to as VB, version 6.0 SP4), you can quickly design standard-style Windows software, but to create a truly easy-to-use graphical interface, there is still much work to be done.</p>
+<p>I. Form Design</p>
+<p>The quality of form design often affects the overall image of the software, so the issue of form design must be handled first.</p>
+<ol>
+<li>Form borders</li>
+</ol>
+<p>The default style of form borders is &ldquo;Sizeable&rdquo; (resizable), but not all forms can use resizable borders. Because users often intentionally or unintentionally change the size of the form (for example, by double-clicking the window&rsquo;s title bar), if the form contains a large number of controls, it is very likely to obscure some controls or, due to the form being too large, cause the relative positions of controls to change, making users confused.</p>
+<p>One way to solve this problem is to dynamically change the position and size of controls in the Form_Resize event procedure so that they maintain their relative positions within the form, but the drawback is that when the form is too small, it is difficult to guarantee the visual effect of the controls. Of course, you can use program code to control the minimum size of the form, but a simpler method is to set the form border to &ldquo;Fixed Single&rdquo;. If you do not want to provide maximize or minimize functionality, you can also set it to &ldquo;Fixed Dialog&rdquo;.</p>
+<ol start="2">
+<li>Initial position of the form</li>
+</ol>
+<p>The initial position of a form directly affects the user&rsquo;s experience. Especially in a multi-window environment, if a new window completely covers the previous window, the user will certainly think that the original window has been lost.</p>
+<p>Using the cascading method to arrange windows and displaying each window&rsquo;s process title on the taskbar is a good choice. When a modal form is activated, it prevents the user from operating other forms, so modal forms must only be used when no other forms need to be used simultaneously, and you should ensure the form is movable.
+3. Use a multiple document window interface</p>
+<p>In a multi-window interface, all forms rely on the desktop, as if multiple applications were running, and window management becomes rather troublesome. Adopting an MDI (Multiple Document Interface) reduces the complexity of window management to a minimum.</p>
+<p>In a multiple document interface, there must be one and only one main document form (the MDI main form). No controls other than menu-type components can be placed in its form area, but it can contain multiple child forms (MDI child forms). That is to say, MDI child forms cannot exist independently and cannot be modal forms; they can only operate within the form area of the MDI main form. When a child form is maximized, its title bar and menu bar can merge with those of the main form; when minimized, the child form does not shrink to the taskbar but instead shrinks to the lower-left corner of the main form; when the main form is closed, all child forms close automatically. Making full and proper use of the MDI interface will make users feel that window control is simpler.</p>
+<ol start="4">
+<li>Arrangement of controls</li>
+</ol>
+<p>Controls are the most important component of a form, and the way they are arranged has a significant impact on the intuitiveness and ease of use of user operations. The placement of controls should generally follow these principles: organize the positions of controls by function.</p>
+<p>Placing controls in different areas of the form according to their functional categories makes it easier for users to find the functions they need. If &ldquo;Font&rdquo; and &ldquo;Cancel&quot;Buttons should be grouped together, and placing the &ldquo;Color&rdquo; and &ldquo;OK&rdquo; buttons together will certainly confuse users.</p>
+<p>Under the premise of ensuring good visibility, the size of controls should be as &ldquo;small&rdquo; as possible, so that the form size can be minimized.</p>
+<p>Do not place too many controls in an overly small form.</p>
+<p>Placing too many controls in an overly small form will cause the form elements to be overly crowded, making control captions and text difficult to recognize.</p>
+<p>If possible, icons should be used in button controls, which not only makes the interface more vivid but also makes it easier for users to understand the purpose of the controls.</p>
+<p>Use the &ldquo;ToolsTip&rdquo; property of controls.</p>
+<p>&ldquo;ToolsTip&rdquo; can add a floating tooltip to a control. When the user&rsquo;s mouse points to the control, the tooltip will automatically display, allowing the user to immediately understand the control&rsquo;s function from the text. After a few seconds, it will automatically disappear without causing visual obstruction to the user.</p>
+<p>II. Menu Design</p>
+<p>Menus are an important component of interface design. &ldquo;Simple, intuitive, consistent, and effective&rdquo; are the principles of menu design.</p>
+<p>The following suggestions may help in creating menus that meet user expectations.</p>
+<p>Group menu items according to logical function, and use separator lines in drop-down menus to group and arrange items that are more closely related in function.</p>
+<p>Avoid using multiple menu items with the same function in the same menu, otherwise it will confuse users.</p>
+<p>Avoid using menu items that have no drop-down options, because an isolated menu item is no different from a button. Clicking such a menu item and directly triggering an action usually gives users a feeling that is too &ldquo;sudden.&rdquo;
+To make things more convenient for users, you can set up pop-up menus within the relevant form or control areas, and right-click pop-up menus are especially recommended. At the same time, these pop-up menus can be kept as duplicates in the main menu. If clicking a drop-down menu item will pop up a dialog box, it is best to add &ldquo;…&rdquo; (an ellipsis) at the end of the menu title; this is a Windows convention. This will make the menu closer to standard Windows menus and bring convenience to users familiar with Windows operations.</p>
+<p>III. Take Users&rsquo; Feelings into Account</p>
+<p>Users&rsquo; feelings are the touchstone for testing whether software is successful, and these feelings include many aspects such as the software&rsquo;s appearance, ease of use, and speed.</p>
+<p>Usually, when users click an icon, control, or menu item, they always expect to see something happen. If nothing changes on the screen after clicking, users may become confused, or think they did not press the mouse correctly, or simply suspect that the program has &ldquo;died,&rdquo; even though the program may actually be processing something that takes a relatively long time to complete. The result is either that the same program is run multiple times just to confirm whether the mouse was pressed (which makes the situation worse), or that the program is forcibly closed. This is not what we want to see.</p>
+<p>The solution is very simple: just display a waiting screen before starting processing, such as showing a message like &ldquo;Processing data, please wait…&ldquo;Information like ”, if paired with animated icons and progress bars, produces an even better effect—it makes users feel that the program is working “desperately” and will be finished very soon.</p>
+<p>If the entire program takes too long to start, the same situation can arise. A similar approach can solve it: display a “flash screen” while the startup processing is completed, then close the “flash screen” and enter the main program (similar to Word&rsquo;s splash screen). It should be noted that to display a “flash screen,” it is best to use Sub_Main() as the program&rsquo;s entry point.</p>
+<p>Some programs with many forms constantly load or unload forms during operation, making users feel it is “slow.” An effective method is to preload commonly used forms into memory (without displaying them) using the Load statement during the program startup phase, so that when needed, they can be displayed immediately using the form&rsquo;s Show method. Although this may increase program startup time and memory requirements, the program&rsquo;s runtime performance will be much faster.</p>
+<p>In addition, users generally dislike program operations they cannot control, so giving users the opportunity to cancel operations is more considerate.</p>
+<p>Generally, before executing a critical operation, a dialog box can be displayed that includes at least two buttons: “OK” and “Cancel,” giving users a chance to “back out”;During the execution of some actions that take a long time to complete (such as data copying), on the premise of not affecting data security, a &ldquo;Cancel&rdquo; button can be provided to give impatient users a chance to terminate the operation. When designing this kind of function, one should skillfully use the DoEvents statement.</p>
+<p>The above are merely some of my experiences and impressions from using VB programming, and I hope they can serve to &ldquo;throw out a brick to attract jade&rdquo; for the vast number of VB programmers.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/19.html"><span>← Newer</span>Several Useful Functions in VB</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/21.html"><span>Older →</span>Using VB to Design and Print Complex Reports</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/53.html">Implementing Private Key Encryption of Chinese and English Text with VB6</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/43.html">Complete VB source code for a templated screensaver program</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/41.html">Writing Network Monitoring Software with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/40.html">What exactly has VB done for us?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Author: shirly
+Introduction: With the explosive popularity of Ruby on Rails, PHP, this popular Web application scripting language, has also seen the emergence …">
+  <meta name="author" content="William Long">
+  <title>Current Status and Prospects of PHP Development Frameworks | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/281.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Current Status and Prospects of PHP Development Frameworks | Web &amp; Business">
+  <meta property="og:description" content="Author: shirly
+Introduction: With the explosive popularity of Ruby on Rails, PHP, this popular Web application scripting language, has also seen the emergence …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/281.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Current Status and Prospects of PHP Development Frameworks</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Current Status and Prospects of PHP Development Frameworks</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-05-02">May 2, 2009</time>
+      <span aria-hidden="true">·</span>
+      13 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Author: shirly</p>
+<p>Introduction: With the explosive popularity of Ruby on Rails, PHP, this popular Web application scripting language, has also seen the emergence of a large number of next-generation development frameworks. At the same time, domestic PHP developers have also begun to follow developments abroad, launching different development frameworks. The most powerful feature of Rails is Active Record. Using it makes it easy to map database tables, and it can also describe the relationships between tables.</p>
+<p><strong>Ruby on Rails Spurs Change</strong></p>
+<p>Before RoR became popular, there were already quite a few development frameworks in the PHP world, such as Mojavi, WACT, PHPMvc, and Seagull. Although these frameworks also adopted technologies such as the MVC pattern and database abstraction layers, PHP itself was not as popular then as it is now, so none of these frameworks saw widespread adoption and ultimately faded into obscurity.</p>
+<p>After experiencing the rapid development capabilities offered by RoR, however, the PHP community felt as if it had been injected with a stimulant. Various application technologies and development frameworks emerged one after another.</p>
+<p><strong>The Birth of a New Generation of Frameworks</strong></p>
+<p>After being stunned by RoR, the PHP community did not fall into excessive debate. Instead, it immediately took action and began designing a new generation of frameworks. The first batch of frameworks to appear were almost all clones of RoR. For example, PHP on Trax (even the name borrowed from Ruby on Rails), TaniPHP, Akelos, and others. The biggest characteristic of these frameworks was their striving for a 100% clone of RoR, whether in the architecture adopted, the design patterns, or the methods of use.</p>
+<p>These frameworks did initially attract developers&rsquo; attention, but as developers gained deeper understanding, the halos around these frameworks gradually faded. Obscure architectures, poor performance, and too many restrictions made these frameworks difficult to apply in real projects.</p>
+<p>At this point, many PHP developers believed that they could learn from RoR&rsquo;s design philosophy but should not copy RoR&rsquo;s structure and implementation. As a result, some frameworks that also advocated rapid development began to emerge in the PHP community. Among these frameworks, CakePHP and Symfony were outstanding.</p>
+<p><strong>CakePHP</strong></p>
+<p>CakePHP was full of traces of RoR; from the ActiveRecord pattern to view layout management, it was very similar to RoR. Moreover, CakePHP initially tried to implement many things just like RoR. But the CakePHP development team later discovered that there were huge differences between the PHP language and the Ruby language, so many designs in RoR, even if they could be implemented in PHP, lacked practical value.</p>
+<p>In its development, CakePHP gradually stepped out of RoR&rsquo;s shadow and began to explore architectures and implementations that could better leverage the advantages of the PHP language itself. Therefore, for a period of time, CakePHP&rsquo;s API underwent drastic changes, causing other developers to stop and wait to see what would happen.</p>
+<p>However, due to some unreasonable early architectures and too much imitation of RoR, CakePHP&rsquo;s core became increasingly difficult to understand, and runtime performance was also unsatisfactory. Moreover, CakePHP made a huge database operation object the foundation of all business objects.</p>
+<p>Although this facilitates rapid development, it makes testing business logic objects very difficult.The Model class in CakePHP is too complex, exceeding 1600 lines of code. This class not only attempts to implement the ActiveRecord pattern, but also tries to encapsulate row data sets, and even includes database access. As a result, the Model class is not only difficult to understand, but also impossible to unit test. Developers also have to derive their own classes from the Model class and implement domain logic as methods of these derived classes.</p>
+<p>For smaller projects, CakePHP is ideal. Excellent rapid development capabilities, a rich API, and detailed documentation can all help developers complete work quickly. But as project scale increases, the limitations of CakePHP also become prominent.</p>
+<p>FleaPHP, by contrast, simply abandons Active Record entirely and adopts the Table Data Gateway pattern, which is more suitable for scripting languages, to encapsulate database operations. It not only performs better but is also more convenient to use. At the same time, it still provides automated handling of associated records.</p>
+<p><strong>Symfony</strong></p>
+<p>Symfony is a very mature framework that makes extensive use of existing open source projects. Symfony uses the core code of Mojavi to implement the framework&rsquo;s MVC pattern and uses Propel as the database abstraction layer. Symfony is not only powerful but also provides comprehensive support for Ajax. Combined with the extensive documentation and tutorials provided on the official website and an active community, it is welcomed by many developers.</p>
+<p>The biggest problem with Symfony is that it uses too many open-source projects of vastly different styles to compose the framework. Since Mojavi and Propel are themselves quite complex, Symfony&rsquo;s structure is very complex and difficult to understand and learn.</p>
+<p>Symfony seems to want to bring J2EE&rsquo;s struts+hibernate+spring combination into PHP. From the very beginning, Symfony wants to tell the world that PHP can handle enterprise-level large projects—it&rsquo;s not the child&rsquo;s play you imagine.</p>
+<p>Symfony is a very vibrant application development framework. But it also has some notable drawbacks:</p>
+<ol>
+<li>
+<p>It uses the massive Creole and Propel as the data source layer. Although it implements extremely powerful database access functionality and object-relational mapping (true mapping between objects and relational databases), the performance cost is too great and the price is high;</p>
+</li>
+<li>
+<p>Using XML files to configure the database and YAML files to configure the application makes project maintenance difficult;</p>
+</li>
+<li>
+<p>It tries to encapsulate too many fundamental things, making framework applications look more object-oriented (even $_GET and $_POST are encapsulated).</p>
+</li>
+</ol>
+<p>However, for enterprises hoping to choose a framework as the infrastructure for internal systems, Symfony&rsquo;s maturity, rich documentation, and active community are all worth considering. After all, internal enterprise systems value stability and long-term support more.<strong>Commercial Interests and Simplicity</strong></p>
+<p>After seeing the potential commercial value of PHP development frameworks, Zend.com, together with IBM, announced that it would launch a development framework that could truly leverage PHP&rsquo;s advantages. For a time, this news caused an earthquake throughout the PHP community. Everyone began to look forward to this development framework with an &ldquo;official&rdquo; background pointing PHP developers toward the right path.</p>
+<p>But things are unpredictable. Just after the Zend Framework team published a few code snippets, developers immediately pointed out that these code snippets could not be implemented. Facts proved that these code snippets were nothing but beautiful ideals. Limited by the capabilities of the PHP language itself, Zend Framework ultimately did not deliver the promised implementation similar to the ActiveRecord pattern in RoR.</p>
+<p><strong>Zend Framework</strong></p>
+<p>Zend Framework makes extensive use of the new object-oriented features in PHP5: interfaces, exceptions, abstract classes, SPL, and so on. The application of these things gives Zend Framework a high degree of modularity and flexibility. At the same time, because it strictly follows principles such as &ldquo;programming to an interface&rdquo; and &ldquo;single responsibility of an object,&rdquo; Zend Framework is very promising as an excellent enterprise application development framework.</p>
+<p>Unfortunately, however, Zend Framework has not made any further breakthroughs to this day.When developing with Zend Framework, the framework does not provide any help with the most important separation of the application&rsquo;s own domain logic. If you want to develop truly robust enterprise applications, developers still need to make considerable efforts and build their own infrastructure on top of Zend Framework.</p>
+<p>In response to this, critics point out that although Zend Framework makes extensive use of PHP5&rsquo;s new features, it does not translate these advantages over PHP4 into something that can help developers.</p>
+<p>For simple and small projects, Zend Framework not only fails to improve development efficiency. Instead, because the framework applies a large amount of object-oriented design and PHP5&rsquo;s new features, it places higher demands on developers and indirectly increases project development costs. For larger projects and enterprise applications, Zend Framework is a good foundation. But to create a successful application, considerable effort is still required. And you must always pay attention to Zend Framework&rsquo;s performance issues.</p>
+<p><strong>Code Igniter</strong></p>
+<p>Code Igniter can be called a dark horse. When Code Igniter appeared, it was exactly the moment when Symfony and CakePHP were all the rage and Zend Framework was eagerly anticipated by everyone. Yet with its unique design philosophy, Code Igniter attracted a large number of developers. This can be confirmed from its highly active official forum.</p>
+<p>Code Igniter advocates the principle that “simple is beautiful.”No fancy design patterns, no elaborate object structures—everything is simply straightforward. A few lines of code are enough to get it running, and a few more lines enable output. Most of what is used in daily development can be found immediately and used with ease. Code Igniter is truly a model of &ldquo;great simplicity.&rdquo;</p>
+<p>However, the implementation of Code Igniter itself is less than ideal. Its internal structure is overly chaotic; although simple and easy to use, it lacks extensibility. As a result, by the time it reached the 1.5 series, the author had to add various hooks to provide extensibility for the framework.</p>
+<p><strong>Domestic PHP Development Frameworks</strong></p>
+<p>Although some developers in China had released frameworks in the past, these frameworks were either too simple or tightly coupled to a particular type of application, lacking generality. It was not until 2006, with the widespread adoption and enthusiasm for PHP in China, that truly domestic PHP development frameworks were successively released.</p>
+<p><strong>FCS</strong></p>
+<p>FCS is a Chinese PHP development framework ported from Java&rsquo;s Struts architecture. It uses an object-oriented development structure and the MVC pattern, and simulates the implementation of Struts&rsquo; tag library. It draws on some good ideas from abroad, especially in terms of Java frameworks, so developers familiar with Java can get started relatively easily. Its template engine, caching mechanism, authentication mechanism, and extensibility all perform impressively.</p>
+<p>While drawing on excellent ideas from abroad, FCS also gives greater consideration to the needs of domestic application development.PHP4 compatibility, full UTF-8 support, and PATHINFO support make it more suitable for domestic hosting environments and development needs. Adhering to the principles of ease of use and ease of extension, FCS adopts easily understandable project, module, and operation mechanisms along with built-in automated operation methods to make application development simpler. Its functionality can be flexibly extended through base class libraries and various plugins, thereby meeting growing business requirements. It is precisely because of its sound development structure that FCS does not present many obstacles when developing large-scale applications. Its component-based approach, combined with the framework&rsquo;s project management mechanisms, also allows you to fully leverage your strengths when handling large applications.</p>
+<p>FCS strives for concise code and fully Chinese-localized documentation and comments, which helps domestic PHP developers learn and master it. However, based on the current situation, official documentation and community support are still relatively lacking, and support for Ajax is not yet comprehensive enough, so the maturity of domestic applications is still insufficient.</p>
+<p><strong>FleaPHP</strong></p>
+<p>From a development perspective, FleaPHP is a framework with a certain history. Over the past three years, FleaPHP is the first truly mature and stable development framework released by the author after the PFC1 to PFC3 series and the flea1 experimental framework.</p>
+<p>Unlike many other frameworks, FleaPHP was designed from the outset around two focal points: rapid development and fully leveraging PHP&rsquo;s own advantages. Therefore, FleaPHP&rsquo;s greatest characteristics are its extremely high degree of modularity and extensibility.</p>
+<p>The core of the FleaPHP framework is very small, but through flexible configuration, various types of infrastructure can be assembled.For simple script pages, FleaPHP does not need to load the MVC pattern; it only needs to provide business logic and database services for the application. For complex applications, FleaPHP can handle a wide variety of tasks, from MVC pattern invocation, access control, and data validation to file uploads and image processing.</p>
+<p>It is precisely because of this outstanding customization and extensibility that FleaPHP has truly come close to the goal of “meeting all kinds of needs from simple applications to enterprise development.” Moreover, unlike many other frameworks, FleaPHP is a framework refined entirely from actual development practice. Therefore, along with the development of FleaPHP, various practical applications have also emerged one after another. On the official FleaPHP website, you can see all kinds of practical applications, from the simplest corporate promotional websites to complex community websites and internal enterprise systems, and so on.</p>
+<p>As a completely domestically developed framework, FleaPHP features fully Chinese-language documentation and code comments, and in terms of extended functionality it also pays attention to the practical needs of domestic developers. Therefore, compared with various foreign frameworks, FleaPHP is more easily accepted by domestic developers.</p>
+<p>However, precisely because it is based in China, FleaPHP faces far more difficulties than its foreign counterparts. The lack of sufficient contributors, rude criticism, and skeptical eyes all require the members of the FleaPHP development team to have even more dedication. Moreover, due to the lack of sufficient contributors, the FleaPHP framework currently still lags considerably behind other mature frameworks in terms of documentation and extended functionality.</p>
+<p>Moreover, like all other PHP development frameworks, FleaPHP has not found a way to help developers separate application domain logic. Although there are guiding documents, for junior developers, a ready-to-use domain logic foundation would be very practical.</p>
+<p><strong>Reflection and Progress</strong></p>
+<p>The shockwave brought by RoR is far from over, but PHP developers have already begun to reflect on whether blindly following in RoR&rsquo;s footsteps can truly bring qualitative change to PHP development.</p>
+<p>The reason RoR has achieved such tremendous success is, apart from RoR&rsquo;s own design philosophy, another important factor: RoR fully leverages the strengths of the Ruby language, bringing Ruby&rsquo;s advantages as a dynamic language into full play. In PHP, however, if one simply copies RoR&rsquo;s designs, one will encounter the limitations of the PHP language itself at every turn. To work around these limitations, developers are forced to use hard-to-understand tricks to solve problems. But this usually leads to framework structures becoming obscure and hard to understand, with performance suffering as a result.</p>
+<p>In this reflection, frameworks such as Code Igniter and FleaPHP are the best answer to this problem. Only by fully leveraging the advantages of the PHP language itself can PHP development truly become simpler and more enjoyable.</p>
+<p>To this day, although the various PHP development frameworks each have their own characteristics, almost all of them strive to improve development efficiency. However, although some of these frameworks have paid attention to the issue of improving application maintainability, none of them have proposed a solution to the crucial issue of domain logic separation. And this is precisely the future development goal of these frameworks.For simple web applications and complex enterprise applications, the difference between the two dooms any fixed architecture to fail to meet requirements. Therefore, frameworks like FleaPHP that can provide customizable architecture capabilities allow developers to try different combinations of a single framework to address needs ranging from simple to complex.</p>
+<p>In the future, PHP will become an increasingly important platform in the field of web development. We therefore believe that more and better development frameworks will emerge. Although developers do not necessarily need to adopt a particular framework to solve problems, it is precisely because of these constantly emerging frameworks that our understanding and grasp of developing web applications with PHP have been repeatedly advanced.</p>
+<p>For this reason, I personally believe that our development environment should still be implemented with the FleaPHP framework plus custom classes. At present, our development team has only just begun to get acquainted with FleaPHP and has not yet been exposed to other PHP development frameworks, so we need to comprehend the essence of frameworks through continuous development.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/280.html"><span>← Newer</span>Website Promotion Tips and Methods</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/282.html"><span>Older →</span>DNS Outage Investigation: The Butterfly Effect Triggered by a 24-Year-Old Webmaster</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+    <li><a href="../../info/archives/292.html">The Top Ten Most Widely Used JavaScript Frameworks</a><span>→</span></li>
+    <li><a href="../../info/archives/289.html">Encryption and Anti-Encryption of Java Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/288.html">Implementing a Digital Signature System in Java</a><span>→</span></li>
+    <li><a href="../../info/archives/273.html">Java Will Become Oracle&#39;s Ace Product</a><span>→</span></li>
+    <li><a href="../../info/archives/189.html">Solution to garbled Chinese email subject lines when sending UTF-8 encoded emails with PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/159.html">Five Development Points Every PHP Developer Should Know</a><span>→</span></li>
+    <li><a href="../../info/archives/83.html">PHP String Operations Beginner&#39;s Tutorial</a><span>→</span></li>
+    <li><a href="../../info/archives/58.html">EJB Programming Model</a><span>→</span></li>
+    <li><a href="../../info/archives/57.html">Java JDBC Overview</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Fragmented Internet
+In the early days when I first went online, I often felt the lack of content on the Internet—many things I wanted were simply not there. …">
+  <meta name="author" content="William Long">
+  <title>The Emergence, Origins, and Current State of OpenAPI | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/419.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="The Emergence, Origins, and Current State of OpenAPI | Web &amp; Business">
+  <meta property="og:description" content="A Fragmented Internet
+In the early days when I first went online, I often felt the lack of content on the Internet—many things I wanted were simply not there. …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/419.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/plan.html">plan</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The Emergence, Origins, and Current State of OpenAPI</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/plan.html">plan</a></p>
+    <h1>The Emergence, Origins, and Current State of OpenAPI</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-06-26">June 26, 2010</time>
+      <span aria-hidden="true">·</span>
+      16 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>A Fragmented Internet</p>
+<p>In the early days when I first went online, I often felt the lack of content on the Internet—many things I wanted were simply not there. As websites gradually increased in number, portals represented by Yahoo rose to prominence, characterized by categorized navigation; even today, China&rsquo;s hao123 and 265 continue to carry this banner. In those days, the popular term was &ldquo;surfing&rdquo;—jumping from one website link to another, with the relationships between websites sustained solely by those links. As Internet content grew further, we found that navigation and surfing could no longer solve our problems; finding what we wanted became increasingly difficult. At this point, search emerged, and Google used search to mount a formidable challenge to Yahoo. In the era of search, search reorganized content across websites around search terms as the center, breaking the simple link relationships between websites; content relevance became the primary manifestation of relationships among websites, and at this time, websites could also earn certain revenue by placing search ads.</p>
+<p>Compared with the navigation model, the search model adapted to the goal of precisely locating what we want in the era of information explosion, bringing us one step closer to our needs. However, current search is still a long way from what we truly want. For example, much information online is related to geographic location, yet we cannot intuitively see this information on a map. Much information has some relationship with other information, but it is not necessarily connected by means of a certain keyword; at this point, search loses its established power. Such related information lacks connections, like fragments scattered everywhere, and cannot well serve our purposes.</p>
+<p>The rise of Web 2.0 applications has made it easier for us to interact, and more and more of us have our own data or data related to us online. But this data is likely stored on different websites—for example, our blog may be on one website, our miniblog on another, and our photos on yet another. These various manifestations bring the following problems:1. Fragmented information. There is a lack of associated organization between pieces of information;</p>
+<ol start="2">
+<li>
+<p>Fragmented applications. The various applications we use are on different websites, and we have to run back and forth between them; there is a lack of association between applications;</p>
+</li>
+<li>
+<p>Fragmented relationships. We need to register IDs on different websites and maintain the same or different relationships across different Internet applications;</p>
+</li>
+<li>
+<p>Fragmented people. A person is represented online by the information, applications and relationships associated with them; because information, applications and relationships are split apart, people also take on a fragmented character.</p>
+</li>
+</ol>
+<p>Faced with these problems, is there any way to solve them and make the Internet closer to our ideal?</p>
+<p>Google Maps openAPI brings an open trend</p>
+<p>The full name of API is Application Programming Interface. This is not a new concept; it already existed in the early days of computer operating systems. In the Internet era, encapsulating a website&rsquo;s services into a series of computer-recognizable data interfaces and opening them up for third-party developers to use—this behavior is called opening a website&rsquo;s API, and correspondingly, the APIs that are opened are called openAPI.Using APIs to build businesses is a key technology for realizing open business structures and is one of the main characteristics that distinguishes next-generation networks from traditional telecommunications networks. Currently, the open service API standards for next-generation networks mainly include: the Parlay/OSA API jointly developed by the Parlay Group, 3GPP, and ETSI SPAN, and the JAIN API introduced by SUN on the Java platform.</p>
+<p>Before Google opened its APIs, companies such as Amazon and eBay had already opened APIs, but the corresponding data was concentrated on commodities, which was somewhat distant from people&rsquo;s daily internet applications. The real starting point that drove the opening of the entire internet should be considered Google&rsquo;s opening of the Google Maps API in 2005, from which numerous Web 2.0 applications emerged and which also pushed Yahoo Maps to open its API. Google&rsquo;s opening touched Microsoft. In September 2005, Microsoft launched its &ldquo;Web Platform&rdquo; strategy, which included measures such as opening the APIs of some public Web sites like MSN Search and releasing better development tools. Microsoft&rsquo;s goal was to adopt the emerging model of Web 2.0 or the programmable Web and build new applications based on these already existing, public Web sites. Under this model, internet companies could not only provide simple access to Web pages but also transform their Web sites into development platforms equivalent to operating systems. The participation of the three major giants made the tide of openness surge forward.In an open API environment, we can reorganize some of the originally fragmented data to make it more interconnected. This is when something called mashup emerged. Mashup, also known as web application mixing technology, refers to a technology that uses content provided by other websites&rsquo; open APIs and recombines it to create unique web applications with new value. The most representative examples are the dazzling and highly creative mashup applications created by using the open geographic information provided by Google Maps, such as HousingMaps (<a href="http://www.housingmaps.com/%29" target="_blank" rel="noopener noreferrer">http://www.housingmaps.com/)</a>
+, which is a very cool mashup application. It uses the open APIs of craigslist (<a href="http://www.craigslist.org" target="_blank" rel="noopener noreferrer">http://www.craigslist.org</a>
+) and Google Maps (<a href="http://maps.google.com/" target="_blank" rel="noopener noreferrer">http://maps.google.com/</a>
+) and cleverly combines them, allowing rental information to be organically organized and intuitively displayed on the maps provided by Google Maps; TwitterVision (<a href="http://twittervision.com/" target="_blank" rel="noopener noreferrer">http://twittervision.com/</a>
+) is a very interesting application formed by mashing up Twitter (<a href="http://twitter.com/" target="_blank" rel="noopener noreferrer">http://twitter.com/</a>
+) and the open API of Google Maps.When you visit the twittervision website, you will see a world map on which message bubbles continuously pop up. The content inside the bubbles is what someone is saying on Twitter, and the position of each bubble is marked on Google Maps based on the speaker&rsquo;s geographic location information. Of course, it has now incorporated content from more websites.</p>
+<p>Google can indeed be called a pioneer and leader in opening up APIs (<a href="http://code.google.com/%29" target="_blank" rel="noopener noreferrer">http://code.google.com/)</a>
+. It not only has a series of still-growing APIs such as the search API, chart API, map API, and opens ocial API, but has also made efforts in open platforms, launching the open mobile platform Android and the cloud computing platform App Engine. Driven by Google, Yahoo, and Microsoft, a series of websites such as Flickr and YouTube have also provided APIs for their services for third-party developers to use.</p>
+<p>Classification of openAPIs</p>
+<p>According to the relationship between the maker and the follower, openAPIs can be simply divided into two major categories:</p>
+<ol>
+<li>Proprietary</li>
+</ol>
+<p>An API is created mainly for the purpose of providing an application development interface for the maker itself. Such an API is called a proprietary API, such as Facebook&rsquo;s API. Most APIs are proprietary APIs when first created, except in very special cases (for example, Google&rsquo;s Open Social, which is created for other websites to use and form a standard).</p>
+<ol start="2">
+<li>Standards</li>
+</ol>
+<p>An API is called a standard API when either the creator does not itself provide the service defined by that API—for example, Google OpenSocial—in which case it must strive to become an industry standard; or when the API is followed by many service providers in the industry—for example, RSS—either because a de facto standard has formed within the industry, or because it has been adopted by a standards organization.</p>
+<p>OpenAPIs can be roughly classified by the type of service they provide into the following categories:</p>
+<ol>
+<li>Search</li>
+</ol>
+<p>Search APIs are mainly provided by search engine providers and can be used primarily to add search functionality to your website, or to assemble results from their search results. Typical examples include the Google Search API, the Yahoo Search API, and so on.</p>
+<p>Using search APIs for mashups, you can build fun applications like this URL (<a href="http://www.langreiter.com/exec/yahoo-vs-google.html" target="_blank" rel="noopener noreferrer">http://www.langreiter.com/exec/yahoo-vs-google.html</a>
+, which compares the search results of two search engines).</p>
+<ol start="2">
+<li>Text information category</li>
+</ol>
+<p>It is undeniable that RSS interfaces can become the standard API for almost all text information services, such as news websites, blogs, and forums. This is also why readers like Google Reader (<a href="http://reader.google.com/%29" target="_blank" rel="noopener noreferrer">http://reader.google.com/)</a>
+, Zhuaxia (<a href="http://www.zhuaxia.com/%29" target="_blank" rel="noopener noreferrer">http://www.zhuaxia.com/)</a>
+, and Xianguo (<a href="http://www.xianguo.com/" target="_blank" rel="noopener noreferrer">http://www.xianguo.com/</a>
+) can easily enhance our reading experience.</p>
+<p>Beyond this, there are also many proprietary APIs providing proprietary text information services, such as Twitter&rsquo;s API, Craigslist&rsquo;s API, Douban&rsquo;s (<a href="http://www.douban.com/" target="_blank" rel="noopener noreferrer">http://www.douban.com/</a>
+) API, and so on.</p>
+<ol start="3">
+<li>Multimedia category (images, videos, etc.)</li>
+</ol>
+<p>Flickr (<a href="http://www.flickr.com/" target="_blank" rel="noopener noreferrer">http://www.flickr.com/</a>
+) is a famous image-sharing website owned by Yahoo. Flickr has opened its API interfaces, which is why third-party fans have developed all kinds of tools for it across various operating systems (<a href="http://www.flickr.com/services/%29" target="_blank" rel="noopener noreferrer">http://www.flickr.com/services/)</a>
+.</p>
+<p>Google&rsquo;s video website YouTube (<a href="http://www.youtube.com/" target="_blank" rel="noopener noreferrer">http://www.youtube.com/</a>
+) has likewise benefited greatly from opening its API (<a href="http://code.google.com/apis/youtube/casestudies/%29" target="_blank" rel="noopener noreferrer">http://code.google.com/apis/youtube/casestudies/)</a>
+.</p>
+<ol start="4">
+<li>Geographic Information Category</li>
+</ol>
+<p>As mentioned earlier, map APIs should be considered one of the most interesting APIs, because they provide a two-dimensional carrier for one-dimensional text information. In addition, the fact that 70-80% of information on the Internet is related to geographic location is also an important reason. Therefore, Google and Yahoo have successively opened up their own map APIs. Google even obtained satellite images of the Earth and created a three-dimensional geographic information service and open interface, namely the famous Google Earth (<a href="http://earth.google.com/" target="_blank" rel="noopener noreferrer">http://earth.google.com/</a>
+) and its API (<a href="http://code.google.com/apis/earth/%29" target="_blank" rel="noopener noreferrer">http://code.google.com/apis/earth/)</a>
+. Someone made a game using Google Earth (<a href="http://www.gewar.net/%29" target="_blank" rel="noopener noreferrer">http://www.gewar.net/)</a>
+, which you can go and play.</p>
+<ol start="5">
+<li>User and Relationship Category</li>
+</ol>
+<p>In today&rsquo;s world where social networking sites are all the rage, user relationship information has also become a major category of important data. The outstanding representative in this regard is Facebook (<a href="http://www.facebook.com/%29" target="_blank" rel="noopener noreferrer">http://www.facebook.com/)</a>
+. By opening its API, it enables a large number of third-party developers to develop hundreds and thousands of applications on its social network platform, thereby greatly enriching the functionality and fun of its own platform.</p>
+<p>And Google was unwilling to be left out. On November 1, 2007, Google announced its own social relationship platform standard, Open Social. Moreover, unlike Facebook&rsquo;s approach of keeping its interface proprietary, Google is committed to promoting this set of APIs, striving to make social networking sites around the world follow this standard API to open up their data.With Google&rsquo;s strong influence in the Internet world, participants in this open platform, in addition to MySpace, include Engage.com, Friendster, hi5, Hyves, imeem, LinkedIn, Ning, Oracle, Orkut, Plaxo, Salesforce.com, Six Apart, Tianji, Viadeo, XING, and many other websites.</p>
+<p>Under pressure from Google&rsquo;s vigorous promotion of the Open Social open platform standard, in June of this year, Facebook completely transformed its F8 into an open-source platform, inadvertently adding more variables to the standards battle over social networking open platforms.</p>
+<ol start="6">
+<li>E-commerce category</li>
+</ol>
+<p>The services provided by e-commerce websites mainly revolve around enterprise information and product information. The primary purpose of these websites opening their APIs is to attract third-party developers to develop various additional features, increase traffic, transaction volume, or user stickiness, thereby improving the website&rsquo;s own profitability. At the same time, they share a portion of the increased profits with third-party developers to attract developers to continue developing and operating.Typical examples include amazon. It is reported that the domestic C2C website Taobao (<a href="http://www.taobao.com/" target="_blank" rel="noopener noreferrer">http://www.taobao.com/</a>
+) is also about to open its API.</p>
+<ol start="7">
+<li>Registration category</li>
+</ol>
+<p>Finally, there is another type of API that does not attract much attention, namely registration APIs. Almost all websites, when opening their interfaces, also provide a set of proprietary APIs for user identity authentication. However, the openID (<a href="http://openid.net/" target="_blank" rel="noopener noreferrer">http://openid.net/</a>
+) project is dedicated to providing a standard, universal registration API. If all websites comply with the openID specification, then we will not need to remember a set of usernames and passwords for each website.</p>
+<p>Moving toward an open platform</p>
+<p>By opening APIs, we can reprocess a large amount of information and many applications, making the connections between them visible. But users usually still need to run around between different places. On May 24, 2007, Facebook launched its open platform. With this framework, third-party software developers can develop applications integrated with Facebook&rsquo;s core functions. Facebook&rsquo;s approach pushed the entire openAPI movement a big step forward, and this also drove the Internet toward a new landscape of platform competition. When Facebook founder Mark Zuckerberg was interviewed by Fortune magazine, he said frankly: “We want to make Facebook into something of an operating system so you can run full applications.&quot; With this, &ldquo;open platform&rdquo; leapt into people&rsquo;s view as a new term.</p>
+<p>The so-called open platform means first providing a basic service, and then by opening up its own interfaces, enabling third-party developers to create new applications by using and assembling its interfaces and those of other third-party services, and enabling such applications to run uniformly on this platform. We call this kind of network service model an open platform. This basic service can be pre-existing, such as a portal or a blog, or newly created, such as user relationships. Whichever it is, the key to the success of the open platform model lies in enhancing users&rsquo; stickiness to and usage of the platform website through mutual benefit between its own services and third-party applications, thereby increasing profits, and at the same time, through profit sharing, achieving snowballing growth driven by the cyclical stimulation between the platform itself and third-party applications.</p>
+<p>Based on an open platform like Facebook, we can find that the various problems we encountered in the fragmented Internet mentioned earlier all have possible solutions. In the future, a personal web operating system will be born on the foundation of open platforms. In the era of open platforms, the entire Internet&rsquo;s mode of production has also undergone a transformation, moving from the small workshop-style production of individual independent websites to large-scale collaborative production based on open platforms. Websites are connected at the data layer and become more closely linked, and the mode of mutual benefit has also moved from单一的 advertising to diversified models.</p>
+<p>Open platforms can be divided into two categories based on whether the platform itself provides a service with a distinctive application model:</p>
+<ol>
+<li>Application-based open platforms</li>
+</ol>
+<p>The characteristic of application-based open platforms is that they rely on a foundational application model (such as user relationships, blogs, etc.) and then open the platform for third-party developers to extend. This type of open platform can be roughly divided into the following categories:</p>
+<p>A. Based on user relationships</p>
+<p>For example, Facebook.</p>
+<p>B. Based on personal portals</p>
+<p>For example, My Yahoo, iGoogle, and Netvibes.</p>
+<p>C. Based on blogs</p>
+<p>For example, Sohu Blog.</p>
+<p>Whether every foundational application model, once opened up, can ultimately establish a cyclical stimulation loop of platform–third-party applications–users, thereby bringing about the healthy cyclical development of the entire open system—the answer is clearly no. Among the several open platforms mentioned above, only open platforms based on user relationships like Facebook have effectively solved most of the problems we encounter in the era of fragmented internet, while open platforms based on personal portals and blogs remain at the level of simple application assembly, making it difficult for users to effectively control different data. In terms of application promotion, they also bring many problems due to the lack of chain propagation paths based on user relationships.</p>
+<ol start="2">
+<li>Service-based open platforms</li>
+</ol>
+<p>Service-based open platforms often do not attract much attention, because they tend to play a behind-the-scenes role.Such platforms do not have a basic application model of their own; instead, they treat computing resources as a service and provide them to developers through open APIs, enabling developers to obtain large amounts of stable computing or storage resources at extremely low service fees. This type of open platform has a popular nickname, “cloud computing.” Representatives in this area include amazon S3 (<a href="http://aws.amazon.com/s3" target="_blank" rel="noopener noreferrer">http://aws.amazon.com/s3</a>
+) and google  appengine (<a href="http://code.google.com/appengine/%29" target="_blank" rel="noopener noreferrer">http://code.google.com/appengine/)</a>
+.</p>
+<p>These two types of open platforms are not contradictory; rather, they complement each other. By using the computing and storage services provided by service-oriented open platforms, third-party developers no longer need to be troubled by the operation and maintenance of machines and software. They can integrate various openAPIs, focus on doing a good job with the business logic and interface logic of their applications, and then deploy them to application-oriented open platforms. At extremely low cost, they can quickly develop and deploy brilliant applications, serve the large number of users in application-oriented open platforms, and thereby create excellent prospects for both the entire platform and themselves.</p>
+<p>The Current State of Open Platforms in China</p>
+<p>Driven by the international Internet, China&rsquo;s Internet is also moving toward the era of open platforms.</p>
+<p>The Competitive Landscape of Open Platforms in China</p>
+<p>After Sohu blog launched its open platform in January this year, in April myspace China (Juyou) announced that it would open up. On June 13, Google China officially released its “Open Platform Strategy,” widely promoting its OpenSocial standard in China.Moreover, after the business social networking platform Tianji.com became the first Chinese community to join the OpenSocial alliance, ten community websites including Tianya, Hainei, Xiaonei, Douban, Juyou, and 51 officially embraced Google.</p>
+<p>In the competition for open platforms in China, the Open Social camp currently holds the dominant position, with Xiaonei and 51 to officially open up at a later time; the massive users and user data of these two are filling developers with anticipation. It is understood that Xiaonei has already completed preparations for opening up and is ready to launch, and developers who currently want to build applications around Xiaonei can already add this APP called developer. After Facebook open-sourced F8, whether China&rsquo;s other platforms will adopt Facebook&rsquo;s standards, and whether the community websites that have now joined the Open Social camp will adopt a compatible model or even jump directly to the F8 camp, remains to be seen, but in the foreseeable future, Facebook will certainly enter the Chinese market. The &ldquo;ant army&rdquo; represented by Comsenz&rsquo;s UCenter Home, by providing SNS website programs, has given birth to numerous small ants outside the big open platforms. How to gather the ants together to form a mighty army is a path not yet known, and whether Comsenz will adopt Ning&rsquo;s model in the future is also worth observing, but in the foreseeable future Comsenz will certainly consider connecting the various SNS websites and building its own open platform. Yahoo China&rsquo;s (Yahoo Koubei&rsquo;s) Zhanzhang Tianxia and Yiqi.com clearly intend to operate under the open platform model, but their future direction is murky.Of particular note is Taobao&rsquo;s openness, representing the open platform model for Chinese e-commerce applications, while eBay recently announced its Project Echo plan, clearly also intending to pursue an open model, and eBay China will make moves as well.</p>
+<p>In the future landscape, what is worth anticipating and will bring many variables to China&rsquo;s open platform competition are two leading Chinese internet companies: Baidu and Tencent. Tencent CEO Ma Huateng said in an interview that Tencent will open up within the year, though the specific timing and how it will open up remain unclear. Although Baidu has not yet clearly stated an open strategy, it is foreseeable that, driven by competition, Baidu will also gradually move toward openness.</p>
+<p>2008 will remain in people&rsquo;s memory as the year of openness for China&rsquo;s internet. China&rsquo;s internet has embarked on the path of platform competition, and the internet landscape may change as a result.</p>
+<p>Authors:</p>
+<p>Tan Chenhui: Master of Management, long committed to research in the internet field, has worked at several well-known consulting firms and internet companies, and currently devotes himself to the tide of internet openness as founder of <a href="https://www.sociappy.com" target="_blank" rel="noopener noreferrer">www.sociappy.com</a>
+ (a professional social application service provider).</p>
+<p>Liu Qingyan: Master from Tsinghua University, co-founder of <a href="https://www.oplatform.org" target="_blank" rel="noopener noreferrer">www.oplatform.org</a>
+ (Open Platform Lab), has in-depth research in open platform technology, and currently works at Yahoo China.</p>
+<p>This article was originally published in the July 2008 issue of Programmer magazine. The version posted here is the draft.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WebPlan.html" rel="tag">WebPlan</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/418.html"><span>← Newer</span>How can Shanda&#39;s BamBook succeed?</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/420.html"><span>Older →</span>Must-Have for Website Editors: Sina News Headline Production Standards</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/730.html">Analysis of the Special Value of Paid Reading for Internet Self-Media Writers</a><span>→</span></li>
+    <li><a href="../../info/archives/716.html">Should you give up on a website with no traffic and no popularity?</a><span>→</span></li>
+    <li><a href="../../info/archives/710.html">Ten Common Marketing Strategies</a><span>→</span></li>
+    <li><a href="../../info/archives/700.html">Translation of WeCom Subscription Account Operation Plan</a><span>→</span></li>
+    <li><a href="../../info/archives/667.html">Website Editor Essentials: Sina Website Editor&#39;s Manual and Guidelines</a><span>→</span></li>
+    <li><a href="../../info/archives/660.html">Prospects for Skillshare-like Websites in China</a><span>→</span></li>
+    <li><a href="../../info/archives/659.html">A Brief Discussion on Writing an Internet Startup Business Plan</a><span>→</span></li>
+    <li><a href="../../info/archives/657.html">Dropbox Marketing: How It Remains Widely Popular Despite Its Many Shortcomings</a><span>→</span></li>
+    <li><a href="../../info/archives/653.html">Several Major Pitfalls Beginners Should Avoid in the Early Stages of Building a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/628.html">Product Operations Mindset</a><span>→</span></li>
+    <li><a href="../../info/archives/596.html">Six Pieces of Advice for Mobile Internet Startups</a><span>→</span></li>
+    <li><a href="../../info/archives/530.html">My Views on Douban</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="With the rapid expansion and development of the Internet, most schools, enterprises, and Internet cafes have connected to the Internet through local area …">
+  <meta name="author" content="William Long">
+  <title>Writing Network Monitoring Software with VB | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/41.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Writing Network Monitoring Software with VB | Web &amp; Business">
+  <meta property="og:description" content="With the rapid expansion and development of the Internet, most schools, enterprises, and Internet cafes have connected to the Internet through local area …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/41.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Writing Network Monitoring Software with VB</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Writing Network Monitoring Software with VB</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-05-03">May 3, 2007</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>With the rapid expansion and development of the Internet, most schools, enterprises, and Internet cafes have connected to the Internet through local area networks. However, due to the large number of users and the scattered distribution of machines, online management has brought various inconveniences. To address this, the author wrote a small program that runs on each workstation within the LAN and can record the websites accessed by each workstation. In Internet cafes, it can provide reliable evidence for cybercrime; in schools, we can promptly restrict students from accessing illegal sites and websites with unhealthy content. The program is written in VB6.0, and the following are the implementation steps. The program was debugged and tested under Windows 98 and IE5.5.</p>
+<p>I. Program Core</p>
+<p>The core of this program is to obtain the window handle through API functions and retrieve the URL accessed by the browser. On this basis, remote monitoring and management can be achieved using the Winsock control.</p>
+<ol>
+<li>First create a project and in window Form1, declare the following four API functions and two constants:</li>
+</ol>
+<p>Option Explicit Private Declare Function FindWindow Lib ″user32″ Alias ″FindWindowA″ (ByVal lpCl assName As String, ByVal lpWindowName As String) As Long</p>
+<p>′</p>
+<p>The function of Findwindow is to find the handle of the URL address of the currently running IE window
+Private Declare Function SendMessage Lib ″user32″ Alias ″SendMessageA″ (ByVal hwnd As Long， ByVal wMsg As Long， ByVal wParam As Long， lParam As Long) As Long</p>
+<p>′The function of SendMessage is to send a message to the operating system</p>
+<p>Private Declare Function FindWindowEx Lib ″user32″ Alias ″FindWindowExA″ (ByVal hWnd1 As Long，ByVal hWnd2 As Long， ByVal lpsz1 As String， ByVal lpsz2 As String) As Long</p>
+<p>′The function of FindwindowEx is to find the handle of a child window</p>
+<p>Private Declare Function SendMessageByString Lib ″user32″</p>
+<p>Alias ″SendMessageA″ (ByVal hwnd As Long, ByVal wMsg As Long, ByVal wParam As Long, ByVal lParam As String) As Long
+Private Const WM_GETTEXT = &amp;HD</p>
+<p>Private Const WM_GETTEXTLENGTH = &amp;HE</p>
+<ol start="2">
+<li>Add a Command control to the form, name it GetURLstring, click this command button, and add the following code to it:</li>
+</ol>
+<p>Private Sub GetURLstring_Click()</p>
+<p>On Error GoTo CallErrorA</p>
+<p>Dim sClassName As String ′Declare a string variable, which is a class variable</p>
+<p>Dim lhwnd As Long ′Declare a Long variable to receive the function return value</p>
+<p>Dim WindowHandle As Long ′Declare a Long variable to receive the function&rsquo;s returned handle</p>
+<p>lhwnd = 0</p>
+<p>sClassName = (″IEFrame″)</p>
+<p>lhwnd = FindWindowEx(lhwnd, 0, sClassName, vbNullString) ′Get the handle to the URL address bar, get the handle to the IE window</p>
+<p>sClassName = (″WorkerA″)</p>
+<p>lhwnd = FindWindowEx(lhwnd, 0, sClassName, vbNullString) ′Get the handle to the working area of the IE window</p>
+<p>sClassName = (″ReBarWindow32″)</p>
+<p>lhwnd = FindWindowEx(lhwnd, 0, sClassName, vbNullString) ′Get the handle to the menu bar of the IE window</p>
+<p>sClassName = (″ComboBoxEx32″)</p>
+<p>lhwnd = FindWindowEx(lhwnd, 0, sClassName, vbNullString) ′Get the handle to the drop-down menu of the IE window</p>
+<p>sClassName = (″ComboBox″)</p>
+<p>lhwnd = FindWindowEx(lhwnd, 0, sClassName, vbNullString) ′Get the handle to the current item of the IE window&rsquo;s drop-down menu</p>
+<p>sClassName = (″Edit″)</p>
+<p>lhwnd = FindWindowEx(lhwnd, 0, sClassName, vbNullString) ′Get the handle to the edit box of this drop-down menu</p>
+<p>WindowHandle = lhwnd ′Receive the handle we currently want</p>
+<p>Dim buffer As String ′Declare a string variable to receive the current string</p>
+<p>Dim TextLength As Long ′Declare a Long variable to receive the length of the string</p>
+<p>TextLength = SendMessage(WindowHandle, WM_GETTEXTLENGTH, 0&amp;, 0&amp;) ′Send a command to the system to get the length of the string in the IE window&rsquo;s address bar</p>
+<p>buffer = String(TextLength, 0) ′</p>
+<p>Call SendMessageByString(WindowHandle, WM_GETTEXT, TextLength + 1, buffer) ′ Send a command to the system to obtain the string in the address bar of the IE window</p>
+<p>If buffer = ″″ Then</p>
+<p>MsgBox ″MicroSoft InternetExplorer browser is not running.″, vbOKOnly</p>
+<p>Else</p>
+<p>MsgBox buffer ′ Display the current URL when IE is running</p>
+<p>End If</p>
+<p>Exit Sub</p>
+<p>CallErrorA:</p>
+<p>MsgBox Err.Description</p>
+<p>Err.Clear</p>
+<p>End Sub</p>
+<ol start="2">
+<li>Add a scheduled save feature</li>
+</ol>
+<p>With a slight modification to the above program, we can periodically save the currently visited URL to a file, which provides a guarantee for our network monitoring.</p>
+<ol>
+<li>Add a Timer control named Timer1 to the form, set its Interval property to 1000, double-click this control, and define the following code:</li>
+</ol>
+<p>Private Sub Timer1_Timer()</p>
+<p>GetURLstring_Click</p>
+<p>End Sub</p>
+<ol start="2">
+<li>Define the variable curUrl in the declarations section at the beginning of the form code</li>
+</ol>
+<p>Dim curUrl As String</p>
+<ol start="3">
+<li>Use file operation functions to write the string in the Buffer variable to a file on disk, and add the following code</li>
+</ol>
+<p>Private Sub Form_Load()</p>
+<p>Open App.Path &amp; ″\TestFile.txt″ For Output Access Write As #1 ′Open a fileEnd Sub</p>
+<p>Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)</p>
+<p>Close #1 ′Close the file opened at the start</p>
+<p>End Sub</p>
+<p>And replace the following part in GetURLstring_Click()</p>
+<p>If buffer = ″″Then</p>
+<p>MsgBox ″Microsoft Internet Explorer browser is not running.″, vbOKOnly</p>
+<p>Else</p>
+<p>MsgBox buffer ′IE displays the current URL when running</p>
+<p>End If</p>
+<p>Change it to the following code:</p>
+<p>If buffer &lt;&gt; ″″ And buffer &lt;&gt; curUrl Then</p>
+<p>Write #1, Now &amp; vbTab &amp; buffer</p>
+<p>curUrl = buffer</p>
+<p>End If</p>
+<p>III. Hidden Running</p>
+<p>To prevent the program running on the client from being discovered by the user, you can hide the form and call API functions to make it disappear from the Ctrl+Alt+Del program list. You need to register your program as a service (Service), which can be achieved by using the RegisterService API function to register the program&rsquo;s process ID. When the program exits, use this API function again to unregister the service. The method is as follows:</p>
+<ol>
+<li>In the declarations section of the form, declare and add the API functions and required constants:</li>
+</ol>
+<p>Private Declare Function GetCurrentProcessId Lib ″kernel32″ () As Long</p>
+<p>Private Declare Function GetCurrentProcess Lib ″kernel32″ () As Long</p>
+<p>Private Declare Function RegisterServiceProcess Lib ″kernel32″ (ByVal dwProcessID As Long, _ ByVal dwType As Long) As Long</p>
+<p>Private Const RSP_SIMPLE_SERVICE = 1</p>
+<p>Private Const RSP_UNREGISTER_SERVICE = 0</p>
+<ol start="2">
+<li>The process of registering as a service and unregistering:</li>
+</ol>
+<p>Add the following code at the beginning of the Form_Load event</p>
+<p>Dim pid As Long</p>
+<p>Dim reserv As Long</p>
+<p>pid = GetCurrentProcessId() ′get the current process ID</p>
+<p>regserv = RegisterServiceProcess(pid, RSP_SIMPLE_SERVICE) ′</p>
+<p>Register this program as a service
+Modify the Form_QueryUnload event to the following code, that is, unregister the service when the program ends</p>
+<p>Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)</p>
+<p>Dim pid As Long</p>
+<p>Dim reserv As Long</p>
+<p>Close #1</p>
+<p>pid = GetCurrentProcessId()</p>
+<p>regserv = RegisterServiceProcess(pid, RSP_UNREGISTER_SERVICE)</p>
+<p>End Sub</p>
+<p>If you want the program to run at startup, you need to first compile the file into an executable and place it in a specific directory, then modify the registry to make it run at startup. The path is \HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVerson\Run. Use an API function to write a string-type key value into it, and change the content to your file name (including the path). Of course, a more practical feature is to periodically send the visited URL information to the server, which requires the Winsock control and scheduled transmission.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/40.html"><span>← Newer</span>What exactly has VB done for us?</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/42.html"><span>Older →</span>Implementing automatic form hiding in VB</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/53.html">Implementing Private Key Encryption of Chinese and English Text with VB6</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/43.html">Complete VB source code for a templated screensaver program</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/40.html">What exactly has VB done for us?</a><span>→</span></li>
+    <li><a href="../../info/archives/39.html">Keyboard Ghost VB Version</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

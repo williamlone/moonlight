@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Author: Tang Fulin (Beijing Normal University)
+Abstract
+The rise of Web 2.0 has set off a new wave of Internet entrepreneurship. The user-oriented concept of …">
+  <meta name="author" content="William Long">
+  <title>High-Concurrency, High-Traffic Website Architecture | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/287.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="High-Concurrency, High-Traffic Website Architecture | Web &amp; Business">
+  <meta property="og:description" content="Author: Tang Fulin (Beijing Normal University)
+Abstract
+The rise of Web 2.0 has set off a new wave of Internet entrepreneurship. The user-oriented concept of …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/287.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/server.html">server</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">High-Concurrency, High-Traffic Website Architecture</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/server.html">server</a></p>
+    <h1>High-Concurrency, High-Traffic Website Architecture</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-05-20">May 20, 2009</time>
+      <span aria-hidden="true">·</span>
+      43 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Author: Tang Fulin (Beijing Normal University)</p>
+<p>Abstract</p>
+<p>The rise of Web 2.0 has set off a new wave of Internet entrepreneurship. The user-oriented concept of new website construction has segmented website functions and user groups, not only successfully creating a large number of new websites, but also greatly facilitating people who surf the Internet. However, the user-oriented philosophy of Web 2.0 has given new websites new characteristics—high concurrency, high traffic, large data volumes, complex logic, and so on—which have also imposed new requirements on website construction.</p>
+<p>Centering on the issue of architecture design for high-concurrency, high-traffic websites, this paper mainly studies and discusses the following:</p>
+<p>First, at the level of the entire network, it discusses the convenience that technologies such as mirror websites and CDN content delivery networks bring to load balancing, as well as a comparison of their respective advantages and disadvantages. Then, at the local area network level, it briefly discusses fourth-layer switching technology, including the hardware solution F5 and the software solution LVS. Next, at the single-server level, this paper focuses on Socket optimization for a single server, disk-level caching technology, memory-level caching technology, CPU-IO balancing technology (that is, deploying computation-intensive programs together with data-read/write-intensive programs), read-write separation technology, and so on. At the application layer, this paper introduces technologies commonly used by large websites, as well as the reasons for choosing to use them. Finally, at the architectural level, it discusses issues such as website capacity expansion and fault tolerance.</p>
+<p>Combining theory with practice and drawing on experience gained from the author&rsquo;s actual work, this paper has relatively broad applicability.</p>
+<p>1 Introduction</p>
+<p>1.1 The Development of the Internet</p>
+<p>Over the past decade, the Internet has evolved from a purely research-oriented internal network in the United States used for transmitting static documents into a global network that serves all industries and carries massive amounts of multimedia and dynamic information. In terms of scale, the Internet has maintained an almost exponential growth trend in the number of hosts, bandwidth, and number of online users. In July 2006, there were 439,286,364 hosts on the Internet, and the number of WWW sites reached 96,854,877 [1]. The global online population reached 729 million in 2004 [2], and China&rsquo;s online population reached approximately 137 million by December 2006 [3]. On the other hand, the content transmitted over the Internet has also undergone tremendous changes. The early Internet was dominated by static, textual public information, whereas today&rsquo;s Internet carries a vast amount of dynamic, multimedia, and personalized information. People can not only read dynamically generated information through the Internet, but also use highly interactive services such as e-commerce, instant messaging, and online gaming. Therefore, it can be said that the Internet is no longer merely an information-sharing network, but has become a ubiquitous platform for interactive services.</p>
+<p>1.2 New Trends in Internet Website Construction</p>
+<p>The ever-expanding scale of the Internet, the growing user base, and the rise of Web 2.0 [4] have imposed new requirements on Internet website construction:</p>
+<p>High performance and high scalability.</p>
+<p>In May 2000, Yahoo [6], which ranked first in the world in terms of traffic (statistical data source [5]), claimed that its daily page views reached 625 million, that is, about 30,000 HTTP requests per second (calculated based on an average of 4 requests generated per page view). Such large-scale traffic places very high demands on service performance. More importantly, the broad reach of the Internet audience means that successful Internet services have enormous potential for and speed of traffic growth, so service systems must have very good scalability to cope with possible future service growth.Support highly concurrent access. Highly concurrent access places very high demands on a service&rsquo;s storage and concurrency capabilities. Current mainstream superscalar and superpipelined processors can handle only a limited number of concurrent requests, because as the number of concurrent requests rises, the overhead of process scheduling rises quickly. The nature of the Internet wide area network determines that its access latency is relatively long, so the time to complete a request is also relatively long. Calculated at 3 seconds from request generation to page download completion, Yahoo in May 2000 had an average of 90,000 concurrent requests. Moreover, for more complex services, servers often need to maintain user session information. For example, if an Internet website has 1 million user sessions per day, each lasting 20 minutes, then on average there will be about 14,000 concurrent sessions at the same time.</p>
+<p>High availability. The global nature of Internet services determines that there will be users accessing them 24 hours a day, so any service stoppage will affect users.For applications such as e-commerce, however, a temporary service interruption means the permanent loss of customers and substantial economic damage. For example, a 22-hour outage of ebay.com [7] in June 1999 had a huge impact on the loyalty of the site&rsquo;s 3.8 million users, forcing eBay to pay nearly $5 million in compensation for customer losses, while the company&rsquo;s market value fell by $4 billion over the same period [8]. Therefore, the availability requirements for critical Internet applications are extremely high.</p>
+<p>1.3 Introduction to Sina Podcast</p>
+<p>Micro-video sharing websites represented by YouTube [9] have been flourishing in recent years. In 2006 alone, nearly a hundred YouTube-style micro-video sharing websites emerged in China [10], attempting to replicate YouTube&rsquo;s success model. Such websites can be said to be representative websites under the Web 2.0 concept, possessing all the typical characteristics of Web 2.0 websites: high concurrency, high traffic, large data volumes, complex logic, dispersed users, and so on. Sina [11], as the largest portal website in China, launched its Sina Podcast service at the end of 2006, building on the successful operation of Sina Blog in 2005. As the first micro-video sharing service among domestic portal websites, Sina Podcast, relying on the enormous popularity resources of the Sina website and Sina Blog, achieved tremendous success within less than half a year of its launch: ranking first among similar websites in the number of uploaded videos, the fastest traffic growth, and the largest number of users [12]. Behind all these achievements are massive hardware investment, solid architectural support, and flexible application-layer software design.</p>
+<p>This article is a review of the author&rsquo;s experience and lessons learned during an internship in the search department of Sina iAsk and participation in the development of Sina Podcast. It is the author&rsquo;s summary and abstraction of general high-concurrency, high-traffic website architecture.</p>
+<p>2 Network Layer Architecture</p>
+<p>2.1 Mirror Website Technology</p>
+<p>A mirror website refers to placing an identical site on several servers, each with its own URL, and the websites on these servers are called mirror websites of one another [13]. There is not much difference between a mirror website and the main site, or it can be regarded as a copy of the main site. The advantage of mirror websites is that if the main site cannot be accessed normally (such as server failure, network failure, or slow network speed), service can still be obtained through the mirror servers. The inconvenience is that when updating website content, multiple servers need to be updated simultaneously; users need to remember more than one URL, or need to choose to visit one of multiple mirror websites, and the one the user chooses is not necessarily the optimal one. In the user&rsquo;s selection process, there is a lack of necessary controllability.</p>
+<p>In the early days of Internet development, there was very little website content on the Internet, and most of it was static content with low update frequency. However, because server computing power was low, bandwidth was small, and network speed was slow, popular websites still faced great access pressure. Under these circumstances, mirror website technology, as an effective solution, was widely adopted. With the development of the Internet, more and more websites use server-side scripts to dynamically generate content, synchronous updates become increasingly difficult, and the requirements for controllability become higher and higher. Because mirror technology cannot meet the needs of such websites, it gradually faded from people&rsquo;s view. However, some large software download sites, because they meet the conditions for mirror websites——The downloaded content is static, has a low update frequency, and yet has relatively high requirements for bandwidth and speed. Examples include foreign sites such as SourceForge (<code>http://www.SourceForge.net</code>, a well-known open-source software hosting site) and Fedora (<code>http://fedoraproject.org</code>, the Red Hat-sponsored Linux distribution), as well as domestic sites such as Huajun Software Park (<code>http://www.onlinedown.net</code>) and Skycn (<code>http://www.skycn.com</code>), which are still using this technology (Figure 1).</p>
+<p>During the process of building a website, static content can be mirrored to some extent according to actual conditions, so as to speed up access and enhance the user experience.</p>
+<p>2.2 CDN Content Delivery Network</p>
+<p>CDN stands for Content Delivery Network. Its purpose is to add a new layer of network architecture to the existing Internet, publishing website content to the network “edge” closest to users, so that users can obtain the content they need from nearby, dispersing the pressure on servers, alleviating Internet congestion, and improving the response speed of users&rsquo; access to the website.This solves the problem of slow response speeds when users access websites, which is caused by factors such as limited network bandwidth, large user traffic, and uneven distribution of network nodes [14].</p>
+<p>The difference between CDN and mirror website technology is that the website, on behalf of the user, selects the optimal content server, thereby enhancing controllability. CDN is essentially a mirror or cache layer interposed between the web browser and the server being accessed. When a visitor accesses the site, they still click on the server&rsquo;s original URL address, but the content they actually see is the page cache on a mirror server that is optimal for that visitor. This is achieved by adjusting the server&rsquo;s domain name resolution. A DNS server using CDN technology needs to maintain a list of mirror servers and a mapping table from incoming IPs to mirror servers. When a user&rsquo;s request arrives, the system looks up the mapping table based on the user&rsquo;s IP to obtain the IP address of the optimal mirror server and returns it to the user. &ldquo;Optimal&rdquo; here requires comprehensive consideration of factors such as the server&rsquo;s processing capacity, bandwidth, and distance from the visitor. When the traffic to a mirror site in a certain location becomes too heavy, bandwidth is consumed too quickly, or server or network failures occur, user access can be easily redirected to another location (Figure 2). This enhances controllability.</p>
+<p>Figure 2 Schematic Diagram of CDN Principles</p>
+<p>CDN network acceleration technology also has its limitations. First, because when content is updated, multiple mirror servers need to be synchronized and updated simultaneously, it is only suitable for websites whose content is not updated too frequently or that do not have high real-time requirements;</p>
+<p>Secondly, DNS resolution is cached. When access to a particular mirror website needs to be redirected, the primary DNS server changes the IP resolution result, but the cache updates at DNS servers in various locations lag behind for a period of time. During this period, users&rsquo; access will still point to that server, so controllability remains insufficient.Currently, large websites with high traffic in China, such as the news channels of Sina and NetEase, all use CDN network acceleration technology (Figure 3). Although the website traffic is enormous, access is fast no matter where it is from. However, channels such as forums and email that are updated frequently and have high real-time requirements are not suitable for this technology.</p>
+<p>Figure 3: Sina uses ChinaCache CDN services.</p>
+<p>ChinaCache has more than 130 service nodes worldwide,</p>
+<p>including more than 80 nodes in China,</p>
+<p>covering the major provinces of the country&rsquo;s six major networks [15].</p>
+<p>2.3 Application-layer distributed design</p>
+<p>In order to obtain the advantages of CDN network acceleration while also having to avoid the shortcomings of CDN, Sina Podcast adopted an alternative approach in application-layer software design. Sina Podcast provides an interface for the player to query the address of video files. When a user opens a video playback page, the player first connects to the query interface, obtains through the interface the optimal mirror server address where the video file is located, and then goes to that server to download the video file. In this way, full controllability is obtained with one additional query, and the communication traffic of this query is very small and almost negligible. The flexibility obtained through domain name resolution in CDN is also retained: the interface program only needs to maintain the list of mirror websites and the mapping table from visiting IPs to mirror websites.A mirror site does not need to mirror all content; it only needs to mirror video files that are updated relatively slowly. This is entirely affordable.</p>
+<p>2.4 Summary of the Network Layer Architecture</p>
+<p>Looking at website architecture from the perspective of the entire Internet, the direction of effort is clear: let users obtain content from nearby, but strike a balance between speed and controllability. For content that is updated relatively frequently, since it is difficult to maintain synchronization between mirror sites, other auxiliary technologies are needed.</p>
+<p>3 Switching Layer Architecture</p>
+<p>3.1 Introduction to Layer 4 Switching</p>
+<p>According to the OSI [16] seven-layer model, the fourth layer is the transport layer. The transport layer is responsible for end-to-end communication and is the protocol layer where TCP and UDP reside in the IP protocol stack. TCP and UDP packets contain port numbers, which can uniquely distinguish the protocol and application program to which each packet belongs. The operating system of the receiving computer determines the type of the received IP packet based on the port number and hands it over to the appropriate higher-layer program. The combination of an IP address and a port number is commonly called a &ldquo;socket.&rdquo;</p>
+<p>A simple definition of Layer 4 switching is: it is a transport function that determines forwarding based not only on MAC addresses (Layer 2 bridging) or source/destination IP addresses (Layer 3 routing), but also on the combination of IP address and TCP/UDP (Layer 4) application port number (Socket) [17]. The Layer 4 switching function is like a virtual IP pointing to the actual server. The data it transmits supports multiple protocols, including HTTP, FTP, NFS, Telnet, and others.</p>
+<p>Taking the HTTP protocol as an example, in Layer 4 switching, a virtual IP (VIP) is set up for each server group, and each group of servers supports one or several domain names. The VIP of the server group, rather than the real address of a particular server, is stored in the Domain Name Server (DNS).</p>
+<p>When a user requests a page, a connection request carrying the VIP of the target server group is sent to the Layer 4 switch. The Layer 4 switch uses some selection policy to choose the optimal server in the group, replaces the target VIP address in the packet with the IP address of the actual server, and forwards the connection request to that server. Layer 4 switching generally implements session persistence, that is, after all packets of the same session are mapped by the Layer 4 switch, they are transmitted between the user and the same server [18].</p>
+<p>Layer 4 switching can be classified by implementation into hardware implementation and software implementation.</p>
+<p>3.2 Hardware Implementation</p>
+<p>Hardware implementations of Layer 4 switching are generally provided by professional hardware vendors as commercial solutions. Common ones include Alteon [19], F5 [20], and others. These products are very expensive, but they can provide excellent performance and highly flexible management capabilities. Yahoo China initially handled close to 2,000 servers with just three or four Alteon devices [21]. Given the constraints, this will not be discussed in detail here.</p>
+<p>3.3 Software Implementation</p>
+<p>Layer 4 switching can also be implemented in software. Although its performance is slightly inferior to that of professional hardware, it can still withstand a certain amount of pressure, and software implementations are more flexible to configure.Commonly used software Layer 4 switching includes LVS (Linux Virtual Server) on Linux, which provides a real-time disaster recovery solution based on heartbeats, improving system robustness while offering flexible VIP configuration and management functions that can simultaneously meet a variety of application requirements [22].</p>
+<p>4 Server Optimization</p>
+<p>4.1 Overall Server Performance Considerations</p>
+<p>For expensive servers, how to configure them to maximize their effectiveness without affecting normal services is something that must be considered when designing a website architecture. Common factors affecting server processing speed include: network connections, hard disk read/write, memory space, and CPU speed. If one component of the server is running at full load and still falls short of demand while other components still have spare capacity, we call this a performance bottleneck. To maximize server effectiveness, the key is to eliminate bottlenecks so that all components are fully utilized.</p>
+<p>4.2 Socket Optimization</p>
+<p>Take standard GNU/Linux as an example. GNU/Linux distributions attempt to optimize for a variety of deployment scenarios, which means that for the execution environment of a specific server, the standard distribution may not be the most optimized [23]. GNU/Linux provides many tunable kernel parameters that can be used to dynamically configure the server, including some important options that affect Socket performance. These options are contained in the /proc virtual file system. Each file in this file system represents one or more parameters, which can be read using the cat tool or modified using the echo command.Here are just some of the tunable kernel parameters that affect TCP/IP stack performance [24]:</p>
+<p>/proc/sys/net/ipv4/tcp_window_scaling &ldquo;1&rdquo; (1 means enable this option, 0 means disable, the same below) Enables the window scaling defined in RFC [25] 1323 [26]; to support windows larger than 64KB, this value must be enabled.</p>
+<p>/proc/sys/net/ipv4/tcp_sack &ldquo;1&rdquo; Enables Selective Acknowledgment, which improves performance by selectively acknowledging out-of-order received packets (this allows the sender to send only the lost segments); for WAN communication, this option should be enabled, but it also increases CPU usage.</p>
+<p>/proc/sys/net/ipv4/tcp_timestamps &ldquo;1&rdquo;  Enables RTT calculation in a more precise way than retransmission timeouts (see RFC 1323); this option should be enabled for better performance.</p>
+<p>/proc/sys/net/ipv4/tcp_mem &ldquo;24576 32768 49152&rdquo; Determines how the TCP stack should reflect memory usage; each value is measured in memory pages (usually 4KB). The first value is the lower limit of memory usage.The second value is the upper limit at which the memory pressure mode begins to apply pressure to buffer usage. The third value is the memory upper limit. When this limit is exceeded, packets can be discarded, thereby reducing memory usage.</p>
+<p>/proc/sys/net/ipv4/tcp_wmem “4096 16384 131072” defines the memory used by each socket for auto-tuning. The first value is the minimum number of bytes allocated for the socket&rsquo;s send buffer. The second value is the default value (which is overridden by wmem_default), and the buffer can grow to this value when the system load is not heavy. The third value is the maximum number of bytes of send buffer space (which is overridden by wmem_max).</p>
+<p>/proc/sys/net/ipv4/tcp_westwood “1” enables the sender-side congestion control algorithm, which can maintain an estimate of throughput and attempt to optimize the overall utilization of bandwidth; this option should be enabled for WAN communications.</p>
+<p>As with other tuning efforts, the best approach is actually to experiment continuously. The behavior of the specific application, the speed of the processor, and the amount of available memory will all affect how these parameters influence performance. In some cases, an operation that is considered beneficial may actually be harmful (and vice versa). Therefore, it is necessary to test each option one by one, then check the result of each option, and finally arrive at a set of parameters best suited to the specific machine.</p>
+<p>If the GNU/Linux system is restarted, the configured kernel parameters will all be restored to their default values.To set the configured values as the default values for these parameters, you can use the /etc/rc.local file to automatically configure the parameters to the required values each time the system starts.</p>
+<p>When testing the effects of changes to each option, there are some very powerful tools available on GNU/Linux:</p>
+<p>ping This is the most commonly used tool for checking host availability and can also be used to calculate network bandwidth latency.</p>
+<p>traceroute Prints the path (route) through the series of routers and gateways traversed when connecting to a specific network host, thereby determining the delay between each hop.</p>
+<p>netstat Determines various statistics about the network subsystem, protocols, and connections.</p>
+<p>tcpdump Displays protocol-level packet trace information for one or more connections, including timing information, which can be used to study packet timing for different protocols.</p>
+<p>Ethereal Provides tcpdump (packet trace) information through an easy-to-use graphical interface and supports packet filtering.</p>
+<p>iperf Measures TCP and UDP network performance; measures maximum bandwidth and reports latency and datagram loss.</p>
+<p>4.3 Disk-level caching</p>
+<p>Disk-level caching means temporarily caching dynamically generated content on disk so that, within an acceptable delay range, identical requests are no longer dynamically generated, thereby conserving system resources and improving the website&rsquo;s capacity to handle load. In a Linux environment, disk-level caching generally uses Squid [27].</p>
+<p>Squid is a high-performance proxy caching server.Unlike general proxy caching software, Squid uses a single, non-modular, I/O-driven process to handle all client requests. It accepts requests from clients for target objects and processes these requests appropriately. For example, when a user wants to download (i.e., browse) a web page through a browser, the browser asks Squid to fetch that page on its behalf. Squid then connects to the origin server where the page resides and issues a request to the server to retrieve the page. After fetching the page, Squid returns it to the user&rsquo;s browser and simultaneously saves a copy in its local cache directory. The next time a user requests the same page, Squid can simply read its copy from the cache and return it directly to the user without requesting the origin server again. Current versions of Squid can handle protocols such as HTTP, FTP, GOPHER, SSL and WAIS.</p>
+<p>By default, Squid determines the cache duration by examining the Expires and Cache-Control fields in the HTTP headers. In practice, you can explicitly output HTTP headers in server-side scripts, or configure Apache&rsquo;s mod_expires module so that Apache automatically adds an expiration time to every web page. For static content such as images, video files, and software available for download, you can also use Squid&rsquo;s refresh_pattern to specify cache times based on file type (extension).</p>
+<p>When Squid is running, it creates two levels of hash directories on the hard drive by default to store cached Objects. It also builds a Hash Table in memory to record the distribution of Objects on the hard drive. If Squid is configured as part of a Squid cluster, it also builds a Digest Table to store Object digests from other Squid servers. When the data requested by the client is not available on the local hard drive, it can quickly determine which machine in the cluster to obtain it from. When hard drive space is about to reach the configured limit, a certain policy can be configured (LRU by default: Least Recently Used) to delete some Objects and thereby free up space [28] [29].</p>
+<p>There can be two kinds of relationships between Squid Servers in a cluster: The first is Child and Parent. When a Child Squid Server does not have the data, it requests the data directly from the Parent Squid Server and then waits until the Parent gives it the data. The second is Sibling and Sibling. When a Squid Server does not have the data, it first requests the data from a Sibling Squid Server; if the Sibling does not have the data, it skips it and requests from the Parent or goes directly to the original website to get it.With default configuration and without any optimization, Squid can generally achieve a hit rate of 50% [30] (Figure 4). If needed, the cache hit rate of Squid can be raised above 90% through parameter tuning, splitting business logic, optimizing the file system, and other methods. The server resources consumed by Squid in handling TCP connections are far less than those of a real HTTP server. When Squid offloads most of the connections, the website&rsquo;s capacity to withstand pressure is greatly enhanced.</p>
+<ol start="4">
+<li>Squid hit rate detected by a certain website using the MRTG tool</li>
+</ol>
+<p>The blue line represents Squid traffic, and the green portion represents Apache traffic</p>
+<p>4.4 Memory-level caching</p>
+<p>Memory-level caching refers to temporarily caching content that needs to be dynamically generated in memory, so that within an acceptable delay range, identical requests are no longer dynamically generated but read directly from memory. In a Linux environment, Memcached [31] is a good choice for memory-level caching.</p>
+<p>Memcached is an excellent distributed memory object caching system developed by danga.com (the technical team operating Live Journal [32]), used to reduce database load and improve performance in dynamic systems. Unlike Squid&rsquo;s front-end caching acceleration, it improves website performance by reducing database queries through in-memory object caching, and one of its most attractive features is support for distributed deployment;That is to say, a bunch of Memcached services can be set up across a group of machines, and each service can use a memory block of a different size according to the specific hardware configuration of the server. In this way, a theoretically infinitely large memory-based caching system can be built.</p>
+<p>Memcached runs as a daemon on one or more servers, ready at all times to accept connection operations from clients. Clients can be written in various languages; the currently known client APIs include Perl/PHP/Python/Ruby/Java/C#/C and so on [Appendix 1]. The client first establishes a connection with the Memcached service, and then stores and retrieves objects. Each object that is stored or retrieved has a unique identifier key, and both storage and retrieval operations are performed through this key; when saving, an expiration time can also be set. Objects saved in Memcached are actually placed in memory rather than on the hard disk. After the Memcached process starts running, it pre-requests a relatively large block of memory space and manages it itself, requesting another block once it is used up, rather than requesting from the operating system each time it is needed. Memcached stores objects in a huge Hash table, and it also uses the NewHash algorithm to manage the Hash table, thereby achieving further performance improvement. So when the memory allocated to Memcached is large enough, the time consumed by Memcached is basically just the network Socket connection [33].</p>
+<p>Memcached also has its shortcomings. First, its data is stored in memory, so once the service process restarts (the process is accidentally shut down, the machine restarts, etc.), all data will be lost.Secondly, Memcached runs with root privileges, and Memcached itself has no permission management or authentication functions, so its security is insufficient. The first point is unavoidable when using Memcached as a memory cache service. Of course, if the data in memory needs to be preserved, one can modify the Memcached source code to add a function that periodically writes to the hard disk. For the second point, we can bind the Memcached service to an internal network IP and protect it through a Linux firewall.</p>
+<p>4.5 CPU and IO Balance</p>
+<p>Among all the functions provided by a website, some functions may consume a large amount of server-side IO resources, such as downloads and video playback, while other functions may consume a large amount of server CPU resources, such as video format conversion and LOG statistics. In a server cluster, when we find that the utilization rates of CPU and IO on some machines differ greatly, for example, when the CPU load is very high while the IO load is very low, we can consider replacing some CPU-intensive processes on that server with IO-intensive processes to achieve balance. Balancing the CPU and IO consumption of each machine not only allows for fuller utilization of server resources, but also enables support for temporary overload. When encountering emergencies and a sharp increase in access traffic, it achieves graceful performance degradation [34] rather than immediate collapse.</p>
+<p>4.6 Read-Write Separation</p>
+<p>If the hard disk read-write performance of the website is a bottleneck in improving the overall website performance, one can consider separating the hard disk read and write functions and optimizing them separately.On hard drives specifically used for writing, we can use software RAID-0 (Redundant Array of Independent Disks level 0) [35] under Linux. While RAID-0 improves hard drive IO performance, it also increases the failure rate of the entire file system—it equals the sum of the failure rates of all drives in the RAID. If it is necessary to maintain or improve the fault tolerance of hard drives, software RAID-1, 4, or 5 must be implemented, which can keep the entire file system running normally after one (or even several) disk drive failures [36], but the file read/write efficiency is not as good as RAID-0. For hard drives specifically used for reading, there is no need for such trouble; ordinary server hard drives can be used to reduce costs.</p>
+<p>General file systems comprehensively consider the read and write efficiency of files of various sizes and formats, and therefore are not optimal for the read or write efficiency of specific files. If necessary, the read or write efficiency for specific files can be maximized by choosing a file system and modifying the file system&rsquo;s configuration parameters. For example, if a large number of small files need to be stored in the file system, ReiserFS [37] can be used to replace the default ext3 system of the Linux operating system, because ReiserFS is a file system structure based on a balanced tree, and especially for huge file systems with a large number of files, its search speed is faster than ext3, which uses a local binary search method. Directories in ReiserFS are completely dynamically allocated, so there is no common situation in ext3 where the disk space occupied by huge directories cannot be reclaimed. Small files in ReiserFS (&lt;4K) can be stored directly in the tree, making small file reads and writes faster. Nodes within the tree are byte-aligned, and multiple small files can share the same disk block, saving a significant amount of space. ext3 uses a fixed-size block allocation strategy, meaning that even small files under 4K must occupy 4K of space, resulting in considerable wasted space [38]. However, ReiserFS is not well supported by many Linux kernels, including 2.4.3, 2.4.9, and even the relatively newer 2.4.16. If a website wants to use it, it must install the 2.4.18 kernel, which works better with it——generally, administrators are not very willing to use too-new kernels, because the software running on them has not yet undergone extensive practical testing, and some minor bugs may not have been discovered yet. But for servers, even the smallest bug is unacceptable. ReiserFS is still a relatively young and rapidly developing file system. Compared to ext3, it has a major drawback: every time the ReiserFS file system is upgraded, the entire disk partition must be completely reformatted. Therefore, when choosing to use it, trade-offs need to be weighed [39].</p>
+<p>5 Application Layer Optimization</p>
+<p>5.1 Selection of Website Server Programs</p>
+<p>According to statistics [40], currently more than 50% of website hosts on the Internet use the Apache [41] server program. Apache is the preferred Web server in the open-source world because of its power and reliability, and it is suitable for the vast majority of application scenarios. However, its power sometimes makes it cumbersome, its configuration files are dauntingly complex, and its efficiency is not very high under high concurrency.The lightweight web server Lighttpd [42], however, is a rising star. Based on single-process multiplexing technology, its ability to respond to static files is far superior to Apache&rsquo;s. Lighttpd also supports PHP well, and can support other languages such as Python through FastCGI. Although Lighttpd is a lightweight server and cannot compare with Apache in terms of functionality—being unable to handle certain complex applications—even websites whose content is mostly dynamically generated still inevitably have some static elements, such as images, JS scripts, CSS, and so on. You can consider placing Lighttpd in front of Squid, forming a Lighttpd-&gt;Squid-&gt;Apache processing chain, with Lighttpd at the very front, dedicated to handling requests for static content and forwarding dynamic content requests to Squid through the Proxy module. If Squid contains the requested content and it has not expired, it is returned directly to Lighttpd. New requests or requests for expired pages are handed over to the scripts in Apache for processing. After two levels of filtering by Lighttpd and Squid, the requests that Apache needs to handle are greatly reduced, easing the pressure on the web application. At the same time, such an architecture makes it easy to distribute different processing across multiple computers, with Lighttpd performing unified dispatching at the front.</p>
+<p>In this architecture, each tier can be optimized independently. For example, Lighttpd can adopt asynchronous I/O, Squid can use memory for caching, and Apache can enable MPM (Multi-Processing Modules). Moreover, each tier can use multiple machines to balance the load, providing good scalability.</p>
+<p>The famous video-sharing website YouTube chose to use Lighttpd as its front-end server program.</p>
+<p>5.2 Database Selection</p>
+<p>MySQL [43] is a fast, multi-threaded, multi-user, and robust SQL database server that supports the use of mission-critical, heavily loaded systems. It is the most popular open-source database management system and the first choice for website development under Linux. It is developed, released, and supported by MySQL AB.</p>
+<p>The MySQL database can provide websites with:</p>
+<p>High performance. MySQL supports massive, fast database storage and retrieval. Additional performance can also be gained by using 64-bit processors, because MySQL internally uses 64-bit integers in many cases.</p>
+<p>Ease of use. At its core, MySQL is a small and fast database. Its fast connections, fast access, and secure and reliable features make MySQL very suitable for use on Internet websites.</p>
+<p>Openness. MySQL offers a variety of backend storage engine choices, such as MyISAM, Heap, InnoDB, Berkeley Db, etc. The default format is MyISAM. The MyISAM storage engine is very compatible with disks [44].</p>
+<p>Supports enterprise-level applications. MySQL has a binary log used to record data changes. Because it is binary, this log can quickly replicate data changes from one machine to another. Even if the server crashes, this binary log remains intact. This feature is commonly used to build database clusters to support greater traffic access requirements [30] (Figure 5).</p>
+<p>5 Schematic diagram of MySQL master-slave database mode cluster</p>
+<p>MySQL also has some of its own shortcomings, such as the lack of a graphical interface, the lack of stored procedures, and it does not yet support triggers, referential integrity, subqueries, and data table views, etc., but these features are all on the developers&rsquo; TO-DO list. This is the power of open source: you can always expect better.</p>
+<p>Many large commercial websites, such as Yahoo! abroad and Sina, Sohu, etc. in China, use MySQL as their backend database. For general website systems, whether considering cost or performance, MySQL should be the best choice.</p>
+<p>5.3 Selection of server-side script parsers</p>
+<p>Currently, the most common server-side scripts are of three types: ASP (Active Server Pages), JSP (Java Server Pages), and PHP (Hypertext Preprocessor) [45] [46].</p>
+<p>ASP, whose full name is Active Server Pages, along with its upgraded version ASP.NET, is a WEB server-side development environment produced by Microsoft. With it, you can create and run dynamic, interactive, high-performance WEB service applications.ASP uses the scripting language VBScript (C#) as its own development language. However, since it can only run in a Windows environment, we will not discuss it here.</p>
+<p>PHP is a cross-platform server-side embedded scripting language. It borrows heavily from the syntax of C, Java, and Perl, and couples PHP&rsquo;s own features to enable WEB developers to quickly write dynamically generated pages. It supports the vast majority of current databases. PHP is also open source, and its distribution complies with the GPL open source license. You can freely download its binary installation files and all source code from the official PHP site (<code>http://www.php.net</code>). If used in combination with MySQL on the Linux platform, PHP is the best choice.</p>
+<p>JSP is a new-generation site development language introduced by Sun, and is the third application of the Java language besides Java applications and Java Applets. With the support of Serverlet and JavaBean, JSP can accomplish powerful site programs. As part of the Java technology family and a component of Java 2 (Enterprise Edition architecture), JSP technology possesses all the advantages brought by Java technology, including excellent cross-platform capability, highly reusable component design, robustness and security, and can support highly complex Web-based applications.</p>
+<p>Besides these three common scripting languages, we actually have many other options under Linux: Python (used by Google), Perl, etc. If used as CGI calls, the range of choices becomes even broader. The advantage of using these less common scripting languages is that they offer advantages for certain special applications that other scripting languages do not have; the downside is that fewer people use these scripting languages in China, so when technical problems arise, the available reference materials are also fewer.</p>
+<p>5.4 Configurability</p>
+<p>In the process of developing large websites, no matter what technology is used, the configurability of the website is essential. During the later stages of website operation, there will certainly be many requirement changes. If every requirement change leads to modifications of the source code, then the development of this website can be considered a failure.</p>
+<p>First, and most importantly, functionality and presentation must be separated. Both PHP and JSP support template technologies, such as Smarty and Phplib for PHP, and JSTL (JSP Standard Tag Library) for JSP. Core functionality is written in scripting languages, while front-end presentation uses HTML with special tags, which not only speeds up development but also facilitates future maintenance and upgrades [47].</p>
+<p>Second, for front-end templates, it is generally also necessary to extract the page header and footer separately, and to split the main body of the page by module or function. For auxiliary code such as CSS and JS, it is also recommended to store them in separate files. This not only facilitates management and modification, but also allows caching when users visit, reducing network traffic and easing server pressure.</p>
+<p>Thirdly, for core function scripts, configuration content related to the server, such as database connection configurations and script header file paths, must be separated from the code. This is especially important when the website uses clustering technology, CDN acceleration, and other technologies, as the configuration on each server may be different. If configuration files are not used, multiple different versions of code must be maintained simultaneously, which easily leads to errors.</p>
+<p>Finally, efforts should be made to ensure that modifications to configuration files take effect in real time, avoiding the need to restart service programs after modifying configuration files.</p>
+<p>5.5 Encapsulation and Middle-Layer Concepts</p>
+<p>At the functional block level, if JSP is used, based on the object-oriented concepts of the purely object-oriented language Java, basic functions such as database connections and session management are already encapsulated into classes. If PHP is used, explicit encapsulation is required in the script code, encapsulating each functional block as a function, a file, or a class.</p>
+<p>At a higher level, the website can be divided into a presentation layer, a logic layer, and a persistence layer, each encapsulated separately, so that when the architecture of one layer changes, it does not affect the other layers. For example, during an upgrade, Sina Podcast changed the database of the persistence layer from a centralized to a distributed architecture. Because database connections and all operations were encapsulated [Appendix 2], no upper-layer code needed to be modified, and the transition was achieved smoothly. The recently popular MVC architecture splits the entire website into three parts: Model (model/logic), View (view/interface), and Controller (control/flow), and there are many excellent code frameworks available for selection, such as Structs and Spring for JSP, and php.MVC and Studs for PHP.Using ready-made code frameworks can make website development twice as effective with half the effort.</p>
+<p>6 Scalability and fault tolerance</p>
+<p>6.1 Scalability</p>
+<p>When designing the architecture of a large website, possible future capacity expansion must be taken into account. Sina Podcast fully considered this during design. For video-sharing websites, video storage space consumption is enormous. On its primary storage servers, Sina Podcast uses configuration files to specify the ID range of video files stored on each storage disk cabinet. When a front-end server needs to read a video, it first queries an interface on the primary storage server to obtain the cabinet and directory address where the video is located, and then goes to that cabinet to read the actual video file. In this way, if storage cabinets need to be added, only the configuration files need to be modified, and the front-end programs are not affected at all.</p>
+<p>Sina Podcast uses a MySQL database cluster and encapsulates all database connections and operations in the logical layer. When the database storage architecture changes—such as adding a primary database, separating certain data tables into independent databases, or adding read-only replicas for reading data—only the encapsulated database operation classes need to be modified, and the upper-layer code does not need to be changed.</p>
+<p>The front-end page servers of Sina Podcast use F5&rsquo;s hardware Layer 4 switches, directing CNC and Telecom traffic to different virtual IPs respectively, and behind each virtual IP multiple servers provide services. When access traffic increases, servers can be conveniently added behind the virtual IPs to share the load.</p>
+<p>6.2 Fault tolerance</p>
+<p>For commercial websites, availability is very important. The requirement for 7*24 access demands that websites have strong fault tolerance. Errors include network errors, server errors, and application errors.</p>
+<p>On December 27, 2006, a magnitude 7.6 earthquake struck off the eastern coast of Taiwan, severing several submarine cables passing through the Taiwan Strait. As a result, many foreign websites such as MSN, NBA, and Yahoo! (the English main site) became inaccessible from mainland China. There were exceptions, however: many sites that had built distributed data nodes within the country, with Google as the representative example, remained accessible. Although the network outage caused by the earthquake was a force majeure event, if a website remains accessible under such circumstances, it will undoubtedly leave a deep impression on its users. The lesson this event taught large commercial websites is that a website needs to maintain a data presence in the regions where its users are mainly distributed, in order to guard against possible network failures.</p>
+<p>For server errors, the general approach is to avoid them through redundant design. For storage servers (mainly the servers responsible for writes), RAID (redundant array of independent disks) can be used; for databases (mainly the primary database responsible for writes), a dual-primary database design can be adopted [30]; for the front-end that provides services, a Layer 4 switching cluster can be used, with multiple servers providing services simultaneously, which not only shares the traffic pressure but also allows the servers to serve as backups for one another.</p>
+<p>In application-layer programs, &ldquo;user-friendly&rdquo; error handling design must also be considered. Typical examples include HTTP 404 error pages, internal error handling within the program, and error response prompts, all of which should be made as human-friendly as possible.</p>
+<p>7 Summary and Outlook</p>
+<p>7.1 Summary</p>
+<p>For a website with high concurrency and high traffic, a bottleneck in any single link will degrade the website&rsquo;s performance, affect the user experience, and thereby cause enormous economic losses.</p>
+<p>At the overall Internet level, a distributed design should be adopted to shorten the network distance between the website and users, reduce traffic on the backbone network, and prevent the website from becoming inaccessible under unexpected network conditions. At the LAN level, server clusters should be used to support greater traffic volume on the one hand, and to serve as redundant backups on the other, preventing the website from becoming inaccessible due to server failures. At the single-server level, the operating system, file system, and application-layer software should be configured to balance the consumption of various resources, eliminate system performance bottlenecks, and fully unleash the server&rsquo;s potential. At the application layer, various caches can be used to improve program efficiency and reduce server resource consumption (Figure 6). In addition, application-layer programs need to be designed rationally to prepare for future requirement changes and capacity expansion.Figure 6 Architecture of a typical high-concurrency, high-traffic website</p>
+<p>At every level, fault tolerance must be considered, and single points of failure must be strictly eliminated, so that whether it is an application-layer program error, server software error, server hardware error, or network error, none of them will affect the website service.</p>
+<p>7.2 Outlook</p>
+<p>In the current Linux environment, there is the well-known LAMP (Linux + Apache + MySQL + PHP/PERL/PYTHON) website construction solution, but it is only intended for ordinary small and medium-sized websites. For large commercial websites with high concurrency and high traffic, there is still no complete, cost-effective solution. Apart from hardware investments such as servers, hard drives, and bandwidth, a large budget and a great deal of time and effort also need to be spent on software solutions.</p>
+<p>With the continuous development of the Internet and the rise of Web 2.0, in the foreseeable future, the number of Internet users will keep growing, the number of websites that offer user participation will keep increasing, and the content contributed by users will keep growing. More and more websites will see their concurrency and traffic reach new heights, which will prompt more and more individuals, companies, and research institutions to pay attention to the issue of high-concurrency, high-traffic website architecture. Just as Web 1.0 made countless small and medium-sized websites successful and made LAMP successful, Web 2.0 is destined to also produce a new, efficient, and relatively low-cost solution. This solution should include transparent third-party CDN network acceleration services, low-priced Layer 4 or even higher-layer network switching equipment, operating systems optimized for network performance, distributed and highly reliable file systems optimized for read/write performance, HTTP servers that combine caches at various levels such as memory and hard disks, more efficient server-side script parsers, and application-layer design frameworks that encapsulate most of the details.</p>
+<p>Technological progress is endless. We look forward to a better tomorrow for the Internet.</p>
+<p>    References</p>
+<p>   </p>
+<p>[1] Robert Hobbes&rsquo; Zakon, Hobbes&rsquo; Internet Timeline v8.2, available at <code>http://www.zakon.org/robert/internet/timeline/</code>    [2] GlobalReach Inc., Global Internet Statistics (by language), available at</p>
+<p>    <code>http://www.glreach.com/globstats/index.php3</code></p>
+<p>    [3] China Internet Network Information Center, The 19th Statistical Report on Internet Development in China, available at: <code>http://www.cnnic.net.cn/index/0E/index.htm</code></p>
+<p>    [4] Web 2.0, Definition available at <code>http://www.wikilib.com/wiki/Web2.0</code></p>
+<p>    [5] Alexa Internet, Inc. <code>http://www.alexa.com/</code></p>
+<p>    [6] Yahoo! Inc. <code>http://www.yahoo.com/</code></p>
+<p>    [7] eBay Inc. The well-known online auction website, <code>http://www.ebay.com/</code></p>
+<p>    [8] Chet Dembeck, Yahoo! Cashes In On eBay&rsquo;s Outage, available at:</p>
+<p>   <code>http://www.ecommercetimes.com/perl/story/545.html</code></p>
+<p>    [9] YouTube, Inc. <code>http://www.youtube.com/</code></p>
+<p>    [10] Data source: Internet Weekly, Issue 3, 2007</p>
+<p>    [11] Sina.com Technology (China) Co., Ltd., <code>http://www.sina.com.cn/</code></p>
+<p>    [12] Data source: Sina Podcast redesign announcement, available at:</p>
+<p>    <code>http://games.sina.com.cn/x/n/2007-04-16/1427194553.shtml</code></p>
+<p>    [13] Deng Hongyan, Ye Juanli, A Preliminary Study of Online References, Journal of Wuhan University: Humanities and Social Sciences Edition, 2000</p>
+<p>    [14] Peng Xiangkai, CDN Networks and Their Applications, Microcomputer Information, 2005 Issue 02</p>
+<p>    [15] Data source: ChinaCache, <code>http://www.chinacache.com/</code></p>
+<p>    [16] Open System Interconnect, an open network interconnection reference model proposed by the International Organization for Standardization (ISO) in 1984, see <code>http://www.iso.org/</code></p>
+<p>    [17] Ling Zhongquan, Ding Zhenguo, Load Balancing Based on Layer 4 Switching Technology, China Data Communications, 2003</p>
+<p>    [18] Chen Mingrui, Qiu Zhao, Huang Xi, Huang Jun, Application of Intelligent Load Balancing Technology on High-Load Websites, Journal of Guangxi Normal University (Natural Science Edition), 2006 Issue 04</p>
+<p>   [19] Alteon Inc. <code>http://www.alteon.com/</code></p>
+<p>    [20] F5 Networks, Inc. <code>http://www.f5.com.cn/</code></p>
+<p>    [21] Data source: <code>http://www.toplee.com/blog/archives/71.html</code></p>
+<p>    [22] Fu Ming, Cheng Xiaoheng, Wang Wei, Linux-based Server Load Balancing Access Solutions, Computer Systems Applications, Issue 09, 2001</p>
+<p>    [23] Ming-Wei Wu, Ying-Dar Lin, Open source software development: an overview, Computer, 2001 - ieeexplore.ieee.org</p>
+<p>   [24] Wang Haihua, Yang Bin, Design and Implementation Characteristics of the Linux TCP/IP Protocol Stack, Journal of Yunnan Nationalities University (Natural Sciences Edition), Issue 01, 2007</p>
+<p>    [25] Requests for Comments (RFC), the publication vehicle for technical specifications and policy documents produced by the (IETF (Internet Engineering Task Force), the IAB (Internet Architecture Board), or the IRTF (Internet Research Task Force), <code>http://www.ietf.org/rfc.html</code></p>
+<p>    [26] RFC 1323, <code>http://www.ietf.org/rfc/rfc1323.txt?number=1323</code></p>
+<p>   [27] Squid Web Proxy Cache Team, <code>http://www.squid-cache.org/</code></p>
+<p>    [28] Ma Junchang, Gu Zhimin, Analysis of the Squid Storage System for Network Proxy Caching, Computer Applications, Issue 10, 2003</p>
+<p>    [29] Han Xiangchun, Guo Tingting, Lin Xingyu, Feng Baojie, Research on Proxy Caching Technology in Cluster Caching Systems, Computer Engineering and Design, Issue 20, 2006</p>
+<p>    [30] Brad Fitzpatrick, LiveJournal&rsquo;s Backend, A History of Scaling, OSCON 2005, <code>http://www.danga.com/words/</code></p>
+<p>    [31] Danga Interactive, <code>http://www.danga.com/memcached/</code></p>
+<p>   [32] LiveJournal, a well-known blog hosting service provider (BSP), <code>http://www.livejournal.com/</code></p>
+<p>    [33] Brad Fitzpatrick, Distributed caching with memcached, Linux Journal, Volume 2004, Issue 124, Page 5, August 2004</p>
+<p>    [34] Zhou Feng, Research on Scalable Cluster Object Storage and Disk Log Caching Technology for Internet Services, Master&rsquo;s Thesis, Tsinghua University, 2002</p>
+<p>    [35] Chen Yun, Yang Genke, Wu Zhiming, Specific Implementation Algorithms of RAID Levels in RAID Systems, Microcomputer Applications, Issue 06, 2003</p>
+<p>    [36] Chen Pingzhong, Comparison of Hardware-Implemented RAID and Software-Implemented RAID, Modern Computer (Professional Edition), Issue 01, 2005</p>
+<p>    [37] NAMESYS, <code>http://www.namesys.com/</code></p>
+<p>   [38] D Bobbins, Advanced file system implementor&rsquo;s guide: Journalling and ReiserFS, IBM&rsquo;s Developer Works Journal, June, 2001</p>
+<p>    [39] Liu Zhangyi, Linux File System Analysis, Journal of Guizhou University of Technology (Natural Science Edition), Issue 04, 2002</p>
+<p>    [40] Data source: <code>http://news.netcraft.com/archives/2007/04/02/april_2007_web_server_survey.html</code></p>
+<p>    [41] The Apache Software Foundation, <code>http://httpd.apache.org/</code></p>
+<p>   [42] Lighttpd, <code>http://www.lighttpd.net/</code></p>
+<p>    [43] MySQL AB, <code>http://www.mysql.com/</code></p>
+<p>    [44] Gu Zhihua, Hu Chaojian, MySQL Storage Engines and Database Performance, Computer Era, Issue 10, 2006</p>
+<p>    [45] The PHP Group, <code>http://www.php.net/</code></p>
+<p>    [46] Fan Yunzhi, Comparative Analysis of Dynamic Web Page Development Technologies ASP, PHP and JSP, Computer Knowledge and Technology (Academic Exchange), Issue 10, 2005</p>
+<p>    [47] Wang Yaoxi, Wang Liqing, Xu Yongyue, Using Template Technology to Achieve Separation and Parallelism in the B/S Development Process, Application Research of Computers, 2004</p>
+<p>    Appendix</p>
+<p>    [Appendix 1]</p>
+<p>   1. PHP wrapper for the Memcache client</p>
+<p>    class memcache_class</p>
+<p>    {</p>
+<p>    function memcache_class()</p>
+<p>    {</p>
+<p>    }</p>
+<p>    /**</p>
+<p>    * Uses the POST method to perform a Memcache write operation</p>
+<p>    * The $data parameter may be a PHP array.</p>
+<p>    * The exp parameter is the timeout setting, in seconds.</p>
+<p>    */</p>
+<p>    function p_memcache_write($key, $data, $exp=3600)</p>
+<p>    {</p>
+<p>    $mmPageStartTime = microtime();</p>
+<p>   $ip = MEMCACHE_SERVER_IP;</p>
+<p>    $port = MEMCACHE_SERVER_PORT;</p>
+<p>    $type = MEMCACHE_SERVER_TYPE;</p>
+<p>    //Serialize $data, allowing $data to be an array</p>
+<p>    $data = serialize($data);</p>
+<p>    //Compress $data</p>
+<p>    //$data = gzcompress ($data);</p>
+<p>    $submit=array( type =&gt; $type,</p>
+<p>    cmd =&gt; &ldquo;set&rdquo;,</p>
+<p>    key =&gt; $key,</p>
+<p>    data =&gt; $data,</p>
+<p>    exp =&gt; $exp</p>
+<p>    );</p>
+<p>    $ret = memcache_class::posttohost($query, $submit);</p>
+<p>    return $ret;</p>
+<p>    }</p>
+<p>    /**</p>
+<p>    * Use the POST method to perform a memcache read operation</p>
+<p>    */</p>
+<p>    function p_memcache_read($key)</p>
+<p>    {</p>
+<p>    $mmPageStartTime = microtime();</p>
+<p>    $ip = MEMCACHE_SERVER_IP;</p>
+<p>    $port = MEMCACHE_SERVER_PORT;</p>
+<p>    $type = MEMCACHE_SERVER_TYPE;</p>
+<p>   $submit=array( type =&gt; $type,</p>
+<p>    cmd =&gt; &ldquo;get&rdquo;,</p>
+<p>    key =&gt; $key</p>
+<p>    );</p>
+<p>    $res = memcache_class::posttohost($query, $submit);</p>
+<p>    // Decompress $res</p>
+<p>    //$res = gzuncompress($res);</p>
+<p>    // Unserialize $res, allowing $res to be an array</p>
+<p>    $res = unserialize($res);</p>
+<p>    return $res;</p>
+<p>    }</p>
+<p>    /**</p>
+<p>    * Function that performs the post</p>
+<p>    */</p>
+<p>    function posttohost($url, $data)</p>
+<p>    {</p>
+<p>    $mmPageStartTime = microtime();</p>
+<p>    $url = parse_url($url);</p>
+<p>    $encoded = &ldquo;&rdquo;;</p>
+<p>    while (list($k,$v) = each($data))</p>
+<p>    {</p>
+<p>    $encoded .= ($encoded ? &ldquo;&amp;&rdquo; : &ldquo;&rdquo;);</p>
+<p>    $encoded .= rawurlencode($k).&quot;=&quot;.rawurlencode($v);</p>
+<p>    }</p>
+<p>    for ($i = 0; $i &lt; 3; $i ++)</p>
+<p>   {</p>
+<p>    $fp = @fsockopen($url[&lsquo;host&rsquo;], $url[&lsquo;port&rsquo;],$errno, $errstr, 1);</p>
+<p>    if ($fp)</p>
+<p>    break;</p>
+<p>    }</p>
+<p>    if (!$fp)</p>
+<p>    {</p>
+<p>    return &ldquo;&rdquo;;</p>
+<p>    }</p>
+<p>    @stream_set_timeout($fp, 2);</p>
+<p>    @fputs($fp, sprintf(&ldquo;POST %s%s%s HTTP/1.0\n&rdquo;, $url[&lsquo;path&rsquo;], $url[&lsquo;query&rsquo;] ? &ldquo;?&rdquo; : &ldquo;&rdquo;, $url[&lsquo;query&rsquo;]));</p>
+<p>    @fputs($fp, &ldquo;Host: $url[host]\n&rdquo;);</p>
+<p>    @fputs($fp, &ldquo;Content-type: application/x-www-form-urlencoded\n&rdquo;);</p>
+<p>    @fputs($fp, &ldquo;Content-length: &quot; . strlen($encoded) . &ldquo;\n&rdquo;);</p>
+<p>    @fputs($fp, &ldquo;Connection: close\n\n&rdquo;);</p>
+<p>    @fputs($fp, &ldquo;$encoded\n&rdquo;);</p>
+<p>    $line = @fgets($fp,1024);</p>
+<p>    if (!eregi(&quot;^HTTP/1.. 200&rdquo;, $line)) return;</p>
+<p>    $results = &ldquo;&rdquo;;</p>
+<p>    $inheader = 1;</p>
+<p>   while(!feof($fp))</p>
+<p>    {</p>
+<p>    $line = @fgets($fp,1024);</p>
+<p>    if ($inheader &amp;&amp; ($line == &ldquo;\n&rdquo; || $line == &ldquo;\r\n&rdquo;))</p>
+<p>    {</p>
+<p>    $inheader = 0;</p>
+<p>    }</p>
+<p>    elseif (!$inheader)</p>
+<p>    {</p>
+<p>    $results .= $line;</p>
+<p>    }</p>
+<p>    }</p>
+<p>    @fclose($fp);</p>
+<p>    return $results;</p>
+<p>    }</p>
+<p>   }</p>
+<p>    2. Usage example</p>
+<p>    $out=&quot;&quot;;</p>
+<p>    if (MEMCACHE_FLAG === true)</p>
+<p>    {</p>
+<p>    $memcache_key = md5(trim($key));</p>
+<p>    $time_before = getmicrotime();</p>
+<p>    $mdata = memcache_class::p_memcache_read($memcache_key);</p>
+<p>    $time_after = getmicrotime();</p>
+<p>    $memcache_read_time = $time_after - $time_before;</p>
+<p>    if (strlen($mdata) &gt;= MIN_RESULT) {</p>
+<p>    $out = $mdata;</p>
+<p>    $memhit = 1;</p>
+<p>    memcached_log(&ldquo;CACHE_HIT&rdquo;);</p>
+<p>    }</p>
+<p>    else {</p>
+<p>    $memhit = 0;</p>
+<p>    memcached_log(&ldquo;CACHE_NOT_HIT&rdquo;);</p>
+<p>    }</p>
+<p>    }</p>
+<p>    if (!(strlen($out) &gt;= MIN_RESULT))</p>
+<p>    {</p>
+<p>    $query = get_query();</p>
+<p>    $time_before=getmicrotime();</p>
+<p>    $out = http_read($MySQLHost,$MySQLPort,$query,&amp;$errstr,10);</p>
+<p>    $time_after=getmicrotime();</p>
+<p>    }</p>
+<p>    $len = strlen($out);</p>
+<p>    if(MEMCACHE === true &amp;&amp; $memhit &lt;= 0)</p>
+<p>    {</p>
+<p>    $memcache_key = md5(trim($key));</p>
+<p>    $time_before = getmicrotime();</p>
+<p>    memcache_class::p_memcache_write($memcache_key, $out, MEMCACHE_TIME);</p>
+<p>    $time_after = getmicrotime();</p>
+<p>    $memcache_write_time = $time_after - $time_before;</p>
+<p>   memcached_log(&ldquo;CACHE_WRITE&rdquo;);</p>
+<p>    }</p>
+<p>    [Appendix 2]</p>
+<p>    MySQL wrap class</p>
+<p>    &lt;?php</p>
+<p>    class mysqlRpc</p>
+<p>    {</p>
+<p>    var $_hostWrite = &lsquo;&rsquo;;</p>
+<p>    var $_userWrite = &lsquo;&rsquo;;</p>
+<p>    var $_passWrite = &lsquo;&rsquo;;</p>
+<p>    var $_hostRead = &lsquo;&rsquo;;</p>
+<p>    var $_userRead = &lsquo;&rsquo;;</p>
+<p>    var $_passRead = &lsquo;&rsquo;;</p>
+<p>    var $_dataBase = &lsquo;&rsquo;;</p>
+<p>       var $db_write_handle = null;</p>
+<p>    var $db_read_handle = null;</p>
+<p>    var $db_last_handle = null;</p>
+<p>    var $_cacheData = array();</p>
+<p>    var $mmtime = 60;</p>
+<p>    function mysqlRpc($database, $w_servername, $w_username, $w_password, $r_servername=&rsquo;&rsquo;, $r_username=&rsquo;&rsquo;, $r_password=&rsquo;&rsquo;) {}</p>
+<p>    function connect_write_db() {}</p>
+<p>    function connect_read_db() {}</p>
+<p>   function query_write($sql, $return = false) {}</p>
+<p>    function query_read($sql, $return = false) {}</p>
+<p>    function query_first($sql, $return = false) {}</p>
+<p>    function insert_id(){}</p>
+<p>    function affected_rows(){}</p>
+<p>    function escape_string($string){}</p>
+<p>    function fetch_array($queryresult, $type = MYSQL_ASSOC){}</p>
+<p> </p>
+<p>    }</p>
+<p>    ?&gt;</p>
+<p>    Acknowledgements</p>
+<p>    First of all, I would like to sincerely thank my advisor, Professor Zhu Xiaoming, for it is under his careful guidance that this thesis has been successfully completed. At the same time, I would like to thank the teachers of the School of Information Science, who, with their rigorous scholarly attitude and dedicated work ethic, taught me professional knowledge and the principles of being a person. I would also like to thank all the teachers and classmates of Beijing Normal University. Together, under the motto &ldquo;Learn to be a teacher, act as a model for the world,&rdquo; we spent these unforgettable four years and completed the final transformation of our growth.</p>
+<p>    During the writing of this paper, I received strong support from Sina Corporation. Several colleagues from Sina Podcast and Sina iAsk Search provided very useful suggestions on the architecture solutions and technical details in this paper. I would like to express my gratitude to them all here!</p>
+<p>    Finally, I would like to thank my family and friends, who have always supported me without reservation throughout my life!</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WebDesign.html" rel="tag">WebDesign</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/286.html"><span>← Newer</span>Top 100 Games of All Time Selected by a Well-Known Gaming Website</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/288.html"><span>Older →</span>Implementing a Digital Signature System in Java</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/298.html">Analysis of the Technical Principles of Large-Scale Website Architecture</a><span>→</span></li>
+    <li><a href="../../info/archives/87.html">Database Design Experience</a><span>→</span></li>
+    <li><a href="../../info/archives/721.html">What are the methods of online marketing?</a><span>→</span></li>
+    <li><a href="../../info/archives/714.html">Analysis of precautions for website optimization site group strategies.</a><span>→</span></li>
+    <li><a href="../../info/archives/705.html">Let&#39;s talk about what kind of websites are more practical for individual webmasters to build.</a><span>→</span></li>
+    <li><a href="../../info/archives/695.html">A Look at Website User Experience</a><span>→</span></li>
+    <li><a href="../../info/archives/668.html">How to Properly Redesign a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/619.html">Five Reasons for Nokia&#39;s Decline</a><span>→</span></li>
+    <li><a href="../../info/archives/604.html">&#34;Five Do&#39;s&#34; and &#34;Five Don&#39;ts&#34; for Running a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/550.html">Taobao Alliance Alimama: Bad Money Drives Out Good</a><span>→</span></li>
+    <li><a href="../../info/archives/514.html">Mathematics is an essential skill for becoming an outstanding developer.</a><span>→</span></li>
+    <li><a href="../../info/archives/513.html">The era of transformation for &#34;website internal navigation&#34; has begun.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

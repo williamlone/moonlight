@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Linux was first written by Linus Benedict Torvalds in 1991. Before that, Richard Stallman founded the Free Software Foundation (FSF) and the GNU Project, and …">
+  <meta name="author" content="William Long">
+  <title>Linux Primer: CentOS, Ubuntu, Gentoo | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/197.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Linux Primer: CentOS, Ubuntu, Gentoo | Web &amp; Business">
+  <meta property="og:description" content="Linux was first written by Linus Benedict Torvalds in 1991. Before that, Richard Stallman founded the Free Software Foundation (FSF) and the GNU Project, and …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/197.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/service.html">service</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Linux Primer: CentOS, Ubuntu, Gentoo</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/service.html">service</a></p>
+    <h1>Linux Primer: CentOS, Ubuntu, Gentoo</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-08-19">August 19, 2008</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Linux was first written by Linus Benedict Torvalds in 1991. Before that, Richard Stallman founded the Free Software Foundation (FSF) and the GNU Project, and continuously wrote and created GNU programs (all licensed under the GPL: General Public License). As outstanding programmers and developers continually joined the GNU organization, this gave rise to what we now see as Linux, or GNU/Linux.</p>
+<p>Linux distributions can be broadly divided into two categories: those maintained by commercial companies and those maintained by community organizations. The former is represented by the famous Red Hat (RHEL), and the latter by Debian. Below is an introduction to the characteristics of each distribution:</p>
+<p>Red Hat, which should really be called the Red Hat family, includes RHEL (Red Hat Enterprise Linux, the so-called Red Hat Advance Server, a paid version), Fedora Core (developed from the original Red Hat desktop version, a free version), and CentOS (a community clone of RHEL, free). Red Hat should be the Linux version with the largest user base in China; some people even equate Red Hat with Linux, and some veteran users use only this version of Linux.Therefore, the defining feature of this distribution is its large user base and the abundance of documentation—meaning, if there&rsquo;s anything you don&rsquo;t understand, it&rsquo;s easy to find someone to ask, and most general Linux tutorials online use Red Hat as their example. The Red Hat family adopts the YUM package management method based on RPM packages, and packages are distributed as precompiled binaries. In terms of stability, RHEL and CentOS are extremely stable and well suited for server use, but Fedora Core is less stable and is best reserved for desktop applications.</p>
+<p>Debian, or the Debian family, includes Debian and Ubuntu, among others. Debian is the model of community-driven Linux and, to date, the Linux system that most closely follows the GNU specifications. Debian was first created by Ian Murdock in 1993 and is divided into three branches: stable, testing and unstable. Among them, unstable is the latest testing version, containing the newest software packages but also relatively more bugs, making it suitable for desktop users. Versions in testing have all been tested in unstable, are relatively more stable, and also support quite a few new technologies (such as SMP). stable, on the other hand, is generally used only for servers; most of its software packages are somewhat outdated, but its stability and security are both very high. Debian&rsquo;s most distinctive feature is its apt-get / dpkg package management method. In fact, Red Hat&rsquo;s YUM is also imitating Debian&rsquo;s APT approach, but among binary distribution methods, APT should be the best.Debian also has abundant resources and many supporting communities, so there are places to go when you have questions and need advice :)</p>
+<p>Strictly speaking, Ubuntu cannot be considered an independent distribution. Ubuntu is built upon and enhanced from the unstable version of Debian. You could say that Ubuntu is a nearly perfect Linux desktop system that possesses all the advantages of Debian as well as its own enhanced advantages. Depending on the desktop system chosen, there are three versions available: Ubuntu based on Gnome, Kubuntu based on KDE, and Xubuntu based on Xfc. Its characteristics are a very friendly interface, ease of learning, and very comprehensive hardware support, making it the most suitable Linux distribution for desktop systems.</p>
+<p>Gentoo, the great Gentoo, is the youngest distribution in the Linux world. Precisely because it is young, it can absorb the advantages of all the distributions before it, and this is one of the reasons Gentoo is called the most perfect Linux distribution. Gentoo was originally created by Daniel Robbins (one of the FreeBSD developers), and the first stable version was released in 2002. Because the developers were familiar with FreeBSD, Gentoo has a widely praised ports system comparable to that of FreeBSD —— the Portage package management system.Unlike APT and YUM, which distribute packages as binary files, Portage distributes software as source code, which must be compiled before it can run. For large software this is relatively slow, but precisely because all software is compiled on the local machine, after optimization through various customized compilation parameters, the hardware performance of the machine can be brought to its fullest. Gentoo has the most complex installation of all Linux distributions, yet it is also the version that is easiest to manage once installation is complete, and the version that runs fastest under the same hardware environment.</p>
+<p>Finally, let me introduce FreeBSD. It must be emphasized that FreeBSD is not a Linux system! However, a considerable portion of FreeBSD&rsquo;s and Linux&rsquo;s user bases overlap, the hardware environments the two support are also fairly consistent, and the software they use is fairly similar, so FreeBSD can be regarded as a Linux version for comparison purposes. FreeBSD has two branches: stable and current. As the names suggest, stable is the stable release, while current is a test release with new technologies added. FreeBSD uses the Ports package management system, which, similar to Gentoo, distributes software as source code and must be compiled on the local machine before it can run, but the Ports system is not as easy to use as the Portage system and is slightly more complicated to use. FreeBSD&rsquo;s greatest characteristics are stability and efficiency; it is the best choice as a server operating system, but its hardware support is not as complete as Linux&rsquo;s, so it is not suitable as a desktop system.</p>
+<p>Here are some suggestions for friends who are struggling to choose a Linux distribution:<br>
+If you just need a desktop system, and you neither want to use pirated software nor spend a lot of money buying commercial software, then you need a Linux distribution suitable for desktop use. If you don&rsquo;t want to customize anything yourself and don&rsquo;t want to waste too much time on the system, then it&rsquo;s simple: just choose one of Ubuntu, Kubuntu, and Xubuntu according to your preference. The only difference among the three is the desktop programs.<br>
+If you need a desktop system and also want to customize your Linux system very flexibly, want your machine to run more smoothly, and don&rsquo;t mind spending a little time on Linux system installation, then your only choice is Gentoo. Enjoy the free thrill that Gentoo brings!<br>
+If what you need is a server system, and you are already very tired of all kinds of Linux configuration and just want a relatively stable server system, then your best choice is CentOS. After installation, with simple configuration it can provide very stable services.<br>
+If what you need is a rock-solid, very stable server system, then your only choice is FreeBSD.<br>
+If you need a stable server system and want to dig deeper into knowledge of various aspects of Linux and customize many things yourself, then I recommend you use Gentoo.|
+|  Author: NetFlow Publish Date: 2007-11-22|
+|  Postscript: After reading this article, my confusion has basically been resolved. In fact, these three popular Linux distributions today represent three major camps.</p>
+<p>What I discuss below is all in the server domain, because desktop editions are meaningless—the desktop world still belongs to Windows. Using Linux as a desktop offers nothing beyond novelty and truly has no advantages.</p>
+<p>Official website: <code>http://www.centos.org/</code></p>
+<p>CentOS is actually the Red Hat kernel, and it feels somewhat more mature and stable. Compared with the old Red Hat, it adds a yum command that automatically installs software like Debian does; but I feel that the things available through Yum on CentOS are far fewer than on Debian or Ubuntu. CentOS walks the line between youth and maturity, and it places more emphasis on security than Ubuntu—you can tell just by looking at CentOS 5.0, which comes with a firewall included and enabled by default once installed. There is also something called SELinux inside, which restricts permissions between different programs, and this is one reason why when I install some software on CentOS it often inexplicably tells me &ldquo;permission denied.&ldquo;Later, I spent a whole night on some software and couldn&rsquo;t get any of it working—things like VSftp+PAM_MYSQL authentication. In a fit of frustration, I formatted it.</p>
+<p>Official website: <code>http://www.ubuntu.org.cn/</code></p>
+<p>Ubuntu is essentially a continuation of Debian. The apt-get method of automatically installing and updating software was pioneered by Debian (it should be them, right!). By comparison, its apt-get software repository and sources are much more powerful and numerous. Apart from one thing on our server—magickWand (the PHP API for imageMagick)—everything else was pulled down via apt-get, and installation takes less than a minute. I feel Ubuntu is more free, compact, and flexible—it has a bit of a young person&rsquo;s vibe.</p>
+<p>Usage notes: The new version Ubuntu 7.10 (the version we&rsquo;re using now), compared with 6.10, adds a very practical feature: when you select your region—for example, I chose China—after installation your sources automatically become Chinese sources! This is really great; no more hunting around for other sources to substitute. Also, be careful with your sources—don&rsquo;t change them carelessly. We once messed them up, which threw all the software versions into chaos. In a fit of frustration, I went and reinstalled everything yesterday, and only then was it restored.</p>
+<p>Additionally: if your apt-get fails with the error message &ldquo;E: Broken Package,&rdquo; how should you handle it? I searched on Google for a long time without finding an answer, and later discovered through my own practice that it was simply a problem with the repository—it couldn&rsquo;t find some packages with Depends-on relationships in the repository, so the installation failed. At this point you can try switching to another repository, but be sure to keep the original backup! I think the official repository is already quite complete, so unless absolutely necessary, don&rsquo;t change it lightly. Note that after switching repositories, you need to run apt-get update.</p>
+<p>Another tip is that the system installation disc placed in the CD-ROM is also a pretty good repository! Many software packages don&rsquo;t need to be downloaded online—the versions right on the disc are quite new, so it&rsquo;s also a good choice.</p>
+<p>Official website: <code>http://www.gentoo.org/</code></p>
+<p>As for Gentoo, it&rsquo;s probably the best in terms of performance, because it&rsquo;s extremely troublesome to install; it&rsquo;s said that its philosophy is to make you understand how every single thing in Linux comes about! Everything is determined by your own customization.</p>
+<p>Official website: <code>http://www.freebsdchina.org/</code></p>
+<p>FreeBSD uses a different kernel and is no longer part of Linux. Our old Baibuti servers ran on FreeBSD, which is said to deliver the strongest performance. But since the kernel is different, we didn&rsquo;t dare try it this time.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/196.html"><span>← Newer</span>Using Web Application Stress Tool (WAS) for Performance Testing</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/198.html"><span>Older →</span>Basic Knowledge for Website Standards Refactoring</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/198.html">Basic Knowledge for Website Standards Refactoring</a><span>→</span></li>
+    <li><a href="../../info/archives/54.html">Solutions for Building a Secure Web Site Based on NT/2000</a><span>→</span></li>
+    <li><a href="../../info/archives/677.html">The Death of an Indie Mobile Game Developer</a><span>→</span></li>
+    <li><a href="../../info/archives/656.html">10 Android Apps Developers and Designers Should Install</a><span>→</span></li>
+    <li><a href="../../info/archives/634.html">Programmers and Painters</a><span>→</span></li>
+    <li><a href="../../info/archives/632.html">10 most important things 10 years of software development taught me</a><span>→</span></li>
+    <li><a href="../../info/archives/554.html">Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship.</a><span>→</span></li>
+    <li><a href="../../info/archives/553.html">Are you the world&#39;s best developer?</a><span>→</span></li>
+    <li><a href="../../info/archives/552.html">Three Things a Computer Science Program Should Teach</a><span>→</span></li>
+    <li><a href="../../info/archives/388.html">Five Common Tips for .htaccess Files</a><span>→</span></li>
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/383.html">Fourteen Practical MySQL Query Statements</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="If your hosting space runs on a Linux system, has a fairly large capacity, and you have SSH access, then congratulations—you can use this script to …">
+  <meta name="author" content="William Long">
+  <title>Dropbox Automatic Backup Script for WP Space | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/448.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Dropbox Automatic Backup Script for WP Space | Web &amp; Business">
+  <meta property="og:description" content="If your hosting space runs on a Linux system, has a fairly large capacity, and you have SSH access, then congratulations—you can use this script to …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/448.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/server.html">server</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Dropbox Automatic Backup Script for WP Space</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/server.html">server</a></p>
+    <h1>Dropbox Automatic Backup Script for WP Space</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-10-01">October 1, 2010</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>If your hosting space runs on a Linux system, has a fairly large capacity, and you have SSH access, then congratulations—you can use this script to automatically back up your entire WP site to your hosting space or to Dropbox.</p>
+<p>The script doBackWebSite.sh uses Linux&rsquo;s crontab feature to perform scheduled automatic backups and automatically deletes expired backup files to save space. By default, the program deletes backups older than three days, but of course you can customize this in the script ;-). Below is an explanation of how to use the script. </p>
+<h3 id="1-the-script-contents-are-as-follows">1.  The script contents are as follows</h3>
+<blockquote>
+<p>doBackWebSite.sh</p>
+</blockquote>
+<blockquote>
+<p>#!/bin/bash#*********************************************************## File :doBackWebSite.sh ## Purpose:Automatically back up and delete backup files older than the specified number of days ## Author:Wu Zejun## WebSite:www.fly3q.com ## Date :2010-06-25## Modify :2010-06-29 Added Dropbox backup support##*********************************************************##*********************************************************## Local Variable ##*********************************************************## Space&rsquo;s root directoryHOME_DIR=&quot;~&quot;# Directory where website content is placedWS_DIR=&ldquo;fly3q.com&rdquo;# Folder for placing backupsBK_DIR=&ldquo;back&rdquo;# Folder for placing Dropbox backupsDropbox_BK_DIR=&ldquo;Dropbox/WPBack&rdquo;# Dropbox installation directory
+Dropbox_BK_DIR=&quot;.dropbox-dist&quot;</p>
+<h1 id="website-backup-file-name">Website backup file name</h1>
+<p>BACK_FILE_NAME=$WS_DIR<code>date +%Y%m%d</code>&quot;.tgz&quot;
+#*********************************************************#</p>
+<h1 id="function--auto_back_files">function : auto_back_files</h1>
+<h1 id="input-1-is_back_to_dropbox---whether-to-back-up-to-dropbox">Input: $1 is_back_to_dropbox - whether to back up to Dropbox</h1>
+<h1 id="--truefalse">- true/false</h1>
+<p>#*********************************************************#
+function auto_back_files()
+{
+cd ~
+if [ ! -d $BK_DIR ];then
+mkdir -p $BK_DIR
+fi
+cd $WS_DIR
+tar -czf $BACK_FILE_NAME *
+mv $BACK_FILE_NAME ../$BK_DIR
+echo &ldquo;[OK]BACK UP $BACK_FILE_NAME&rdquo;
+if [ -n $1 -a &ldquo;$1&rdquo; = &ldquo;true&rdquo; ];then move_back_to_dropbox fi}#*********************************************************## function : move_back_to_dropbox ## Input: Back up the website to Dropbox##*********************************************************#function move_back_to_dropbox(){if [ -z <code> ps aux|awk -F&quot; &quot; '{print $11}'|grep '^/home/[^]\*[dropbox]'</code> ];then cd ~/$BK_DIR/$Dropbox_BK_DIR dropboxd &amp;fiif [ -d Dropbox ];then cd Dropbox if [ ! -d WPBack ];then mkdir WPBack fi cd ~/$Dropbox_BK_DIR cp ~/$BK_DIR/$BACK_FILE_NAME . echo &ldquo;[OK]$BACK_FILE_NAME had benn back to Dropbox.&ldquo;elseecho &ldquo;[FAIL]You had not installed Dropbox,please first install Dropbox.&ldquo;fi}#*********************************************************## function : auto_delete_last_back_files## Input: $1 offset_day - automatically delete backup files from the specified number of days ago ## - defaults to deleting backup files from 3 days ago##*********************************************************#function auto_delete_last_back_files(){local year=<code>date '+%Y'</code>local month_of_year=<code>date '+%m'|sed s/^0//</code>local day_of_month=<code>date '+%d'|sed s/^0//</code>local offest=3local index=1local month=(0)local day=(0)while [ $index -le 12 ];do month[$index]=&quot;$index&quot;let index+=1doneindex=1while [ $index -le 31 ];doday[$index]=$index let index+=1doneif [ -n &ldquo;$1&rdquo; ];then offest=$1firet_day=let ret_day=$day_of_month-$offestif [ $ret_day -le 9 ];then if [ $ret_day -le 0 ];then let ret_month=$month_of_year-$ret_day/31-1 if [ $ret_month -le 9 ];then ret_month=&ldquo;0&rdquo;$ret_month fi let index=31+$ret_day%31 ret_day=${day[$index]} if [ $ret_day -le 9 ];then ret_day=&ldquo;0&rdquo;$ret_day fi else ret_day=&ldquo;0&rdquo;$ret_day fifiif [ -n &ldquo;$ret_month&rdquo; ];then ret_month=<code>echo $ret\_month|sed s/^0//</code> ret_month=&ldquo;0&rdquo;$ret_monthelse ret_month=&ldquo;0&rdquo;$month_of_yearfiret_year=$yearret_date=$ret_year$ret_month$ret_dayret_bck_file_name=$WS_DIR$ret_date&rdquo;.tgz&quot;cd ~cd $BK_DIRif [ -f $ret_bck_file_name ];then #rm -fr $ret_bck_file_name echo &ldquo;[OK]DELETE $ret_bck_file_name&quot;elseecho &ldquo;[FAIL]$ret_bck_file_name NOT EXIST!!&ldquo;ficd ~if [ -d $Dropbox_BK_DIR ];then cd $Dropbox_BK_DIR if [ -f $ret_bck_file_name ];then #rm -fr $ret_bck_file_name echo &ldquo;[OK]DELETE Dropbox BackFile-&gt;$ret_bck_file_name.&rdquo; else echo &ldquo;[FAIL]Dropbox BackFile-&gt;$ret_bck_file_name NOT EXIST.&ldquo;fifi}auto_back_files trueauto_delete_last_back_files</p>
+</blockquote>
+<h3 id="2-ssh-login-to-the-space">2.  SSH Login to the Space</h3>
+<blockquote>
+<p>Create a directory named back, and place this script into the back directory.</p>
+</blockquote>
+<h3 id="3-configure-crontab">3.  Configure crontab</h3>
+<blockquote>
+<p>Enter crontab -e to configure the Linux automatic execution schedule. For specific parameter configuration, you can refer to another article about crontab on this blog.</p>
+<p>For example, my configuration is as follows:</p>
+<p>22  22 *   *     1-7  cd /home/user1/back/;bash doBackWebSite.sh</p>
+<p>This means the doBackWebSite.sh script is executed at 22:22 every day to complete the automatic backup function.</p>
+</blockquote>
+<h3 id="4-install-dropbox">4. Install Dropbox</h3>
+<blockquote>
+<p>Dropbox is a cloud storage service that can store files online and provide version management.For details, please refer to <a href="http://wiki.dropbox.com" target="_blank" rel="noopener noreferrer">http://wiki.dropbox.com</a>
+.</p>
+<p>For installation steps, refer to <a href="http://wiki.dropbox.com/TipsAndTricks/TextBasedLinuxInstall" target="_blank" rel="noopener noreferrer">http://wiki.dropbox.com/TipsAndTricks/TextBasedLinuxInstall</a>
+</p>
+<blockquote>
+<p>$ cd ~</p>
+<p>$ cd wget -O dropbox.tar.gz <a href="http://www.dropbox.com/download/?plat=lnx.x86" target="_blank" rel="noopener noreferrer">http://www.dropbox.com/download/?plat=lnx.x86</a>
+</p>
+<p>$ tar -zxof dropbox.tar.gz</p>
+<p>$ mv .dropbox-dist ~</p>
+<p>$ cd ~</p>
+<p>$ ~/.dropbox-dist/dropboxd &amp;</p>
+</blockquote>
+<p>At this point, a URL will be displayed, and you will be asked to enter this URL in your browser to connect this virtual host to Dropbox. After logging in, you will see a message indicating that this machine has been connected to Dropbox.</p>
+<p>Note: This configuration is only needed the first time. After that, the system will save the login state, so you won&rsquo;t need to manually enter the URL again. This is also the key to how this script can achieve automatic backup to it.</p>
+<p>Use ps aux|grep dropbox to check whether Dropbox is already running. If it is, congratulations—your Dropbox configuration was successful.</p>
+</blockquote>
+<h3 id="5-complete-the-configuration">5. Complete the configuration</h3>
+<blockquote>
+<p>The first time, run doBackWebSite.sh manually to complete linking the virtual host to Dropbox.</p>
+<p>This way, your website will be automatically backed up every day. You can use ls -oh to check the backup status. At the same time, if a receiving email address is configured, the system crontab will also automatically send an email with the execution result.</p>
+<blockquote>
+<p>Cron cd /home/user1/back/;bash doBackWebSite.sh</p>
+<p>[OK] BACK UP fly3q.com20100629.tgz</p>
+<p>[OK] fly3q.com20100629.tgz had benn back to Dropbox.</p>
+<p>[OK] DELETE fly3q.com20100626.tgz</p>
+<p>[FAIL] Dropbox BackFile-&gt;fly3q.com20100626.tgz NOT EXIST.</p>
+<p>I hadn&rsquo;t backed up fly3q.com20100626.tgz to Dropbox on this side, so it failed, hehe.</p>
+<p>At the same time, checking Dropbox&rsquo;s Events, you can see </p>
+</blockquote>
+</blockquote>
+<h3 id="6-summary">6.  Summary</h3>
+<blockquote>
+<p>This script is purely a hard-packed backup; the backup files are still stored in the space, so you could say it&rsquo;s still not safe. Of course, you can complete automatic backup of remote host files on your own machine, then FTP them down to your local machine, so you don&rsquo;t have to worry about not being able to restore in time when the space has problems. This implementation is also very simple: your machine runs the backup automatically, logs in via SSH automatically, and everything is done. If needed, I can share it.</p>
+<p>But considering our network speed issues, I gave up on this idea. However, I thought of a better approach: put it on Microsoft&rsquo;s 25G SkyDrive, but it doesn&rsquo;t provide a corresponding API—there&rsquo;s only an unofficial .NET API. It would be nice if there were a simpler JS API. If anyone has good ideas, welcome to discuss.</p>
+<p>Now, inspired by an article on Moonlight Blog, I put the backup on Dropbox, hehe, which can also be considered as achieving cloud storage.Just to mention in passing, foreign hosts upload to Dropbox really fast. My 60MB packaged file took basically about a minute to finish. I envy that kind of network speed.</p>
+</blockquote>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Software.html" rel="tag">Software</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/447.html"><span>← Newer</span>Seven Ways Internet Companies Decline</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/449.html"><span>Older →</span>Amazon Blog Marketing Behind Spam Comments</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/338.html">An Overview of the Top Ten Linux Operating System Distributions</a><span>→</span></li>
+    <li><a href="../../info/archives/670.html">Usability in Software Design</a><span>→</span></li>
+    <li><a href="../../info/archives/557.html">The Dawn of a New Software Handicraft Era: Written After Tencent&#39;s Opening Up</a><span>→</span></li>
+    <li><a href="../../info/archives/474.html">Techcrunch selects the 40 best iPhone apps of 2010</a><span>→</span></li>
+    <li><a href="../../info/archives/441.html">Top Ten Free Online Storage Recommendations</a><span>→</span></li>
+    <li><a href="../../info/archives/428.html">The Most Disgusting App Awards</a><span>→</span></li>
+    <li><a href="../../info/archives/380.html">Top Ten Free Download Applications and Services</a><span>→</span></li>
+    <li><a href="../../info/archives/266.html">Top 10 Mobile Web Applications of 2008</a><span>→</span></li>
+    <li><a href="../../info/archives/259.html">Disable Avira AntiVir Pop-up Ads</a><span>→</span></li>
+    <li><a href="../../info/archives/196.html">Using Web Application Stress Tool (WAS) for Performance Testing</a><span>→</span></li>
+    <li><a href="../../info/archives/180.html">Chinese Software Cries Collectively</a><span>→</span></li>
+    <li><a href="../../info/archives/179.html">Shareware: A Shattered Dream</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

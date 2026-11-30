@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Character /
+Meaning: For a character, it usually means literal interpretation; it indicates that the following character is a special character and is not to be …">
+  <meta name="author" content="William Long">
+  <title>Special characters in regular expressions | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/85.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Special characters in regular expressions | Web &amp; Business">
+  <meta property="og:description" content="Character /
+Meaning: For a character, it usually means literal interpretation; it indicates that the following character is a special character and is not to be …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/85.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/application.html">application</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Special characters in regular expressions</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/application.html">application</a></p>
+    <h1>Special characters in regular expressions</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-09-14">September 14, 2007</time>
+      <span aria-hidden="true">·</span>
+      11 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Character /<br>
+Meaning: For a character, it usually means literal interpretation; it indicates that the following character is a special character and is not to be interpreted literally.<br>
+For example: /b/ matches the character &lsquo;b&rsquo;. By adding a backslash before b, that is, /b/, the character becomes a special character, meaning<br>
+it matches a word boundary.<br>
+Or:<br>
+For several characters, it usually indicates that they are special, and points out that the immediately following character is not special and should be interpreted literally.<br>
+For example: * is a special character that matches any number of characters (including 0 characters); for example: /a*/ means matching 0 or more a&rsquo;s. To match a literal *, add a backslash before a; for example: /a*/ matches &lsquo;a*&rsquo;.</p>
+<p>Character ^<br>
+Meaning: Indicates that the matched character must be at the very beginning.<br>
+For example: /^A/ does not match the &lsquo;A&rsquo; in &ldquo;an A,&rdquo; but matches the first &lsquo;A&rsquo; in &ldquo;An A.&rdquo;.</p>
+<p>Character $<br>
+Meaning: Similar to ^, matches the character at the very end.<br>
+For example: /t$/ does not match the &rsquo;t&rsquo; in &ldquo;eater&rdquo;, but matches the &rsquo;t&rsquo; in &ldquo;eat&rdquo;.</p>
+<p>Character *<br>
+Meaning: Matches the character before * 0 times or n times.<br>
+For example: /bo*/ matches &quot;</p>
+<p>The &lsquo;boooo&rsquo; in &ldquo;A ghost booooed&rdquo; or the &lsquo;b&rsquo; in &ldquo;A bird warbled&rdquo;, but does not match any character in &ldquo;Agoat g<br>
+runted&rdquo;.
+Character +<br>
+Meaning: Matches the character preceding the + sign 1 or n times. Equivalent to {1,}.<br>
+For example: /a+/ matches the &lsquo;a&rsquo; in &ldquo;candy&rdquo; and all the &lsquo;a&rsquo;s in &ldquo;caaaaaaandy.&rdquo;</p>
+<p>Character ?<br>
+Meaning: Matches the character preceding the ? 0 or 1 times.<br>
+For example: /e?le?/ matches the &rsquo;el&rsquo; in &ldquo;angel&rdquo; and the &rsquo;le&rsquo; in &ldquo;angle.&rdquo;</p>
+<p>Character .<br>
+Meaning: (decimal point) Matches any single character except the newline character.<br>
+For example: /.n/ matches the &lsquo;an&rsquo; and &lsquo;on&rsquo; in &ldquo;nay, an apple is on the tree&rdquo;, but does not match &rsquo;nay&rsquo;.</p>
+<p>Character (x)<br>
+Meaning: Matches &lsquo;x&rsquo;and record the matched value.<br>
+For example: /(foo)/ matches and records &lsquo;foo&rsquo; in &ldquo;foo bar.&rdquo; The matched substring can be returned by elements [1], &hellip;, [n] in the resulting array, or by the properties of the RegExp object, &hellip;, returned.</p>
+<p>Character x│y<br>
+Meaning: matches &lsquo;x&rsquo; or &lsquo;y&rsquo;.<br>
+For example: /green│red/ matches &lsquo;green&rsquo; in &ldquo;green apple&rdquo; and &lsquo;red&rsquo; in &ldquo;red apple.&rdquo;</p>
+<p>Character { n }<br>
+Meaning: here n is a positive integer. Matches the preceding n characters.<br>
+For example: /a{ 2 }/ does not match the &lsquo;a&rsquo; in &ldquo;candy,&rdquo; but matches all the &lsquo;a&rsquo;s in &ldquo;caandy,&rdquo; and the first two &lsquo;a&rsquo;s in &ldquo;caaandy.&rdquo;</p>
+<p>Character { n, }<br>
+Meaning: here n is a positive integer. Matches at least n preceding characters.<br>
+For example: /a{ 2, } does not match the &lsquo;a&rsquo; in &ldquo;candy,&rdquo; but matches theall the &lsquo;a&rsquo;s in &ldquo;caandy&rdquo; and all the &lsquo;a&rsquo;s in &ldquo;caaaaaaandy.&rdquo;</p>
+<p>Character { n,m }<br>
+Meaning: Here n and m are both positive integers. Matches at least n and at most m of the preceding character.<br>
+For example: /a{ 1,3 }/ does not match any character in &ldquo;cndy&rdquo;, but matches the &lsquo;a&rsquo; in &ldquo;candy,&rdquo;, the first two &lsquo;a&rsquo;s in &ldquo;caandy,&rdquo;, and the first three &lsquo;a&rsquo;s in &ldquo;caaaaaaandy&rdquo;. Note: even though there are many &lsquo;a&rsquo;s in &ldquo;caaaaaaandy&rdquo;, it only matches the first three &lsquo;a&rsquo;s, i.e. &ldquo;aaa&rdquo;.</p>
+<p>Character [xyz]<br>
+Meaning: A character list, matching any one of the listed characters. You can specify a range of characters using a hyphen -.<br>
+For example: [abcd] is the same as [a-c]. They match the &lsquo;b&rsquo; in &ldquo;brisket&rdquo; and the &lsquo;c&rsquo; in &ldquo;ache&rdquo;.</p>
+<p>Character [^xyz]<br>
+Meaning: A character complement, that is, it matches everything except the listed characters. You can use a hyphen - to indicate a character range.<br>
+For example: [^abc] and [^a-c] are equivalent; they first match the &lsquo;r&rsquo; in &ldquo;brisket&rdquo; and the &lsquo;h&rsquo; in &ldquo;chop.&rdquo;</p>
+<p>Character<br>
+Meaning: Matches a space (do not confuse with b)</p>
+<p>Character b<br>
+Meaning: Matches a word boundary, such as a space (do not confuse with )<br>
+For example: /bnw/ matches the &rsquo;no&rsquo; in &ldquo;noonday&rdquo;, and /wyb/ matches the &rsquo;ly&rsquo; in &ldquo;possibly yesterday.&rdquo;</p>
+<p>Character B<br>
+Meaning: Matches a non-word boundary<br>
+For example: /wBn/ matches the &lsquo;on&rsquo; in &ldquo;noonday&rdquo;, and /yBw/ matches the &lsquo;ye&rsquo; in &ldquo;possibly yesterday.&rdquo;</p>
+<p>Character cX<br>
+Meaning: Here X is a control character. Matches a control character in a string.<br>
+For example: /cM/ matches control-M in a string.</p>
+<p>Character d<br>
+Meaning: Matches a digit, equivalent to [0-9].<br>
+Example: /d/ or /[0-9]/ matches the &lsquo;2&rsquo; in &ldquo;B2 is the suite number.&rdquo;</p>
+<p>Character D<br>
+Meaning: Matches any non-digit, equivalent to [^0-9].<br>
+Example: /D/ or /[^0-9]/ matches the &lsquo;B&rsquo; in &ldquo;B2 is the suite number.&rdquo;</p>
+<p>Character f<br>
+Meaning: Matches a form feed character</p>
+<p>Character n<br>
+Meaning: Matches a newline character</p>
+<p>Character r<br>
+Meaning: Matches a carriage return character</p>
+<p>Character s<br>
+Meaning: Matches a single whitespace character, including space, tab, form feed, and newline, equivalent to [ fnrtv].<br>
+Example: /sw*/ matches &rsquo; bar&rsquo; in &ldquo;foo bar.&rdquo;</p>
+<p>Character S<br>
+Meaning: Matches a single character other than whitespace, equivalent to [^ fnrtv].<br>
+Example: /S/w* matches &lsquo;foo&rsquo; in &ldquo;foo bar.&rdquo;</p>
+<p>Character t<br>
+Meaning: Matches a tab character.</p>
+<p>Character v<br>
+Meaning: Matches a vertical tab character.</p>
+<p>Character w<br>
+Meaning: Matches all digits, letters, and underscores, equivalent to [A-Za-z0-9_].<br>
+For example: /w/ matches the &lsquo;a&rsquo; in &ldquo;apple,&rdquo;, the &lsquo;5&rsquo; in &ldquo;.28,&rdquo; and the &lsquo;3&rsquo; in &ldquo;3D.&rdquo;.</p>
+<p>Character W<br>
+Meaning: Matches any character other than digits, letters, and underscores, equivalent to [^A-Za-z0-9_].<br>
+For example: /W/ or /[^$A-Za-z0-9_]/ matches the &lsquo;%&rsquo; in &ldquo;50%.&rdquo;.</p>
+<p>Character n<br>
+Meaning: Here n is a positive integer. It matches the value n of the last substring of a regular expression (counting left parentheses).</p>
+<p>For example: /apple(,)sorange1/ matches &lsquo;apple, orange&rsquo; in &ldquo;apple, orange, cherry, peach.&rdquo; A more complete example is given below.<br>
+Note: If the number in the left parenthesis is smaller than the number specified by n, then n takes the octal escape described in the next line.</p>
+<p>Characters ooctal and xhex<br>
+Meaning: Here ooctal is an octal escape value, and xhex is a hexadecimal escape value, allowing ASCII codes to be embedded in a regular expression.</p>
+<p>Note: The following table is a complete list of metacharacters and their behavior in the context of regular expressions:</p>
+<p>Character Description<br>
+\<br>
+Marks the next character as a special character, a literal character, a back reference, or an octal escape. For example, &rsquo;n&rsquo; matches the character &ldquo;n&rdquo;. &lsquo;\n&rsquo; matches a newline character. The sequence &lsquo;' matches &quot;&quot; and &ldquo;(&rdquo; matches &ldquo;(&rdquo;.<br>
+^<br>
+Matches the position at the beginning of the input string. If the Multiline property of the RegExp object is set, ^ also matches the position after &lsquo;\n&rsquo; or &lsquo;\r&rsquo;.<br>
+$<br>
+Matches the position at the end of the input string. If the Multiline property of the RegExp object is set, $ also matches the position before &lsquo;\n&rsquo; or &lsquo;\r&rsquo;.<br>
+*<br>
+Matches the preceding subexpression zero or more times. For example, zo* can match &ldquo;z&rdquo; as well as &ldquo;zoo&rdquo;. * is equivalent to {0,}.</p>
+<ul>
+<li>Matches the preceding subexpression one or more times. For example, &lsquo;zo+&rsquo; can match &ldquo;zo&quot;and &ldquo;zoo&rdquo;, but cannot match &ldquo;z&rdquo;. + is equivalent to {1,}.<br>
+?<br>
+Matches the preceding subexpression zero or one time. For example, &ldquo;do(es)?&rdquo; can match &ldquo;do&rdquo; in &ldquo;do&rdquo; or &ldquo;does&rdquo;. ? is equivalent to {0,1}.<br>
+{n}<br>
+n is a non-negative integer. Matches exactly n times. For example, &lsquo;o{2}&rsquo; cannot match the &lsquo;o&rsquo; in &ldquo;Bob&rdquo;, but can match the two o&rsquo;s in &ldquo;food&rdquo;.<br>
+{n,}<br>
+n is a non-negative integer. Matches at least n times. For example, &lsquo;o{2,}&rsquo; cannot match the &lsquo;o&rsquo; in &ldquo;Bob&rdquo;, but can match all the o&rsquo;s in &ldquo;foooood&rdquo;. &lsquo;o{1,}&rsquo; is equivalent to &lsquo;o+&rsquo;. &lsquo;o{0,}&rsquo; is then equivalent to &lsquo;o*&rsquo;.<br>
+{n,m}<br>
+m and n are both non-negative integers, where n &lt;= m. Matches at least n times and at most m times. For example, &ldquo;o{1,3}&rdquo; will match the first three o&rsquo;s in &ldquo;fooooood&rdquo;. &lsquo;o{0,1}&rsquo; is equivalent to &lsquo;o?&rsquo;. Please note that there must be no space between the comma and the two numbers.<br>
+?<br>
+When this character immediately follows any other quantifier (*, +, ?, {n}, {n,}, {n,m}), the matching pattern is non-greedy. The non-greedy mode matches as few characters of the searched string as possible, while the default greedy mode matches as many characters as possible. For example, for the string &ldquo;oooo&rdquo;, &lsquo;o+?&rsquo; will match a single &ldquo;o&rdquo;, while &lsquo;o+&rsquo; will match all the &lsquo;o&rsquo;s.<br>
+.<br>
+Matches any single character except &ldquo;\n&rdquo;. To match any character including &lsquo;\n&rsquo;, use a pattern such as &lsquo;[.\n]&rsquo;.<br>
+(pattern)<br>
+Matches pattern and captures the match. The captured match can be obtained from the resulting Matches collection, using the SubMatches collection in VBScript, or the {CONTENT}… property in JScript. To match the parenthesis characters themselves, use &lsquo;(&rsquo; or &lsquo;)&rsquo;.<br>
+(?:pattern)<br>
+Matches pattern but does not capture the match result; that is, it is a non-capturing match that is not stored for later use. This is useful when combining the parts of a pattern with the &ldquo;or&rdquo; character (|). For example, &lsquo;industr(?:y|ies) is a more concise expression than &lsquo;industry|industries&rsquo;.<br>
+(?=pattern)<br>
+Positive lookahead matches the search string at any point where a string matching pattern begins. This is a non-capturing match, meaning the match does not need to be captured for later use. For example, &lsquo;Windows (?=95|98|NT|2000)&rsquo; matches &ldquo;Windows&rdquo; in &ldquo;Windows 2000&rdquo;, but does not match &ldquo;Windows&rdquo; in &ldquo;Windows 3.1&rdquo;. Lookahead does not consume characters, meaning that after a match occurs, the next match search begins immediately after the last match, rather than after the character containing the lookahead.<br>
+(?!pattern)<br>
+Negative lookahead matches the search string at any point where a string not matching pattern begins. This is a non-capturing match, meaning the match does not need to be captured for later use. For example, &lsquo;Windows (?!95|98|NT|2000)&rsquo; matches &ldquo;Windows&rdquo; in &ldquo;Windows 3.1&rdquo;, but does not match &ldquo;Windows&rdquo; in &ldquo;Windows 2000&rdquo;.Lookahead does not consume characters, meaning that after a match occurs, the search for the next match begins immediately after the last match, rather than from the character following the lookahead<br>
+x|y<br>
+Matches x or y. For example, &lsquo;z|food&rsquo; can match &ldquo;z&rdquo; or &ldquo;food&rdquo;. &lsquo;(z|f)ood&rsquo; matches &ldquo;zood&rdquo; or &ldquo;food&rdquo;.<br>
+[xyz]<br>
+Character set. Matches any one character contained in the set. For example, &lsquo;[abc]&rsquo; can match the &lsquo;a&rsquo; in &ldquo;plain&rdquo;.<br>
+[^xyz]<br>
+Negated character set. Matches any character not contained in the set. For example, &lsquo;[^abc]&rsquo; can match the &lsquo;p&rsquo; in &ldquo;plain&rdquo;.<br>
+[a-z]<br>
+Character range. Matches any character within the specified range. For example, &lsquo;[a-z]&rsquo; can match any lowercase alphabetic character in the range &lsquo;a&rsquo; to &lsquo;z&rsquo;.<br>
+[^a-z]<br>
+Negated character range. Matches any character not within the specified range. For example, &lsquo;[^a-z]&rsquo; can match any character not in the range &lsquo;a&rsquo; to &lsquo;z&rsquo;.<br>
+\b<br>
+Matches a word boundary, that is, the position between a word and a space. For example, &rsquo;er\b&rsquo; can match the &rsquo;er&rsquo; in &ldquo;never&rdquo;, but cannot match &ldquo;verb&rdquo;&rsquo;er&rsquo; in .<br>
+\B<br>
+Matches a non-word boundary. &rsquo;er\B&rsquo; matches the &rsquo;er&rsquo; in &ldquo;verb&rdquo;, but not the &rsquo;er&rsquo; in &ldquo;never&rdquo;.<br>
+\cx<br>
+Matches the control character specified by x. For example, \cM matches a Control-M or carriage return character. The value of x must be one of A-Z or a-z. Otherwise, c is treated as a literal &lsquo;c&rsquo; character.<br>
+\d<br>
+Matches a digit character. Equivalent to [0-9].<br>
+\D<br>
+Matches a non-digit character. Equivalent to [^0-9].<br>
+\f<br>
+Matches a form-feed character. Equivalent to \x0c and \cL.<br>
+\n<br>
+Matches a newline character. Equivalent to \x0a and \cJ.<br>
+\r<br>
+Matches a carriage return character. Equivalent to \x0d and \cM.<br>
+\s<br>
+Matches any whitespace character, including space, tab, form feed, and so on. Equivalent to [ \f\n\r\t\v].<br>
+\S<br>
+Matches any non-whitespace character. Equivalent to [^ \f\n\r\t\v].<br>
+\t<br>
+Matches a tab character. Equivalent to \x09 and \cI.<br>
+\v<br>
+Matches a vertical tab character. Equivalent to \x0b and \cK.<br>
+\w<br>
+Matches any word character including the underscore. Equivalent to &lsquo;[A-Za-z0-9_]&rsquo;.<br>
+\W<br>
+Matches any non-word character. Equivalent to &lsquo;[^A-Za-z0-9_]&rsquo;.<br>
+\xn<br>
+Matches n, where n is a hexadecimal escape value. The hexadecimal escape value must be exactly two digits long. For example, &lsquo;\x41&rsquo; matches &ldquo;A&rdquo;. &lsquo;\x041&rsquo; is equivalent to &lsquo;\x04&rsquo; &amp; &ldquo;1&rdquo;. ASCII encoding can be used in regular expressions..<br>
+\num<br>
+Matches num, where num is a positive integer. A reference to the acquired match. For example, &lsquo;(.)&rsquo; matches two consecutive identical characters.<br>
+\n<br>
+Identifies either an octal escape value or a backreference. If there are at least n acquired subexpressions before \n, then n is a backreference. Otherwise, if n is an octal digit (0-7), then n is an octal escape value.<br>
+\nm<br>
+Identifies either an octal escape value or a backreference. If there are at least nm acquired subexpressions before \nm, then nm is a backreference. If there are at least n acquisitions before \nm, then n is a backreference followed by the literal m. If neither of the preceding conditions is met, then if both n and m are octal digits (0-7), \nm will match the octal escape value nm.<br>
+\nml<br>
+If n is an octal digit (0-3), and m and l are both octal digits (0-7), matches the octal escape value nml.<br>
+\un<br>
+Matches n, where n is a Unicode character represented by four hexadecimal digits. For example, \u00A9 matches the copyright symbol (?).</li>
+</ul>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/84.html"><span>← Newer</span>Chinese netizens determine the failure of Web 2.0.</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/86.html"><span>Older →</span>Software Dongle Encryption and Decryption</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/677.html">The Death of an Indie Mobile Game Developer</a><span>→</span></li>
+    <li><a href="../../info/archives/656.html">10 Android Apps Developers and Designers Should Install</a><span>→</span></li>
+    <li><a href="../../info/archives/634.html">Programmers and Painters</a><span>→</span></li>
+    <li><a href="../../info/archives/632.html">10 most important things 10 years of software development taught me</a><span>→</span></li>
+    <li><a href="../../info/archives/554.html">Reading excellent code is a shortcut to improving a developer&#39;s craftsmanship.</a><span>→</span></li>
+    <li><a href="../../info/archives/553.html">Are you the world&#39;s best developer?</a><span>→</span></li>
+    <li><a href="../../info/archives/552.html">Three Things a Computer Science Program Should Teach</a><span>→</span></li>
+    <li><a href="../../info/archives/388.html">Five Common Tips for .htaccess Files</a><span>→</span></li>
+    <li><a href="../../info/archives/386.html">Research on the Java Spring Framework</a><span>→</span></li>
+    <li><a href="../../info/archives/383.html">Fourteen Practical MySQL Query Statements</a><span>→</span></li>
+    <li><a href="../../info/archives/342.html">Ten JavaScript Page Layout Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/321.html">Ten Most Famous JavaScript Libraries</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

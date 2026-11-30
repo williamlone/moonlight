@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="At 8:50 AM on January 12, 2010, Baidu&rsquo;s homepage was attacked by unknown hackers. When users clicked on Baidu&rsquo;s homepage, they found it redirected …">
+  <meta name="author" content="William Long">
+  <title>How Does Baidu Build Search Engine Products? | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/365.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="How Does Baidu Build Search Engine Products? | Web &amp; Business">
+  <meta property="og:description" content="At 8:50 AM on January 12, 2010, Baidu&rsquo;s homepage was attacked by unknown hackers. When users clicked on Baidu&rsquo;s homepage, they found it redirected …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/365.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/plan.html">plan</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How Does Baidu Build Search Engine Products?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/plan.html">plan</a></p>
+    <h1>How Does Baidu Build Search Engine Products?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-01-13">January 13, 2010</time>
+      <span aria-hidden="true">·</span>
+      10 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>At 8:50 AM on January 12, 2010, Baidu&rsquo;s homepage was attacked by unknown hackers. When users clicked on Baidu&rsquo;s homepage, they found it redirected to a black-screen website with Arabic text, said to be a page belonging to the Iranian cyber army.</p>
+<p>Baidu&rsquo;s new CTO Li Yinan is probably about to face the most severe test since taking office. As of now (11:32 AM on January 12, 2010), Baidu&rsquo;s page still cannot be accessed normally. And as the website with the highest traffic in China, it surprisingly still has no platform to release its own official messages.</p>
+<p>Here I share an article from &ldquo;Programmer&rdquo; magazine titled &ldquo;Exploring Baidu&rsquo;s Product Managers: Grasping Requirements and Making Correct Decisions.&rdquo; Looking back at this article at this moment is truly meaningful. The original text is as follows:</p>
+<p>Among domestic Internet companies, Baidu&rsquo;s products have always been well regarded. Especially its search engine&rsquo;s peripheral products, such as Baidu Baike, Baidu Zhidao, Baidu Tieba and a series of other products. In the eyes of many veteran Internet users and experts, these products should be the standard configuration of a search engine. But what exactly enables Baidu to plan and design so many excellent products, and why are its competitors simply unable to match it in these areas? We invited Baidu&rsquo;s product managers to personally reveal the mystery for us.</p>
+<p>For any product person, to clarify the thinking behind product analysis and decision-making, the first thing is to figure out what a product is. The core value of a product is the ultimate meaning for which users use that product. For example, both military coats and bikinis are worn, but the core value of the former is protection against the cold, while the core value of the latter is sexiness. Although mobile phones come in endless varieties, their core value is voice communication, so if the call quality is poor, no matter how flashy or cool the phone is, users will abandon it.</p>
+<p>Internet products follow the same principle. Many products look identical on the surface, but if you dig deeper—why do users use them? What is the most fundamental benefit? The answers are vastly different. For example, one is Baidu Zhidao, and the other might be a Q&amp;A platform on an online shopping site. The product form can be similar, but the essence is completely different. The core value of the former lies in &ldquo;enabling people to obtain information more conveniently and find what they seek,&rdquo; while the latter should be an efficient online customer service tool. This essential difference leads to many differences in product decisions regarding key points and details.</p>
+<p>Therefore, before analyzing a product, the first question is to figure out why users use this product and what the most fundamental benefit it brings to users is.</p>
+<p>Answering such a question is not easy. Many failed products never understood the reason users would use them from the very beginning, dooming them to failure later on. Before product development, Baidu search engine product staff must first answer this question.</p>
+<p>Baidu&rsquo;s Product Decision-Making Principles</p>
+<p>When the search engine product department recruits product staff, applicants—especially students full of enthusiasm for the Internet—often eagerly throw out their various ideas, but fail to carefully analyze why they should do it and whether it should be done at all.</p>
+<p>People outside the company also often raise questions: Why doesn&rsquo;t Baidu make this product? Why doesn&rsquo;t Baidu make that product?</p>
+<p>In &ldquo;Li Yanhong&rsquo;s Baidu World,&rdquo; Baidu&rsquo;s product decision-making principles are explained: &ldquo;No matter what product Baidu launches, it always follows three principles: there is demand, there is advantage, and there is revenue.&rdquo;</p>
+<p>The first is demand orientation. Whether it is customer demand or user demand, in the final analysis, it is all demand.Demand must come before action. Borrowing a classic little story: two shoe salesmen go to an island to open up a market. One comes back and tells his boss, &ldquo;There&rsquo;s no market there—nobody wears shoes at all.&rdquo; The other comes back and tells his boss, &ldquo;The market there is huge—nobody has shoes yet.&rdquo; If this question is applied to product decisions, one should first ask about demand, first get clear on what these users gain from wearing shoes and what they gain from not wearing them, and only then decide the next step.Second, whether we have an advantage in effectively satisfying the demand. User experience is a complete process, and only the satisfaction of users&rsquo; ultimate needs is truly valuable.</p>
+<p>The idea of &ldquo;video search&rdquo; was considered and explored quite early in the search engine product department, but in the early days internet resources were very limited, and downloading resources was a fatal bottleneck. No matter how good the search was, it did not help users much in ultimately obtaining and watching the video, so at the time we did not step in. Later, with the rise of professional video-sharing websites, the user video experience was greatly improved and resources were abundant. From users&rsquo; search keywords it was easy to discover a large demand for video search. Baidu&rsquo;s advantages in search could provide more and better convenience for users looking for videos, while the general web search solution could not fully satisfy the special needs of video search. Thus the time for video search to be born had arrived. After subsequent product design and product development, it becoming a search product used by a large number of users was a matter of course.</p>
+<p>Finally, it must accord with Baidu&rsquo;s mission, focus on search, and strengthen the company&rsquo;s core competitiveness, so as to maintain vigorous vitality and drive the search field toward deeper and more far-reaching development.Now, as everyone can see, Baidu&rsquo;s web search, MP3 search, image search, Zhidao, Tieba, Baike and other products each have a massive user base and are interconnected and mutually reinforcing —— this is not a coincidence, nor is it integration done by Baidu for the sake of integrating products; rather, they were born precisely to effectively meet user needs. They themselves constitute the overall architecture of the search engine and are also Baidu&rsquo;s most core product competitive advantage.</p>
+<p>Product innovation thinking</p>
+<p>Why innovate? Li Yanhong once said, “The purpose of innovation is to better meet needs, not to innovate for the sake of innovation.” The product and technology department makes innovative attempts every day, but new technologies, new functions and new concepts are merely tools or means; product design pays more attention to “why innovate.”</p>
+<p>A major innovation of Baidu&rsquo;s product system is the search community. Baidu&rsquo;s Tieba, Zhidao, Baike, Space and others have built a complete search community system. Let us recall the sentence on the homepage when Tieba was launched back then: the information on the Internet, compared with the information in the human brain, is but a drop in the ocean —— Baidu&rsquo;s experience over the past few years has proven that a search community model like Tieba is extremely successful in transforming people&rsquo;s tacit knowledge into explicit knowledge and thereby enhancing the core value of the search engine. Therefore, Tieba is a great innovation, and it is unique relative to the whole world; moreover, the product innovation model and unremitting practical exploration of the search community represented by Tieba are even more an outstanding innovative contribution Baidu has made to the search field.Some people believe that only things that appear out of nowhere are innovation, and only things that are torn down and rebuilt are innovation. But one point should not be overlooked: some innovations are &ldquo;moistening things silently,&rdquo; some innovations lie in the details, yet they are crucial and likewise drive progress in a certain field.</p>
+<p>For example, in the field of image search, many people feel that content recognition technologies such as reverse image search, color filtering, and facial recognition look novel, and believe that only providing such functions counts as innovation. In the image search group of Baidu&rsquo;s product department, almost every new colleague was curious about these services in the early days, but only after a period of user behavior analysis and reflection can one understand that using filtering functions is not necessarily the best way to effectively solve users&rsquo; problems. Applying various user demand recognition technologies and image recognition technologies to optimize search result ranking, and placing the images users need more directly before their eyes, is also an important &ldquo;moistening things silently&rdquo; innovation.</p>
+<p>Correct decisions about products</p>
+<p>The responsibility of a product manager or product designer is to ensure the success of the product, from product decisions to whether the product can be developed and launched as expected. Of course, the core lies in the early requirements, answering why a product is made and what it should look like when completed.</p>
+<p>On the basis of grasping the principles of product decision-making, product personnel must have keen insight and be able to make correct judgments, and must also possess two necessary conditions.</p>
+<p>First, they themselves must be loyal users of the product.Every colleague in Baidu&rsquo;s product department is full of passion and interest for internet applications, proactively becoming the most proficient frontline user in the relevant product domain, with genuine usage purposes, able to stand with users rather than taking a scrutinizing and inspecting angle—the latter often loses perspective as an insider and cannot discern true needs. For example, the product staff of Tieba were either hardcore forum lurkers or well-known forum celebrities during their student years; a certain product person on web search was a search engine enthusiast who, before joining Baidu, was already keen on discovering all kinds of clever uses of search engines.</p>
+<p>Second, he must be able to think from the perspective of the majority of ordinary users. Baidu&rsquo;s product department does not require any professional or technical background—as long as you can accurately grasp and respect the experience of ordinary users, and the requirements on this point are almost harsh. You cannot expect ordinary netizens to be like you just because you know various search techniques. When designing commonly used features, such thinking is rejected: &ldquo;If users don&rsquo;t understand, they can read the help documentation&rdquo; &ldquo;This problem can be solved with shortcut keys&rdquo;…… whereas in reality the judgments faced are much more difficult.</p>
+<p>Of course, as the entry point for information acquisition, the search engine gathers the needs and usage habits of millions of netizens, and Baidu&rsquo;s product staff can better analyze user behavior through direct data, discovering product problems and product demands from their relatively concentrated search requests. This is also one of the magic weapons for success.</p>
+<p>Many people who don&rsquo;t understand internet product work ask: &ldquo;How do you ensure your ideas are objective?&rdquo; &ldquo;How do you ensure that what you need is what the public needs?&ldquo;Faced with such questions, it is easy to think of doing research, and the research method that easily comes to mind is the questionnaire survey. But in reality, there are many aspects of product design and improvement where you cannot get the answers you want by directly asking users—just as you cannot guide more accurate search results by directly asking users what they need for each search. In fact, users&rsquo; actual actions have already told product people, more and more truthfully than users themselves could say. When an Internet product&rsquo;s user base reaches a certain scale and their behavioral data becomes statistically meaningful, it is more reliable and direct than pure market research—that is an extremely precious asset.</p>
+<p>For example, through data analysis of user behavior, we found that user behavior in web search differs from that in image search: most web search users have a specific goal, and we help these users quickly find the one search result they want to complete this search, such as downloading a certain version of software; whereas a large proportion of image search users have no specific goal—they want to browse a set of image search results, such as for a certain tourist city. In this case, having to click each image search result one by one and open a new window does not suit a continuous browsing experience, so we improved the mode in which search results open. This also involved a large amount of data analysis to determine which mode maximizes the overall benefit for all users.</p>
+<p>This article is from Programmer magazine, issue 0910</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WebPlan.html" rel="tag">WebPlan</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/364.html"><span>← Newer</span>Internet Product Operations — What Is Product Operations?</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/366.html"><span>Older →</span>How do you conduct data analysis for website operations?</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/730.html">Analysis of the Special Value of Paid Reading for Internet Self-Media Writers</a><span>→</span></li>
+    <li><a href="../../info/archives/716.html">Should you give up on a website with no traffic and no popularity?</a><span>→</span></li>
+    <li><a href="../../info/archives/710.html">Ten Common Marketing Strategies</a><span>→</span></li>
+    <li><a href="../../info/archives/700.html">Translation of WeCom Subscription Account Operation Plan</a><span>→</span></li>
+    <li><a href="../../info/archives/667.html">Website Editor Essentials: Sina Website Editor&#39;s Manual and Guidelines</a><span>→</span></li>
+    <li><a href="../../info/archives/660.html">Prospects for Skillshare-like Websites in China</a><span>→</span></li>
+    <li><a href="../../info/archives/659.html">A Brief Discussion on Writing an Internet Startup Business Plan</a><span>→</span></li>
+    <li><a href="../../info/archives/657.html">Dropbox Marketing: How It Remains Widely Popular Despite Its Many Shortcomings</a><span>→</span></li>
+    <li><a href="../../info/archives/653.html">Several Major Pitfalls Beginners Should Avoid in the Early Stages of Building a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/628.html">Product Operations Mindset</a><span>→</span></li>
+    <li><a href="../../info/archives/596.html">Six Pieces of Advice for Mobile Internet Startups</a><span>→</span></li>
+    <li><a href="../../info/archives/530.html">My Views on Douban</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

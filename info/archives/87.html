@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A successful management system is composed of [50% business &#43; 50% software], and the 50% successful software is in turn composed of [25% database &#43; 25% …">
+  <meta name="author" content="William Long">
+  <title>Database Design Experience | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/87.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Database Design Experience | Web &amp; Business">
+  <meta property="og:description" content="A successful management system is composed of [50% business &#43; 50% software], and the 50% successful software is in turn composed of [25% database &#43; 25% …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/87.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/server.html">server</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Database Design Experience</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/server.html">server</a></p>
+    <h1>Database Design Experience</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-09-20">September 20, 2007</time>
+      <span aria-hidden="true">·</span>
+      32 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>A successful management system is composed of [50% business + 50% software], and the 50% successful software is in turn composed of [25% database + 25% programs]. The quality of database design is key. If we compare an enterprise&rsquo;s data to the blood essential for life, then database design is the most important part of an application. There is a vast amount of material on database design, and university degree programs also cover it specifically. However, as we have repeatedly emphasized, no teacher is better than the lessons of experience. So I have summarized the detours and insights from over the years, and found some professionals online who have considerable expertise in database design to share some database design tips and experience with everyone. I have selected 60 of the best tips and written them into this article. For ease of indexing, the content is divided into 5 parts:
+ 
+<strong>Part 1 -</strong> <strong>Before Designing a Database</strong>
+This part lists 12 basic tips, including naming conventions and clarifying business requirements, etc.
+<strong>Part 2 -</strong> <strong>Designing Database Tables</strong>
+A total of 24 guideline tips, covering field design within tables and common issues to avoid, etc.
+<strong>Part 3 -</strong> <strong>Choosing Keys</strong>
+How do you choose keys? Here are 10 tips specifically covering the correct use of system-generated primary keys, as well as when and how to index fields for optimal performance.
+<strong>Part 4 -</strong> <strong>Ensuring Data Integrity</strong>
+Discusses how to keep the database clean and robust, and how to minimize harmful data.
+<strong>Part 5 -</strong> <strong>Various Tips</strong>
+Other tips not covered in the previous four parts—a diverse assortment that will hopefully make your database development work a little easier.
+<strong>Part 1 - Before Designing a Database</strong>
+<strong>Examine the Existing Environment</strong>
+When designing a new database, you should not only carefully study the business requirements but also examine the existing system. Most database projects are not built from scratch; typically, an organization always has existing systems (possibly not automated) that serve specific needs. Obviously, the existing system is not perfect—otherwise you wouldn&rsquo;t need to build a new one. However, studying the old system can help you discover subtle issues you might otherwise overlook. Generally speaking, examining the existing system is absolutely beneficial to you.
+<strong>Define Standard Object Naming Conventions</strong>
+Be sure to define naming conventions for database objects. For database tables, decide from the very start of the project whether table names will use plural or singular form. Additionally, define simple rules for table aliases (for example, if the table name is a single word, use the first 4 letters of the word as the alias; if the table name consists of two words, take the first two letters of each word to form a 4-letter alias;If a table name consists of 3 words, you might take one letter from each of the first two words and then two letters from the last word, and the result will still form a 4-letter alias, and so on for the rest.) For work tables, you can add the prefix WORK_ to the table name followed by the name of the application that uses the table. The columns [fields] within a table should follow a complete set of design rules for keys. For example, if the key is numeric, you can use the _N suffix; if it is character type, you can use the _C suffix. Standard prefixes and suffixes should be used for column [field] names. For another example, if your table has many “money” fields, you might add a _M suffix to each column [field]. Also, date columns [fields] are best named starting with D_.
+ 
+Check the naming conventions among table names, report names, and query names. You may quickly become confused by the names of these different database elements. If you insist on naming the different components of the database consistently, at least you should distinguish them by prefixing the object names with Table, Query, or Report, etc.
+ 
+If you are using Microsoft Access, you can use symbols such as qry, rpt, tbl, and mod to identify objects (for example, tbl_Employees).When working with SQL Server, I also used tbl to index tables, but I used sp_company (now sp_feft_) to identify stored procedures, because sometimes if I found a better approach I would often save several copies. When implementing SQL Server 2000, I used udf_ (or a similar marker) to identify the functions I wrote.
+<strong>To do a good job, one must first sharpen one&rsquo;s tools</strong>
+Adopt an ideal database design tool, such as SyBase&rsquo;s PowerDesign. It supports languages such as PB, VB, and Delphe, and through ODBC it can connect to more than 30 popular databases on the market, including dBase, FoxPro, VFP, SQL Server, and others. If there is an opportunity in the future, I will focus on introducing the use of PowerDesign.
+<strong>Obtain a data model resource book</strong>
+Those who are looking for example models can read the book &ldquo;Data Model Resource Book.&rdquo; Written by Len Silverston, W. H. Inmon, and Kent Graziano, it is the best data modeling book worth owning.The book includes chapters covering various data domains, such as personnel, organizations, and work performance. For other references, you may also consult: [1] Sa Shixuan and Wang Shan, Introduction to Database Systems (Second Edition), Higher Education Press, 1991; [2] Steven M. Bobrowski (USA), Oracle 7 and Client/Server Computing Technology from Beginner to Mastery, translated by Liu Jianyuan et al., Publishing House of Electronics Industry, 1996; [3] Zhou Zhongyuan, Information System Modeling Methods (Part 2), Electronics and Information Technology, No. 3, 1999, 1999
+<strong>Think about the future, but never forget the lessons of the past</strong>
+I have found it very useful to ask users how they think future requirements will change. This serves two purposes: first, you can clearly understand where the application design should be more flexible and how to avoid performance bottlenecks; second, you know that when unforeseen requirement changes occur, users will be as surprised as you are.
+ 
+Always remember the lessons of past experience! We developers should also help each other by sharing our own insights and experiences. Even if users think they no longer need any support, we should still educate them in this regard. We have all faced moments like this: &ldquo;If only we had done it this way back then&hellip;&rdquo;
+<strong>Perform logical design before physical implementation</strong>
+Conduct logical design before diving into physical design. With the continuous emergence of a large number of CASE tools, your design can also reach a fairly high logical level, and you can usually gain a better overall understanding of all the aspects required for database design.
+<strong>Understand your business</strong>
+Do not add even a single data table to your ER (Entity-Relationship) model until you are 100 percent certain that the system meets the customer&rsquo;s needs from their perspective (What, you don&rsquo;t have a model yet? Then please refer to Tip 9). Understanding your enterprise&rsquo;s business can save a great deal of time in later development stages. Once you have clarified the business requirements, you can make many decisions on your own.
+ 
+Once you believe you have clarified the business content, you had better conduct a systematic communication with the customer. Use the customer&rsquo;s terminology and explain to them what you have thought of and what you have heard. At the same time, you should also express the cardinality of the system&rsquo;s relationships using words such as may, will, and must. In this way, you can let your customers correct your understanding and then proceed to the next step of ER design.
+<strong>Create Data Dictionaries and ER Diagrams</strong>
+Be sure to take the time to create ER diagrams and data dictionaries. These should at minimum include the data type of each field and the primary and foreign keys within each table. Creating ER diagrams and data dictionaries is indeed somewhat time-consuming, but it is absolutely essential for other developers to understand the overall design. The earlier they are created, the more they help avoid possible confusion down the road, thereby enabling anyone who understands the database to know clearly how to retrieve data from it.
+ 
+The importance of having up-to-date documentation such as ER diagrams cannot be overstated. They are very useful for showing the relationships between tables, while the data dictionary explains the purpose of each field and any aliases that may exist. This is absolutely essential for documenting SQL expressions.
+<strong>Create a Schema</strong>
+A diagram is worth a thousand words: developers not only need to read and implement it, but also use it to help themselves communicate with users. A schema helps improve collaboration efficiency, so that major problems are almost impossible to arise in the early stages of database design. The schema doesn&rsquo;t have to be complicated; it can even be as simple as something handwritten on a piece of paper. Just make sure that the logical relationships on it will pay off in the future.
+<strong>Start with Inputs and Outputs</strong>
+When defining the requirements for database tables and fields (inputs), you should first examine existing or already-designed reports, queries, and views (outputs) to determine which tables and fields are necessary to support those outputs. A simple example: if a customer needs a report that sorts, groups, and sums by postal code, make sure you include a separate postal code field rather than cramming the postal code into the address field.
+<strong>Reporting Techniques</strong>
+Understand how users typically report data: batch processing or online report submission? Is the interval daily, weekly, monthly, quarterly, or yearly? If necessary, consider creating summary tables. System-generated primary keys are difficult to manage in reports. When users search within a table that has a system-generated primary key using a secondary key, they often get back many duplicate records. Such queries have relatively low performance and tend to cause confusion.
+<strong>Understand Customer Requirements</strong>
+This may seem obvious, but requirements come from customers (and here you should consider both internal and external customers).Don&rsquo;t rely on the requirements the user has written down; the real requirements are in the customer&rsquo;s head. You need to have the customer explain their requirements, and as development continues, frequently ask the customer to ensure their requirements are still within the purpose of the development. An unchanging truth is: &ldquo;I only know what I want once I see it,&rdquo; which inevitably leads to a great deal of rework, because the database fails to meet the requirement standards the customer never wrote down. What&rsquo;s worse is that your interpretation of their requirements belongs only to you, and may be completely wrong.
+<strong>Part 2 - Designing Tables and Fields</strong>
+<strong>Check for Various Changes</strong>
+When I design a database, I consider which data fields may change in the future. Surnames are a case in point (note that this refers to Western surnames, such as a woman taking her husband&rsquo;s surname after marriage). So when building a system to store customer information, I tend to store the surname field in a separate data table, with additional fields such as a start date and an end date, so that changes to this data entry can be tracked.
+<strong>Use Meaningful Field Names</strong>
+Once I participated in developing a project that included code inherited from another programmer. That programmer liked to name fields using terms that indicated the data displayed on screen, which wasn&rsquo;t bad, but unfortunately, she also liked to use some strange naming conventions, combining Hungarian notation with control numbering, such as cbo1, txt2, txt2_b, and so on.
+Unless you are using a system where abbreviated field names are intended only for you, try to describe fields as clearly as possible. Of course, don&rsquo;t overdo it either—for example, Customer_Shipping_Address_Street_Line_1, while very descriptive, no one would want to type such a long name. The specific balance is up to your judgment.
+<strong>Use Prefix Naming</strong>
+If multiple tables have many fields of the same type (such as FirstName), you might use a prefix specific to the table (such as CusLastName) to help identify the field.
+ 
+<strong>Time-sensitive data</strong>
+Time-sensitive data should include a &ldquo;last updated date/time&rdquo; field. Timestamps are especially useful for finding the cause of data problems, reprocessing/reloading data by date, and purging old data.
+<strong>Standardization and data-driven design</strong>
+Standardizing data makes things easier not only for yourself but for others as well. For example, if your user interface needs to access external data sources (files, XML documents, other databases, etc.), you might as well store the corresponding connection and path information in a table that the user interface supports. Also, if the user interface performs tasks such as workflows (sending emails, printing letterheads, changing record status, etc.), the data that generates the workflow can also be stored in the database. Planning ahead always requires effort, but if these processes are data-driven rather than hard-coded, policy changes and maintenance will be much easier. In fact, if the process is data-driven, you can delegate a considerable amount of responsibility to users, letting them maintain their own workflow processes.
+<strong>Don&rsquo;t Overdo Normalization</strong>
+For those unfamiliar with the term normalization, normalization ensures that the fields within a table are the most basic elements, and this practice helps eliminate data redundancy in the database. There are several forms of normalization, but Third Normal Form (3NF) is generally considered to strike the best balance among performance, scalability, and data integrity. Simply put, 3NF stipulates:
+* Every value in a table can only be expressed once.
+* Every row in a table should be uniquely identified (have a unique key).
+* A table should not store non-key information that depends on other keys.
+A database that adheres to the 3NF standard has the following characteristic: there is a set of tables specifically for storing related data connected through keys. For example, a 3NF database that stores customers and their associated orders might have two tables: Customer and Order. The Order table does not contain any information about the customer associated with the order, but it does store a key value that points to the row in the Customer table containing that customer&rsquo;s information.
+Higher levels of normalization also exist, but does more normalization necessarily mean better? The answer is not necessarily. In fact, for some projects, even 3NF may introduce too much complexity into the database.
+ 
+For the sake of efficiency, it is sometimes necessary not to normalize tables, and there are many such examples. I once worked on a catering analysis software project where using non-normalized tables reduced query time from an average of 40 seconds to about two seconds. Although I had to do this, I never treat the denormalization of data tables as an理所当然 design principle. The specific operation is merely a kind of derivation. So if a table has problems, it is entirely possible to regenerate a non-normalized table.
+<strong>Microsoft Visual FoxPro Reporting Tips</strong>
+If you are using Microsoft Visual FoxPro, you can use user-friendly field names instead of coded names: for example, use Customer Name instead of txtCNaM. In this way, when you use the wizard [Wizards, called ‘sprites’ in Taiwan] to create forms and reports, the names will be easier for non-programmers to read.
+<strong>Inactive or Unused Indicators</strong>
+Adding a field to indicate whether the record is no longer active in the business is quite useful.Whether it&rsquo;s customers, employees, or anyone else, doing this helps filter active or inactive status when re-running queries. It also eliminates some of the problems new users face when adopting the data—for example, certain records may no longer be available to them—and provides a certain safeguard when it comes to deletion.
+<strong>Using Role Entities to Define Columns [Fields] That Belong to a Certain Category</strong>
+When you need to define things that belong to a specific category or have a specific role, you can use role entities to create specific temporal relationships, thereby achieving self-documentation.
+The point here is not to give the PERSON entity a Title field, but rather to ask: why not use a PERSON entity and a PERSON_TYPE entity to describe personnel? For example, when John Smith, Engineer is promoted to John Smith, Director and eventually climbs to the lofty position of John Smith, CIO, all you have to do is change the key value of the relationship between the two tables PERSON and PERSON_TYPE, while adding a date/time field to know when the change occurred. In this way, your PERSON_TYPE table contains all possible types of PERSON, such as Associate, Engineer, Director, CIO, or CEO, etc.
+Another alternative is to change the PERSON record to reflect the change in title, but this way you cannot track the specific time period during which an individual held a particular position.
+<strong>Using Common Entity Names for Organizational Data</strong>
+The simplest approach to organizing data is to use common names, such as PERSON, ORGANIZATION, ADDRESS, PHONE, and so on. When you combine these common, generic names or create specific corresponding sub-entities, you get your own specialized versions. The main reason for starting with generic terms is that all specific users can concretize the abstractions.
+With these abstract representations, you can use your own specific names at the second level of identification. For example, PERSON might be Employee, Spouse, Patient, Client, Customer, Vendor, or Teacher, etc. Similarly, ORGANIZATION might be MyCompany, MyDepartment, Competitor, Hospital, Warehouse, Government, etc. Finally, ADDRESS can be specified as Site, Location, Home, Work, Client, Vendor, Corporate, and FieldOffice, etc.
+Using general abstract terms to identify categories of &ldquo;things&rdquo; can give you tremendous flexibility in associating data to meet business requirements, and doing so can also significantly reduce the amount of redundancy required for data storage.
+<strong>Users come from all over the world</strong>
+When designing a database that involves networks or has other international characteristics, be sure to remember that most countries have different field formats, such as postal codes; some countries, such as New Zealand, do not have postal codes at all.
+<strong>Data duplication requires the use of separate data tables</strong>
+If you find yourself repeatedly entering data, create new tables and new relationships.
+3 useful fields that should be added to every table
+* dRecordCreationDate, defaults to Now() under VB, and defaults to GETDATE() under SQL Server
+* sRecordCreator, defaults to NOT NULL DEFAULT USER under SQL Server
+* nRecordVersion, a version marker for the record; helps accurately explain the reason for null data or missing data in the record
+<strong>Use multiple fields for addresses and phone numbers</strong>
+A single short line of record is not enough to describe a street address. Address_Line1, Address_Line2 and Address_Line3 can provide greater flexibility. Also, phone numbers and email addresses are best given their own data tables, with their own types and tag categories.
+ 
+Be careful with over-normalization, as doing so may cause performance problems. Although separating address and phone tables usually achieves the best state, if such information needs to be accessed frequently, perhaps storing the &ldquo;preferred&rdquo; one in its parent tableInformation (such as Customer, etc.) is more appropriate. The compromise between denormalization and accelerated access is meaningful to some extent.</p>
+<p><strong>Use Multiple Name Fields</strong>
+I find it quite surprising that many people only reserve a single field for name in the database. I think only novice developers would do this, but in reality, this practice is extremely common online. I suggest treating last name and first name as two separate fields, and then combining them when querying.
+ 
+What I use most often is creating a computed column [field] in the same table, which can automatically concatenate the normalized fields, so that it changes along with the data. However, this requires being quite clever when using modeling software. In any case, using concatenated fields can effectively isolate the user application from the developer interface.
+<strong>Beware of Mixed-Case Object Names and Special Characters</strong>
+One of the things that annoyed me most in the past was having mixed-case object names in the database, such as CustomerData. This problem exists from Access to Oracle databases. I don&rsquo;t like using this mixed-case object naming approach, and as a result, I&rsquo;ve had to manually modify names.Think about it: can such a database/application survive until the day a more powerful database is adopted? Names in all uppercase with underscores are more readable (CUSTOMER_DATA), and you should absolutely never leave spaces between characters in object names.
+<strong>Beware of Reserved Words</strong>
+Make sure your field names do not conflict with reserved words, the database system, or commonly used access methods. For example, in an ODBC connection program I recently wrote, there was a table that used DESC as a description field name. The consequences are easy to imagine! DESC is a reserved word abbreviated from DESCENDING. A SELECT * statement on the table does work, but what I get is a pile of useless information.
+<strong>Maintain Consistency in Field Names and Types</strong>
+When naming fields and specifying data types for them, be sure to maintain consistency. If a field is called &ldquo;agreement_number&rdquo; in one table, do not rename it to &ldquo;ref1&rdquo; in another table. If the data type is integer in one table, do not change it to character type in another. Remember, after you finish your work, other people will still need to use your database.
+<strong>Choose numeric types carefully</strong>
+Be especially careful when using the smallint and tinyint types in SQL. For example, if you want to look at total monthly sales and your total field is of type smallint, then if the total exceeds $32,767 you will not be able to perform calculations on it.
+<strong>Deletion flags</strong>
+Include a &ldquo;deletion flag&rdquo; field in the table so that rows can be marked as deleted. In a relational database, do not delete individual rows; it is better to use a data purge routine and to carefully maintain index integrity.
+<strong>Avoid using triggers</strong>
+The functionality of triggers can usually be implemented in other ways. Triggers can become an interference when debugging programs. If you really do need to use triggers, you had better document them in a centralized place.
+<strong>Include a versioning mechanism</strong>
+It is recommended that you introduce a version control mechanism into the database to determine which version of the database is in use. You should implement this requirement no matter what. Over time, user requirements will always change. Eventually, the database structure may need to be modified. Although you can determine the version of the database structure by checking for new fields or indexes, don&rsquo;t I find it more convenient to store the version information directly in the database?
+<strong>Leave ample room for text fields</strong>
+Text fields of the ID type, such as customer IDs or order numbers, should be set larger than generally imagined, because before long you will most likely be embarrassed by the need to add extra characters. For example, suppose your customer ID is 10 characters long. Then you should set the database table field length to 12 or 13 characters. Is this a waste of space? A little, but not as much as you imagine: lengthening a field by 3 characters, with 1 million records plus a little indexing, only makes the entire database take up 3MB more space. But this extra space allows the database scale to grow without refactoring the entire database in the future. The change of ID card numbers from 15 digits to 18 digits is the best and most painful example.
+<strong>Column [Field] Naming Techniques</strong>
+We have found that if you use a consistent prefix for the column [field] names of every table, writing SQL expressions becomes greatly simplified. This approach does have its drawbacks—for example, it defeats the purpose of automatic table-join tools, which associate common column [field] names with certain databases—but even these tools sometimes join incorrectly. Let&rsquo;s take a simple example: suppose there are two tables:
+Customer and Order. The Customer table&rsquo;s prefix is cu_, so the field names within that table are: cu_name_id, cu_surname, cu_initials, cu_address, etc. The Order table&rsquo;s prefix is or_, so the field names are:
+or_order_id, or_cust_name_id, or_quantity, or_description, etc.
+An SQL statement to select all data from the database can then be written as follows:
+Select * From Customer, Order Where cu_surname = &ldquo;MYNAME&rdquo; ;
+and cu_name_id = or_cust_name_id and or_quantity = 1
+Without these prefixes, it would be written like this (using aliases to distinguish):
+Select * From Customer, Order Where Customer.surname = &ldquo;MYNAME&rdquo; ;
+and Customer.name_id = Order.cust_name_id and Order.quantity = 1
+The first SQL statement doesn&rsquo;t save you many keystrokes. But if a query involves 5 tables or even more columns [fields], you&rsquo;ll understand how useful this trick really is.
+<strong>Part 3 - Choosing Keys and Indexes</strong>
+<strong>Data Mining Requires Advance Planning</strong>
+A client department I once worked with had to process over 80,000 contact records while filling in the necessary data for each customer (which is definitely no small task). From these, I also had to identify a group of customers as a marketing target.When I first started designing tables and fields, I tried not to add too many fields to the primary index in order to speed up database performance. Then I realized that certain group queries and data mining were neither accurate nor fast. As a result, I had to rebuild the primary index and merge the data fields. I found that having an indicator plan was quite critical——when I wanted to create a system type lookup, why should I use a number as the primary index field? I could use a fax number for retrieval, but it was almost as unimportant to me as the system type. Using the latter as the primary field made re-indexing and retrieval much faster after database updates.
+ 
+There is a difference in data indexing between the Operational Data Store (ODS) and the Data Warehouse (DW) environments. In the DW environment, you need to consider how the sales department organizes its sales activities. They are not database administrators, but they determine the key information within the tables. Here, designers or database staff should analyze the database structure to determine the optimal conditions between performance and correct output.
+<strong>Use system-generated primary keys</strong>
+This is similar to Technique 1, but I feel it is necessary to remind everyone again here. If you always use system-generated keys as primary keys when designing a database, then you are actually controlling the indexing integrity of the database. In this way, the database and non-manual mechanisms effectively control access to each row of stored data.
+Using system-generated keys as primary keys has another advantage: when you have a consistent key structure, it is easy to find logical defects.
+<strong>Decomposing Fields for Indexing</strong>
+To separate naming fields from contained fields to support user-defined reports, consider decomposing other fields (even primary keys) into their component elements so that users can index them. Indexes will speed up the execution of SQL and report generator scripts. For example, I usually create reports in situations where SQL LIKE expressions must be used, because the case number field cannot be decomposed into elements such as year, serial number, case type, and defendant code. Performance also deteriorates. If the year and type fields could be decomposed into indexed fields, these reports would run much faster.
+<strong>4 Principles of Key Design</strong>
+* Create foreign keys for related fields.
+* All keys must be unique.
+* Avoid using composite keys.
+* Foreign keys always relate to unique key fields.
+<strong>Don&rsquo;t Forget Indexes</strong>
+Indexes are one of the most efficient ways to retrieve data from a database. 95% of database performance problems can be solved with indexing techniques. As a rule, I usually use a unique clustered index on the logical primary key, a unique non-clustered index on the system key (as a stored procedure), and a non-clustered index on any foreign key column [field]. However, indexes are like salt—too much and the dish becomes salty. You have to consider how large the database is, how the tables are accessed, and whether those accesses are primarily for reading or writing.
+ 
+Most databases automatically create an index on the primary key field, but don&rsquo;t forget to index foreign keys—they are also frequently used keys, for example when running a query to display a record from the main table along with all related tables. Also, don&rsquo;t index memo/note fields, and don&rsquo;t index large fields (with many characters), as doing so will cause the index to consume too much storage space.
+<strong>Don&rsquo;t Index Frequently Used Small Tables</strong>
+Don&rsquo;t set any keys on small data tables, especially if they frequently have insert and delete operations. Index maintenance for these insert and delete operations may consume more time than scanning the table space.
+<strong>Do not choose Social Security Numbers (SSN) or ID numbers as keys</strong>
+Never use SSN or ID as a database key. Apart from privacy reasons, bear in mind that governments are increasingly inclined to disallow the use of SSN or ID for purposes other than those related to income, and SSN or ID require manual entry. Never use a manually entered key as a primary key, because once you make an input error, the only thing you can do is delete the entire record and start over.
+ 
+When cracking other people&rsquo;s programs, I saw that many people had also used SSN or ID as serial numbers, even though doing so is of course illegal. And people know it is illegal, but they have grown used to it. Later, as identity theft cases increased, my colleagues today are painfully removing SSN or ID from large piles of data.
+<strong>Do not use user keys</strong>
+When determining which fields to use as the key of a table, you must be careful about the fields that users will edit. Under normal circumstances, do not choose user-editable fields as keys.Doing so forces you to take the following two measures:
+* Impose restrictions on users&rsquo; ability to edit fields after a record has been created. If you do this, you may find that your application lacks sufficient flexibility when business requirements suddenly change and users need to edit fields that were previously non-editable. What will users think when they discover a problem with the system only after entering data and attempting to save the record? Delete and recreate? And if the record cannot be recreated, do you just let the user walk away?
+* Come up with ways to detect and correct key conflicts. Usually, this can be handled with some effort, but from a performance standpoint the cost is relatively high. Moreover, key correction may force you to break the isolation between your data layer and your business/UI layer.
+So let me repeat an old saying: your design should adapt to users, not make users adapt to your design.
+ 
+The reason for not making primary keys updatable is that in the relational model, primary keys implement the associations between different tables. For example, the Customer table has a primary key CustomerID, and customer orders are stored in another table. The primary key of the Order table might be OrderNo, or a composite of OrderNo, CustomerID, and date. Whichever key arrangement you choose, you need to store CustomerID in the Order table to ensure that you can find the order records for the user who placed the order.
+If you modify CustomerID in the Customer table, you must find all related records in the Order table and modify them accordingly. Otherwise, some orders will no longer belong to any customer——and database integrity is finished.
+If index integrity rules are applied at the table level, then without writing a large amount of code and additional deletion records, it is nearly impossible to change the key of a record and all associated records in the database. And this process is often prone to errors, so it should be avoided as much as possible.
+<strong>Optional keys (candidate keys) can sometimes serve as primary keys</strong>
+Remember, it is people, not machines, who query the data.
+If you have an optional key, you may further use it as a primary key. In that case, you gain the ability to build powerful indexes. This can prevent database users from having to join the database in order to properly filter data. On databases with strictly controlled domain tables, this kind of load is quite noticeable. If an optional key is truly useful, then it has reached the level of a primary key.
+My view is that if you have an optional key, such as state_code in a country table, you should not create subsequent keys on top of an existing immutable unique key. All you would be doing is creating worthless data. If you establish associations for such tables because of overuse of subsequent keys [aliases] in the table, then the operational load really deserves consideration.
+Don&rsquo;t forget foreign keys
+Most databases automatically create an index on the primary key field. But don&rsquo;t forget to index foreign key fields—they are used every time you want to query records in the main table along with their associated records. Also, don&rsquo;t index memo/notes fields, and don&rsquo;t index large text fields (with many characters), because doing so will make your indexes take up a large amount of database space.
+<strong>Part 4 - Ensuring Data Integrity</strong>
+<strong>Enforce data integrity with constraints rather than business rules</strong>
+If you handle requirements according to business rules, then you should check at the business layer/user interface: if the business rules change later, you only need to update there. If a requirement stems from the need to maintain data integrity, then constraints should be imposed at the database level. If you do adopt constraints at the data layer, make sure there is a way to notify the user interface, in language the user understands, of the reason why an update failed the constraint check. Unless your field names are very verbose, the field names alone are not enough.
+ 
+Whenever possible, use the database system to implement data integrity. This includes not only integrity achieved through normalization but also the functionality of the data. You can also add triggers when writing data to ensure data correctness.Do not rely on the business layer to ensure data integrity; it cannot guarantee integrity between tables (foreign keys), so it cannot be imposed on top of other integrity rules.
+<strong>Distributed Data Systems</strong>
+For distributed systems, before you decide whether to replicate all data at each site or keep data in one place, you should estimate the data volume for the next 5 or 10 years. When you transmit data to other sites, it is best to set some markers in the database fields. Update your markers after the destination site receives your data. To perform this kind of data transmission, write your own batch processing or scheduling program to run at specific intervals rather than having users transmit data after each day&rsquo;s work. Copy your maintenance data locally, such as calculation constants and interest rates, and set version numbers to ensure that the data is completely consistent at every site.
+<strong>Enforce Declarative Integrity (Referential Integrity?)</strong>
+There is no good way to eliminate harmful data after it has entered the database, so you should remove it before it enters the database. Activate the declarative integrity features of the database system. This keeps the data clean and forces developers to spend more time handling error conditions.
+<strong>Relationships</strong>
+If a many-to-one relationship exists between two entities and may possibly evolve into a many-to-many relationship, you had better set it up as many-to-many from the start. Converting an existing many-to-one relationship into a many-to-many relationship is far more difficult than starting with many-to-many from the beginning.
+<strong>Use Views</strong>
+To provide another layer of abstraction between your database and your application code, you can create dedicated views for your application instead of requiring the application to access data tables directly. Doing so also gives you more freedom when handling database changes.
+<strong>Plan for Data Retention and Recovery</strong>
+Consider data retention policies and incorporate them into the design process, and design your data recovery procedures in advance. Use a data dictionary that can be distributed to users/developers to facilitate data identification while ensuring that data sources are documented. Write online updates as &ldquo;update queries&rdquo; so that updates can be reprocessed later in case of data loss.
+<strong>Use Stored Procedures to Let the System Do the Heavy Lifting</strong>
+After resolving many troubles to produce a database solution with a high degree of integrity, I decided to encapsulate the functional groups of some related tables, providing a complete set of conventional stored procedures to access each group in order to speed things up and simplify the development of client program code. A database is not just a place to store data; it is also a place to simplify coding.
+<strong>Use Lookups</strong>
+The best way to control data integrity is to restrict the user&rsquo;s choices. Whenever possible, users should be provided with a clear list of values to choose from. This will reduce errors and misunderstandings in typed code while providing data consistency. Certain public data is particularly suitable for lookups: country codes, status codes, etc.
+<strong>Part 5 - Various Tips</strong>
+<strong>Documentation, Documentation, Documentation</strong>
+All shortcuts, naming conventions, restrictions, and functions must be documented.
+ 
+Use database tools that add comments to tables, columns [fields], triggers, etc. Yes, it&rsquo;s a bit of extra work, but in the long run, doing so is extremely useful for development, support, and tracking changes.
+ 
+Depending on the database system you use, there may be some software that gives you documentation you can quickly get started with. You may want to start with the basics first and then get more and more detail. Or you may want to do periodic walkthroughs, detailing each part as you progress while entering new data. Whichever approach you choose, always document your database—either internally within the database itself or in a separate document. That way, when you come back to do version 2 after more than a year, your chances of making mistakes will be greatly reduced.
+<strong>Use common English (or any other language) instead of codes</strong>
+Why do we often use codes (for example, 9935A might be the supplier code for &lsquo;Tsingtao Beer&rsquo;, and 4XF788-Q might be an account code)? There are many reasons. But users usually think in English rather than in codes. An accountant who has worked for 5 years may know what 4XF788-Q is, but a newcomer certainly won&rsquo;t. When creating drop-down menus, lists, and reports, it&rsquo;s best to sort by English name. If you need codes, you can attach the English name that users know alongside the code.
+<strong>Store Commonly Used Information</strong>
+It is very useful to have a table dedicated to storing general database information. I often store information in this table such as the current database version, the most recent check/repair (for FoxPro), the name of the associated design document, customer information, and so on. This provides a simple mechanism for tracking the database, which is especially useful in non-client/server environments when customers contact you complaining that their database does not meet their expected requirements.
+<strong>Test, Test, and Test Again</strong>
+After building or revising the database, you must test the data fields with new data entered by users. Most importantly, have users perform testing and work together with them to ensure that the data types you have chosen meet business requirements. Testing needs to be completed before the new database is put into actual service.
+<strong>Review the Design</strong>
+A common technique for reviewing database design during development is to examine the database through the application prototypes it supports. In other words, for each prototype application that ultimately expresses the data, make sure you have reviewed the data model and examined how the data is retrieved.
+<strong>Microsoft Visual FoxPro Design Tips</strong>
+For complex Microsoft Visual FoxPro database applications, you can place all the main tables in a single database container file, then add other database table files and load special files related to the original database. Connect to the main tables in the primary file using these files as needed. Examples include data entry, data indexing, statistical analysis, providing reports to management or government agencies, and various read-only queries. This approach simplifies the assignment of user and group permissions, and facilitates the grouping and partitioning of application functions (stored procedures), making it easier to manage when the program must be modified.</p>
+<p>Reprinted from <a href="http://blog.csdn.net/zhouruijie2007" target="_blank" rel="noopener noreferrer">Jerry Zhou&rsquo;s column</a>
+, original address: <code>http://blog.csdn.net/zhouruijie2007/archive/2006/10/06/1323305.aspx</code></p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/WebDesign.html" rel="tag">WebDesign</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/86.html"><span>← Newer</span>Software Dongle Encryption and Decryption</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/88.html"><span>Older →</span>Running a website is just like running a brothel.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/298.html">Analysis of the Technical Principles of Large-Scale Website Architecture</a><span>→</span></li>
+    <li><a href="../../info/archives/287.html">High-Concurrency, High-Traffic Website Architecture</a><span>→</span></li>
+    <li><a href="../../info/archives/721.html">What are the methods of online marketing?</a><span>→</span></li>
+    <li><a href="../../info/archives/714.html">Analysis of precautions for website optimization site group strategies.</a><span>→</span></li>
+    <li><a href="../../info/archives/705.html">Let&#39;s talk about what kind of websites are more practical for individual webmasters to build.</a><span>→</span></li>
+    <li><a href="../../info/archives/695.html">A Look at Website User Experience</a><span>→</span></li>
+    <li><a href="../../info/archives/668.html">How to Properly Redesign a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/619.html">Five Reasons for Nokia&#39;s Decline</a><span>→</span></li>
+    <li><a href="../../info/archives/604.html">&#34;Five Do&#39;s&#34; and &#34;Five Don&#39;ts&#34; for Running a Website</a><span>→</span></li>
+    <li><a href="../../info/archives/550.html">Taobao Alliance Alimama: Bad Money Drives Out Good</a><span>→</span></li>
+    <li><a href="../../info/archives/514.html">Mathematics is an essential skill for becoming an outstanding developer.</a><span>→</span></li>
+    <li><a href="../../info/archives/513.html">The era of transformation for &#34;website internal navigation&#34; has begun.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

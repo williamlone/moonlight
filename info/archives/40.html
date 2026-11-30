@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VB has long been considered to have the following strengths and weaknesses: its strengths are that it is quick to learn and highly efficient for development; …">
+  <meta name="author" content="William Long">
+  <title>What exactly has VB done for us? | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/40.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="What exactly has VB done for us? | Web &amp; Business">
+  <meta property="og:description" content="VB has long been considered to have the following strengths and weaknesses: its strengths are that it is quick to learn and highly efficient for development; …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/40.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">What exactly has VB done for us?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>What exactly has VB done for us?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-04-30">April 30, 2007</time>
+      <span aria-hidden="true">·</span>
+      22 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>VB has long been considered to have the following strengths and weaknesses: its strengths are that it is quick to learn and highly efficient for development; its weaknesses are that it has limited capabilities and low runtime efficiency. This is precisely why some software makes VB its language of choice, while other software would certainly never be built with VB. Many VC and Delphi programmers believe that developing in VB is not free enough—while it makes things easier for us, it also leaves us with less and less room to maneuver. Indeed, simplicity and power are inherently contradictory. Even if not a single line of code is written, and we merely start and run an empty form—such a simple action—VB does a great deal of complex work for us under the hood (certainly not just registering the window class, displaying the window, and starting the message loop). This work is transparent to the programmer. While we thank the VB development team for being so considerate of us programmers, we cannot help but complain about why the documentation says not a word about these low-level actions. Although these actions may have no impact on the final program, we have a right to know—especially since these actions sometimes do affect our work (I will discuss this impact in a later installment of this series, &ldquo;VB Multithreading&rdquo;).</p>
+<p>However, all friends who hope to obtain &ldquo;undocumented technical secrets&rdquo; from this article will be disappointed, because I know just as much as you do. All we can do is stand outside and guess what VB does inside. So I am by no means going to take everyone along on a reverse-engineering of VB; rather, I want to clarify some previously vague concepts by speculating about VB&rsquo;s internal workings. As the first article in a series, its purpose is to lay the foundation for what follows, so I will point out the knowledge points we must master when necessary. If you are unclear about them, please promptly study the relevant books to catch up; see &ldquo;Bibliography&rdquo; for details.</p>
+<p>Finally, I must declare that the various experiments and inferences I make in this article are solely my personal views, that I cannot guarantee their correctness, and that I assume no related legal liability.</p>
+<p>Alright, let&rsquo;s begin! First, let&rsquo;s prepare our weapons. The tools I will mainly use below are: VB6 Chinese Enterprise Edition + SP5 (needless to say), plus SPY++, Dependency Walk, and OLE Viewer (hereinafter referred to as SPY, DEPEND, and OLEVIEW; SPY is in the SPY directory under common\tools\vb\ on the VB CD, OLEVIEW is OLEVIEW.EXE in the OLETOOLS directory under it—note that there is also an OLE2VW32.EXE under it with similar functionality, but what this article refers to is OLEVIEW.EXE—and Depend is in Unsupprt\DEPEND under it). We will also use VC (the tools mentioned above are available in VC), because we also need to look at the code generated by VB. Friends engaged in advanced VB development must know how to use the VC debugger, and it is even better to understand a bit of assembly. Of course, the focus of this article is not here, so it does not matter if you do not have VC.</p>
+<p>Open VB6 and create a new Standard EXE project. In the &ldquo;Project&rdquo; -&gt; &ldquo;References&rdquo; dialog box, there should already be four references, simply put: 1. Visual Basic For Application (VBA) 2. VB Runtime Object Library 3. VB Object Library 4. OLE Automation. The first three are required by any VB project; you cannot do without them even if you want to—if you do not believe it, try removing the references to them.</p>
+<p>So what are the uses of these three core type libraries, and what role do they play in the final generated executable program? This is the first question this article will analyze.</p>
+<ol>
+<li>Have you figured out the differences between VB, VBA, and VBS?</li>
+</ol>
+<p>First of all, VBS should not be compared with VB and VBA. It is a scripting language that Microsoft wrote completely from scratch according to its own defined ActiveX Scripting specification. Although its syntax structure is very similar to VB, VBS relies solely on automation objects to extend its functionality (late binding only). It cannot use implements to implement interfaces, it is impossible to directly use APIs in VBS, and it has no function like VarPtr that can obtain pointers. These features that VBS lacks are precisely what VB and VBA uniquely possess. Of course, this is not to say that VBS is inferior to VB or VBA. Windows has already provided sufficiently powerful functionality for VBS. We can use VBS to create script COM components, and by leveraging the capabilities of automation objects, VBS can be said to have unlimited potential. That is why some viruses are written in VBS. For programmers, the most important feature of VBS is none other than providing macro functionality for their own software, just like the VBS macro functionality provided in VC. Note that VBS is free, which is different from using VBA in Office to provide macro functionality; integrating VBA requires a not-inexpensive license fee. For scripting languages, see Platform SDK\Tools and Languages\Scripting in MSDN. (In a later article in this series, &ldquo;Scripting Functionality,&rdquo; I will actually build a small piece of software that uses VBS to provide macro functionality.)</p>
+<p>So what is the difference between VB and VBA?</p>
+<p>Alright, seeing is believing—let&rsquo;s begin our experiment!
+If you have Office 2000 or a later version installed, open OLEVIEW, click View TypeLib under the File menu to inspect the type library of VBE6.dll located in E:\Program Files\Common Files\Microsoft Shared\VBA\VBA6, then use the same method to look at the type library of MSVBVM60.dll. You will find that their type libraries are essentially identical, except that VBE6 has an additional VBEGlobal interface and a Global object that implements this interface. This Global object can also be seen in the VBA programming environment (for example, using WORD&rsquo;s VB editor) through the Object Browser. It has two methods, Load and UnLoad, as well as a UserForms property. This is because VBA6 uses the MS Form 2.0 Form designer (FM20.dll) to design and use UserForm windows (whereas in VB6, we can use multiple designers. For example, by using the MS Form 2.0 Form designer, we can use the UserForm user forms employed by VBA within VB). Similar to VBA&rsquo;s Global object, VB also has a Global object. From VB&rsquo;s Object Browser, we can learn that it resides in the vb6.olb type library—the VB object library that every project must reference, where all of VB&rsquo;s built-in objects are located. The objects used in VBA&rsquo;s UserForm, by contrast, are all in FM20.dll.</p>
+<p>Besides the differences mentioned above, there is another major difference between VB and VBA: VBA cannot generate EXE executable files. However, it can be surmised that in the IDE environment, both VBA and VB compile code into p-code for execution. I will later use experiments to prove that this is indeed the case, although in terms of specific implementation, VB and VBA differ greatly.</p>
+<p>From the analysis above, it can be seen that VB and VBA are still quite different, and this difference is mainly reflected in the programming environment and object structure. However, in essence, they have an inseparable blood relationship. If you carefully observed the type library of MSVBVM60.dll just now, you would find the following fragment:</p>
+<p>// Generated .IDL file (by the OLE/COM Object Viewer)</p>
+<p>[</p>
+<p>dllname(&ldquo;VBA6.DLL&rdquo;),</p>
+<p>uuid(35BFBDA0-2BCC-1069-82D5-00DD010EDFAA),</p>
+<p>helpcontext(0x000f6ec4)</p>
+<p>]</p>
+<p>module Strings {</p>
+<p>[entry(0x60000000), helpcontext(0x000f665f)]</p>
+<p>short _stdcall Asc([in] BSTR String);</p>
+<p>[entry(0x60000001), helpcontext(0x000f6e9f)]</p>
+<p>BSTR _stdcall _B_str_Chr([in] long CharCode);</p>
+<p>……………</p>
+<p>}</p>
+<p>What? An object in MSVBVM60.dll whose methods are defined in VBA6.DLL?! Isn&rsquo;t there a VBA6.DLL right in the VB installation directory? Take a look at it with OLEVIEW—wow, who would have thought it&rsquo;s exactly the same as MSVBVM60.DLL. What&rsquo;s going on? Hurry up and bring out DEPEND to look at the exported functions of these three DLLs: VBA6.dll, MSVBVM60.dll, and VBE6.dll. Ha, another new discovery—we can see that among the exported functions of the three DLLs, most of those numbered from 512 to 717 are identical functions beginning with rtc, such as rtcMsgBox at 595 (what is rtc? Run Time Component? Control? Code? Does anyone know?). This shows that all three DLLs share the same runtime VBA functions.Let us use DEPEND again to observe VB6.EXE. We can find that VB6.EXE imports some functions from VBA6.DLL that are unique to it, starting with Eb and Tip. From the names of these functions, we can see that their functionality is all IDE-related, such as EbShowCode at ordinal 79 and TipDeleteModule at ordinal 82. VB6.EXE notably does not import any functions starting with rtc (Note 1). Let us now look at MSVBVM60.DLL. Take any compiled file that uses the MsgBox function and observe it with DEPEND, and you will find that it imports the rtcMsgBox function at ordinal 595 exported by MSVBVM60.DLL (Note 2). It also imports many functions from MSVBVM60.DLL that start with an underscore, such as __vbaVarAbs (Note 3). Actually, from these three &ldquo;notes&rdquo; we can already make some conjectures—whether right or wrong, you can think about them first.</p>
+<p>If you have not followed along and done the experiments yourself, but are merely reading this article, I suspect you must be a bit confused by now. If you have done these experiments yourself, you should now be full of questions and eager to see the conclusion. So please do try it yourself—learning the method of researching problems is more important than reading conclusions.</p>
+<p>At this point, at least we can conclude: VB and VBA are sisters of the same lineage—it is just that the elder sister VB is more skilled than the younger sister VBA. However, the elder sister only knows how to fight alone and is a strong woman; the younger sister only knows how to latch onto a sugar daddy. The elder sister has reproductive capacity and is a true woman;</p>
+<p>My younger sister can&rsquo;t bear children, but she deeply understands the art of supporting her husband; under her guidance and direction, she can greatly enhance her husband&rsquo;s stature. As for VBS, she is also the daughter of a prominent family, but she doesn&rsquo;t have the excellent bloodline of her sisters VB and VBA. Petite and delicate, she can&rsquo;t do heavy work and can only direct some automatically obedient objects to do the work. She is eager to help others and has good moral character, unlike VBA who only recognizes big spenders. I like all three women: VB, VBA, and VBS.</p>
+<ol start="2">
+<li>What exactly does Native Code do?</li>
+</ol>
+<p>Pull yourself together, let&rsquo;s go one step deeper. The type library obtained with OLEVIEW still cannot correctly reflect the function entry points in the DLL corresponding to each object&rsquo;s methods. You should have already noticed that in the IDL file obtained with OLEVIEW, the entry attribute values of each method are all fake things like 0x600000XX. To get the real entry points in the DLL for each method in the type library, we need to write a program ourselves.</p>
+<p>Even in VB we can very easily obtain type library information. Add some COM initialization and invocation code, and we can implement the CallByName function—introduced only in VB6—with our own code (in the later &ldquo;Hack COM&rdquo; installment of this series, I will discuss COM more deeply; as a VB programmer, understanding COM is very important). Since the key point of this article is not to teach how to use type libraries in VB, the methods provided below are kept as simple as possible.</p>
+<p>Create a new Standard EXE project, add a reference to TypeLib Information, place a label named lblInfo on the Form, and then add the following code:</p>
+<p>&lsquo;Program 1</p>
+<p>Private Sub Form_Load()</p>
+<p>Dim oTLInfo As TypeLibInfo</p>
+<p>Dim oMemInfo As MemberInfo</p>
+<p>Dim sDllName As String</p>
+<p>Dim sOrdinal As Integer</p>
+<p>Set oTLInfo = TLI.TypeLibInfoFromFile(&ldquo;MSVBVM60.DLL&rdquo;)</p>
+<p>lblInfo = &ldquo;The MATH module contains the following methods:&rdquo; &amp; vbCrLf</p>
+<p>For Each oMemInfo In oTLInfo.TypeInfos.NamedItem(&ldquo;Math&rdquo;).Members</p>
+<p>With oMemInfo</p>
+<p>.GetDllEntry sDllName, vbNullString, sOrdinal</p>
+<p>lblInfo = lblInfo &amp; .Name _</p>
+<p>&amp;&ldquo;defined in&rdquo; &amp; sDllName &amp; &ldquo;,&rdquo; _</p>
+<p>&amp; &ldquo;its number is&rdquo; &amp; sOrdinal _</p>
+<p>&amp; vbCrLf</p>
+<p>End With</p>
+<p>Next</p>
+<p>End Sub</p>
+<p>After running it, we can know that the Abs method in the MATH module is defined in VBA6.DLL, and its number is 656. Checking the function numbered 656 in VBA6.DLL in DEPEND, it is indeed rtcAbsVar, and trying with VBE6.DLL gives the same result.</p>
+<p>Remember Note One from earlier? VB6.EXE does not import functions starting with rtc, which indicates that VBA methods executed in the IDE environment are actually calling methods in the VBA object library through COM (tracing p-code is a nightmare, so I cannot verify what binding method it uses). And Note Two mentioned that the final executable program imports rtcMsgBox. As we expected, the final program will call it directly, which is a bit faster than a COM call, but when tracing the final program, I found that rtcMsgBox internally goes through the Long March of twenty-five thousand li before it calls the MessageBoxA API, and during that time there are multiple COM calls to other objects. Slow!</p>
+<p>Perhaps because it displays a modal dialog box, there are many factors to consider in a multi-process, multi-threaded environment. If you are a programmer who is crazy about efficiency, you should try rewriting MsgBox using the API—it will definitely be much faster. Now let&rsquo;s look at Note 3. Let&rsquo;s compile the following program into native code as &ldquo;Program2.EXE&rdquo; (for the later experiments, you can set it to &ldquo;No Optimization&rdquo; and &ldquo;Generate Symbolic Debug Information&rdquo; in the Compile tab of the project properties for &ldquo;Program2.EXE&rdquo;):
+&lsquo;Program2</p>
+<p>Private Declare Sub DebugBreak Lib &ldquo;kernel32&rdquo; ()</p>
+<p>Private Sub Main()</p>
+<p>Dim i As Long, j As Long</p>
+<p>Dim k</p>
+<p>i = &amp;H1234</p>
+<p>DebugBreak</p>
+<p>k = 1234</p>
+<p>j = Abs(k)</p>
+<p>j = Abs(i)</p>
+<p>MsgBox &ldquo;ss&rdquo;</p>
+<p>j = VarPtr(i)</p>
+<p>End Sub</p>
+<p>Using DEPEND to observe &ldquo;Program2.EXE&rdquo;, we can find that &ldquo;Program2.EXE&quot;It did not introduce the 656 rtcAbsVar at the same time as the 595 rtcMsgBox as we expected; instead, it introduced __vbaVarAbs and __vbaI4Abs. Just look at the function names and you can tell that one targets Variant and the other targets long. This shows that in the final generated code, VB handled VBA functions like Abs that can be further optimized for different types accordingly. If you observe all the functions beginning with __vba, the vast majority are those most basic and most commonly used VBA functions. It can be said that the VBA functions beginning with __vba are optimized versions of the VBA functions beginning with rtc. They were basically rewritten by the VB development team, and the vast majority implement their own functionality internally, whereas most of the functions beginning with rtc call COM service objects to get the work done. From so many functions beginning with __vba, it can be seen that the VB team put considerable effort into optimizing Native Code (local code), and this is definitely not boasting. It has indeed highly optimized quite a few functions related to scientific computing. Taking ABS as an example, Native Code is more than 4 times faster than p-code. However, not all calculation functions have undergone such optimization. For example, the Rnd function has no corresponding optimized function beginning with __vba and instead maps directly to the rtcRandomNext function. Although rtcRandomNext has also been optimized, it still uses COM calls internally and is still not as fast as a self-rewritten version. I do not understand why the VB development team did not consider writing a corresponding __vbaRnd for it.Don&rsquo;t think the above analysis is meaningless, because we can see the essence through phenomena, and also explain phenomena through the essence. For example, let&rsquo;s do another experiment: add a class module to your code, and you can try declaring a public method with the same name as an internal method (this is a very useful technique, which we will use in the later &ldquo;Error Handling&rdquo; section of this series). For instance, we can declare a Public Function Rnd(x) as single, and likewise we can write our own MsgBox with the same name. But try declaring a Public Function abs(x) — VB will definitely pop up an inexplicable compilation error dialog telling you &ldquo;identifier expected.&rdquo; This error occurs when your function name conflicts with a VB keyword. But why is it that, among functions in the MATH module, abs is a keyword while rnd is not? The VB documentation won&rsquo;t tell you why, but if you carefully read my experimental analysis above, we can conjecture that this is because VB has already highly optimized the functions that need further optimization. To protect their work and demonstrate their confidence in their optimization techniques, the VB development team prohibits us from overriding these functions. At the same time, the VB development team also acknowledges that some functions are yet to be further optimized, so they permit us to override them. Here I want to propose a great conjecture: any function that can be overridden can be optimized, just as any even number greater than 2 can be decomposed into the sum of two prime factors.</p>
+<p>When it comes to optimization, we should also discuss the difference between direct API calls and using API type libraries, and we must also discuss the back-end optimizer used by VB (which is the same optimizer used by VC), and we&rsquo;d also like to discuss how to use vTable binding to the greatest extent possible&hellip; (I plan to write a separate article in this series, &ldquo;Optimization,&rdquo; to cover these issues).</p>
+<p>Having looked at native code, let&rsquo;s now look at p-code. If you&rsquo;ve read the MSDN documentation on the principles of p-code, you&rsquo;ll surely get a headache. To be fair, p-code is truly a remarkable technology—code size can be reduced by an average of 50%. Let&rsquo;s compile Program 2 into p-code and observe it with DEPEND again. We find that it does not import any functions beginning with __vba (not using optimized VBA functions?), but it does import things like CallEngine (certainly for calling the p-code pseudo-code interpretation engine), and like Native Code, it also imports rtcMsgBox (the compiled p-code should be faster than p-code running in the IDE environment when calling MsgBox).</p>
+<p>If you can&rsquo;t wait to run Program 2, you&rsquo;ll find that it pops up an application error dialog saying the program has encountered an exception. Don&rsquo;t be afraid—this is because the DebugBreak API was called. This API essentially generates an Int 3 interrupt, allowing us to break into program execution. If you have a debugger installed that supports just-in-time debugging, such as VC, you can click &ldquo;Cancel&rdquo; in the error dialog to launch the debugger and debug the program. That&rsquo;s exactly how I traced the program&rsquo;s execution.</p>
+<p>If you want to see the disassembly code of a program generated by VB, you can try it yourself. We can use the same technique to interrupt program execution in the VB or VBA IDE. For example, we can run the code from Program 2 above in Word&rsquo;s VB editor, thereby interrupting within the Word process and observing the p-code generated by VBA. For instance, the p-code generated by VB and VBA in the IDE will reveal significant differences between them.
+So, a program running in the IDE is completely different from the final generated program. Use SPY++ to look at a form you&rsquo;re running in the IDE, and you&rsquo;ll find it&rsquo;s under VB&rsquo;s main thread—that is, the forms your program creates in the IDE belong to the VB IDE just like the VB IDE&rsquo;s own working windows, and the resources your program requests while running in the IDE also belong to the VB IDE. Some programs will crash the IDE when run inside it (if you&rsquo;re writing pure API multithreading in VB5, never run it in the IDE—it will freeze for sure; by comparison, the VB6 IDE is far more robust). Some other programs may work fine in the IDE but fail to work once compiled into an EXE. In short, when writing system-level programs, you need to consider the problems this difference may cause.</p>
+<ol start="3">
+<li>VB&rsquo;s compilation technology—how should I praise you, and how should I curse you.</li>
+</ol>
+<p>Having read the high praise for Native Code above, you may feel more confident about what VB can produce, and stand a little taller. Yes, as a VB programmer there&rsquo;s nothing to be ashamed of. A highly skilled VB programmer deserves a higher salary than an ordinary VC programmer, because his productivity is several times that of a VC programmer, and the programs he produces are virtually identical in quality to those made with VC.</p>
+<p>Some experts even joke that VB&rsquo;s built-in objects are written in VB—for example, we could write our own Form.cls and Label.ctl. Ha, we really can&rsquo;t rule out that possibility (although VB can&rsquo;t directly generate vb6.olb). If that&rsquo;s really the case, it seems the VB team itself has great confidence in its own compilation optimization technology.</p>
+<p>In fact, if we look at the properties of C2.exe in the VB installation directory and then at the properties of VC&rsquo;s C2.DLL, we&rsquo;ll find they are the same thing. Link.exe is also VC&rsquo;s, so we can be completely at ease about the backend optimizing compiler and linker for VB programs. They are fundamentally the work of the VC development team—or rather, VB and VC are both having their compilation modules built by the same compiler development team. In short, we can boldly say that the secondary optimization and linking of programs we write in VB use the same technology as VC. Heh heh, what you have I also have, and what I have you don&rsquo;t (pure sophistry).</p>
+<p>Also, no compiler is faster than the VB compiler, because in the IDE, VB is an interpreted language—that&rsquo;s the key to VB&rsquo;s high development efficiency. It&rsquo;s so fast you can barely feel the compilation process. Its compile-on-demand and background compilation technology is truly outstanding—impressive! Just think about how much time programmers in other languages spend waiting for code compilation and relinking!</p>
+<p>Don&rsquo;t celebrate too early, because the ultimate goal is still to generate an executable file.</p>
+<p>In VB, there is no block compilation or incremental linking functionality. When generating an executable program, VB always compiles all modules and completely relinks them. In other compiled languages, we can compile only the most recently modified files (block compilation), append the newly generated code to the end of the executable during linking, and mark the original code as obsolete (incremental linking; the final executable will become larger and larger, but linking time is greatly shortened). Do an experiment and you will find that in VB, the time spent generating an executable file is the same every time. I do not know why the VB development team does not provide block compilation and incremental linking functionality. Perhaps the VB development team believes that generating executable files is not a frequent task in VB. But in fact this reason does not hold, because as mentioned earlier, running a program in the IDE is very different from the final program. For example, we often need to compile executable files in order to truly profile them, and for another example, when we need to debug multithreaded programs, we cannot do it in the VB IDE. In these cases, after every modification we have to regenerate the executable file, and we waste a lot of time compiling code that has already been compiled and linking programs that have already been linked. I guess this is because VB performs global optimization when generating executable programs, so everything must be recompiled and relinked. But providing a new feature that lets us generate a debug version that is not globally optimized and can be block-compiled should not be difficult for the VB development team! (I have a workaround solution, still being tested.)
+Now look at VBAEXE6.lib in the VB6 installation directory. Why is it only a little over 1 KB? You can guess that there should not be code inside. It is probably something like a function address jump table such as vTable, or some global constants. I do not know either.But at least it shows that VB can use static linking libraries. Why not provide us with this feature and give us more choices?</p>
+<p>Let&rsquo;s do another experiment. Create a standard EXE project with only a standard module, and the module contains only a Sub Main, and Sub Main contains nothing. Generate it as an EXE file. Look at that—over 16K. If you have time to trace this do-nothing program, you&rsquo;ll find that it does a lot of things: initializes the Err and App objects, prepares for COM calls, prepares the VB and VBA object libraries, and even prepares for using ActiveX controls. Heh, look how considerate the service is. You must use the controls in the VB object library; you have no choice. Look at a few more EXE projects and you&rsquo;ll see that many things are the same—they&rsquo;re all made from the same mold, and you have no freedom to choose the mold. The same goes for ActiveX projects: they&rsquo;re all Dual dual-interface, and every ActiveX control you make must hide behind an Extender Object. Yes, in VB there are many things for which you have no freedom of choice. If you need that freedom, either don&rsquo;t use VB, or you have to adopt some undocumented, unofficial, bizarre tricks (one of the most important purposes of this article series is to introduce such unofficial tricks).</p>
+<p>This brings us back to what was said at the beginning of the article: while VB makes things easier for us, it also makes us lose a lot of freedom. In the generation of the final code, it also adopts a formulaic approach.Of course, we should look at this issue comprehensively. Just as products made on an assembly line are not necessarily more refined than handmade ones, and farmed poultry does not taste as good as wild game, if you want refined wild game, it means more labor and greater cost—and this runs counter to VB&rsquo;s goal of being easier and cheaper.</p>
+<ol start="4">
+<li>VB programmers also need the HACK spirit.</li>
+</ol>
+<p>The title of this final section is seriously off-topic, but I want to set a tone full of HACK spirit for this series of articles. What is the HACK spirit? There is no precise definition. My understanding is: HACK spirit = the curiosity that always wants to explore the unknown + the desire to research that always wants to know why about everything + the innovative spirit that always wants to produce something of one&rsquo;s own + the patience and perseverance to solve problems. VB programmers likewise need this spirit.</p>
+<p>Finally, we all know that the VB development team has boarded the .NET express train and taken off—it must be said that after VB6 there are no new versions of VB. Microsoft has already drawn a new circle for us with .NET, and VB.NET is the new product within this new circle. Inside the circle we can fly higher, but the sky outside the circle is bigger, so I am still willing to stand outside the circle and devoutly pray for the birth of a true VB7. Amen.</p>
+<p>AdamBear (original author)</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/39.html"><span>← Newer</span>Keyboard Ghost VB Version</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/41.html"><span>Older →</span>Writing Network Monitoring Software with VB</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/53.html">Implementing Private Key Encryption of Chinese and English Text with VB6</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/43.html">Complete VB source code for a templated screensaver program</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/41.html">Writing Network Monitoring Software with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/39.html">Keyboard Ghost VB Version</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

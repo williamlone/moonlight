@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Those familiar with the Windows operating system are certainly no strangers to Windows screen savers, and friends who enjoy VB programming surely want to write …">
+  <meta name="author" content="William Long">
+  <title>Complete VB source code for a templated screensaver program | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/43.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Complete VB source code for a templated screensaver program | Web &amp; Business">
+  <meta property="og:description" content="Those familiar with the Windows operating system are certainly no strangers to Windows screen savers, and friends who enjoy VB programming surely want to write …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/43.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Complete VB source code for a templated screensaver program</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Complete VB source code for a templated screensaver program</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-05-09">May 9, 2007</time>
+      <span aria-hidden="true">·</span>
+      23 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Those familiar with the Windows operating system are certainly no strangers to Windows screen savers, and friends who enjoy VB programming surely want to write their own Windows screen saver. In fact, a screen saver is essentially still a Windows executable program. In theory, you can transform any of your existing programs into a screen saver. After reading the explanation below, you will be able to easily write or convert a standard Windows screen saver!</p>
+<p>A standard Windows screen saver should have the following characteristics:</p>
+<ol>
+<li>
+<p>The extension must be .scr, and the program is placed in the Windows or System directory.</p>
+</li>
+<li>
+<p>A conventional screen saver consists of three form components: the main runtime form, the settings form, and the change password form. Before running, the screen saver must terminate any previous instance of the program that may still be running.</p>
+</li>
+<li>
+<p>The main screen saver program runs in full-screen mode, the main form has no title bar, and the background is generally black.</p>
+</li>
+<li>
+<p>The screen saver hides the mouse pointer while running, and shows the mouse when the program exits (or when handling a user password entry).</p>
+</li>
+<li>
+<p>While running, the screen saver should disable special function keys such as the restart key and the Windows menu key, and restore these function keys when the program exits.</p>
+</li>
+<li>
+<p>While the main screen saver program is running, the main form and all its visible controls should accept keyboard events KeyDown and mouse events MouseDown; on MouseDown, the program should automatically terminate (if password protection is enabled, it should trigger the corresponding password handling module and respond to user interaction).</p>
+</li>
+<li>
+<p>A screensaver program has four modes of operation, namely: ① running in the preview box (used to preview the screensaver&rsquo;s effect——in &ldquo;Display Properties&rdquo; → &ldquo;Screen Saver&rdquo; → &ldquo;small screen&rdquo;); ② running the setup program (used to configure some related styles——in &ldquo;Display Properties&rdquo; → &ldquo;Screen Saver&rdquo; → &ldquo;Settings&rdquo;); running the password change program (used to set and modify the screensaver password——in &ldquo;Display Properties&rdquo; → &ldquo;Screen Saver&rdquo; → &ldquo;Password protection&rdquo; → &ldquo;Change&rdquo;); actually running the screensaver (the effect when the screensaver runs—in &ldquo;Display Properties&rdquo; → &ldquo;Screen Saver&rdquo; → &ldquo;Preview&rdquo;, or when the mouse and keyboard are inactive for a specified period of time).</p>
+</li>
+<li>
+<p>When starting up and handling settings and password changes, the screensaver program should also have the capability to store and retrieve relevant data (data file operations or registry operations).</p>
+</li>
+</ol>
+<p>Precisely because screensaver programs have the above special characteristics, designing and creating a standard screensaver requires considering more things than creating an ordinary application program.</p>
+<p>We can divide a standard screensaver program into two major parts: the part that determines the program&rsquo;s running effects (hereinafter referred to as the &ldquo;core&rdquo; code, which can be regarded as a standard ordinary application); and the special handling part that distinguishes it from ordinary applications (i.e., the screensaver shell, which handles the above 8 points). The &ldquo;Complete Templated Source Code for Screensaver Programs&rdquo; introduced here provides friends with the program source code for creating a standard screensaver shell. This source code is designed as a standard template (hereinafter referred to as the &ldquo;template&rdquo;), and it is itself a standard screensaver program with a &ldquo;black screen.&rdquo; Using this &ldquo;template,&rdquo; you can theoretically transform any of your applications into a screensaver program. You only need to select and add your &ldquo;core&rdquo; code at the places indicated by the &ldquo;template&rdquo;—fast and convenient!
+When transforming an existing application into a screensaver program, you need to add the original program&rsquo;s form controls to the corresponding &ldquo;template&rdquo; form, and after decomposing the source code, add it to the &ldquo;template&rdquo; code. However, some code in the original program is useless or unreasonable in a screensaver program (for example, the part for switching between the above three forms should be removed; if you are redesigning a screensaver program, the work of switching between forms is also unnecessary). In addition, if you want the small &ldquo;preview&rdquo; window to have the same effect as normal operation, the &ldquo;core&rdquo; code of the main form must be designed with a response that automatically adjusts the program&rsquo;s running effects according to changes in screen size.If it is only for simple preview, this part of the work can also be omitted.</p>
+<p>As an example, this site also provides the complete source code of a &ldquo;Clock&rdquo; program for you to modify into a screensaver yourself as a practice exercise. Detailed modification instructions have been added to the &ldquo;Clock&rdquo; source code. Carefully analyzing this example code will certainly be of considerable help to you in creating screensaver programs. Those who need the &ldquo;Clock&rdquo; program can download it from this site.</p>
+<p>This &ldquo;template&rdquo; consists of four parts: three forms and one general module. The following focuses on the source code of the &ldquo;template&rdquo; and the method of adding the &ldquo;core&rdquo; code.</p>
+<p>General module Module1</p>
+<p>This part of the code contains the main entry point of the screensaver program, Sub Main(). As mentioned earlier, a screensaver program can be started in four different ways. Regardless of how the program is started, the new startup program must first check whether a program module from a previous instance is running. If so, it must terminate that instance, and then restart the new screensaver program module.</p>
+<p>The running state of the screensaver program is determined by the user&rsquo;s choice. When the screensaver is started in different ways, Windows assigns it different command-line parameters. The command-line parameters for the four running states are, in order, /p, /c, /a, and /s. After obtaining these command-line parameters, the screensaver program determines which program module to activate.</p>
+<p>The several API functions and subprocedures at the beginning of Module1 accomplish the above tasks, and this is also one of the main functions of this module.</p>
+<p>The module also contains a public subroutine (zhuce, shown in bold in this section) for the main form and the settings form to call. Its functions are:</p>
+<ol>
+<li>
+<p>Main form running state (small-screen preview of display properties or normal screensaver operation): obtain the command-line parameter (/p or /s), call zhuce, retrieve from the module the data of the relevant item values saved in the registry, and initialize the variables related to the screensaver &ldquo;core&rdquo; program in the main form.</p>
+</li>
+<li>
+<p>Settings form running state: obtain the command-line parameter (/c), call zhuce, retrieve from the module the data of the relevant item values saved in the registry, and initialize the variables related to the screensaver settings form &ldquo;core&rdquo; program in the settings form.</p>
+</li>
+</ol>
+<p>The part shown in bold in Module1 is what accomplishes the above tasks; this is the second main function of the module.</p>
+<p>In addition, the module also provides two subroutines, &ldquo;detect the current screensaver running mode&rdquo; and &ldquo;unload the form and terminate the program&rdquo;, for other form code to call.</p>
+<p>Key notes:</p>
+<p>In the entire code of the &ldquo;template&rdquo;, only the registry location where the screensaver program is saved can be modified at the user&rsquo;s choice (of course, it can also be used directly with the default without modification); all other code can be used directly in your screensaver production without modification. &ldquo;Template&quot;The primary key location in the registry for storing and retrieving screensaver settings parameters via registry operations is:</p>
+<p>HKEY_LOCAL_MACHINE\Software\Microsoft\zimu</p>
+<p>Here, zimu is the default primary key name. You may change it if you dislike it, but you must simultaneously modify the corresponding registry-saving code in the &ldquo;Settings&rdquo; form and the &ldquo;Change&rdquo; password form. It is recommended not to modify it before you have &ldquo;understood&rdquo; the screensaver code, to prevent program errors at runtime. The registry entries under this primary key are canshu0-canshu10 in order (the &ldquo;template&rdquo; has prepared 10 subkeys for you, which I believe is enough for your use; canshu0 is specifically used to record the screensaver password—do not change it). The variable data retrieved by the module is stored in the global array variable tmpVal(0-10) (these 11 variables are all string type and can be called by other form code). In addition, when using this &ldquo;template&rdquo; to create a screensaver program according to the method described below, do not change the names of the modules and forms (including the controls on the forms) that are created. If you must change them, please use the &ldquo;Search/Replace&rdquo; method after the program is completed to replace the original names with the new names in all form and module code; otherwise, the program will not be able to find the objects at runtime.</p>
+<p>The specific creation method is described below.</p>
+<p>Create a new project in the VB development environment, and VB will automatically create a main form Form1. Save the project: use the default form file name &ldquo;Form1.frm&rdquo;</p>
+<p>Save the form file; change the project file name &ldquo;Project1.vbp&rdquo; to &ldquo;pingbaomoban.vbp&rdquo; (or whatever name you need) and save the project file.
+In VB&rsquo;s &ldquo;Project Explorer&rdquo; window, add a module, Module1, copy all of the code below and paste it into the module code window. In the &ldquo;Project&rdquo; menu, select &ldquo;Project Properties&rdquo; → &ldquo;General&rdquo;, and change the &ldquo;Startup Object&rdquo; to &ldquo;Sub Main&rdquo;; select the &ldquo;Make&rdquo; tab, change the application &ldquo;Title&rdquo; to &ldquo;Screen Saver Template Complete Code&rdquo; (or whatever name you need), enter &ldquo;/s&rdquo; in &ldquo;Command Line Arguments&rdquo;, and save the module file under the default file name Module1.bas.</p>
+<p>    &rsquo; Module Module1.bas——when making your screen saver program, it can be used directly without modification. If the screen saver program also needs other global constants, variables, API function declarations, or needs other modules, their contents can either be inserted into this module or placed in another new module file<br>
+    Option Explicit<br>
+    Declare Function GetClassName Lib &ldquo;user32&rdquo; Alias &ldquo;GetClassNameA&rdquo; (ByVal hwnd As Long, ByVal lpClassName As String, ByVal nMaxCount As Long) As Long<br>
+    Declare Function FindWindow Lib &ldquo;user32&rdquo; Alias &ldquo;FindWindowA&rdquo; (ByVal lpClassName As String, ByVal lpWindowName As String) As Long<br>
+    Declare Function SendMessage Lib &ldquo;user32&rdquo; Alias &ldquo;SendMessageA&rdquo; (ByVal hwnd As Long, ByVal wMsg As Long, ByVal wParam As Long, lParam As Any) As Long<br>
+   Declare Function GetClientRect Lib &ldquo;user32&rdquo; (ByVal hwnd As Long, lpRect As RECT) As Long<br>
+    Declare Function SetParent Lib &ldquo;user32&rdquo; (ByVal hWndChild As Long, ByVal hWndNewParent As Long) As Long<br>
+    Declare Function GetWindowLong Lib &ldquo;user32&rdquo; Alias &ldquo;GetWindowLongA&rdquo; (ByVal hwnd As Long, ByVal nIndex As Long) As Long<br>
+    Declare Function SetWindowLong Lib &ldquo;user32&rdquo; Alias &ldquo;SetWindowLongA&rdquo; (ByVal hwnd As Long, ByVal nIndex As Long, ByVal dwNewLong As Long) As Long<br>
+    Declare Function SetWindowPos Lib &ldquo;user32&rdquo; (ByVal hwnd As Long, ByVal hWndInsertAfter As Long, ByVal X As Long, ByVal Y As Long, ByVal cx As Long, ByVal cy As Long, ByVal wFlags As Long) As Long<br>
+    Declare Function SystemParametersInfo Lib &ldquo;user32&rdquo; Alias &ldquo;SystemParametersInfoA&rdquo; (ByVal uAction As Long, ByVal uParam As Long, ByVal lpvParam As Any, ByVal fuWinIni As Long) As Long<br>
+    Declare Function ShowCursor Lib &ldquo;user32&rdquo; (ByVal bShow As Long) As Long<br>
+   Private Declare Function RegOpenKeyEx Lib &ldquo;advapi32&rdquo; Alias &ldquo;RegOpenKeyExA&rdquo; (ByVal hKey As Long, ByVal lpSubKey As String, ByVal ulOptions As Long, ByVal samDesired As Long, ByRef phkResult As Long) As Long<br>
+    Private Declare Function RegQueryValueEx Lib &ldquo;advapi32&rdquo; Alias &ldquo;RegQueryValueExA&rdquo; (ByVal hKey As Long, ByVal lpValueName As String, ByVal lpReserved As Long, ByRef lpType As Long, ByVal lpData As String, ByRef lpcbData As Long) As Long<br>
+    Private Declare Function RegCloseKey Lib &ldquo;advapi32&rdquo;(ByVal hKey As Long) As Long<br>
+    Private Declare Function RegQueryValueExA Lib &ldquo;advapi32.dll&rdquo; (ByVal hKey As Long, ByVal lpValueName As String, ByVal lpReserved As Long, lpType As Long, ByRef lpData As Long, lpcbData As Long) As Long<br>
+    Public Const WM_LOOK = &ldquo;Small Window Preview&rdquo;<br>
+    Public Const WM_SET = &ldquo;Parameter Settings&rdquo;<br>
+    Public Const WM_RUN = &ldquo;Normal Operation&rdquo;<br>
+    Public Const WM_PASS = &ldquo;Set Password&rdquo;<br>
+   Global tmpVal(10) As String &rsquo; String array where tmpVal(0) is dedicated to storing the screensaver password, and tmpVal(1-10) can store 10 setting parameters of the screensaver &ldquo;core&rdquo; program. The main display window, the &ldquo;Settings&rdquo; window, and the &ldquo;Change Password&rdquo; window directly use this array variable for saving to the registry.<br>
+    Global SAVEUSERPASS As Long &rsquo; Records the state of the &ldquo;Password Protection&rdquo; checkbox in the &ldquo;Display&rdquo; properties window; value 1 means checked<br>
+    Global XXX, YYY As Long &rsquo; Records the small screen dimensions in the &ldquo;Display&rdquo; properties window<br>
+    Type RECT<br>
+    Left As Long<br>
+    Top As Long<br>
+    Right As Long<br>
+    Bottom As Long<br>
+    End Type</p>
+<p>   Sub Main() &lsquo;Main entry point of the program; determines where to route program subroutines based on command-line arguments<br>
+    Dim ClassName As String * 64 &lsquo;Stores the window class name<br>
+    Dim ExeCmd As String &lsquo;Stores the command-line arguments<br>
+    GetClassName Form1.hwnd, ClassName, 64 &lsquo;Retrieves the window class name<br>
+    ExeCmd = UCase(Command$) &lsquo;Converts the screen saver&rsquo;s invocation arguments to uppercase<br>
+    If Not (InStr(ExeCmd, &ldquo;/P&rdquo;) = 0) Then &lsquo;Checks whether the screen saver&rsquo;s invocation arguments contain the “/P” parameter<br>
+    If Not (FindWindow(ClassName, WM_LOOK) = 0) Then CloseSCR &lsquo;If an existing instance running in the same mode is found, the program terminates<br>
+    ClosePreWindow ClassName, WM_SET &lsquo;Closes other previously started instances running in different modes<br>
+    ClosePreWindow ClassName, WM_RUN &lsquo;same as above<br>
+    ClosePreWindow ClassName, WM_PASS &lsquo;same as above<br>
+    SCR_Look &lsquo;command-line parameter /P switches to handling the &ldquo;small screen display&rdquo; of the settings window<br>
+    ElseIf Not (InStr(ExeCmd, &ldquo;S&rdquo;) = 0) Then<br>
+    If Not (FindWindow(ClassName, WM_RUN) = 0) Then CloseSCR<br>
+    ClosePreWindow ClassName, WM_LOOK<br>
+    ClosePreWindow ClassName, WM_SET<br>
+    ClosePreWindow ClassName, WM_PASS<br>
+    Scr_Run &lsquo;command-line parameter /S switches to handling the &ldquo;preview&rdquo; of the settings window (same as the normal running state of the screensaver)<br>
+    ElseIf Not (InStr(ExeCmd, &ldquo;C&rdquo;) = 0) Then<br>
+    If Not (FindWindow(ClassName, WM_SET) = 0) Then CloseSCR<br>
+    ClosePreWindow ClassName, WM_LOOK<br>
+    ClosePreWindow ClassName, WM_RUN<br>
+    ClosePreWindow ClassName, WM_PASS<br>
+    Scr_Setup &lsquo;Command-line parameter /C switches to the display properties window &ldquo;Settings&rdquo; handler<br>
+    ElseIf Not (InStr(ExeCmd, &ldquo;A&rdquo;) = 0) Then<br>
+    If Not (FindWindow(ClassName, WM_PASS) = 0) Then CloseSCR<br>
+   ClosePreWindow ClassName, WM_LOOK<br>
+    ClosePreWindow ClassName, WM_RUN<br>
+    ClosePreWindow ClassName, WM_SET<br>
+    Scr_Pass &lsquo;Command-line parameter /A switches to the password handling for the &ldquo;Change&rdquo; option in the display properties window<br>
+    Else<br>
+    End<br>
+    End If<br>
+    End Sub<br>
+    Public Sub ClosePreWindow(ClassName As String, WinCaption As String) &lsquo;Close the window of the same program that was previously running<br>
+    Dim PreWnd As Long<br>
+    PreWnd = FindWindow(ClassName, WinCaption) &lsquo;Find the window with the class name ClassName and the title WinCaption<br>
+    If Not (PreWnd = 0) Then Call SendMessage(PreWnd, &amp;H10, 0, 0) &lsquo;If the window is found, close it<br>
+    End Sub</p>
+<p>    Public Sub SCR_Look() &lsquo;Small screen display handling<br>
+    Dim LookScrWnd As Long<br>
+    Dim Style As Long<br>
+    Dim LookRect As RECT<br>
+    Form1.Caption = WM_LOOK &lsquo;Assign a title with the corresponding run mode<br>
+    LookScrWnd = Val(Right(Command$, Len(Command$) - 2)) &lsquo;Get the window handle of the small screen<br>
+    Style = GetWindowLong(Form1.hwnd, -16) &lsquo;Get the window style<br>
+    Style = Style Or &amp;H40000000 &lsquo;Add the child window constant to the window style<br>
+    SetWindowLong Form1.hwnd, -16, Style &lsquo;Change the window style<br>
+    SetParent Form1.hwnd, LookScrWnd &lsquo;Set the window&rsquo;s parent window<br>
+    GetClientRect LookScrWnd, LookRect &lsquo;Get the size of the small screen<br>
+    SetWindowPos Form1.hwnd, 0, 0, 0, LookRect.Right, LookRect.Bottom, &amp;H4 Or &amp;H10 Or &amp;H40 &lsquo;Show the window and set the window size to the size of the small screen<br>
+    XXX = LookRect.Right: YYY = LookRect.Bottom &lsquo;Get the small window dimensions and assign them to global variables<br>
+    Form1.Load &lsquo;Go to the initialization procedure of the screensaver&rsquo;s small-screen main display window<br>
+    End Sub<br>
+   Public Sub Scr_Setup() &lsquo;&ldquo;Settings&rdquo; handler<br>
+    Form1.Caption = WM_SET<br>
+    Form2.Show &lsquo;Switch to the screensaver settings form<br>
+    End Sub<br>
+    Public Sub Scr_Run() &lsquo;&ldquo;Preview&rdquo; or normal screensaver run handler<br>
+    Dim a As Long<br>
+    Form1.Caption = WM_RUN<br>
+    ShowCursor False &lsquo;Hide the mouse cursor<br>
+    a = SystemParametersInfo(97, True, CStr(1), 0) &lsquo;Disable special function keys<br>
+    Form1.Move 0, 0, Screen.Width, Screen.Height &lsquo;Change the form&rsquo;s position and size<br>
+    Form1.Load &lsquo;Switch to the initialization routine of the main screensaver display form<br>
+    Form1.Show<br>
+    End Sub<br>
+    Public Sub Scr_Pass() &lsquo;&ldquo;Change&rdquo; password handling<br>
+    Form1.Caption = WM_PASS<br>
+    Form3.Show &lsquo;Switch to the screensaver change form<br>
+    End Sub</p>
+<p>    Public Function Scan_RUN() As Boolean &lsquo;Subroutine to detect the current screensaver run mode<br>
+    If (Form1.Caption = WM_RUN) Then &lsquo;If the screensaver is running in run mode<br>
+    Scan_RUN = True<br>
+    Else<br>
+    Scan_RUN = False<br>
+    End If<br>
+    End Function</p>
+<p>   Public Sub CloseSCR() &lsquo;Unload forms and end the program<br>
+    Dim a As Long<br>
+    ShowCursor True &lsquo;Show the mouse cursor<br>
+    a = SystemParametersInfo(97, False, CStr(1), 0) &lsquo;Restore special function keys<br>
+    Unload Form3<br>
+    Unload Form2<br>
+    Unload Form1<br>
+    End<br>
+    End Sub</p>
+<p>    Public Sub zhuce() &lsquo;Retrieve from the registry the &ldquo;Settings&rdquo; parameters tmpVal(1-10), the &ldquo;Change&rdquo; password tmpVal(0), and the &ldquo;Password Protection&rdquo; checkbox state SAVEUSERPASS in the &ldquo;Display&rdquo; properties window<br>
+    Dim a As Long<br>
+   Dim rc(10) As Long<br>
+    Dim hKey As Long<br>
+    Dim KeyValType As Long<br>
+    Dim KeyValSize(10) As Long<br>
+    Dim c As String<br>
+    On Error GoTo 1<br>
+    a = RegOpenKeyEx(&amp;H80000002, &ldquo;Software\Microsoft\zimu&rdquo;, 0, 131135, hKey) &lsquo;zimu is the name of the main key under which the program&rsquo;s run parameters are saved in the registry<br>
+    For a = 0 To 10<br>
+    tmpVal(a) = String$(1024, 0)<br>
+    KeyValSize(a) = 1024<br>
+    rc(a) = RegQueryValueEx(hKey, &ldquo;canshu&rdquo;+ Trim(a), 0, KeyValType, tmpVal(a), KeyValSize(a))<br>
+    Next<br>
+    For a = 0 To 10<br>
+    tmpVal(a) = Left(tmpVal(a), InStr(1, tmpVal(a), Chr(0)) - 1) &lsquo;Organize the obtained parameter string values tmpVal(0-10)<br>
+    Next<br>
+    SAVEUSERPASS = 3 &lsquo;Below, obtain the &ldquo;Show&rdquo; property window &ldquo;Password Protection&rdquo; checkbox state SAVEUSERPASS<br>
+    c = String$(1024, 0)<br>
+    a = RegOpenKeyEx(&amp;H80000002, &ldquo;Network\Logon&rdquo;, 0, 131135, hKey)<br>
+    rc(0) = RegQueryValueEx(hKey, &ldquo;username&rdquo;, 0, KeyValType, c, 1024)<br>
+    c = Left(c, InStr(1, c, Chr(0)) - 1) &lsquo;Get the current username c<br>
+    If c = &quot;&rdquo; Then &lsquo;No network user<br>
+    a = RegOpenKeyEx(&amp;H80000003, &ldquo;.DEFAULT\Control Panel\desktop&rdquo;, 0, 131097, hKey)<br>
+    rc(0) = RegQueryValueExA(hKey, &ldquo;ScreenSaveUsePassword&rdquo;, 0, 4, SAVEUSERPASS, 4)<br>
+    Else<br>
+    a = RegOpenKeyEx(&amp;H80000003, c + &ldquo;\Control Panel\desktop&rdquo;, 0, 131097, hKey)<br>
+    rc(0) = RegQueryValueExA(hKey, &ldquo;ScreenSaveUsePassword&rdquo;, 0, 4, SAVEUSERPASS, 4)<br>
+    If SAVEUSERPASS = 3 Then &lsquo;Anonymous logon<br>
+    a = RegOpenKeyEx(&amp;H80000003, &ldquo;.DEFAULT\Control Panel\desktop&rdquo;, 0, 131097, hKey)<br>
+    rc(0) = RegQueryValueExA(hKey, &ldquo;ScreenSaveUsePassword&rdquo;, 0, 4, SAVEUSERPASS, 4)<br>
+    End If<br>
+    End If<br>
+    1<br>
+    a = RegCloseKey(hKey) &lsquo;Close the registry<br>
+   End Sub</p>
+<p>Main display form Form1</p>
+<p>Displays the specific effect of the screensaver running: when this form loads, it uses the global variable tmpVal (1-10) data retrieved from the registry to initialize the form&rsquo;s program variables during the Load() process, and then runs the &ldquo;core&rdquo; code to display the specific screensaver effect.</p>
+<p>Form: Keep the form name as Form1, set the background to black, Caption=&quot;&quot;, AutoRedraw=True, Borderstyle=0, ShowInTaskbar=False; place a timer control Timer1, Interval=100. Any properties not mentioned above may take their default values.</p>
+<p>Code: The main form &ldquo;template&rdquo; code is as follows. Copy all of it and paste it into the code window of Form1, and save the form file with the default filename Form1.frm.</p>
+<p>If you are using the &ldquo;template&rdquo; to create your screensaver program, please design and add the other controls of the main form according to the needs of your &ldquo;core&rdquo; code. Please add the &ldquo;core&rdquo; code of the main form at the six green comment positions beginning with numeric sequence numbers.</p>
+<p>    &lsquo;Main display form Form1<br>
+    Option Explicit<br>
+   Dim YANSHI As Integer<br>
+    &lsquo;① Write the window-level variables, constants, API declarations, and other content used by the &ldquo;core&rdquo; code of the screensaver main form Form1 below:</p>
+<p>    Public Sub Load() &lsquo;Main form startup entry point. The initialization work in the Form_Load() procedure of your main display form&rsquo;s &ldquo;core&rdquo; program must all be placed in this procedure<br>
+    Call Module1.zhuce &lsquo;Retrieve the parameters saved in the registry<br>
+    If Len(tmpVal(1)) &gt; 0 Then &lsquo;If the first &ldquo;core&rdquo; code parameter value of the registry entry exists<br>
+    &lsquo;② Add here the code that uses the global variables tmpVal(1-10) to initialize the Form1 form variables. If your &ldquo;core&rdquo; code does not need to use the &ldquo;Form2&rdquo; form to set the screensaver effect, no code needs to be added here; otherwise, please use tmpVal(1-10) to adjust and set the main form initialization variable values.<br>
+    Else<br>
+   &lsquo;③ Add code here to initialize the Form1 form variables with default initialization parameters (used when parameter values cannot be retrieved from the registry)<br>
+    End If<br>
+    &lsquo;④ If your main running form Form1 has other variable declarations and initial values that need to be set, write them here (if you need to accommodate both the normal state of full-screen display and the effect of preview state on a small screen, the code can also be handled here)<br>
+    End Sub</p>
+<p>    Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer) &lsquo;Respond to keyboard events<br>
+    If Module1.Scan_RUN Then Call mima<br>
+    End Sub<br>
+    Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single) &lsquo;Respond to mouse click events<br>
+    If Module1.Scan_RUN Then Call mima<br>
+    End Sub<br>
+    Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single) &lsquo;Respond to mouse movement event<br>
+    If YANSHI &gt; 0 Then Exit Sub<br>
+    Static currentX, currentY As Single<br>
+    Dim orignX, orignY As Single<br>
+    orignX = X<br>
+    orignY = Y<br>
+    If currentX = 0 And currentY = 0 Then<br>
+    currentX = orignX<br>
+    currentY = orignY<br>
+    Exit Sub<br>
+   End If<br>
+    If (Abs(orignX - currentX) &gt; 3 Or Abs(orignY - currentY) &gt; 3) And Module1.Scan_RUN Then Call mima<br>
+    End Sub<br>
+    &lsquo;⑤ When the above three events that terminate the program run occur, transfer to the following subroutine to handle the password part. If other visible controls with a relatively large &ldquo;area&rdquo; are placed on the main form Form1 of your screensaver program, you should add these three events separately so that when the events occur, control can be transferred to the password-handling part; otherwise, no code needs to be added here<br>
+    Private Sub mima() &lsquo;Subroutine: handle the screensaver password<br>
+    Dim a<br>
+    a = ShowCursor(True) &lsquo;Show the mouse<br>
+    If tmpVal(0) = &quot;&quot; Or SAVEUSERPASS = 0 Then &lsquo;No password set or the &ldquo;Password Protection&rdquo; checkbox is not selected<br>
+   a = SystemParametersInfo(97, False, CStr(1), 0)<br>
+    Module1.CloseSCR<br>
+    Else<br>
+    1<br>
+    a = InputBox(&ldquo;Please enter the screen saver password:&rdquo;, &ldquo;Windows Screen Saver&rdquo;)<br>
+    YANSHI = 2: Timer1.Enabled = True<br>
+    If a = tmpVal(0) Then<br>
+    a = SystemParametersInfo(97, False, CStr(1), 0)<br>
+    Module1.CloseSCR<br>
+    Else<br>
+    If a &lt;&gt; &quot;&quot; Then<br>
+    a = MsgBox(&ldquo;The password entered is incorrect. Please re-enter!&rdquo;, 0 + 48 + 0 + 0, &ldquo;Password&rdquo;)<br>
+    GoTo 1<br>
+    Else<br>
+    a = ShowCursor(False)<br>
+    Timer1.Enabled = True<br>
+    End If<br>
+    End If<br>
+    End If<br>
+    End Sub<br>
+    Private Sub Timer1_Timer() &lsquo;Exit the screensaver when a password is set and the Cancel button is pressed——delay handling to avoid repeated prompt windows<br>
+    If YANSHI &lt;= 2 And YANSHI &gt; 0 Then YANSHI = YANSHI - 1 Else Timer1.Enabled = False<br>
+    End Sub</p>
+<p>   Private Sub Form_Unload(Cancel As Integer) &lsquo;Close screensaver<br>
+    Module1.CloseSCR<br>
+    End Sub</p>
+<p>    &lsquo;⑥From here onward is the screensaver main form Form1 &ldquo;core&rdquo; code; all other events and procedures are written here</p>
+<p>Set up form Form2</p>
+<p>Complete the setting and saving of the screensaver &ldquo;core&rdquo; program&rsquo;s runtime parameters: when this form loads, call zhuce in the module, retrieve the global variable tmpVal(1-10) data saved in the registry from the module, and initialize this form&rsquo;s program variables in the Form_Load() procedure. After changing settings, press the OK button to save the new parameters to the registry and terminate the program.</p>
+<p>Form: In VB&rsquo;s &ldquo;Project Explorer&rdquo; window, add a new form, keep the default form name Form2, Caption=&ldquo;Screensaver Settings&rdquo;, StartUpPosition=2, Borderstyle=3, ShowInTaskbar=False; place a label Label1, Caption=&ldquo;This screensaver program requires no settings&rdquo;, size 5 bold, AutoSize=True;Place two command buttons, Command1 and Command2, and set their Captions to “OK” and “Cancel” respectively. All other unspecified properties can use their default values.</p>
+<p>Code: Copy all of the following code and paste it into the code window, then save the form file under the default filename Form2.frm.</p>
+<p>If you do not need to configure the running effect of your screensaver program, then the code for these controls on the form is sufficient. In that case, all the parts of the following form code that require “core” content can be left blank, and the settings form will appear as shown in the figure on the right when launched. If you are using the “template” to create your screensaver program and need to configure the screensaver&rsquo;s running effect, please delete the Label1 control, then add the corresponding controls to the form as required by the “core” content and add the relevant program code in the form code below.</p>
+<p>The screensaver&rsquo;s settings are closely related to the screensaver&rsquo;s “core” code. Although the “template” cannot fully replace an unpredictable configuration approach, the following focuses on how to integrate your “core” program code with the “template” when you need to configure the screensaver&rsquo;s running effect:</p>
+<ol>
+<li>At position ① in the form&rsquo;s Form_Load() event, add code to initialize the form&rsquo;s variables with the tmpVal(1-10) data obtained from the registry; at position ②, add code to initialize the form&rsquo;s variables with the default initialization parameter values;</li>
+</ol>
+<p>After position ③, add the variable initial value settings required by other &ldquo;core&rdquo; code.
+2. Add the statement for saving parameters at position ④.</p>
+<ol start="3">
+<li>After position ⑤, add the setting code for other &ldquo;core&rdquo; programs of this form.</li>
+</ol>
+<p>    &lsquo;Set up form Form2<br>
+    Option Explicit</p>
+<p>    Private Sub Form_Load() &lsquo;The startup entry point of the &ldquo;Settings&rdquo; window. The initialization work in the Form_Load() procedure of your &ldquo;core&rdquo; program must all be placed in this procedure<br>
+    Call Module1.zhuce &lsquo;Obtain the setting parameter values from the registry<br>
+    If Len(tmpVal(1)) &gt; 0 Then &lsquo;If the saved parameters are found in the registry<br>
+    &lsquo;①Add here the code that uses the global variables tmpVal(1-10) to initialize the variables of this settings form. For initializing the variable values of your &ldquo;core&rdquo; program&rsquo;s main form, please use tmpVal(1-10) to adjust the settings<br>
+    Else<br>
+    &lsquo;② Add code here to initialize this form variable with default initialization parameters (used when parameter values cannot be retrieved from the registry)<br>
+    End If<br>
+    &lsquo;③ If your settings form has other variable declarations and initial values that need to be set, write them here<br>
+    End Sub</p>
+<p>    Private Sub Command1_Click() &lsquo;The &ldquo;OK&rdquo; button of the settings window. In your &ldquo;core&rdquo; program, the code for the &ldquo;OK&rdquo; button only needs to be adjusted to use the method of this procedure to save the settings parameters you need<br>
+    &lsquo;④ Press the OK button to save all the parameters set in the settings window under the zimu key in the registry, with items named canshu1-canshu10 in order. The general module has predefined an array of 10 parameters; use as many as your program has parameters that need to be saved, and make sure the item names correspond one-to-one with the array variable in the main form and the module.<br>
+    &lsquo;Here is a statement for saving an item in the registry; simply follow this format:<br>
+    &lsquo;CreateObject(&ldquo;WScript.Shell&rdquo;).regWrite &ldquo;HKEY_LOCAL_MACHINE\Software\Microsoft\zimu\canshu1, string 1, &ldquo;REG_SZ&rdquo;<br>
+    Module1.CloseSCR<br>
+    End Sub</p>
+<p>    Private Sub Command2_Click() &lsquo;Press the Cancel button. All the &ldquo;Cancel&rdquo; procedures in your &ldquo;core&rdquo; code are discarded<br>
+    Module1.CloseSCR<br>
+    End Sub</p>
+<p>    &lsquo;⑤ All other procedure code for your settings form is written after this point</p>
+<p>Change Password Form Form3</p>
+<p>Complete the setting and saving of the screen saver password</p>
+<p>Form: In the VB &ldquo;Project Explorer&rdquo; window, add a new form, keep the default form name Form3, Caption=&ldquo;Change Password&rdquo;, Borderstyle=3, StartUpPosition=2, ShowInTaskbar=False; place three labels Label1-3, with Captions in order &ldquo;Change the Windows screensaver password&rdquo;, &ldquo;New password (&amp;N):&rdquo;, &ldquo;Confirm new password (&amp;F),&rdquo; AutoSize=&ldquo;True&rdquo;; place two text boxes Text1 and Text2, Text=&rdquo;&quot;, PasswordChar=&quot;*&quot;; then place two command buttons Command1 and Command2, with Caption set to &ldquo;OK&rdquo; and &ldquo;Cancel&rdquo; respectively (all unspecified properties can use defaults), and adjust the control sizes and layout as shown in the figure above.</p>
+<p>Code: Copy all the code below and paste it into the code window, and save the form file with the default file name Form3.frm.</p>
+<p>The code for this form can be used directly without any modification, and the display effect at runtime is as shown in the figure above.</p>
+<p>    &lsquo;Password settings form Form3——when making your screensaver, this form and its code can be used directly without modification,<br>
+    Option Explicit</p>
+<p>    Private Sub Command1_Click() &lsquo;OK button<br>
+    Dim a As Integer<br>
+  </p>
+<p>  If Text1.Text &lt;&gt; Text2.Text Then<br>
+    a = MsgBox(&ldquo;The confirmation password does not match the set password!&rdquo;, , &ldquo;Microsoft Windows&rdquo;)<br>
+    Text1.Text = &ldquo;&rdquo;: Text2.Text = &quot;&quot;<br>
+    Else<br>
+    CreateObject(&ldquo;WScript.Shell&rdquo;).regWrite &ldquo;HKEY_LOCAL_MACHINE\Software\Microsoft\zimu\canshu0&rdquo;, Text1.Text, &ldquo;REG_SZ&rdquo; &lsquo;Save the password string in the registry entry canshi under the main key zimu<br>
+    a = MsgBox(&ldquo;The password has been changed successfully!&rdquo;, 0 + 64 + 0 + 0, &ldquo;Microsoft Windows&rdquo;)<br>
+   Module1.CloseSCR<br>
+    End If<br>
+    End Sub
+    Private Sub Command2_Click() &lsquo;Cancel button<br>
+    Module1.CloseSCR<br>
+    End Sub<br>
+    Private Sub Form_Unload(Cancel As Integer) &lsquo;Close window<br>
+    Module1.CloseSCR<br>
+    End Sub</p>
+<p>There, a standard screensaver program is complete. We can preview the effect in design mode by going to &ldquo;Project&rdquo; → &ldquo;Properties&rdquo; → &ldquo;Make&rdquo;, entering the corresponding command-line arguments in &ldquo;Command Line Arguments&rdquo; (note that some features of a screensaver cannot be seen in design mode). Simply remove the command-line arguments you just entered and the program is ready to compile (don&rsquo;t forget that when generating the EXE file, you must change the screensaver&rsquo;s extension to SCR and copy it to the Windows or System directory).Open the &ldquo;Display Properties&rdquo; dialog box and see how the screensaver you made looks!</p>
+<p>This template set has been debugged and verified in VB60 and Windows98. This site also provides the complete code of a &ldquo;Clock&rdquo; program with detailed comments on how to transform it into a screensaver, available for friends who need it to download and experiment with.</p>
+<p>Finally, a reminder to friends: a good screensaver program must not only meet all the requirements of a screensaver program, but also have a good creative idea to build your &ldquo;core&rdquo; code—this can only be a matter of personal preference and individual ability. What this site provides is merely a template for making screensavers and a simple, concrete example work. If you encounter any problems during your creation, you are welcome to contact me. My homepage: <code>http://qipinw.126.com</code>, email: <a href="mailto:qipinw@sohu.com">qipinw@sohu.com</a>
+.</p>
+<p>Wang Xuejun, Hebei</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/42.html"><span>← Newer</span>Implementing automatic form hiding in VB</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/44.html"><span>Older →</span>Writing an Asynchronous Multithreaded Download Program in VB</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/53.html">Implementing Private Key Encryption of Chinese and English Text with VB6</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/41.html">Writing Network Monitoring Software with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/40.html">What exactly has VB done for us?</a><span>→</span></li>
+    <li><a href="../../info/archives/39.html">Keyboard Ghost VB Version</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

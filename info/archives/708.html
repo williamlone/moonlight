@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The process of how search engines work is very complex, but simply put, the working process of a search engine can be roughly divided into three stages. …">
+  <meta name="author" content="William Long">
+  <title>Understanding Search Engines for SEO | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/708.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Understanding Search Engines for SEO | Web &amp; Business">
+  <meta property="og:description" content="The process of how search engines work is very complex, but simply put, the working process of a search engine can be roughly divided into three stages. …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/708.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Understanding Search Engines for SEO</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/seo.html">seo</a></p>
+    <h1>Understanding Search Engines for SEO</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-07-01">July 1, 2015</time>
+      <span aria-hidden="true">·</span>
+      16 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The process of how search engines work is very complex, but simply put, the working process of a search engine can be roughly divided into three stages. Crawling and fetching: search engine spiders visit pages by following links, obtain the HTML code of the pages, and store it in a database. Preprocessing: the search engine performs text extraction, Chinese word segmentation, indexing, and other processing on the text of the crawled page data, so that it can be called by the ranking program. Ranking: after the user enters a keyword, the ranking program calls the data in the index database, calculates relevance, and then generates a search results page in a certain format.</p>
+<p>Crawling and fetching</p>
+<p>Crawling and fetching is the first step in how a search engine works, completing the task of data collection.</p>
+<p>Spider</p>
+<p>The program used by search engines to crawl and visit pages is called a spider, also known as a bot.</p>
+<p>Spider agent names:</p>
+<p>Baidu spider: Baiduspider+ (+http://www.baidu.com/search/spider.htm) ·</p>
+<p>Yahoo China spider: Mozilla/5.0 (compatible; Yahoo! Slurp China; <a href="http://misc.yahoo.com.cn/help.html" target="_blank" rel="noopener noreferrer">http://misc.yahoo.com.cn/help.html</a>
+) ·</p>
+<p>English Yahoo spider: Mozilla/5.0 (compatible; Yahoo! Slurp/3.0;http://help.yahoo.com/help/us/ysearch/slurp)Google spider: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html) ·</p>
+<p>Microsoft Bing spider: msnbot/1.1 (+http://search.msn.com/msnbot.htm) ·</p>
+<p>Sogou spider: Sogou+web+robot+(+http://www.sogou.com/docs/help/webmasters.htm#07) ·</p>
+<p>Soso spider: Sosospider+(+http://help.soso.com/webspider.htm) ·</p>
+<p>Youdao spider: Mozilla/5.0 (compatible; YodaoBot/1.0; <a href="http://www.yodao.com/help/webmaster/spider/;" target="_blank" rel="noopener noreferrer">http://www.yodao.com/help/webmaster/spider/;</a>
+ )</p>
+<p>Following links</p>
+<p>In order to crawl as many pages on the web as possible, search engine spiders follow the links on a page, crawling from one page to the next, just as a spider crawls across a spider web—which is precisely where the name &ldquo;search engine spider&rdquo; comes from.The simplest crawling traversal strategies fall into two types: one is depth-first, and the other is breadth-first.</p>
+<p>Depth-First Search</p>
+<p>Depth-first search means that at each level of the search tree, only one child node is expanded at a time, continuously advancing deeper until it can go no further (reaching a leaf node or hitting the depth limit), at which point it returns from the current node to the parent node and continues advancing along another direction. The search tree formed by this method gradually takes shape branch by branch starting from the root.</p>
+<p>Depth-first search is also called vertical search. Since a solvable problem tree may contain infinite branches, if depth-first search mistakenly enters an infinite branch (i.e., infinite depth), it becomes impossible to find the target node. Therefore, the depth-first search strategy is incomplete. In addition, the solution obtained by applying this strategy is not necessarily the optimal solution (shortest path).</p>
+<p>Breadth-First Search</p>
+<p>In the depth-first search algorithm, nodes with greater depth are expanded first. If the algorithm is changed to search by node level, so that nodes at the current level cannot be processed until all nodes at that level have been searched and processed—that is, nodes with lesser depth are expanded first, meaning nodes generated earlier are expanded and processed first—this search algorithm is called breadth-first search.</p>
+<p>In the depth-first search algorithm, nodes with greater depth are expanded first. If the algorithm is changed to search by node level, so that nodes at the current level cannot be processed until all nodes at that level have been searched and processed—that is, nodes with lesser depth are expanded first, meaning nodes generated earlier are expanded and processed first—this search algorithm is called breadth-first search.</p>
+<p>Attracting Spiders</p>
+<p>Which pages are considered relatively important?</p>
+<p>There are several influencing factors:· Website and page authority. High-quality, established websites are considered to have higher authority, and pages on such websites are crawled to a greater depth, so more internal pages will be indexed.</p>
+<p>· Page freshness. The spider stores page data every time it crawls. If the second crawl finds the page exactly the same as when it was first indexed, it means the page has not been updated, and there is no need for the spider to crawl it frequently. If the page content is updated often, the spider will visit such pages more frequently, and new links appearing on the page will naturally be tracked by the spider more quickly, crawling new pages.</p>
+<p>· Inbound links. Whether external links or internal links within the same website, a page must have inbound links pointing to it for the spider to crawl it; otherwise the spider has no way of knowing the page exists. High-quality inbound links also often increase the crawl depth of the outbound links on the page. Generally speaking, the page with the highest authority on a website is the homepage; most external links point to the homepage, and the homepage is also what the spider visits most frequently. The closer the click distance from the homepage, the higher the page authority and the greater the chance of being crawled by the spider.</p>
+<p>Address repository</p>
+<p>To avoid repeatedly crawling and fetching URLs, search engines build an address repository that records pages that have been discovered but not yet crawled, as well as pages that have already been crawled. The URLs in the address repository come from several sources:</p>
+<p>(1) Manually entered seed websites.</p>
+<p>(2) After the spider crawls a page, it parses new link URLs from the HTML and compares them with the data in the address repository. If a URL is not in the address repository, it is stored in the pending-visit address repository.(3) URLs submitted by webmasters through the search engine&rsquo;s web submission form.</p>
+<p>The spider extracts URLs from the pending visit address database in order of importance, visits and crawls the pages, then removes the URL from the pending visit address database and places it into the visited address database.</p>
+<p>Most mainstream search engines provide a form that allows webmasters to submit URLs. However, these submitted URLs are merely stored in the address database; whether they are indexed depends on the importance of the page. The vast majority of pages indexed by search engines are discovered by spiders following links on their own. It can be said that submitting pages is basically useless—search engines prefer to discover new pages by following links themselves.</p>
+<p>File Storage The data crawled by search engine spiders is stored in the original page database. The page data therein is completely identical to the HTML obtained by the user&rsquo;s browser. Each URL has a unique file number.</p>
+<p>Duplicate Content Detection During Crawling</p>
+<p>Detecting and removing duplicate content is usually performed during the preprocessing process described below, but today&rsquo;s spiders also perform a certain degree of duplicate content detection when crawling and fetching files. When encountering large amounts of reposted or plagiarized content on websites with very low authority, the spider will likely stop crawling. This is why some webmasters find spiders in their log files but their pages are never actually indexed.</p>
+<p>Preprocessing</p>
+<p>In some SEO materials, &ldquo;preprocessing&rdquo; is also simply referred to as &ldquo;indexing,&rdquo; because indexing is the most important step of preprocessing.</p>
+<p>The original pages crawled by search engine spiders cannot be directly used for query ranking processing.The number of pages in a search engine&rsquo;s database is on the order of trillions or more. After a user enters a search term, relying on the ranking program to analyze the relevance of so many pages in real time would involve an enormous amount of computation, making it impossible to return ranking results within one or two seconds. Therefore, the crawled pages must undergo preprocessing to prepare for the final query ranking.</p>
+<p>Like crawling and fetching, preprocessing is also completed in advance in the background, and users do not perceive this process when searching.</p>
+<ol>
+<li>Extracting text</li>
+</ol>
+<p>Current search engines are still based on textual content. The HTML code in pages captured by spiders, in addition to the visible text that users can see in the browser, also contains a large amount of content that cannot be used for ranking, such as HTML formatting tags and JavaScript programs. The first thing search engine preprocessing must do is remove tags and programs from the HTML file and extract the webpage text content that can be used for ranking processing.</p>
+<p>For example, the following HTML code:</p>
+<div>
+<h2><a>今天愚人节哈</a></h2></div>
+<p>After removing the HTML code, the only text remaining for ranking is this line:</p>
+<p>今天愚人节哈</p>
+<p>In addition to visible text, search engines also extract some special code containing textual information, such as text in Meta tags, image alt text, Flash file alternative text, link anchor text, and so on.</p>
+<ol start="2">
+<li>Chinese word segmentation</li>
+</ol>
+<p>Word segmentation is a step unique to Chinese search engines. Search engines store and process pages and user searches on a word basis.In English and other languages, words are separated by spaces, so search engine indexing programs can directly divide sentences into sets of words. In Chinese, however, there are no separators between words—all the characters and words in a sentence are strung together. A search engine must first determine which characters form a word and which characters are themselves a word. For example, &ldquo;减肥方法&rdquo; (weight loss methods) would be segmented into two words: &ldquo;减肥&rdquo; (weight loss) and &ldquo;方法&rdquo; (methods).</p>
+<p>There are basically two Chinese word segmentation approaches: one based on dictionary matching, and the other based on statistics.</p>
+<p>The dictionary-matching approach means matching a segment of Chinese characters to be analyzed against entries in a pre-built dictionary. If a string of characters being scanned matches an existing dictionary entry, the match is successful—in other words, a word has been segmented out.</p>
+<p>According to the scanning direction, dictionary-based matching methods can be divided into forward matching and reverse matching. According to different matching-length priorities, they can also be divided into maximum matching and minimum matching. By combining scanning direction with length priority, different methods such as forward maximum matching and reverse maximum matching can be produced.</p>
+<p>Dictionary matching methods are simple to compute, and their accuracy depends to a large extent on the completeness and updating of the dictionary.</p>
+<p>The statistics-based word segmentation approach involves analyzing a large number of text samples and calculating the statistical probability of characters appearing adjacent to one another. The more frequently certain characters appear adjacent to each other, the more likely they are to form a word. The advantage of statistics-based methods is that they respond more quickly to newly emerging words and also help eliminate ambiguity.Dictionary-based and statistics-based word segmentation methods each have their strengths and weaknesses. In practice, word segmentation systems use a hybrid of both approaches, achieving speed and efficiency while also recognizing unfamiliar and new words and eliminating ambiguity.</p>
+<p>The accuracy of Chinese word segmentation often affects the relevance of search engine rankings. For example, when searching for &ldquo;搜索引擎优化&rdquo; (search engine optimization) on Baidu, the cached snapshot shows that Baidu treats the six characters &ldquo;搜索引擎优化&rdquo; as a single word.</p>
+<p>When searching for the same term on Google, the snapshot shows that Google splits it into two words: &ldquo;搜索引擎&rdquo; (search engine) and &ldquo;优化&rdquo; (optimization). Clearly, Baidu&rsquo;s segmentation is more reasonable, as search engine optimization is a complete concept. Google tends to segment words into finer fragments.</p>
+<p>This difference in word segmentation is likely one of the reasons why some keyword rankings perform differently across search engines. For instance, Baidu prefers search terms to appear on pages as complete matches—that is, when searching for &ldquo;够戏博客,&rdquo; having these four characters appear consecutively and completely makes it easier to achieve good rankings on Baidu. Google is different in this regard and does not require complete matching as much. Some pages may contain the two words &ldquo;够戏&rdquo; and &ldquo;博客&rdquo; without them appearing as a complete match—&ldquo;够戏&rdquo; appearing first and &ldquo;博客&rdquo; appearing elsewhere on the page—and such pages can still achieve decent rankings on Google when searching for &ldquo;够戏博客.&rdquo;</p>
+<p>The segmentation of a page by search engines depends on the size and accuracy of the lexicon and the quality of the segmentation algorithm, not on the page itself, so there is little SEO practitioners can do about segmentation. The only thing that can be done is to use some form of hint on the page to tell the search engine that certain characters should be treated as a single word, especially when ambiguity may arise, such as having keywords appear in the page title, h1 tags, and bold text. If the page is about &ldquo;kimono&rdquo; (和服), then the two characters &ldquo;和服&rdquo; can be specifically marked in bold. If the page is about &ldquo;makeup and clothing&rdquo; (化妆和服装), the two characters &ldquo;服装&rdquo; can be marked in bold. This way, when the search engine analyzes the page, it knows that what is marked in bold should be a single word.</p>
+<ol start="3">
+<li>Removing stop words</li>
+</ol>
+<p>Whether in English or Chinese, page content contains some words that appear very frequently but have no impact on the content, such as particles like &ldquo;的&rdquo;, &ldquo;地&rdquo;, &ldquo;得&rdquo;, interjections like &ldquo;啊&rdquo;, &ldquo;哈&rdquo;, &ldquo;呀&rdquo;, and adverbs or prepositions like &ldquo;从而&rdquo;, &ldquo;以&rdquo;, &ldquo;却&rdquo;. These words are called stop words because they have little effect on the main meaning of the page. Common stop words in English include the, a, an, to, of, etc.</p>
+<p>Before indexing a page, search engines remove these stop words, making the subject matter of the indexed data more prominent and reducing unnecessary computation.</p>
+<ol start="4">
+<li>Eliminating noise</li>
+</ol>
+<p>On the vast majority of pages, there is also some content that contributes little to the page&rsquo;s subject matter, such as copyright notices, navigation bars, advertisements, and so on. Take the common blog navigation as an example: almost every blog page displays navigation elements like article categories and archives, yet these pages themselves have nothing to do with words like &ldquo;categories&rdquo; or &ldquo;archives.&rdquo; When a user searches for keywords like &ldquo;archives&rdquo; or &ldquo;categories,&rdquo; returning blog posts merely because these words appear on the page is meaningless and completely irrelevant. Therefore, these blocks all count as noise, serving only to distract from the page&rsquo;s subject matter.</p>
+<p>Search engines need to identify and eliminate this noise, and must not use noisy content in ranking. The basic method of noise reduction is to divide the page into blocks based on HTML tags, distinguishing regions such as the header, navigation, main body, footer, and advertisements. Blocks that appear repeatedly across a large number of pages on a website often constitute noise. After noise reduction is performed on a page, what remains is the page&rsquo;s main content.</p>
+<ol start="5">
+<li>Deduplication</li>
+</ol>
+<p>Search engines also need to perform deduplication on pages.</p>
+<p>The same article often appears repeatedly on different websites and at different URLs within the same website, and search engines do not favor this kind of duplicate content. When a user searches, if the first two pages of results are all the same article from different websites, the user experience would be far too poor—even though the content is all relevant.Search engines want to return only one copy of identical articles, so before indexing, they need to identify and remove duplicate content. This process is called &ldquo;deduplication.&rdquo;</p>
+<p>The basic method of deduplication is to compute fingerprints from the page&rsquo;s characteristic keywords. That is, select the most representative keywords from the main content of the page (often the keywords with the highest frequency of occurrence), and then compute a digital fingerprint of these keywords. The keyword selection here is performed after word segmentation, stop word removal, and noise reduction. Experiments show that usually selecting 10 characteristic keywords can achieve relatively high computational accuracy, and selecting more words contributes little to improving deduplication accuracy.</p>
+<p>A typical fingerprint computation method is the MD5 algorithm (Message-Digest Algorithm 5). The characteristic of such fingerprint algorithms is that any tiny change in the input (characteristic keywords) will cause a large difference in the computed fingerprint.</p>
+<p>Having understood search engines&rsquo; deduplication algorithms, SEO practitioners should know that simply adding &ldquo;de,&rdquo; &ldquo;di,&rdquo; &ldquo;de&rdquo; or swapping paragraph order—so-called pseudo-original content—cannot evade search engines&rsquo; deduplication algorithms, because such operations cannot change the article&rsquo;s characteristic keywords. Moreover, search engines&rsquo; deduplication algorithms are likely to go beyond the page level to the paragraph level; mixing different articles and cross-swapping paragraph order cannot turn reprinting and plagiarism into original content.</p>
+<ol start="6">
+<li>Forward Index</li>
+</ol>
+<p>The forward index can also be simply called the index.</p>
+<p>After text extraction, word segmentation, noise reduction, and deduplication, what the search engine obtains is unique content in word units that reflects the main content of the page.Next, the search engine indexing program can extract keywords, converting the page into a set of keywords based on the words segmented by the word segmentation program, while recording the frequency, number of occurrences, format (e.g., appearing in title tags, bold text, H tags, anchor text, etc.), and position (e.g., the first paragraph of the page, etc.) of each keyword on the page. In this way, each page can be recorded as a string of keyword sets, in which weight information such as word frequency, format, and position of each keyword is also recorded.</p>
+<p>The search engine indexing program stores the pages and keywords in the form of a word list structure into the index database. The simplified index word list format is shown in Table 2-1.</p>
+<p>Each file corresponds to a file ID, and the file content is represented as a set of keywords. In fact, in the search engine index database, keywords have also been converted into keyword IDs. Such a data structure is called a forward index.</p>
+<ol start="7">
+<li>Inverted Index</li>
+</ol>
+<p>The forward index cannot yet be directly used for ranking. Suppose a user searches for keyword 2. If only the forward index exists, the ranking program needs to scan all files in the index database to find the files containing keyword 2, and then perform relevance calculation. Such a computational load cannot meet the requirement of returning ranking results in real time.</p>
+<p>Therefore, the search engine reconstructs the forward index database into an inverted index, converting the mapping from files to keywords into a mapping from keywords to files, as shown in Table 2-2.</p>
+<p>In the inverted index, keywords are the primary keys, and each keyword corresponds to a series of files, all of which contain this keyword. In this way, when a user searches for a certain keyword, the sorting program locates this keyword in the inverted index and can immediately find all files containing this keyword.</p>
+<ol start="8">
+<li>Link relationship calculation</li>
+</ol>
+<p>Link relationship calculation is also a very important part of preprocessing. Currently, all major search engine ranking factors include information about the flow of links between web pages. After crawling page content, search engines must calculate in advance: which links on a page point to which other pages, which inbound links each page has, what anchor text the links use—these complex link pointing relationships form the link weight of websites and pages.</p>
+<p>Google&rsquo;s PR value is one of the most important manifestations of this link relationship. Other search engines also perform similar calculations, although they do not call it PR.</p>
+<p>Due to the enormous number of pages and links, and because online link relationships are constantly being updated, the calculation of link relationships and PR takes a very long time. There are dedicated chapters later that introduce PR and link analysis.</p>
+<ol start="9">
+<li>Special file processing</li>
+</ol>
+<p>In addition to HTML files, search engines can usually also crawl and index various text-based file types, such as PDF, Word, WPS, XLS, PPT, TXT files, etc. We also frequently see these file types in search results. However, current search engines cannot yet process non-text content such as images, videos, and Flash, nor can they execute scripts and programs.</p>
+<p>Although search engines have made some progress in recognizing images and extracting text content from Flash, they are still far from the goal of directly returning results by reading image, video, and Flash content. The ranking of images and video content is still often based on related text content; for details, please refer to the integrated search section later.</p>
+<p>Ranking</p>
+<p>After the search engine spider crawls the pages and the search engine program calculates the inverted index, the search engine is ready to process user searches at any time. After the user enters keywords in the search box, the ranking program calls the index database data, calculates the ranking and displays it to the customer. The ranking process interacts directly with the customer.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Seo.html" rel="tag">Seo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/707.html"><span>← Newer</span>Baidu&#39;s Cat-and-Mouse Game with the SEO Industry</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/709.html"><span>Older →</span>Five Online Backup Solutions and Analysis of Their Advantages</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/738.html">Large Website SEO Planning Proposal</a><span>→</span></li>
+    <li><a href="../../info/archives/737.html">Tips for Exchanging Friendly Links</a><span>→</span></li>
+    <li><a href="../../info/archives/736.html">SEO Diagnosis and Optimization for Traditional Corporate Websites</a><span>→</span></li>
+    <li><a href="../../info/archives/735.html">Search engine algorithms are constantly evolving, and black hat ranking optimization will find no escape.</a><span>→</span></li>
+    <li><a href="../../info/archives/734.html">What is the significance of website internal link optimization and construction?</a><span>→</span></li>
+    <li><a href="../../info/archives/733.html">Operations Insights: 101 of the Most Attention-Grabbing Article Title Templates</a><span>→</span></li>
+    <li><a href="../../info/archives/732.html">SEO Traffic Generation Tips: Content &#43; Channel Partners Are the Driving Force of Promotion Optimization</a><span>→</span></li>
+    <li><a href="../../info/archives/731.html">SEO Insights: What Kind of Page Counts as a High-Quality Page?</a><span>→</span></li>
+    <li><a href="../../info/archives/729.html">SEO is all about high-quality original articles.</a><span>→</span></li>
+    <li><a href="../../info/archives/728.html">SEO Corporate Copywriting Approach: Giving More Is Not as Good as Understanding Me</a><span>→</span></li>
+    <li><a href="../../info/archives/727.html">Website planning from an SEO perspective</a><span>→</span></li>
+    <li><a href="../../info/archives/726.html">Teach you 12 tricks to completely solve the problem of choosing an SEO service company</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

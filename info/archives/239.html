@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="During program development, handling pagination is a relatively frequent task we encounter, because software nowadays is basically all tied to databases. But …">
+  <meta name="author" content="William Long">
+  <title>Three Methods for Efficient Pagination Using SQL Statements in Databases | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/239.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Three Methods for Efficient Pagination Using SQL Statements in Databases | Web &amp; Business">
+  <meta property="og:description" content="During program development, handling pagination is a relatively frequent task we encounter, because software nowadays is basically all tied to databases. But …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/239.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/server.html">server</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Three Methods for Efficient Pagination Using SQL Statements in Databases</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/server.html">server</a></p>
+    <h1>Three Methods for Efficient Pagination Using SQL Statements in Databases</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-12-25">December 25, 2008</time>
+      <span aria-hidden="true">·</span>
+      2 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>During program development, handling pagination is a relatively frequent task we encounter, because software nowadays is basically all tied to databases. But efficiency is what we pursue. If, as in the past, we select all records that meet the conditions and then perform pagination processing, we will waste a great deal of system processing time.To improve efficiency, we should now select only the data we need, reducing the database&rsquo;s processing time. The following are common SQL pagination methods:</p>
+<ol>
+<li>SQL Server and Access databases</li>
+</ol>
+<p>These are both Microsoft databases, part of the same family, and their basic operations are similar. The following pagination statement is commonly used:</p>
+<p>PAGESIZE: the number of records displayed per page</p>
+<p>CURRENTPAGE: the current page number</p>
+<p>The name of the data table is: components</p>
+<p>The indexed primary key is: id</p>
+<p>select top PAGESIZE * from components where id not in<br>
+(select top (PAGESIZE*(CURRENTPAGE-1))<br>
+id from components order by id)order by id</p>
+<p>For example:</p>
+<p>select top 10 * from components where id not in<br>
+(select top 10*10 id from components order by id)<br>
+order by id</p>
+<p>This starts selecting from the 101st record and selects only the first 10 records.</p>
+<ol start="2">
+<li>Oracle database</li>
+</ol>
+<p>Because the Oracle database does not have the Top keyword, it cannot be operated like Microsoft&rsquo;s databases here. Here there isTwo methods:(1) One is to use the opposite.</p>
+<p>PAGESIZE: number of records displayed per page</p>
+<p>CURRENTPAGE: current page number</p>
+<p>The name of the data table is: components</p>
+<p>The index primary key is: id</p>
+<p>select * from components where id not<br>
+in(select id from components where<br>
+rownum&lt;=(PAGESIZE*(CURRENTPAGE-1)))<br>
+and rownum&lt;=PAGESIZE order by id;</p>
+<p>Example as follows:</p>
+<p>select * from components where id not in<br>
+(select id from components where rownum&lt;=100)<br>
+and rownum&lt;=10 order by id;</p>
+<p>Start selecting from record 101, and select the first 10 records.</p>
+<p>(2) Use minus, which in Chinese means subtract.</p>
+<p>select * from components where rownum<br>
+&lt;=(PAGESIZE*(CURRENTPAGE-1)) minus<br>
+select * from components where rownum<br>
+&lt;=(PAGESIZE*(CURRENTPAGE-2));<br>
+For example: select * from components where<br>
+rownum&lt;=10 minus select * from components<br>
+where rownum&lt;=5;.</p>
+<p>(3) Another approach uses Oracle&rsquo;s rownum, which is a sequence number automatically returned by Oracle queries and is generally not displayed, but can be seen via select rownum from [table name]. Note that it runs from 1 to the current total number of records.</p>
+<p>select * from (select rownum tid,components.<br>
+* from components where rownum&lt;=100) where tid&lt;=10;</p>
+<ol start="3">
+<li>MySQL Database</li>
+</ol>
+<p>MySQL can implement this using the limit clause</p>
+<p>select * from tablename limit start,number</p>
+<p>Returns number records starting from the (start+1)th record.</p>
+<p>Source: CCIDnet</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Microsoft.html" rel="tag">Microsoft</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/238.html"><span>← Newer</span>US Tech Blog Ranks Top 10 Consumer Web Applications of 2008</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/240.html"><span>Older →</span>Methods for Quickly Retrieving the Record Count of SQL Server Database Tables with Large Data Volumes</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/374.html">Microsoft IIS Tool: Microsoft Web Platform</a><span>→</span></li>
+    <li><a href="../../info/archives/240.html">Methods for Quickly Retrieving the Record Count of SQL Server Database Tables with Large Data Volumes</a><span>→</span></li>
+    <li><a href="../../info/archives/59.html">Improving Performance with SQL Server 2000 Indexed Views</a><span>→</span></li>
+    <li><a href="../../info/archives/51.html">Some Notes on SQL Server</a><span>→</span></li>
+    <li><a href="../../info/archives/50.html">Inner Join and Outer Join in SQL Server</a><span>→</span></li>
+    <li><a href="../../info/archives/49.html">SQL Server Stored Procedure Programming Tips and Techniques</a><span>→</span></li>
+    <li><a href="../../info/archives/483.html">Microsoft&#39;s Dazzling Turnaround on Silverlight</a><span>→</span></li>
+    <li><a href="../../info/archives/397.html">What will happen on the day Microsoft closes the net?</a><span>→</span></li>
+    <li><a href="../../info/archives/324.html">Microsoft&#39;s Five Major Web Services</a><span>→</span></li>
+    <li><a href="../../info/archives/313.html">Differences between Hyper-V and VMware</a><span>→</span></li>
+    <li><a href="../../info/archives/291.html">Discussing National Security in Light of the MSN Service Outage</a><span>→</span></li>
+    <li><a href="../../info/archives/285.html">Microsoft launches global search brand Bing, with Chinese name set as Bing</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I. Private Key Encryption Scheme
+Encryption is an indispensable means of information protection. Currently there are two basic encryption methods, namely …">
+  <meta name="author" content="William Long">
+  <title>Implementing Private Key Encryption of Chinese and English Text with VB6 | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/53.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Implementing Private Key Encryption of Chinese and English Text with VB6 | Web &amp; Business">
+  <meta property="og:description" content="I. Private Key Encryption Scheme
+Encryption is an indispensable means of information protection. Currently there are two basic encryption methods, namely …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/53.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Implementing Private Key Encryption of Chinese and English Text with VB6</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Implementing Private Key Encryption of Chinese and English Text with VB6</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-06-08">June 8, 2007</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I. Private Key Encryption Scheme</p>
+<p>Encryption is an indispensable means of information protection. Currently there are two basic encryption methods, namely private key encryption and public key encryption. With VB, you can implement simple private key encryption using a custom algorithm, or implement complex public key encryption by calling the Crypto API interface. For encrypted data, if it is transmitted over the Internet/Intranet, integrity verification is also necessary. This article introduces a private key encryption technique that can not only encrypt English text, but also effectively encrypt Chinese characters, and can also perform data integrity verification. The encryption/decryption principle diagram is as follows:</p>
+<p>Ciphertext = HASH(DateTime)+HASH(DateTime+Key)+HASH(Text)+Encryption(Text,HASH(DateTime)+HASH(DateTime+Key)+HASH(Text))</p>
+<p>II. VB Specific Implementation Techniques</p>
+<ol>
+<li>Basic encryption/decryption function (XOR):</li>
+</ol>
+<p>VB provides an XOR function, which can perform exclusive OR on characters, numbers, and Boolean variables. The result of two XOR operations is the original value. Therefore, it is the basic encryption/decryption function.</p>
+<p>For example: Ascw(&ldquo;息&rdquo;) XOR 28 yields 24943, 24943 XOR 28 yields 24687, and Chrw(24687) yields &ldquo;息&rdquo;.</p>
+<ol start="2">
+<li>Encryption and decryption methods for Chinese characters</li>
+</ol>
+<p>In VB, character handling is quite complex, especially when Chinese and English characters are mixed together, where the results are even more unpredictable. Internally, VB treats all characters as Unicode, and VB supports three types of character sets and provides corresponding character-handling functions.</p>
+<p>The three types of character sets supported by VB are:</p>
+<p>(1) ANSI: one byte represents one character, and Chinese characters are treated as two ANSI characters;</p>
+<p>(2) DBCS: Double-Byte Character Set, where 0~128 represents ASCII characters, ASCII characters are 1 byte in length, and East Asian characters such as Chinese characters are 2 bytes in length, with Chinese characters treated as one DBCS character;</p>
+<p>(3) Unicode: each character is represented by two bytes. ISO has defined a number in the range 0~65,535 (216 -1) for virtually every character and symbol of every language, and Chinese characters are treated as one Unicode character.</p>
+<p>In VB6, string-handling functions come in ANSI/DBCS versions, binary versions, and Unicode versions. Therefore, handling Chinese characters is quite complex.</p>
+<p>For example:</p>
+<p>Asc (returns the ANSI/DBCS character code of the first character);</p>
+<p>AscB (returns the value of the first byte);</p>
+<p>AscW (returns the code of the first Unicode character).</p>
+<p>For example: Asc(&ldquo;息&rdquo;) is: -12382, Chr(-12382) is: 息, AscW(&ldquo;息&rdquo;) is: 24687, Chrw(24687) is: 息.</p>
+<p>Repeated experiments have confirmed that using the Unicode character set and Unicode character set functions can effectively encrypt Chinese characters.</p>
+<p>In this encryption and decryption scheme, the following functions are used for both Chinese and English characters:</p>
+<p>AscW( ): Returns the code of the first Unicode character; each English letter and Chinese character is treated as one character with a length of 1;</p>
+<p>Mid( ): Extracts a substring; each English letter and Chinese character is treated as one character;</p>
+<p>ChrW( ): Returns the Unicode character corresponding to the code; the character is either an English letter or a Chinese character;</p>
+<p>Len( ) function: Returns the length of a string; each English character and Chinese character has a length of 1.</p>
+<p>For usage, see the statement in the custom function Doxor( ):</p>
+<p>Public Sub DoXor(ByRef msFileText as String)</p>
+<p>This function performs an XOR 27 operation on the string in msFileText; English letters and Chinese characters are each treated as one character.</p>
+<p>The encrypting party calls this module for encryption, and the decrypting party calls this module for decryption.</p>
+<p>Use the Unicode functions AscW and ChrW to correctly handle all Chinese characters.</p>
+<p>Using the ASC functions Asc and Chr cannot correctly handle all Chinese characters.</p>
+<p>Dim intC As Integer<br>
+Dim intB As Integer<br>
+Dim lngI As Long</p>
+<p>Next, use Rnd to generate a random sequence of numbers, then obtain a corresponding integer based on Int(Rnd * 2 ^ 7),</p>
+<p>and then XOR that integer with the characters in msFileText.<br>
+For lngI = 1 To Len(msFileText)<br>
+intC = AscW(Mid(msFileText, lngI, 1))<br>
+intB = Int(Rnd * 2 ^ 7)<br>
+&lsquo;Choosing &lt; =127 can correctly handle Chinese characters, ChrW(n): n has a range<br>
+Mid(msFileText, lngI, 1) = ChrW(intC Xor intB)<br>
+Next lngI<br>
+End Sub</p>
+<p>When reading and writing text files (.txt) that contain Chinese characters (plaintext, ciphertext), the issue of Chinese characters must also be considered, mainly the length issue. With different statements/functions, the read results differ, and some exceed the actual length.The specific handling method is: use ASCII format:<br>
+① Read plaintext, read ciphertext:</p>
+<p>Open FileOldName For Binary As #1<br>
+sHead = Input(LOF(1), #1)<br>
+Close #1</p>
+<p>Note: The following method cannot be used, because it treats Chinese characters as two characters, causing the read sHead to exceed the actual length (excess length = number of Chinese characters):<br>
+Open FileOldName For Binary As #1<br>
+sHead = Space(LOF(1))<br>
+Input #1, sHead<br>
+Get #1, , sHead<br>
+Close #1</p>
+<p>② Write ciphertext, write plaintext<br>
+Open FileNewName For Binary As #1<br>
+ &lsquo;Save as AscwII format<br>
+Put #1, , ET<br>
+Close #1</p>
+<ol start="3">
+<li>Hash function<br>
+A hash function is a concept in cryptography and mathematics. Its role is to be able to generate a unique value based on a given input string, file, or other type of binary data. In addition, the algorithm used by this function can ensure that people cannot reverse-derive the original information of that value from it.</li>
+</ol>
+<p>For a Hash function, the choice of its initial value (seed value) is crucial.To ensure that both parties generating and checking the hash code use the same initial value, a fixed pseudo-random initial value can be chosen.</p>
+<p>VB provides a function Rnd() that returns a random number, as well as Randomize() for initializing the random number generator:</p>
+<p>Rnd function format: Rnd[(number)]. If number &lt; 0, the same result is obtained each time using number as the random number seed.</p>
+<p>Randomize function format: Randomize[(number)]. Randomize initializes the random number generator of the Rnd function with number. This random number generator gives number a new seed value. If omitted, the value returned by the system timer is used as the new seed value. To obtain a repeating sequence of random numbers, call the Rnd function with a negative argument directly before using Randomize with a numeric argument.</p>
+<p>In this encryption/decryption scheme, to ensure that the sender (encrypting party) and the receiver (decrypting party) obtain the same random seed value, the seed value is initialized (in a procedure named Initialize) before calling DOXOR in the HASH function:</p>
+<p>Private Sub Initialize(vKeyString As String)<br>
+Dim intI As Integer, intJ As Integer<br>
+Randomize Rnd(-1)　&lsquo;Obtain the initial value (seed value)<br>
+ , the initial value is the same for each call</p>
+<p>&lsquo;A random number sequence is obtained from the initial value (seed value); each time Initialize is called, the initial value is the same. As long as vKeyString is the same, the generated random number sequence will definitely be the same<br>
+For intI=1 To Len(vKeyString)<br>
+intJ=Rnd(-Rnd * AscW(Mid(vKeyString, intI, 1)))<br>
+Randomize intJ<br>
+Next intI<br>
+End Sub</p>
+<p>With the knowledge above, we can design a HASH function. In this encryption and decryption scheme, the HASH function is as follows:</p>
+<p>Public Function Hash(ET As String) As String<br>
+Dim BitLenString as String, KeyString as String,<br>
+FileText as String<br>
+BitLenString=&ldquo;12345678&rdquo;</p>
+<p>KeyString = ET &amp; BitLenString<br>
+ Call Initialize(KeyString)<br>
+ &lsquo;Generate a random number sequence based on KeyString<br>
+FileText = ET &amp;BitLenString<br>
+Call DoXor(FileText)<br>
+ &lsquo;Encrypt FileText based on the above random number sequence</p>
+<p>KeyString = FileText<br>
+ Call Initialize(KeyString)<br>
+ &lsquo;Generate a new random number sequence based on the above encryption result<br>
+FileText = BitLenString<br>
+Call DoXor(FileText)<br>
+ &lsquo;Encrypt FileText based on the above random number sequence, 8 characters</p>
+<p>Hash = FileText<br>
+ &lsquo;Send the 8 characters as the HASH value<br>
+End Function</p>
+<ol start="4">
+<li>Encryption process implementation<br>
+Public Sub Encrypt()<br>
+Dim sHead As String, DH As String,<br>
+ ET As String, n As Long,,<br>
+ KeyString as String, FileText as String<br>
+Dim PasswordChar　FileOldName<br>
+As String, FileNewName As String</li>
+</ol>
+<p>PasswordChar = InputBox(&ldquo;Encryption password:&rdquo;)<br>
+FileOldName = InputBox(&ldquo;Plaintext filename (.txt):&rdquo;)<br>
+FileNewName = InputBox(&ldquo;Ciphertext filename (.txt):&rdquo;)</p>
+<p>Open FileOldName For Binary As #1<br>
+ &rsquo; FileOldName must be in ascwII format<br>
+ET = Input(LOF(1), #1)<br>
+Close #1</p>
+<p>DH = Hash(Date &amp; Str(Timer))<br>
+ &lsquo;Add timestamp<br>
+sHead =DH &amp; Hash(DH &amp; PasswordChar)<br>
+ &amp;Hash(ET)&rsquo; generates the encryption key for the plaintext, 8+8+8 character bits</p>
+<p>KeyString = sHead<br>
+Call Initialize(KeyString)<br>
+ &lsquo;Generate a random number sequence based on the plaintext encryption key<br>
+FileText = ET</p>
+<p>DoXor(FileText)<br>
+ &lsquo;Encrypt the plaintext using the above random number sequence<br>
+ET = FileText</p>
+<p>Open FileNewName For Binary As #1<br>
+&lsquo;Save in ascwII format<br>
+Put #1, , sHead + ET<br>
+Close #1<br>
+MsgBox (&ldquo;Encryption complete!&rdquo;)<br>
+End Sub</p>
+<ol start="5">
+<li>Implementation of the Decryption Process</li>
+</ol>
+<p>Public Sub Decrypt()<br>
+Dim sHead As String, KeyString as String, FileText as String<br>
+Dim DH As String, ET As String,<br>
+TH As String, n As Long<br>
+Dim PasswordChar FileOldName<br>
+As String, FileNewName As String</p>
+<p>PasswordChar = InputBox(&ldquo;Decryption password:&rdquo;)<br>
+FileOldName = InputBox(&ldquo;Ciphertext file name (.txt):&rdquo;)<br>
+FileNewName = InputBox(&ldquo;Name of the file to store the plaintext (.txt):&rdquo;)</p>
+<p>Open FileOldName For Binary As #1<br>
+sHead = Input(LOF(1), #1)<br>
+Close #1</p>
+<p>DH = Mid(sHead, 1, 8)<br>
+ &lsquo;Get DH<br>
+TH = Mid(sHead, 17, 8)<br>
+ &rsquo; Obtain TH<br>
+ET = Mid(sHead, 25, Len(sHead) - 24)<br>
+ &rsquo; Obtain ET<br>
+sHead = Mid(sHead, 1, 24)<br>
+&rsquo; Obtain DH+KH+TH decryption key, 8+8+8 character bits</p>
+<p>If InStr(sHead, Hash(DH &amp; PasswordChar))<br>
+ &lt; &gt; 9 Then &rsquo; Password verification<br>
+MsgBox (&ldquo;Incorrect password!&rdquo;)<br>
+Exit Sub<br>
+End If</p>
+<p>KeyString = sHead<br>
+Call Initialize(KeyString)<br>
+ &rsquo; Use DH+KH+TH decryption key to generate decryption random number sequence,<br>
+FileText = ET<br>
+DoXor(FileText)<br>
+ &rsquo; Decrypt according to the above random number sequence<br>
+ET= FileText<br>
+ &rsquo; Store plaintext in ET</p>
+<p>If TH&lt; &gt;Hash(ET) Then<br>
+ &rsquo; Integrity verification<br>
+MsgBox (&ldquo;Ciphertext has been modified, integrity is incorrect!&rdquo;)<br>
+Exit Sub<br>
+End If</p>
+<p>Open FileNewName For Binary As #1<br>
+ &lsquo;Save as ascwII format<br>
+Put #1, , ET<br>
+Close #1<br>
+MsgBox (&ldquo;Decryption complete!&rdquo;)<br>
+End Sub</p>
+<p>III. Discussion of Encryption Bit Length</p>
+<p>The encryption strength of this encryption/decryption scheme is 8+8+8=24 bits. If higher-bit encryption is desired, the scheme can be slightly modified to achieve it. To achieve 128-bit encryption strength, the HASH function can be modified as follows: BitLenString = any 128-character string.</p>
+<p>For example: BitLenString=&ldquo;ABCDEFGHIJKLMNOPQRSTUVWXYZ1234&rdquo;, then the encryption bit length is 30*3=90 bits.</p>
+<p>IV. Summary</p>
+<p>One of the greatest features of this encryption/decryption scheme is that it does not use the user password to directly encrypt the plaintext; instead, it performs a HASH mapping (which is also encryption in implementation) on the private key, then combines it with a random number sequence and other information to form an encryption string of a specific bit length, which is then used to encrypt the plaintext. This makes the encryption strength independent of the length of the user password and makes the encryption method more secure.</p>
+<p>Another major feature of this encryption/decryption scheme is that it uses a time stamp during encryption, so the ciphertext differs after each encryption.</p>
+<p>The third major feature of this encryption/decryption scheme is that it supports integrity verification.</p>
+<p>The Active X DLL/EXE components generated by this encryption program can run directly in other systems under Windows.</p>
+<p>Wu Yefu, Wuhan University of Transportation Science and Technology</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/52.html"><span>← Newer</span>How to Avoid Low SQL Execution Efficiency in ASP</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/54.html"><span>Older →</span>Solutions for Building a Secure Web Site Based on NT/2000</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/43.html">Complete VB source code for a templated screensaver program</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/41.html">Writing Network Monitoring Software with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/40.html">What exactly has VB done for us?</a><span>→</span></li>
+    <li><a href="../../info/archives/39.html">Keyboard Ghost VB Version</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

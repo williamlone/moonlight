@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Many people don&rsquo;t know how SQL statements are executed in SQL Server, and they worry that the SQL statements they write will be misunderstood by SQL …">
+  <meta name="author" content="William Long">
+  <title>Query Optimization and Pagination Algorithm Solutions for Massive Databases | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/241.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Query Optimization and Pagination Algorithm Solutions for Massive Databases | Web &amp; Business">
+  <meta property="og:description" content="Many people don&rsquo;t know how SQL statements are executed in SQL Server, and they worry that the SQL statements they write will be misunderstood by SQL …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/241.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/server.html">server</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Query Optimization and Pagination Algorithm Solutions for Massive Databases</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/server.html">server</a></p>
+    <h1>Query Optimization and Pagination Algorithm Solutions for Massive Databases</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-12-31">December 31, 2008</time>
+      <span aria-hidden="true">·</span>
+      23 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Many people don&rsquo;t know how SQL statements are executed in SQL Server, and they worry that the SQL statements they write will be misunderstood by SQL Server. For example:<br>
+select * from table1 where name=&lsquo;zhangsan&rsquo; and tID &gt; 10000<br>
+ 　and the execution of:<br>
+select * from table1 where tID &gt; 10000 and name=&lsquo;zhangsan&rsquo;<br>
+Some people don&rsquo;t know whether the execution efficiency of the above two statements is the same, because if you simply look at the order of the statements, these two statements are indeed different. If tID is a clustered index, then the latter statement only needs to search from the records after the 10000th record in the table; while the former statement must first search the entire table to see how many records have name=&lsquo;zhangsan&rsquo;, and then filter the query results according to the restriction condition tID&gt;10000.<br>
+In fact, such worry is unnecessary. SQL Server has a &ldquo;query analysis optimizer&rdquo; that can evaluate the search conditions in the where clause and determine which index can narrow the search space of the table scan, that is, it can achieve automatic optimization.<br>
+Although the query optimizer can automatically perform query optimization based on the where clause, it is still necessary for everyone to understand the working principle of the &ldquo;query optimizer&rdquo;; otherwise, sometimes the query optimizer will not perform fast queries according to your intentions.</p>
+<p>During the query analysis phase, the query optimizer examines each stage of the query and determines whether it is useful to limit the amount of data that needs to be scanned. If a stage can be used as a scan parameter (SARG), it is called optimizable, and an index can be used to quickly obtain the required data.<br>
+Definition of SARG: an operation used to restrict a search, because it usually refers to a specific match, a match within a range of values, or an AND conjunction of two or more conditions. The form is as follows:<br>
+column_name operator <constant or variable><br>
+or<br>
+<constant or variable> operator column_name<br>
+The column name can appear on one side of the operator, while the constant or variable appears on the other side. For example:<br>
+Name=’Zhang San’<br>
+Price&gt;5000<br>
+5000&lt;Price<br>
+Name=’Zhang San’ and Price&gt;5000<br>
+If an expression does not conform to the SARG form, then it cannot restrict the scope of the search, which means SQL SERVER must determine for every row whether it satisfies all the conditions in the WHERE clause. Therefore, an index is useless for expressions that do not conform to the SARG form.<br>
+Having introduced SARG, let us now summarize the experience of using SARG and the lessons encountered in practice that differ from the conclusions found in some materials:1. Whether a Like statement belongs to SARG depends on the type of wildcard used</p>
+<p>For example: name like ‘Zhang%’ — this qualifies as SARG.</p>
+<p>Whereas: name like ‘%Zhang’ does not qualify as SARG.</p>
+<p>The reason is that the wildcard % at the beginning of the string prevents the index from being used.</p>
+<ol start="2">
+<li>or causes a full table scan</li>
+</ol>
+<p>Name=’Zhang San’ and price&gt;5000 qualifies as SARG, whereas: Name=’Zhang San’ or price&gt;5000 does not conform to SARG. Using or causes a full table scan.</p>
+<ol start="3">
+<li>Statements that do not satisfy the SARG form due to non-operators and functions</li>
+</ol>
+<p>The most typical case of statements that do not satisfy the SARG form is statements containing non-operators, such as: NOT, !=, &lt;&gt;, !&lt;, !&gt;, NOT EXISTS, NOT IN, NOT LIKE, etc., as well as functions. Here are several examples that do not satisfy the SARG form:</p>
+<p>ABS(price)&lt;5000</p>
+<p>Name like ‘%San’</p>
+<p>Some expressions, such as:</p>
+<p>WHERE price*2&gt;5000</p>
+<p>SQL SERVER will also consider this as SARG, and SQL SERVER will convert this expression to:</p>
+<p>WHERE price&gt;2500/2</p>
+<p>But we do not recommend using it this way, because sometimes SQL SERVER cannot guarantee that this conversion is completely equivalent to the original expression.</p>
+<ol start="4">
+<li>The effect of IN is equivalent to OR</li>
+</ol>
+<p>Statement:</p>
+<p>Select * from table1 where tid in (2,3)</p>
+<p>and</p>
+<p>Select * from table1 where tid=2 or tid=3</p>
+<p>are the same; both cause a full table scan, and if there is an index on tid, the index will also become invalid.</p>
+<ol start="5">
+<li>
+<p>Use NOT as little as possible</p>
+</li>
+<li>
+<p>The execution efficiency of exists and in is the same</p>
+</li>
+</ol>
+<p>Many sources state that exists has higher execution efficiency than in, and that not exists should be used instead of not in whenever possible. But in fact, I ran a test and found that whether or not they are preceded by not, the execution efficiency between the two is the same. Because subqueries are involved, for this test we used SQL SERVER&rsquo;s built-in pubs database. Before running, we can turn on SQL SERVER&rsquo;s statistics I/O status.</p>
+<p>(1) select title,price from titles where title_id in (select title_id from sales where qty&gt;30)</p>
+<p>The execution result of this statement is:</p>
+<p>Table &lsquo;sales&rsquo;. Scan count 18, logical reads 56, physical reads 0, read-ahead reads 0.</p>
+<p>Table &rsquo;titles&rsquo;.Scan count 1, logical reads 2, physical reads 0, read-ahead reads 0.</p>
+<p>(2) select title,price from titles where exists (select * from sales where sales.title_id=titles.title_id and qty&gt;30)</p>
+<p>The execution result of the second statement is:</p>
+<p>Table &lsquo;sales&rsquo;. Scan count 18, logical reads 56, physical reads 0, read-ahead reads 0.</p>
+<p>Table &rsquo;titles&rsquo;. Scan count 1, logical reads 2, physical reads 0, read-ahead reads 0.</p>
+<p>From this we can see that the execution efficiency of using exists and using in is the same.</p>
+<ol start="7">
+<li>Using the function charindex() has the same execution efficiency as LIKE with a leading wildcard %</li>
+</ol>
+<p>Earlier, we mentioned that if a wildcard % is placed before LIKE, it will cause a full table scan, so its execution efficiency is low. However, some materials claim that using the function charindex() instead of LIKE will greatly improve speed. Through my testing, I found that this claim is also incorrect:</p>
+<p>select gid,title,fariqi,reader from tgongwen where charindex(&lsquo;刑侦支队&rsquo;,reader)&gt;0 and fariqi&gt;&lsquo;2004-5-5&rsquo;</p>
+<p>Time taken: 7 seconds. Additionally: scan count 4, logical reads 7155, physical reads 0, read-ahead reads 0.</p>
+<p>select gid,title,fariqi,reader from tgongwen where reader like &lsquo;%&rsquo; + &lsquo;Criminal Investigation Detachment&rsquo; + &lsquo;%&rsquo; and fariqi&gt;&lsquo;2004-5-5&rsquo;</p>
+<p>Time taken: 7 seconds. Additionally: scan count 4, logical reads 7155, physical reads 0, read-ahead reads 0.</p>
+<ol start="8">
+<li>UNION is not absolutely more efficient than OR</li>
+</ol>
+<p>We have already discussed that using OR in the where clause causes a full table scan. Generally, all the materials I have seen recommend using UNION instead of OR here. Facts have proven that this statement is applicable to most cases.</p>
+<p>select gid,fariqi,neibuyonghu,reader,title from Tgongwen where fariqi=&lsquo;2004-9-16&rsquo; or gid&gt;9990000</p>
+<p>Time taken: 68 seconds. Scan count 1, logical reads 404008, physical reads 283, read-ahead reads 392163.</p>
+<p>select gid,fariqi,neibuyonghu,reader,title from Tgongwen where fariqi=&lsquo;2004-9-16&rsquo;</p>
+<p>union</p>
+<p>select gid,fariqi,neibuyonghu,reader,title from Tgongwen where gid&gt;9990000</p>
+<p>Time taken: 9 seconds. Scan count 8, logical reads 67489, physical reads 216, read-ahead 7499.</p>
+<p>It seems that using union is generally much more efficient than using or.</p>
+<p>However, through testing, the author found that if the query columns on both sides of or are the same, then using union actually performs much worse than using or, even though here union scans an index while or scans the full table.</p>
+<p>select gid,fariqi,neibuyonghu,reader,title from Tgongwen where fariqi=&lsquo;2004-9-16&rsquo; or fariqi=&lsquo;2004-2-5&rsquo;</p>
+<p>Time taken: 6423 milliseconds. Scan count 2, logical reads 14726, physical reads 1, read-ahead 7176.</p>
+<p>select gid,fariqi,neibuyonghu,reader,title from Tgongwen where fariqi=&lsquo;2004-9-16&rsquo;</p>
+<p>union</p>
+<p>select gid,fariqi,neibuyonghu,reader,title from Tgongwen where  fariqi=&lsquo;2004-2-5&rsquo;</p>
+<p>Elapsed time: 11640 milliseconds. Scan count 8, logical reads 14806, physical reads 108, read-ahead reads 1144.</p>
+<ol start="9">
+<li>Field extraction should follow the principle of &ldquo;extract only as much as needed&rdquo; and avoid &ldquo;select *&rdquo;</li>
+</ol>
+<p>Let&rsquo;s do an experiment:</p>
+<p>select top 10000 gid,fariqi,reader,title from tgongwen order by gid desc</p>
+<p>Time taken: 4673 milliseconds</p>
+<p>select top 10000 gid,fariqi,title from tgongwen order by gid desc</p>
+<p>Time taken: 1376 milliseconds</p>
+<p>select top 10000 gid,fariqi from tgongwen order by gid desc</p>
+<p>Time taken: 80 milliseconds</p>
+<p>From this we can see that each time we extract one fewer field, the data retrieval speed improves accordingly. How much it improves also depends on the size of the field you drop.</p>
+<ol start="10">
+<li>count(*) is not slower than count(field)</li>
+</ol>
+<p>Some materials say: using * will count all columns, which is obviously less efficient than specifying a single column name. This claim is actually unfounded.Let&rsquo;s take a look:</p>
+<p>select count(*) from Tgongwen</p>
+<p>Time taken: 1500 milliseconds</p>
+<p>select count(gid) from Tgongwen</p>
+<p>Time taken: 1483 milliseconds</p>
+<p>select count(fariqi) from Tgongwen</p>
+<p>Time taken: 3140 milliseconds</p>
+<p>select count(title) from Tgongwen</p>
+<p>Time taken: 52050 milliseconds</p>
+<p>From the above, we can see that using count(*) and using count(primary key) have comparable speed, yet count(*) aggregates faster than any other field except the primary key, and the longer the field, the slower the aggregation. I think that if count(*) is used, SQL SERVER will probably automatically find the smallest field to aggregate on. Of course, if you directly write count(primary key), it will be more straightforward.</p>
+<ol start="11">
+<li>Ordering by the clustered index column with order by is the most efficient</li>
+</ol>
+<p>Let&rsquo;s take a look: (gid is the primary key, fariqi is the clustered index column)</p>
+<p>select top 10000 gid,fariqi,reader,title from tgongwen</p>
+<p>Time taken: 196 milliseconds. Scan count 1, logical reads 289, physical reads 1, read-ahead 1527.</p>
+<p>select top 10000 gid,fariqi,reader,title from tgongwen order by gid asc</p>
+<p>Time taken: 4720 milliseconds. Scan count 1, logical reads 41956, physical reads 0, read-ahead reads 1287.</p>
+<p>select top 10000 gid,fariqi,reader,title from tgongwen order by gid desc</p>
+<p>Time taken: 4736 milliseconds. Scan count 1, logical reads 55350, physical reads 10, read-ahead reads 775.</p>
+<p>select top 10000 gid,fariqi,reader,title from tgongwen order by fariqi asc</p>
+<p>Time taken: 173 milliseconds. Scan count 1, logical reads 290, physical reads 0, read-ahead reads 0.</p>
+<p>select top 10000 gid,fariqi,reader,title from tgongwen order by fariqi desc</p>
+<p>Time taken: 156 milliseconds. Scan count 1, logical reads 289, physical reads 0, read-ahead reads 0.</p>
+<p>From the above we can see that the speed without sorting and the number of logical reads are both the same as those of “order by clustered index column”</p>
+<p>The speed is comparable, but all of these are much faster than queries using &ldquo;order by a non-clustered index column.&ldquo;At the same time, when sorting by a certain field, whether in ascending or descending order, the speed is basically comparable.</p>
+<ol start="12">
+<li>Efficient TOP</li>
+</ol>
+<p>In fact, when querying and extracting extremely large datasets, the biggest factor affecting database response time is not data lookup, but physical I/O operations. For example:</p>
+<p>select top 10 * from (</p>
+<p>select top 10000 gid,fariqi,title from tgongwen</p>
+<p>where neibuyonghu=&lsquo;办公室&rsquo;</p>
+<p>order by gid desc) as a</p>
+<p>order by gid asc</p>
+<p>Theoretically speaking, the execution time of this entire statement should be longer than that of the subquery, but the opposite is true. This is because the subquery returns 10,000 records after execution, while the entire statement returns only 10 records, so the biggest factor affecting database response time is physical I/O operations. And one of the most effective ways to limit physical I/O operations here is to use the TOP keyword. The TOP keyword is a system-optimized term in SQL SERVER used to extract the first few records or the first few percent of data. Through practical application, the author has found that TOP is indeed very useful and highly efficient.However, this keyword does not exist in another large database, ORACLE, which is certainly a pity, although in ORACLE it can be solved using other methods (such as rownumber). In the later discussion on &ldquo;implementing a stored procedure for paginated display of tens of millions of records,&rdquo; we will use the TOP keyword.</p>
+<p>Up to this point, we have discussed methods for quickly querying the data you need from a large-capacity database. Of course, the methods we have introduced are all &ldquo;soft&rdquo; methods. In practice, we also need to consider various &ldquo;hard&rdquo; factors, such as network performance, server performance, operating system performance, and even network cards, switches, and so on.</p>
+<p>　III. Implementing a General-Purpose Stored Procedure for Paginated Display of Both Small and Massive Data Volumes</p>
+<p>When building a web application, paginated browsing functionality is indispensable. This is a very common problem in database processing. The classic data pagination method is the ADO recordset pagination method, which uses ADO&rsquo;s built-in pagination functionality (via cursors) to implement pagination. However, this pagination method is only suitable for situations with relatively small data volumes, because cursors themselves have drawbacks: cursors are stored in memory and consume a lot of memory. Once a cursor is created, it locks the relevant records until the cursor is canceled. Cursors provide a means of row-by-row scanning within a specific set. Generally, cursors are used to traverse data row by row and perform different operations according to different data retrieval conditions. However, for cursors defined on multiple tables and large tables (large data sets), looping can easily cause the program to enter a lengthy wait or even freeze.</p>
+<p>More importantly, for very large data models, when performing paginated retrieval, loading the entire data source every time as in the traditional approach is a huge waste of resources. The popular pagination methods today generally retrieve a block of data the size of a page rather than retrieving all the data and then stepping through row by row.</p>
+<p>The earliest method that reasonably implemented extracting data based on page size and page number was probably the &ldquo;Russian stored procedure.&rdquo; This stored procedure used a cursor, and due to the limitations of cursors, this method was not widely accepted.</p>
+<p>Later, someone online modified this stored procedure. The following stored procedure is a pagination stored procedure written in combination with our office automation example:</p>
+<p>CREATE procedure pagination1</p>
+<p>(@pagesize int,  &ndash; page size, e.g., 20 records stored per page</p>
+<p>@pageindex int   &ndash; current page number</p>
+<p>)</p>
+<p>as</p>
+<p>set nocount on</p>
+<p>begin</p>
+<p>declare @indextable table(id int identity(1,1),nid int)  &ndash; define table variable</p>
+<p>declare @PageLowerBound int  &ndash; define the lower bound of this page</p>
+<p>declare @PageUpperBound int &ndash;Define the top code for this page</p>
+<p>set @PageLowerBound=(@pageindex-1)*@pagesize</p>
+<p>set @PageUpperBound=@PageLowerBound+@pagesize</p>
+<p>set rowcount @PageUpperBound</p>
+<p>insert into @indextable(nid) select gid from TGongwen where fariqi &gt;dateadd(day,-365,getdate()) order by fariqi desc</p>
+<p>select O.gid,O.mid,O.title,O.fadanwei,O.fariqi from TGongwen O,@indextable t where O.gid=t.nid</p>
+<p>and t.id&gt;@PageLowerBound and t.id&lt;<a href="mailto:=@PageUpperBound">=@PageUpperBound</a>
+ order by t.id</p>
+<p>end</p>
+<p>set nocount off</p>
+<p>The above stored procedure uses the latest SQL SERVER technology—table variables. It should be said that this stored procedure is also an excellent pagination stored procedure.</p>
+<p>Of course, in this process, you can also write the table variable as a temporary table: CREATE TABLE #Temp. But obviously, in SQL SERVER, using a temporary table is not as fast as using a table variable. So when I first started using this stored procedure, I felt it was very good, and the speed was also better than the original ADO. But later, I discovered a better method than this one.I once saw a short article online titled &ldquo;A Method for Retrieving Records from the n-th to the m-th Row in a Data Table,&rdquo; the full text of which is as follows:</p>
+<p>Retrieve records from the n-th to the m-th row in the publish table:<br>
+SELECT TOP m-n+1 *<br>
+FROM publish<br>
+WHERE (id NOT IN<br>
+(SELECT TOP n-1 id<br>
+FROM publish))</p>
+<p>id is the key of the publish table</p>
+<p>When I saw this article at the time, I was truly invigorated, and I thought the approach was excellent. Later, when I was working on an office automation system (ASP.NET + C# + SQL SERVER), I suddenly remembered this article, and I thought that if this statement were modified, it could be a very good pagination stored procedure.So I searched all over the web for this article. Unexpectedly, before I found the article, I came across a pagination stored procedure written based on this statement. This stored procedure is also one of the more popular pagination stored procedures at present. I very much regret not being the first to transform this piece of text into a stored procedure:</p>
+<p>CREATE PROCEDURE pagination2<br>
+(<br>
+ @SQL nVARCHAR(4000),    &ndash;SQL statement without the sorting clause<br>
+ @Page int,              &ndash;page number<br>
+ @RecsPerPage int,       &ndash;number of records per page<br>
+ @ID VARCHAR(255),       &ndash;unique ID number that needs to be sorted<br>
+ @Sort VARCHAR(255)     &ndash;Sort field and rules<br>
+)<br>
+AS</p>
+<p>DECLARE @Str nVARCHAR(4000)</p>
+<p>SET @Str=&lsquo;SELECT   TOP &lsquo;+CAST(@RecsPerPage AS VARCHAR(20))+&rsquo; * FROM (<a href="mailto:%27&#43;@SQL&#43;%27">&rsquo;+@SQL+&rsquo;</a>
+) T WHERE <a href="mailto:T.%27&#43;@ID&#43;%27NOT">T.&rsquo;+@ID+&lsquo;NOT</a>
+ IN<br>
+(SELECT  TOP &lsquo;+CAST((@RecsPerPage*(@Page-1)) AS VARCHAR(20))+&rsquo; <a href="mailto:%27&#43;@ID&#43;%27">&rsquo;+@ID+&rsquo;</a>
+ FROM (<a href="mailto:%27&#43;@SQL&#43;%27">&rsquo;+@SQL+&rsquo;</a>
+) T9 ORDER BY <a href="mailto:%27&#43;@Sort&#43;%27">&rsquo;+@Sort+&rsquo;</a>
+) ORDER BY <a href="mailto:%27&#43;@Sort">&rsquo;+@Sort</a>
+</p>
+<p>PRINT @Str</p>
+<p>EXEC sp_ExecuteSql @Str<br>
+GO</p>
+<p>In fact, the above statement can be simplified as:</p>
+<p>SELECT TOP page size *</p>
+<p>FROM Table1</p>
+<p>WHERE (ID NOT IN</p>
+<p>          (SELECT TOP page size*page number id</p>
+<p>         FROM table</p>
+<p>        ORDER BY id))</p>
+<p>ORDER BY ID</p>
+<p>But this stored procedure has a fatal flaw: it contains the word NOT IN. Although I can rewrite it as:</p>
+<p>SELECT TOP page size *</p>
+<p>FROM Table1</p>
+<p>WHERE not exists</p>
+<p>(select * from (select top (page size*page number) * from table1 order by id) b where b.id=a.id )</p>
+<p>order by id</p>
+<p>That is, using not exists instead of not in, but as we discussed earlier, there is actually no difference in execution efficiency between the two.</p>
+<p>Even so, this method of combining TOP with NOT IN is still somewhat faster than using a cursor.</p>
+<p>Although using not exists cannot rescue the efficiency of the previous stored procedure, using the TOP keyword in SQL SERVER is a very wise choice. Because the ultimate goal of pagination optimization is to avoid generating excessively large record sets, and as we mentioned earlier, TOP has its advantages—through TOP, we can control the amount of data.</p>
+<p>In pagination algorithms, two key factors affect our query speed: TOP and NOT IN. TOP can improve our query speed, while NOT IN slows it down. Therefore, to improve the speed of our entire pagination algorithm, we must thoroughly overhaul NOT IN and replace it with other methods.</p>
+<p>We know that for almost any field, we can extract the maximum or minimum value within that field using max(field) or min(field). So if the field is unique, we can use the max or min of these unique fields as a watershed, making it the reference point that separates each page in the pagination algorithm. Here, we can use the &ldquo;&gt;&rdquo; or &ldquo;&lt;&rdquo; operators to accomplish this mission, making the query statement conform to the SARG form. For example:</p>
+<p>Select top 10 * from table1 where id&gt;200</p>
+<p>Thus we have the following pagination scheme:</p>
+<p>select top page size *</p>
+<p>from table1</p>
+<p>where id&gt;</p>
+<p>      (select max (id) from</p>
+<p>      (select top ((page number-1)*page size) id from table1 order by id) as T</p>
+<p>       )    </p>
+<p> order by id</p>
+<p>When choosing a column that has non-repeating values and is easy to distinguish by size, we usually choose the primary key. The following table lists the tables in the office automation system with 10 million records used by the author, using GID (GID is the primary key, but not a clustered index) as the sort column, extracting the gid, fariqi, and title fields, and taking pages 1, 10, 100, 500, 1000, 10,000, 100,000, 250,000, and 500,000 as examples to test the execution speed of the above three pagination schemes: (unit: milliseconds)</p>
+<p>Page  Number<br>
+ Scheme 1<br>
+ Scheme 2<br>
+ Scheme 3<br>
+ <br>
+1<br>
+ 60<br>
+ 30<br>
+ 76<br>
+ <br>
+10<br>
+ 46<br>
+ 16<br>
+ 63<br>
+ <br>
+100<br>
+ 1076<br>
+ 720<br>
+ 130<br>
+ <br>
+500<br>
+ 540<br>
+ 12943<br>
+ 83<br>
+ <br>
+1000<br>
+ 17110<br>
+ 470<br>
+ 250<br>
+ <br>
+10 thousand<br>
+ 24796<br>
+ 4500<br>
+ 140<br>
+ <br>
+100 thousand<br>
+ 38326<br>
+ 42283<br>
+ 1553<br>
+ <br>
+250 thousand<br>
+ 28140<br>
+ 128720<br>
+ 2330<br>
+ <br>
+500 thousand<br>
+ 121686<br>
+ 127846<br>
+ 7168<br>
+ </p>
+<p>From the table above, we can see that all three stored procedures are reliable and fast when executing pagination commands under 100 pages. However, the first approach slows down after paginating beyond 1,000 pages. The second approach begins to slow down after paginating beyond around 10,000 pages. The third approach, meanwhile, never shows a significant decline and still has plenty of stamina.</p>
+<p>Having settled on the third pagination approach, we can write a stored procedure based on it. As you know, SQL SERVER stored procedures are pre-compiled SQL statements, and their execution efficiency is higher than that of SQL statements passed in through WEB pages. The stored procedure below not only contains the pagination approach but also determines whether to count the total number of records based on parameters passed in from the page.</p>
+<p>&ndash; Get the data for the specified page</p>
+<p>CREATE PROCEDURE pagination3</p>
+<p>@tblName   varchar(255),       &ndash; Table name</p>
+<p>@strGetFields varchar(1000) = &lsquo;*&rsquo;,  &ndash; Columns to return</p>
+<p>@fldName varchar(255)=&rsquo;&rsquo;,      &ndash; Name of the field to sort by</p>
+<p>@PageSize   int = 10,          &ndash; Page size</p>
+<p>@PageIndex  int = 1,           &ndash; Page number</p>
+<p>@doCount  bit = 0,   &ndash; Return the total record count; returns it if the value is non-zero</p>
+<p>@OrderType bit = 0,  &ndash; Set the sort type; descending if the value is non-zero</p>
+<p>@strWhere varchar(1500) = &rsquo;&rsquo;  &ndash; Query condition (note: do not add where)</p>
+<p>AS</p>
+<p>declare @strSQL   varchar(5000)       &ndash; Main statement</p>
+<p>declare @strTmp   varchar(110)        &ndash; Temporary variable</p>
+<p>declare @strOrder varchar(400)        &ndash; Sort type</p>
+<p> </p>
+<p>if @doCount != 0</p>
+<p>  begin</p>
+<p>    if @strWhere !=&rsquo;&rsquo;</p>
+<p>    set @strSQL = &ldquo;select count(*) as Total from [&rdquo; + @tblName + &ldquo;] where &quot;</p>
+<p><a href="mailto:&#43;@strWhere">+@strWhere</a>
+    else</p>
+<p>    set @strSQL = &ldquo;select count(*) as Total from [&rdquo; + @tblName + &ldquo;]&rdquo;</p>
+<p>end </p>
+<p>&ndash;The above code means that if the value passed in for @doCount is not 0, the total count is executed. All the following code applies to the case where @doCount is 0</p>
+<p>else</p>
+<p>begin</p>
+<p> </p>
+<p>if @OrderType != 0</p>
+<p>begin</p>
+<p>    set @strTmp = &ldquo;&lt;(select min&rdquo;</p>
+<p>set @strOrder = &quot; order by [&rdquo; + @fldName +&rdquo;] desc&rdquo;</p>
+<p>&ndash;If @OrderType is not 0, descending order is executed. This statement is very important!</p>
+<p>end</p>
+<p>else</p>
+<p>begin</p>
+<p>    set @strTmp = &ldquo;&gt;(select max&rdquo;</p>
+<p>    set @strOrder = &quot; order by [&quot; + @fldName +&quot;] asc&quot;</p>
+<p>end</p>
+<p> </p>
+<p>if @PageIndex = 1</p>
+<p>begin</p>
+<p>    if @strWhere != &rsquo;&rsquo;  </p>
+<p>    set @strSQL = &ldquo;select top &quot; + str(@PageSize) +&rdquo; &ldquo;<a href="mailto:&#43;@strGetFields">+@strGetFields</a>
++ &quot;  from [&rdquo; + @tblName + &ldquo;] where &quot; + @strWhere + &quot; &quot; + @strOrder</p>
+<p>     else</p>
+<p>     set @strSQL = &ldquo;select top &ldquo;+ str(@PageSize) +&rdquo; &ldquo;<a href="mailto:&#43;@strGetFields">+@strGetFields</a>
++ &quot;  from [&quot;+ @tblName + &ldquo;] &ldquo;+ @strOrder</p>
+<p>&ndash;If it is the first page, execute the above code; this will speed up execution</p>
+<p>end</p>
+<p>else</p>
+<p>begin</p>
+<p>&ndash;The following code assigns @strSQL the actual SQL code to be executed</p>
+<p>set @strSQL = &ldquo;select top &quot; + str(@PageSize) +&rdquo; &ldquo;<a href="mailto:&#43;@strGetFields">+@strGetFields</a>
++ &quot;  from [&rdquo;</p>
+<p>    + @tblName + &ldquo;] where [&rdquo; + @fldName + &ldquo;]&rdquo; + @strTmp + &ldquo;([&quot;+ @fldName + &ldquo;]) from (select top &quot; + str((@PageIndex-1)*@PageSize) + &ldquo;[&quot;+ @fldName +&rdquo;] from [&quot;+ @tblName +&rdquo;]&rdquo; + @strOrder + &ldquo;) as tblTmp)&quot;+ @strOrder</p>
+<p> </p>
+<p>if @strWhere != '&rsquo;</p>
+<p>    set @strSQL = &ldquo;select top &quot; + str(@PageSize) +&rdquo; &ldquo;<a href="mailto:&#43;@strGetFields">+@strGetFields</a>
++ &quot;  from [&rdquo;</p>
+<p>        + @tblName + &ldquo;] where [&rdquo; + @fldName + &ldquo;]&rdquo; + @strTmp + &ldquo;([&rdquo;</p>
+<p>        + @fldName + &ldquo;]) from (select top &ldquo;+ str((@PageIndex-1)*@PageSize) + &quot; [&rdquo;</p>
+<p>        + @fldName + &ldquo;] from [&rdquo; + @tblName + &ldquo;] where &quot; + @strWhere + &quot; &quot;</p>
+<p>        + @strOrder + &ldquo;) as tblTmp) and &quot; + @strWhere + &quot; &quot; + @strOrder</p>
+<p>end</p>
+<p>end  </p>
+<p>exec (@strSQL)</p>
+<p>GO</p>
+<p>The stored procedure above is a general-purpose stored procedure, and its comments have been written within it.</p>
+<p>With large volumes of data, especially when querying the last few pages, the query time generally does not exceed 9 seconds; whereas other stored procedures will, in practice, cause timeouts, so this stored procedure is very well suited for queries on large-capacity databases.</p>
+<p>The author hopes that by analyzing the above stored procedure, some inspiration can be brought to everyone and some efficiency improvement can be brought to their work, and also hopes that peers will propose better real-time data pagination algorithms.</p>
+<p>IV. The Importance of Clustered Indexes and How to Choose Them</p>
+<p>In the title of the previous section, I wrote: &ldquo;Implementing a universal pagination stored procedure for both small and massive datasets.&rdquo; This is because, when applying this stored procedure in practice on an &ldquo;office automation&rdquo; system, I found that this third type of stored procedure exhibits the following behavior with small datasets:</p>
+<ol>
+<li>
+<p>Pagination speed generally stays between 1 and 3 seconds.</p>
+</li>
+<li>
+<p>When querying the last page, the speed is generally 5 to 8 seconds, even if there are only 3 pages or 300,000 pages in total.</p>
+</li>
+</ol>
+<p>Although this pagination implementation is very fast under extremely large data volumes, when paging through the first few pages, this 1–3 second speed is even slower than the first method—or even an unoptimized pagination method. In the user&rsquo;s words, &ldquo;it&rsquo;s not even as fast as an ACCESS database,&rdquo; and this perception alone is enough to make users abandon the system you developed.</p>
+<p>I analyzed this and found that the root cause of this phenomenon is so simple, yet so important: the sorting field is not a clustered index!</p>
+<p>The title of this article is &ldquo;Query Optimization and Pagination Algorithm Solutions.&rdquo; The reason I put &ldquo;query optimization&rdquo; and &ldquo;pagination algorithms&rdquo;—two topics that are not very closely related—together is that both require a very important thing: a clustered index.</p>
+<p>In our earlier discussion, we already mentioned that clustered indexes have two major advantages:</p>
+<ol>
+<li>
+<p>Narrowing the query range at the fastest speed.</p>
+</li>
+<li>
+<p>Sort fields as quickly as possible.</p>
+</li>
+</ol>
+<p>The first point is mostly used in query optimization, while the second is mostly used for data sorting during pagination.</p>
+<p>Moreover, only one clustered index can be created per table, which makes the clustered index even more important. The choice of clustered index can be said to be the most critical factor in achieving &ldquo;query optimization&rdquo; and &ldquo;efficient pagination.&rdquo;</p>
+<p>However, making the clustered index column satisfy both the needs of query columns and the needs of sort columns is usually a contradiction.</p>
+<p>In the earlier discussion of &ldquo;indexes,&rdquo; the author used fariqi, i.e., the user&rsquo;s posting date, as the starting column of the clustered index, with the date precision being &ldquo;day.&rdquo; The advantage of this approach, as mentioned earlier, is that it has a significant advantage over using the ID primary key column in fast queries that divide time periods.</p>
+<p>However, during pagination, because this clustered index column contains duplicate records, max or min cannot be used as a reference point for pagination, and thus more efficient sorting cannot be achieved. If the ID primary key column is used as the clustered index, then the clustered index has no use other than sorting, which effectively wastes this precious resource that is the clustered index.</p>
+<p>　To resolve this contradiction, the author later added another date column, with a default value of getdate(). When a user writes a record, this column automatically writes the current time, with time precision down to milliseconds. Even so, to avoid the very small possibility of duplication, a UNIQUE constraint must also be created on this column. This date column is used as the clustered index column.</p>
+<p>With this time-based clustered index column, users can use this column to search for records within a certain time range when the user inserted the data, and it can also serve as a unique column to implement max or min, becoming the reference point for the pagination algorithm.</p>
+<p>After such optimization, the author found that whether in the case of large data volumes or small data volumes, the pagination speed is generally tens of milliseconds, or even 0 milliseconds. And the query speed of narrowing the range using date segments is no slower than before.</p>
+<p>The clustered index is so important and precious, so the author has summarized that the clustered index must be built on:</p>
+<ol>
+<li>
+<p>The fields you use most frequently to narrow the query range;</p>
+</li>
+<li>
+<p>The fields you use most frequently that require sorting.</p>
+</li>
+</ol>
+<p>Conclusion:</p>
+<p>This article brings together the author&rsquo;s recent experience in using databases, and is the accumulation of practical experience gained while working on an &ldquo;Office Automation&rdquo; system. I hope this article can not only bring some help to everyone&rsquo;s work, but also hope that everyone can appreciate the method of analyzing problems; most importantly, I hope this article can serve as a catalyst, arousing everyone&rsquo;s interest in learning and discussion, so that we can promote each other and jointly make our greatest efforts for the cause of strengthening the police with science and technology and the Golden Shield Project.</p>
+<p>Finally, it should be noted that in the experiments, I found that when users perform queries with large data volumes, what affects database speed the most is not the memory size, but the CPU. When testing on my P4 2.4 machine, checking &ldquo;Resource Manager,&rdquo; the CPU often showed a sustained 100% phenomenon, while memory usage did not change or did not change significantly.</p>
+<p>Even when tested on our HP ML 350 G3 server, the CPU peak can reach 90%, and generally stays around 70%.The experimental data in this article all come from our HP ML 350 server. Server configuration: dual Intel Xeon hyper-threading CPUs at 2.4G, 1G of memory, Windows Server 2003 Enterprise Edition operating system, SQL Server 2000 SP3 database.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Seo.html" rel="tag">Seo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/240.html"><span>← Newer</span>Methods for Quickly Retrieving the Record Count of SQL Server Database Tables with Large Data Volumes</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/242.html"><span>Older →</span>&#34;Yanhong, Please Step Down&#34; — Baidu&#39;s Myriad Faces as Seen by a Departing Employee</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/738.html">Large Website SEO Planning Proposal</a><span>→</span></li>
+    <li><a href="../../info/archives/737.html">Tips for Exchanging Friendly Links</a><span>→</span></li>
+    <li><a href="../../info/archives/736.html">SEO Diagnosis and Optimization for Traditional Corporate Websites</a><span>→</span></li>
+    <li><a href="../../info/archives/735.html">Search engine algorithms are constantly evolving, and black hat ranking optimization will find no escape.</a><span>→</span></li>
+    <li><a href="../../info/archives/734.html">What is the significance of website internal link optimization and construction?</a><span>→</span></li>
+    <li><a href="../../info/archives/733.html">Operations Insights: 101 of the Most Attention-Grabbing Article Title Templates</a><span>→</span></li>
+    <li><a href="../../info/archives/732.html">SEO Traffic Generation Tips: Content &#43; Channel Partners Are the Driving Force of Promotion Optimization</a><span>→</span></li>
+    <li><a href="../../info/archives/731.html">SEO Insights: What Kind of Page Counts as a High-Quality Page?</a><span>→</span></li>
+    <li><a href="../../info/archives/729.html">SEO is all about high-quality original articles.</a><span>→</span></li>
+    <li><a href="../../info/archives/728.html">SEO Corporate Copywriting Approach: Giving More Is Not as Good as Understanding Me</a><span>→</span></li>
+    <li><a href="../../info/archives/727.html">Website planning from an SEO perspective</a><span>→</span></li>
+    <li><a href="../../info/archives/726.html">Teach you 12 tricks to completely solve the problem of choosing an SEO service company</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>

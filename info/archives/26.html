@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I. Introduction to Add-ins
+Structurally, a VB add-in is actually a COM component. In principle, the component can be written using any development tool that …">
+  <meta name="author" content="William Long">
+  <title>Extending VB with Plug-in Functionality | Web &amp; Business</title>
+  <link rel="canonical" href="https://www.williamlong.org/info/archives/26.html">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Web &amp; Business" href="../../info/rss.xml">
+  <meta property="og:title" content="Extending VB with Plug-in Functionality | Web &amp; Business">
+  <meta property="og:description" content="I. Introduction to Add-ins
+Structurally, a VB add-in is actually a COM component. In principle, the component can be written using any development tool that …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/info/archives/26.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../info/" aria-label="Web &amp; Business home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Web &amp; Business</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../../info/" aria-current="page">Home</a></li>
+        <li><a href="../../info/cat/news.html">News</a></li>
+        <li><a href="../../info/cat/reviews.html">Reviews</a></li>
+        <li><a href="../../info/cat/planning.html">Planning</a></li>
+        <li><a href="../../info/cat/design.html">Design</a></li>
+        <li><a href="../../info/cat/operations.html">Operations</a></li>
+        <li><a href="../../info/cat/seo.html">SEO</a></li>
+        <li><a href="../../info/cat/hosting.html">Hosting</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../info/">Web &amp; Business</a>
+  <span aria-hidden="true">/</span>
+    <a href="../../info/cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Extending VB with Plug-in Functionality</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../../info/cat/program.html">program</a></p>
+    <h1>Extending VB with Plug-in Functionality</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-03-18">March 18, 2007</time>
+      <span aria-hidden="true">·</span>
+      8 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I. Introduction to Add-ins</p>
+<p>Structurally, a VB add-in is actually a COM component. In principle, the component can be written using any development tool that supports COM, such as Delphi or VC. The component establishes a connection with VB by implementing the IDTExtensibility object in COM. After the component is registered, when VB is running and the component is loaded from the Add-In menu, VB will call the corresponding methods in the component&rsquo;s IDTExtensibility object (for example, the OnConnection method is called after the component is loaded). At this point, the entire add-in becomes part of VB and can thus access the various objects and resources in the VB development environment.</p>
+<p>Writing add-ins using VB itself is a good approach. First, VB allows you to quickly build an IDTExtensibility object framework (of course, it is not called by this name in VB); second, VB provides corresponding objects for the entire development environment for add-ins to access and control, and the main purpose of using add-ins is to control the host program through the add-in; finally, debugging is very convenient—you can run it directly to see the results without compiling and registering.</p>
+<p>II. Building the Program Framework</p>
+<p>First, let&rsquo;s build the program framework. The following code and explanations were completed using Win2K + VB6 Chinese Enterprise Edition. Running under the English version of VB and Win9X will also work; the only difference is that the descriptions of the interface in the program may vary depending on the VB version.</p>
+<p>Open VB, click the File | New menu item, and in the New Project window select &ldquo;Add-in&rdquo;</p>
+<p>item (called Addin in the English version), and then click the OK button to create the add-in project.
+After creation is complete, you can see in the project list window that the new project is named MyAddIn. It contains two objects: the form class contains the frmAddIn form, and the designer class contains the Connect designer object. VB has already set up a basic framework for the add-in. Next, press F5 to run the add-in and minimize the VB main window. Then open another VB program and create a Standard Exe project in it. Click the menu item Add-Ins | Add-In Manager. In the list of the opened Add-In Manager window, you can see a My Add-In item. Click that item, then check all three checkboxes in the Load Behavior (in the English version, Load Behavior) area below and click the OK button to load the add-in. Then click the &ldquo;Add-Ins&rdquo; menu again, and click the newly added My AddIn item in it. You can see that the add-in pops up a form; click the &ldquo;OK&rdquo; button to obtain the VB running directory, and click the &ldquo;Cancel&rdquo; button to close the form.</p>
+<p>Next, open the Add-In Manager window again. Select the My Add-In item and uncheck the three checkboxes in the Load Behavior area. Then return to the VB program running the add-in and click the Stop button to stop the add-in&rsquo;s execution.</p>
+<p>Back in the add-in project, we will mainly look at the Connect object. Open the code window of the Connect object.</p>
+<p>You can see that it contains two objects: AddinInstance and MenuHandler. AddInstance is the object in the project that implements the VB interface. In the program, AddInstance contains two methods: OnConnection and OnDisconnection. We call them methods rather than events here because they are called by VB rather than being triggered by some message and invoked by the system.
+The OnConnection method is called when the add-in is loaded, and its parameter Application is the VB instance object that called the add-in. This object is a VBE class object. Passed by VB to the add-in, the add-in can use the Application object to access and control the VB instance that called it. The important part is this section:</p>
+<p>If ConnectMode = ext_cm_External Then<br>
+Me.Show<br>
+Else<br>
+Set mcbMenuCommandBar = AddToAddInCommandBar(&ldquo;AddInSample&rdquo;)<br>
+Set Me.MenuHandler = VBInstance.Events.CommandBarEvents(mcbMenuCommandBar)<br>
+End If</p>
+<p>In the above code segment, the way the add-in is loaded is first determined through ConnectMode. If it is not launched through an external program, the AddToAddInCommandBar method is first called to add a menu item to the Add-Ins menu bar.</p>
+<p>After the menu item is added, the add-in program must also be able to respond to clicks on the menu. VB supports add-ins in monitoring many of their own events, including menu clicks, toolbar button clicks, opening projects, adding/removing files in projects, and so on. For each type of event, the VB instance contains a corresponding event object. The object can be obtained or set through the Events property of the VB instance object. In the add-in program, you can define an event object in advance and write the event response code for the object, then assign that object to the corresponding event object in the VB instance object. In the above program, the add-in needs to monitor click events on the added menu item, so a With Events object named MenuHandler is first defined in the program.</p>
+<p>and write the Click event code for the object in the program, then in the OnConnection method use Set Me.MenuHandler = VBInstance.Events.CommandBarEvents(mcbMenuCommandBar) to set MenuHandler as the event object of the created menu object. Then, when the My Add-In item is clicked in VB, VB will call the Click event code of MenuHandler.
+ III. Improving the Program</p>
+<p> From the above analysis, it can be seen that the program framework implements the interface between VB and the add-in and enables the add-in to monitor VB events. Next, the add-in&rsquo;s control over VB needs to be implemented.</p>
+<p> When VB calls the add-in object&rsquo;s OnConnection method, it passes itself as a VBE object to the add-in for access and manipulation. The VBE object is the root object of the VB instance, and it contains the following 5 basic object collections:</p>
+<p>VBProjects collection: Through this collection, the projects contained in the VB instance can be accessed.</p>
+<p>Windows collection: Through this collection, all windows can be accessed, including the control bar, properties bar, and forms in projects, etc.</p>
+<p>CodePanes collection: Through this collection, all code windows can be accessed. The code in the code windows can be obtained and modified.</p>
+<p>CommandBars collection: Through this collection, all command bars in the VB instance can be accessed, including command bars that support shortcut menus.</p>
+<p>Events collection: Through this collection plugin, you can access all event objects in VB.</p>
+<p>The following program is meant to achieve the following: when the My-Addin menu is clicked, add a module to the current project and add a subroutine within it, and let the user select a form from the project&rsquo;s forms to add a CommandButton control to, and write code into the form&rsquo;s code window so that clicking the CommandButton control executes the added subroutine.</p>
+<p>Open the frmAddIn form in the project and add a CommandButton control and a ListBox control to it.</p>
+<p>Add the following code to the Load event of frmAddIn:</p>
+<p>Dim mCop As Object</p>
+<p>&lsquo;Get all objects in the currently started project<br>
+For Each mCop In VBInstance.VBProjects.StartProject.VBComponents<br>
+&lsquo;If the object is a form type, add it to the ListBox<br>
+If mCop.Type = vbext_ct_VBForm Then<br>
+List1.AddItem mCop.Name<br>
+End If<br>
+Next</p>
+<p>If List1.ListCount &lt; 1 Then<br>
+MsgBox &ldquo;The project has no forms with controls added&rdquo;<br>
+Connect.Hide<br>
+Else<br>
+List1.ListIndex = 0<br>
+End If<br>
+Command1.Caption = &ldquo;Add Code&rdquo;</p>
+<p>Add the following code to the Click event of Command1:</p>
+<p>Dim xComp As VBComponent<br>
+Dim xModule As VBComponent<br>
+Dim xForm As VBForm<br>
+Dim xControl As VBControl<br>
+Dim xCode As CodeModule</p>
+<p>&lsquo;Get the form object selected by the user<br>
+Set xComp = VBInstance.VBProjects.StartProject.VBComponents(List1.List(List1.ListIndex))<br>
+&lsquo;Get the form designer object<br>
+Set xForm = xComp.Designer</p>
+<p>&lsquo;Add a CommandButton to the form<br>
+Set xControl = xForm.VBControls.Add(&ldquo;VB.CommandButton&rdquo;)<br>
+&rsquo; Set the control&rsquo;s name<br>
+xControl.Properties(&ldquo;Name&rdquo;) = &ldquo;cmdButton&rdquo;<br>
+&rsquo; Add code for the control&rsquo;s Click event<br>
+xComp.CodeModule.CreateEventProc &ldquo;Click&rdquo;, &ldquo;cmdButton&rdquo;</p>
+<p>&rsquo; Add a new module to the project<br>
+Set xModule = VBInstance.VBProjects.StartProject.VBComponents.Add(vbext_ct_StdModule)<br>
+&rsquo; Set the module name<br>
+xModule.Properties(&ldquo;Name&rdquo;) = &ldquo;ModulTemp&rdquo;<br>
+&rsquo; Get the object&rsquo;s code module<br>
+Set xCode = xModule.CodeModule</p>
+<p>Dim astr As String</p>
+<p>&rsquo; Add the mClick subroutine to the new module<br>
+astr = &ldquo;Public Sub mClick()&rdquo; + Chr(13) + Chr(10) + _<br>
+Chr(vbKeyTab) + &ldquo;MsgBox &ldquo;&ldquo;You click a button!&rdquo;&rdquo;&rdquo; + Chr(13) + Chr(10) + _<br>
+&ldquo;End Sub&rdquo;<br>
+xCode.AddFromString astr</p>
+<p>Dim lCount As Long</p>
+<p>&lsquo;Add execution of the mClick subroutine in the Click event of cmdButton<br>
+lCount = xComp.CodeModule.ProcBodyLine(&ldquo;cmdButton_Click&rdquo;, vbext_pk_Proc)<br>
+If lCount &lt;&gt; 0 Then<br>
+xComp.CodeModule.InsertLines lCount + 1, &ldquo;mClick&rdquo;<br>
+End If</p>
+<p>Run the program, then open another VB program and create a standard Exe project. Load the My AddIn add-in, click the My AddIn item on the menu, then select a form in the project from the pop-up window, and click the Add Code button. You will see that a new ModuleTemp module has been added to the project, and a CommandButton has been added to the form you selected. Through the preceding introduction and the comments in the code above, I believe you now have a fairly basic understanding of how add-ins can control VB through the VBE object.</p>
+<p>The above program only provides a basic introduction to the implementation of VB add-ins. Through refinement, a fully featured add-in program can be developed. For example, you could save the code you have accumulated over many years into a file, and then use an add-in to let users conveniently select and add the parts they need to their own programs.</p>
+<p>Author: Chen Rui</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../../info/tag/Script.html" rel="tag">Script</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../../info/archives/25.html"><span>← Newer</span>Tips and Tricks for Using APIs in VB</a>
+  <a class="post-nav-link post-nav-right" href="../../info/archives/27.html"><span>Older →</span>My Own IE — Creating a Browser with VB</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../../info/archives/368.html">21 Practical PHP Code Snippets</a><span>→</span></li>
+    <li><a href="../../info/archives/260.html">Top 10 Essentials for Mastering PHP</a><span>→</span></li>
+    <li><a href="../../info/archives/258.html">VB Solves the Problem of Unicode Text Conversion</a><span>→</span></li>
+    <li><a href="../../info/archives/64.html">A Web-based ASP QQ Program</a><span>→</span></li>
+    <li><a href="../../info/archives/63.html">ASP applet using xmlhttp to check whether a domain name is registered</a><span>→</span></li>
+    <li><a href="../../info/archives/53.html">Implementing Private Key Encryption of Chinese and English Text with VB6</a><span>→</span></li>
+    <li><a href="../../info/archives/45.html">A Collection of Practical VB Mini Programs</a><span>→</span></li>
+    <li><a href="../../info/archives/44.html">Writing an Asynchronous Multithreaded Download Program in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/43.html">Complete VB source code for a templated screensaver program</a><span>→</span></li>
+    <li><a href="../../info/archives/42.html">Implementing automatic form hiding in VB</a><span>→</span></li>
+    <li><a href="../../info/archives/41.html">Writing Network Monitoring Software with VB</a><span>→</span></li>
+    <li><a href="../../info/archives/40.html">What exactly has VB done for us?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Web &amp; Business</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../../info/cat/review.html">review</a><span>230</span></li>
+      <li><a href="../../info/cat/news.html">news</a><span>91</span></li>
+      <li><a href="../../info/cat/plan.html">plan</a><span>84</span></li>
+      <li><a href="../../info/cat/seo.html">seo</a><span>80</span></li>
+      <li><a href="../../info/cat/service.html">service</a><span>73</span></li>
+      <li><a href="../../info/cat/program.html">program</a><span>68</span></li>
+      <li><a href="../../info/cat/application.html">application</a><span>63</span></li>
+      <li><a href="../../info/cat/design.html">design</a><span>30</span></li>
+      <li><a href="../../info/cat/server.html">server</a><span>22</span></li>
+      <li><a href="../../info/cat/reviews.html">Reviews</a><span>0</span></li>
+      <li><a href="../../info/cat/planning.html">Planning</a><span>0</span></li>
+      <li><a href="../../info/cat/operations.html">Operations</a><span>0</span></li>
+      <li><a href="../../info/cat/hosting.html">Hosting</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../../info/tag/Seo.html">Seo</a>
+      <a class="tag" href="../../info/tag/Tech.html">Tech</a>
+      <a class="tag" href="../../info/tag/WebPlan.html">WebPlan</a>
+      <a class="tag" href="../../info/tag/Internet.html">Internet</a>
+      <a class="tag" href="../../info/tag/Programming.html">Programming</a>
+      <a class="tag" href="../../info/tag/Script.html">Script</a>
+      <a class="tag" href="../../info/tag/WebDesign.html">WebDesign</a>
+      <a class="tag" href="../../info/tag/Google.html">Google</a>
+      <a class="tag" href="../../info/tag/Baidu.html">Baidu</a>
+      <a class="tag" href="../../info/tag/Webmaster.html">Webmaster</a>
+      <a class="tag" href="../../info/tag/QQ.html">QQ</a>
+      <a class="tag" href="../../info/tag/Blog.html">Blog</a>
+      <a class="tag" href="../../info/tag/Resource.html">Resource</a>
+      <a class="tag" href="../../info/tag/Microblog.html">Microblog</a>
+      <a class="tag" href="../../info/tag/Ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../../info/tag/Microsoft.html">Microsoft</a>
+      <a class="tag" href="../../info/tag/Website.html">Website</a>
+      <a class="tag" href="../../info/tag/Mobile.html">Mobile</a>
+      <a class="tag" href="../../info/tag/Software.html">Software</a>
+      <a class="tag" href="../../info/tag/IE.html">IE</a>
+      <a class="tag" href="../../info/tag/Facebook.html">Facebook</a>
+      <a class="tag" href="../../info/tag/GoogleEarth.html">GoogleEarth</a>
+      <a class="tag" href="../../info/tag/News.html">News</a>
+      <a class="tag" href="../../info/tag/Windows.html">Windows</a>
+      <a class="tag" href="../../info/tag/BlogTips.html">BlogTips</a>
+      <a class="tag" href="../../info/tag/Twitter.html">Twitter</a>
+      <a class="tag" href="../../info/tag/AdSense.html">AdSense</a>
+      <a class="tag" href="../../info/tag/Apple.html">Apple</a>
+      <a class="tag" href="../../info/tag/Sns.html">Sns</a>
+      <a class="tag" href="../../info/tag/Chrome.html">Chrome</a>
+      <a class="tag" href="../../info/tag/Firefox.html">Firefox</a>
+      <a class="tag" href="../../info/tag/WordPress.html">WordPress</a>
+      <a class="tag" href="../../info/tag/GoogleMaps.html">GoogleMaps</a>
+      <a class="tag" href="../../info/tag/GooglePlus.html">GooglePlus</a>
+      <a class="tag" href="../../info/tag/Money.html">Money</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Moonlight Blog</a></li><li><a href="../../weibo/">Moonlight Notes</a></li><li><a href="../../google/">Maps &amp; Earth</a></li><li><a href="../../movie/">Film Reviews</a></li><li><a href="../../info/">Web &amp; Business</a></li><li><a href="../../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../../index.html">Home</a></li><li><a href="../../cat/tech.html">Tech</a></li><li><a href="../../cat/internet.html">Internet</a></li><li><a href="../../cat/software.html">Software</a></li><li><a href="../../cat/webmaster.html">Webmaster</a></li><li><a href="../../cat/seo.html">SEO</a></li><li><a href="../../cat/weblog.html">Weblog</a></li><li><a href="../../cat/map.html">Maps</a></li><li><a href="../../google/">Earth</a></li><li><a href="../../weibo/">Notes</a></li><li><a href="../../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../../theme/app.js" defer></script>
+</body>
+</html>
