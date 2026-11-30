@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This article introduces seven JAVASCRIPT encryption methods in all.
+One: The Simplest Encryption and Decryption
+Two: The Clever Use of Escape Characters …">
+  <meta name="author" content="William Long">
+  <title>The Ultimate Guide to JAVASCRIPT Encryption and Decryption | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/242.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The Ultimate Guide to JAVASCRIPT Encryption and Decryption | Moonlight Blog">
+  <meta property="og:description" content="This article introduces seven JAVASCRIPT encryption methods in all.
+One: The Simplest Encryption and Decryption
+Two: The Clever Use of Escape Characters …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/242.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The Ultimate Guide to JAVASCRIPT Encryption and Decryption</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>The Ultimate Guide to JAVASCRIPT Encryption and Decryption</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-08-28">August 28, 2005</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This article introduces seven JAVASCRIPT encryption methods in all.</p>
+<p>One: The Simplest Encryption and Decryption</p>
+<p>Two: The Clever Use of Escape Characters &quot;&quot;</p>
+<p>Three: Encoding with the Script Encoder produced by Microsoft (a simple decoder of my own)</p>
+<p>Four: Arbitrarily Adding NUL Null Characters (hexadecimal 00H) (of my own creation)</p>
+<p>Five: The Great Method of Obfuscation with Useless Content and Line Breaks, Spaces, and TABs</p>
+<p>Six: Writing Your Own Decryption Function</p>
+<p>Seven: Exploiting Errors</p>
+<p>When making web pages (actually, web Trojans, hehe), the most annoying thing is that the client-side JAVASCRIPT code you painstakingly wrote to run in IE is often copied effortlessly by others. It really leaves a bad taste, you know—writing anything at all is tiring&hellip;&hellip;^*^</p>
+<p>But we should also clearly recognize that, because JAVASCRIPT code is interpreted and executed in IE, absolute secrecy is impossible. What we can do is make copying as difficult as possible for the copier, so that he recognizes the difficulty and backs off (hopefully~!~). Below, drawing on my practice over these years and the insights of my personal research, I would like to discuss with everyone the encryption and decryption techniques for JAVASCRIPT code in web pages.</p>
+<p>Take the following JAVASCRIPT code as an example for encryption:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+alert("《Hacker Defense Line》");  
+
+</SCRIPT>
+<p>One: The Simplest Encryption and Decryption</p>
+<p>You are no doubt fairly familiar with the JAVASCRIPT functions escape() and unescape() (many web pages use them in encryption); they encode and decode strings, respectively. For example, when the sample code is encrypted with escape(), it becomes the following:</p>
+<p>alert%28%22%u9ED1%u5BA2%u9632%u7EBF%22%29%3B</p>
+<p>How is that? Can you still understand it? Of course, the ASCII characters &ldquo;alert&rdquo; have not been encrypted. If we like, we can write a little JAVASCRIPT code to encrypt it again as follows:</p>
+<p>%61%6C%65%72%74%28%22%u9ED1%u5BA2%u9632%u7EBF%22%29%3B</p>
+<p>Hehe! How is that? This time everything is completely encrypted!</p>
+<p>Of course, code encrypted this way cannot be run directly. Fortunately, we still have eval(codeString) available. This function examines JavaScript code and executes it; the required codeString parameter is a string value containing valid JavaScript code. Together with unescape() above for decoding, the encrypted result is as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+var code=unescape("%61%6C%65%72%74%28%22%u9ED1%u5BA2%u9632%u7EBF%22%29%3B");  
+
+eval(code)  
+
+</SCRIPT>
+<p>Isn&rsquo;t that simple? Don&rsquo;t rejoice yet—decryption is just as simple, and the decryption code has been laid out for everyone (unescape())! Hehe</p>
+<p>Two: The Clever Use of Escape Characters &quot;&quot;</p>
+<p>You may not be very familiar with the escape character &ldquo;&rdquo;, but you should know something about the special characters JavaScript provides, such as n (line feed), r (carriage return), and &rsquo; (single quote), right? In fact, &quot;&quot; can also be followed by octal or hexadecimal digits. For example, the character &ldquo;a&rdquo; can be represented as &ldquo;141&rdquo; or &ldquo;x61&rdquo; (note the lowercase character &ldquo;x&rdquo;). As for a double-byte character such as the Chinese character &ldquo;Black&rdquo;, it can only be represented in hexadecimal as &ldquo;u9ED1&rdquo; (note the lowercase character &ldquo;u&rdquo;), where the character &ldquo;u&rdquo; indicates a double-byte character. Based on this principle, the sample code can be represented as:</p>
+<p>Octal escape string is as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+eval("1411541451621645042u9ED1u5BA2u9632u7EBF425173")  
+
+</SCRIPT>
+<p> </p>
+<p>Hexadecimal escape string is as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+eval("x61x6Cx65x72x74x28x22u9ED1u5BA2u9632u7EBFx22x29x3B")  
+
+</SCRIPT>
+<p> </p>
+<p>This time there is no decoding function, because JavaScript converts it automatically when executed. Decoding is likewise very simple, as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+alert("x61x6Cx65x72x74x28x22u9ED1u5BA2u9632u7EBFx22x29x3B")  
+
+</SCRIPT>
+<p> </p>
+<p>A dialog box will pop up and tell you the decrypted result!</p>
+<p>Three: Encoding with the Script Encoder produced by Microsoft</p>
+<p>I won&rsquo;t say much about how to use the tool! I directly used JavaScript to call the control Scripting.Encoder to complete the encoding! The code is as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+var Senc=new ActiveXObject("Scripting.Encoder");  
+
+var code='<SCRIPT LANGUAGE="JavaScript">rnalert("《Hacker Defense Line》");rn</SCRIPT>';  
+<p>var Encode=Senc.EncodeScriptFile(&quot;.htm&quot;,code,0,&quot;&quot;);</p>
+<p>alert(Encode);</p>
+<p></SCRIPT></p>
+<p> </p>
+<p>The encoded result is as follows:</p>
+<SCRIPT LANGUAGE="JScript.Encode">#@~^FgAAAA==@#@&lsDD`JHacker Defense Liner#p@#@&FgMAAA==^#~@</SCRIPT>
+<p> </p>
+<p>Ugly enough to be hard to understand, right? But the corresponding decryption tool appeared long ago, and there are even decryption web pages! Since the code for those decryption pages is too long, I won&rsquo;t go into it! Let me introduce my own original decryption code, as follows:</p>
+<SCRIPT LANGUAGE="JScript.Encode">  
+
+function decode()  
+
+alert(decode.toString());  
+
+</SCRIPT>
+<p> </p>
+<p>How about it? Simple enough, right? Its principle is: before the encoded code runs, IE first decodes it. If we first put the encrypted code into a custom function such as decode() above, and then call the toString() method on the custom function decode, what we get is the decoded code!</p>
+<p>If you feel that the LANGUAGE attribute of code encoded this way is JScript.Encode, making it easy to see through, there is also a little-known method of the window object called execScript(), whose prototype is:</p>
+<p>window.execScript( sExpression, sLanguage )</p>
+<p>Parameters:</p>
+<p>sExpression: Required. String. The code to be executed.</p>
+<p>sLanguage　: Required. String. Specifies the language of the code to be executed. The default value is Microsoft Jscript</p>
+<p>When using it, the preceding &ldquo;window&rdquo; can be omitted!</p>
+<p>Using it, we can run encoded JavaScript code very well, as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+execScript("#@~^FgAAAA==@#@&lsDD`JHacker Defense Liner#p@#@&FgMAAA==^#~@","Jscript.Encode")  
+
+</SCRIPT>
+<p>You can use Method Two to encode the string inside the &quot;&quot; marks once again, so that &ldquo;Jscript.Encode&rdquo; and the encoding signature &ldquo;#@~^&rdquo; do not appear; the effect will be even better!</p>
+<p>Four: Arbitrarily Adding NUL Null Characters (hexadecimal 00H)</p>
+<p>An accidental experiment led me to discover that if any number of &ldquo;null characters&rdquo; are added at any position in an HTML web page, IE will still display the content normally and execute the JavaScript code within it normally. When we view the added &ldquo;null characters&rdquo; in an ordinary editor, they appear like spaces or black blocks, making the original code very hard to understand; when viewed in Notepad, the &ldquo;null characters&rdquo; become &ldquo;spaces.&rdquo; Using this principle, the encryption result is as follows: (the &ldquo;spaces&rdquo; shown here represent &ldquo;null characters&rdquo;)</p>
+<S C RI P T L ANG U A G E =" J a v a S c r I p t ">
+<p>a l er t (&quot; Hacker Defense Line&quot;) ;</p>
+<p>&lt; / SC R I P T&gt;</p>
+<p>How is it? Does it look like a mess? Someone who doesn&rsquo;t know the method would find it very hard to think of removing the &ldquo;null characters&rdquo; (00H)!</p>
+<p>Five: The Great Method of Obfuscation with Useless Content and Line Breaks, Spaces, and TABs</p>
+<p>In JAVASCRIPT code we can add large amounts of useless strings or numbers, as well as useless code and comments, burying the truly useful code among them. We can also add lots of line breaks, spaces, and TABs wherever they can be inserted in the useful code, and split normal strings across lines with &ldquo;&rdquo;, making the code very hard to understand! For example, my encrypted form is as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+"xajgxsadffgds";1234567890  
+
+625623216;var $=0;alert//@$%%&\*()(&(^%^  
+
+//cctv function//  
+
+(//hhsaasajx xc  
+
+/\*  
+
+asjgdsgu\*/  
+
+"黑
+
+客  
+
+防线"//ashjgfgf  
+
+/\*  
+
+@#%$^&%$96667r45fggbhytjty  
+
+\*/  
+
+//window  
+
+)  
+
+;"#@$#%@#432hu";212351436  
+
+</SCRIPT>
+<p> </p>
+<p>At least if I saw code like this I wouldn&rsquo;t be in the mood to analyze it—what about you?</p>
+<p>Six: Writing Your Own Decryption Function</p>
+<p>This method is much the same as One and Two, except that you write a function yourself to decrypt the code. Many VBS viruses use this method to encrypt themselves to evade signature scanning! Below is a simple encryption/decryption function I wrote,</p>
+<p>The encryption code is as follows (see the file &ldquo;encryption.htm&rdquo; for details):</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+function compile(code)  
+
+{  
+
+var c=String.fromCharCode(code.charCodeAt(0)+code.length);  
+
+for(var i=1;i<code.length;i++)  
+
+alert(escape);  
+
+}  
+
+compile('alert("《Hacker Defense Line》");')  
+
+</SCRIPT>
+<p> </p>
+<p>Running it produces the encrypted result:</p>
+<p>o%CD%D1%D7%E6%9CJ%u9EF3%uFA73%uF1D4%u14F1%u7EE1Kd</p>
+<p> </p>
+<p>The corresponding code for decrypting after encryption is as follows:</p>
+<SCRIPT LANGUAGE="JavaScript">  
+
+function uncompile(code)  
+
+{  
+
+code=unescape(code);  
+
+var c=String.fromCharCode(code.charCodeAt(0)-code.length);  
+
+for(var i=1;i<code.length;i++)  
+
+return c;  
+
+}  
+
+eval(uncompile("o%CD%D1%D7%E6%9CJ%u9EF3%uFA73%uF1D4%u14F1%u7EE1Kd"));  
+
+</SCRIPT>
+<p> </p>
+<p>Seven: Exploiting Errors</p>
+<p>Use the try{}catch(e){} structure to test and decrypt the code. Although this is a good idea (hehe, patting myself on the back), it isn&rsquo;t very practical, so I&rsquo;ll just give an example</p>
+<SCRIPT LANGUAGE="JavaScript">
+
+var a='alert("《Hacker Defense Line》");';  
+
+var c="";  
+
+for(var i=0;i<a.length;i++)
+
+alert;
+
+//The above is the encrypted code; of course, if this method were really used, you wouldn't write the encryption in  
+
+//Now the variable c holds the encrypted code
+
+//The following function t() first assumes the initial password is ０, decrypts and executes;  
+
+//if an error occurs, it increases the password by 1, then decrypts and executes again, until it runs correctly
+
+var d=c; //Save the encrypted code  
+
+var b=0; //Assume the initial password is 0  
+
+t();
+
+function t()catch(e){  
+
+c="";  
+
+for(var i=0;i<d.length;i++)  
+
+b+=1;  
+
+t();  
+
+//setTimeout("t()",0);  
+
+}  
+
+}  
+
+</SCRIPT>
+<p>Author: qdzx2008　Source: csdn.net</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/encryption.html" rel="tag">Encryption</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/241.html"><span>← Newer</span>Time Management Methods for Improving Work Efficiency</a>
+  <a class="post-nav-link post-nav-right" href="../archives/243.html"><span>Older →</span>Thoughts on a Hong Kong Youth Television Program</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/500.html">The Application of Encryption Technology in Enterprise Data Security</a><span>→</span></li>
+    <li><a href="../archives/499.html">Fundamentals of Cryptography</a><span>→</span></li>
+    <li><a href="../archives/347.html">General Approaches to Breaking Image CAPTCHA Restrictions</a><span>→</span></li>
+    <li><a href="../archives/315.html">Clever Use of WinZip for Scheduled Encrypted Backups</a><span>→</span></li>
+    <li><a href="../archives/272.html">A USB Key Identity Authentication Solution for Banks</a><span>→</span></li>
+    <li><a href="../archives/83.html">The Emergence and Development of USB Key Identity Authentication Products</a><span>→</span></li>
+    <li><a href="../archives/550.html">Using Google Toolbar to Baidu It</a><span>→</span></li>
+    <li><a href="../archives/546.html">Z-Blog Anti-Spam Comment Filtering Plugin</a><span>→</span></li>
+    <li><a href="../archives/521.html">Optimizing the Popular Posts Ranking Algorithm</a><span>→</span></li>
+    <li><a href="../archives/507.html">Using Telnet to Delete Mail on a Remote Host</a><span>→</span></li>
+    <li><a href="../archives/482.html">Using nohup to Run Programs in the Background on a Remote Host</a><span>→</span></li>
+    <li><a href="../archives/475.html">Solution to Chinese Garbled Text When PHP Reads MYSQL</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+&lt;?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cats</title>
+    <link>https://www.williamlong.org/cat/index.html</link>
+    <description>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <managingEditor>William Long</managingEditor>
+    <lastBuildDate>Mon, 30 Nov 2026 21:52:09 &#43;0800</lastBuildDate>
+    <atom:link href="https://www.williamlong.org/cat/index.html" rel="self" type="application/rss+xml" />
+    <item>
+      <title>internet</title>
+      <link>https://www.williamlong.org/cat/internet.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/internet.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>internet</title>
+      <link>https://www.williamlong.org/cat/internet/page/2.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/internet/page/2.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>life</title>
+      <link>https://www.williamlong.org/cat/life.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/life.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>life</title>
+      <link>https://www.williamlong.org/cat/life/page/2.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/life/page/2.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>life</title>
+      <link>https://www.williamlong.org/cat/life/page/3.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/life/page/3.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>life</title>
+      <link>https://www.williamlong.org/cat/life/page/4.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/life/page/4.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>life</title>
+      <link>https://www.williamlong.org/cat/life/page/5.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/life/page/5.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>map</title>
+      <link>https://www.williamlong.org/cat/map.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/map.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Maps</title>
+      <link>https://www.williamlong.org/cat/maps.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/maps.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>program</title>
+      <link>https://www.williamlong.org/cat/program.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/program.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>program</title>
+      <link>https://www.williamlong.org/cat/program/page/2.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/program/page/2.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>seo</title>
+      <link>https://www.williamlong.org/cat/seo.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/seo.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>seo</title>
+      <link>https://www.williamlong.org/cat/seo/page/2.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/seo/page/2.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>software</title>
+      <link>https://www.williamlong.org/cat/software.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/software.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>tech</title>
+      <link>https://www.williamlong.org/cat/tech.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/tech.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>weblog</title>
+      <link>https://www.williamlong.org/cat/weblog.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/weblog.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>weblog</title>
+      <link>https://www.williamlong.org/cat/weblog/page/2.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/weblog/page/2.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>weblog</title>
+      <link>https://www.williamlong.org/cat/weblog/page/3.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/weblog/page/3.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>webmaster</title>
+      <link>https://www.williamlong.org/cat/webmaster.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/webmaster.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>webmaster</title>
+      <link>https://www.williamlong.org/cat/webmaster/page/2.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/cat/webmaster/page/2.html</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

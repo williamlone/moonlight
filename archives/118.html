@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generally, the design goal of most Web sites is to provide visitors with immediate access to information in the most accessible way. Over the past few years, …">
+  <meta name="author" content="William Long">
+  <title>15 Tips for Protecting Your IIS Server | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/118.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="15 Tips for Protecting Your IIS Server | Moonlight Blog">
+  <meta property="og:description" content="Generally, the design goal of most Web sites is to provide visitors with immediate access to information in the most accessible way. Over the past few years, …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/118.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">15 Tips for Protecting Your IIS Server</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>15 Tips for Protecting Your IIS Server</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-04-24">April 24, 2005</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Generally, the design goal of most Web sites is to provide visitors with immediate access to information in the most accessible way. Over the past few years, security problems caused by a growing number of hackers, viruses, and worms have seriously affected website accessibility. Although Apache servers are also frequent targets for attackers, Microsoft&rsquo;s Internet Information Services (IIS) Web servers are the true focus of attack.</p>
+<p>Higher education institutions often cannot find a balance between building dynamic, user-friendly sites and building highly secure sites. In addition, they must now work to improve website security in the face of shrinking technology budgets (in fact, many of their private-sector counterparts face similar situations).</p>
+<p>For this reason, I offer here some tips for university IT managers wrestling with budgets to help them secure their IIS servers. Although aimed primarily at IT professionals in universities, these tips are broadly applicable to IIS administrators who want to improve security with limited financial resources. In fact, some of these tips are also very useful for IIS administrators with substantial budgets.</p>
+<p>First, develop a security policy</p>
+<p>The first step in securing a Web server is to make sure network administrators understand every rule in the security policy. If senior management does not regard server security as an asset that must be protected, the whole effort is meaningless. This work requires long-term commitment. If the budget does not support it or it is not part of a long-term IT strategy, administrators who spend a great deal of time securing servers will not receive crucial support from management.</p>
+<p>What is the direct result of network administrators establishing security for every resource? Some particularly risk-taking users will be shut out. Those users will then complain to company management, and management will in turn ask network administrators what happened. Network administrators will be unable to produce documentation supporting their security work, and conflict will ensue.</p>
+<p>By defining security levels and availability in a security policy, network administrators will be able to deploy a variety of software tools on different operating systems with confidence.</p>
+<p>IIS security tips</p>
+<p>Microsoft products have always been a target, so IIS servers are especially easy prey for attackers. Knowing this, network administrators must be prepared to implement a large number of security measures. What I will provide here is a checklist that server operators may find very useful.</p>
+<ol>
+<li>Keep Windows upgraded:</li>
+</ol>
+<p>You must install all upgrades and patch the system as soon as possible. Consider downloading all updates to a dedicated server on your network and publishing the files from that machine via the Web. By doing this, you can avoid giving your Web server direct Internet access.</p>
+<ol start="2">
+<li>Use IIS security tools:</li>
+</ol>
+<p>This tool has many practical advantages; however, use it with caution. If your Web server interacts with other servers, test the tool first to confirm that it is configured correctly and does not interfere with communication between the Web server and other servers.</p>
+<ol start="3">
+<li>Remove the default Web site:</li>
+</ol>
+<p>Many attackers target the inetpub folder and place hacking tools there, causing the server to crash. The simplest way to prevent this kind of attack is to disable the default site in IIS. Then, because web surfers access your site by IP address (they may visit thousands of IP addresses in a single day), their requests may run into trouble. Point your real Web site to a folder on a back-end partition, and make sure it has secure NTFS permissions (described in detail in the NTFS section later).</p>
+<ol start="4">
+<li>If you do not need FTP and SMTP services, uninstall them:</li>
+</ol>
+<p>The easiest way into a computer is through FTP access. FTP is designed for simple read/write access; if you enforce authentication, you will find that your username and password travel across the network in clear text. SMTP is another service that allows write access to folders. By disabling these two services, you can avoid many more hacker attacks.</p>
+<ol start="5">
+<li>Check your Administrators group and services regularly:</li>
+</ol>
+<p>One day I entered our classroom and found an extra user in the Administrators group. This meant someone had already successfully broken into your system; he or she could drop a bomb into your system at any moment, suddenly destroying your entire system, or consuming large amounts of bandwidth for the hacker&rsquo;s use. Hackers also tend to leave a helper service behind, and once that happens, it may be too late to take any action; all you can do is reformat your disk and restore the files you back up daily from the backup server. Therefore, checking the list of services on your IIS server and keeping it as small as possible must become a daily task. You should remember which services should be present and which should not. The Windows 2000 Resource Kit includes a useful program called tlist.exe, which can list services running under svchost in each case. Running this program can reveal hidden services you will want to know about. Here is a hint: any service whose name contains the word daemon is probably not included with Windows and should not exist on an IIS server. To obtain a list of Windows services and learn what each one does, click here.</p>
+<ol start="6">
+<li>Strictly control write access on the server:</li>
+</ol>
+<p>This sounds easy, but on a university campus a Web server actually has many “authors”. Faculty members want their class information accessible to remote students. Staff members want to share work information with other staff. Folders on the server can end up with extremely dangerous access permissions. One way to share and distribute this information is to install a second server dedicated to sharing and storage, then configure your Web server to point to the shared server. This step lets network administrators limit write permission on the Web server itself to the Administrators group only.</p>
+<ol start="7">
+<li>Set complex passwords:</li>
+</ol>
+<p>I recently entered the lab and found many possible hackers in the Event Viewer. He or she had penetrated deep enough into the lab&rsquo;s domain structure to run password-cracking tools against any user. If a user has a weak password (such as &ldquo;password&rdquo; or changeme&quot; or any dictionary word), the hacker can quickly and easily break into that user&rsquo;s account.</p>
+<ol start="8">
+<li>Reduce/eliminate shares on the Web server:</li>
+</ol>
+<p>If the network administrator is the only person with write permission on the Web server, there is no reason for any shares to exist. Shares are the greatest temptation for hackers. In addition, by running a simple looping batch file, a hacker can examine a list of IP addresses and use the \ command to find shares with Everyone/Full Control permissions.</p>
+<ol start="9">
+<li>Disable NetBIOS in TCP/IP:</li>
+</ol>
+<p>This is brutal. Many users want to access the Web server through UNC path names. With NETBIOS disabled, they cannot do so. On the other hand, with NETBIOS disabled, hackers cannot see resources on your LAN. This is a double-edged sword; once network administrators deploy this tool, the next step is to educate Web users on how to publish information when NETBIOS is unavailable.</p>
+<ol start="10">
+<li>Use TCP port blocking:</li>
+</ol>
+<p>This is another brutal tool. If you know every TCP port used to legitimately access your server, you can go to the properties tab of your network interface card, select the bound TCP/IP protocol, and block every port you do not need. You must use this tool carefully, because you do not want to lock yourself out of the Web server, especially when you need to log in remotely. For details on TCP ports, click here.</p>
+<ol start="11">
+<li>Carefully inspect *.bat and *.exe files: search once a week for *.bat</li>
+</ol>
+<p>and *.exe files, checking whether the server contains executables that are a hacker&rsquo;s favorite and your nightmare. Some of these destructive files may be *.reg files. If you right-click and choose Edit, you can see registry files the hacker has created to gain access to your system. You can delete these keys, which have no legitimate purpose but make things easy for intruders.</p>
+<ol start="12">
+<li>Manage IIS directory security:</li>
+</ol>
+<p>IIS directory security lets you deny specific IP addresses, subnets, or even domain names. As an alternative, I chose a piece of software called WhosOn, which lets me see which IP addresses are trying to access specific files on the server. WhosOn lists a series of anomalies. If you find someone trying to access your cmd.exe, you can choose to deny that user access to the Web server. Of course, on a busy Web site, this could require a full-time employee! On an intranet, however, it really is a very useful tool. You can provide resources to all internal LAN users or only to specific users.</p>
+<ol start="13">
+<li>Use NTFS security:</li>
+</ol>
+<p>By default, your NTFS drives use EVERYONE/Full Control permissions unless you turn them off manually. The key is not to lock yourself out: different people need different permissions. Administrators need Full Control, background management accounts also need Full Control, and the system and services each need a level of access depending on the file. The most important folder is System32; the fewer permissions it has, the better. Using NTFS permissions on a Web server can help you protect important files and applications.</p>
+<ol start="14">
+<li>
+<p>Manage user accounts: If you have installed IIS, you may have created a TSInternetUser account. Unless you truly need this account, you should disable it. This user is easy to compromise and is a conspicuous target for hackers. To help manage user accounts, make sure your local security policy is sound. The permissions of the IUSR user should also be as limited as possible.</p>
+</li>
+<li>
+<p>Audit your Web server:</p>
+</li>
+</ol>
+<p>Auditing has a significant impact on your computer&rsquo;s performance, so if you do not review it often, do not enable it. If you can really use it, audit system events and add auditing tools when needed. If you are using the WhosOn tool mentioned earlier, auditing is less important. By default, IIS always records visits, and WhosOn places these records in a very easy-to-read database that you can open with Access or Excel. If you regularly review the anomaly database, you can find your server&rsquo;s weak points at any time.</p>
+<p>Conclusion</p>
+<p>All the IIS tips and tools above (except WhosOn) come with Windows. Do not forget to use these tips and tools one by one before testing your site&rsquo;s reachability. If they are deployed all at once, the results could be costly; you may need to reboot and lose visits.</p>
+<p>Final tip: log in to your Web server and run netstat -an at the command line. See how many IP addresses are trying to establish connections with your ports, and then you will have a great deal of investigation and research to do.</p>
+<p>Author: Anonymous　Source: Tianji.com</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/117.html"><span>← Newer</span>The Chain Reaction of Master&#39;s Degree Unemployment</a>
+  <a class="post-nav-link post-nav-right" href="../archives/119.html"><span>Older →</span>Initial Value and Increment for Access AutoNumber Fields</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/526.html">Security Vulnerabilities in the eWebEditor Editor</a><span>→</span></li>
+    <li><a href="../archives/545.html">HiChina Responds to the Google Domain Hijacking Incident</a><span>→</span></li>
+    <li><a href="../archives/496.html">Worm Virus Prevention and Removal</a><span>→</span></li>
+    <li><a href="../archives/456.html">A Universal Technique for Removing Computer Viruses</a><span>→</span></li>
+    <li><a href="../archives/432.html">The 500 Worst User Passwords</a><span>→</span></li>
+    <li><a href="../archives/277.html">Hackers, Oh Hackers</a><span>→</span></li>
+    <li><a href="../archives/274.html">Windows IIS WEB Server Configuration Security Standards</a><span>→</span></li>
+    <li><a href="../archives/273.html">IIS Security Configuration in WIN2000  </a><span>→</span></li>
+    <li><a href="../archives/259.html">There&#39;s Always Someone Scheming Against My Website</a><span>→</span></li>
+    <li><a href="../archives/257.html">Building a High-Security Web Server with IIS</a><span>→</span></li>
+    <li><a href="../archives/151.html">The Ultimate Method for Preventing Database Downloads in ASP</a><span>→</span></li>
+    <li><a href="../archives/96.html">A Function for Preventing SQL Injection Vulnerabilities</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

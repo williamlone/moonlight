@@ -1,0 +1,94 @@
+&lt;?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Infoes</title>
+    <link>https://www.williamlong.org/info/index.html</link>
+    <description>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <managingEditor>William Long</managingEditor>
+    <lastBuildDate>Mon, 30 Nov 2026 21:52:09 &#43;0800</lastBuildDate>
+    <atom:link href="https://www.williamlong.org/info/index.html" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Designing for Readability, Not for Screenshots</title>
+      <link>https://www.williamlong.org/info/archives/designing-for-readability.html</link>
+      <pubDate>Sun, 08 Nov 2026 13:10:00 -0500</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/archives/designing-for-readability.html</guid><category>Design</category>
+      <description>&amp;lt;p&amp;gt;A page can look excellent in a screenshot and still be miserable to read. The difference usually comes down to a handful of quiet choices.&amp;lt;/p&amp;gt;
+&amp;lt;h2 id=&amp;#34;set-a-comfortable-measure&amp;#34;&amp;gt;Set a comfortable measure&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;Between 60 and 75 characters per line is enough. Longer lines make the eye work harder on every return sweep.&amp;lt;/p&amp;gt;
+&amp;lt;h2 id=&amp;#34;let-the-type-breathe&amp;#34;&amp;gt;Let the type breathe&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;A line height around 1.6 gives English text room without feeling loose. Pair it with a simple font stack and skip the decorative faces in body copy.&amp;lt;/p&amp;gt;</description>
+    </item>
+    <item>
+      <title>All posts</title>
+      <link>https://www.williamlong.org/info/archives/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/archives/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Design</title>
+      <link>https://www.williamlong.org/info/cat/design.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/cat/design.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hosting</title>
+      <link>https://www.williamlong.org/info/cat/hosting.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/cat/hosting.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>News</title>
+      <link>https://www.williamlong.org/info/cat/news.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/cat/news.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Operations</title>
+      <link>https://www.williamlong.org/info/cat/operations.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/cat/operations.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Planning</title>
+      <link>https://www.williamlong.org/info/cat/planning.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/cat/planning.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reviews</title>
+      <link>https://www.williamlong.org/info/cat/reviews.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/cat/reviews.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>SEO</title>
+      <link>https://www.williamlong.org/info/cat/seo.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/cat/seo.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Typography</title>
+      <link>https://www.williamlong.org/info/tag/typography.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/tag/typography.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>UX</title>
+      <link>https://www.williamlong.org/info/tag/ux.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/info/tag/ux.html</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

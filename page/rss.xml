@@ -1,0 +1,104 @@
+&lt;?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pages</title>
+    <link>https://www.williamlong.org/page/index.html</link>
+    <description>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <managingEditor>William Long</managingEditor>
+    <lastBuildDate>Mon, 30 Nov 2026 21:52:09 &#43;0800</lastBuildDate>
+    <atom:link href="https://www.williamlong.org/page/index.html" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Page 10</title>
+      <link>https://www.williamlong.org/page/10.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/10.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 11</title>
+      <link>https://www.williamlong.org/page/11.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/11.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 12</title>
+      <link>https://www.williamlong.org/page/12.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/12.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 13</title>
+      <link>https://www.williamlong.org/page/13.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/13.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 14</title>
+      <link>https://www.williamlong.org/page/14.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/14.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 2</title>
+      <link>https://www.williamlong.org/page/2.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/2.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 3</title>
+      <link>https://www.williamlong.org/page/3.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/3.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 4</title>
+      <link>https://www.williamlong.org/page/4.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/4.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 5</title>
+      <link>https://www.williamlong.org/page/5.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/5.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 6</title>
+      <link>https://www.williamlong.org/page/6.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/6.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 7</title>
+      <link>https://www.williamlong.org/page/7.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/7.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 8</title>
+      <link>https://www.williamlong.org/page/8.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/8.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Page 9</title>
+      <link>https://www.williamlong.org/page/9.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/page/9.html</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This document lists some recommendations and best practices to ensure the security of servers running Microsoft Windows 2000 and Internet Information Services …">
+  <meta name="author" content="William Long">
+  <title>Windows IIS WEB Server Configuration Security Standards | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/274.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Windows IIS WEB Server Configuration Security Standards | Moonlight Blog">
+  <meta property="og:description" content="This document lists some recommendations and best practices to ensure the security of servers running Microsoft Windows 2000 and Internet Information Services …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/274.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Windows IIS WEB Server Configuration Security Standards</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Windows IIS WEB Server Configuration Security Standards</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-09-29">September 29, 2005</time>
+      <span aria-hidden="true">·</span>
+      12 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This document lists some recommendations and best practices to ensure the security of servers running Microsoft Windows 2000 and Internet Information Services (IIS) 5 on the Web. These settings focus on security rather than performance. Therefore, it is important to carefully read the following recommendations and apply them to obtain settings appropriate for your own enterprise.</p>
+<p><strong>Note</strong> This document is adapted from “Designing Secure Web-Based Applications for Microsoft Windows 2000”, Microsoft Press, ISBN: 0735609950.</p>
+<p>Customers familiar with the Internet Information Server 4 checklist will notice that this list is much shorter than the Internet Information Server 4 checklist. This is for the following two reasons:</p>
+<ul>
+<li>Many Windows 2000 system-wide settings can be configured through the provided security template (hisecweb,inf); therefore there is no need to manually configure registry settings.</li>
+<li>In the default state of Windows 2000 and IIS 5, certain low-security-level default settings on Microsoft Windows NT 4 and Internet Information Server 4 will be disabled.</li>
+</ul>
+<p>The remainder of this document is divided into the following sections:</p>
+<ul>
+<li>General Security Considerations</li>
+<li>Windows 2000 Security Considerations</li>
+<li>IIS 5 Security Considerations</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>General Security Considerations</strong></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>This section covers general security issues.</p>
+<h2 id="read-your-enterprises-security-policy">Read Your Enterprise&rsquo;s Security Policy</h2>
+<p>It is very important to have a security policy. You need to have ready answers to the following questions:</p>
+<ul>
+<li>How should you respond to an intrusion?</li>
+<li>Where are backups stored?</li>
+<li>Who is allowed to access the server?</li>
+</ul>
+<p>Good resources for policy information can be found in the <a href="http://www.sans.org/" target="_blank" rel="noopener noreferrer">SANS Institute</a>
+, <a href="http://www.baselinesoft.com/" target="_blank" rel="noopener noreferrer">Baseline Software, Inc.</a>
+, and <em>Practical Unix &amp; Internet Security</em> (O&rsquo;Reilly Books, 1996).</p>
+<h2 id="subscribe-to-the-microsoft-security-notification-service">Subscribe to the Microsoft Security Notification Service</h2>
+<p>You can subscribe to the Microsoft Security Notification Service at <a href="http://www.microsoft.com/technet/security/bulletin/notify.asp" target="_blank" rel="noopener noreferrer">http://www.microsoft.com/technet/treeview/default.asp?url=../technet/security/bulletin/notify.asp</a>
+ to keep yourself informed in a timely manner about Microsoft security issues and patches. You will receive automatic notifications about security issues by e-mail.</p>
+<p>You should also consider placing a shortcut to the Microsoft Security Advisor program on your desktop. To do this, perform the following steps:</p>
+<ol>
+<li>Open Internet Explorer.</li>
+<li>Navigate to  <em><code>http://www.microsoft.com/technet/security/bulletin/notify.asp</code></em>.</li>
+<li>Choose “Add to Favorites” from the “Favorites” menu.</li>
+<li>Select the “Allow offline use” check box.</li>
+<li>Click “Customize”.</li>
+<li>In the “Offline Favorites Wizard”, click “Next”.</li>
+<li>Select the “Yes” option button and specify downloading 2 levels of Web pages linked to this page.</li>
+<li>Click “Next”.</li>
+<li>Select the “Create a new schedule” option button, then click “Next”.</li>
+<li>Accept the default settings, then click “Next”.</li>
+<li>Click “Finish”.</li>
+<li>Click “OK”.</li>
+<li>Select “Organize Favorites” from the “Favorites” menu.</li>
+<li>In the “Organize Favorites” dialog box, select the “Microsoft TechNet Security” shortcut.</li>
+<li>Click “Properties”.</li>
+<li>Click the “Download” tab of the “Microsoft TechNet Security Properties” dialog box.</li>
+<li>Clear the “Follow links outside this page&rsquo;s Web site” check box.</li>
+<li>Click “OK”, then click “Close”.</li>
+</ol>
+<p>Now you can drag the Microsoft TechNet Security shortcut from the “Favorites” menu to your desktop. If there is new security news, a small red mark will appear on the icon.</p>
+<p><strong>Important</strong> If new security issues arise, you must take them very seriously. This cannot be emphasized enough.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Windows 2000 Security Considerations</strong></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>This section specifically covers security issues related to Windows 2000.</p>
+<h2 id="review-update-and-deploy-the-provided-hisecwebinf-security-template">Review, Update, and Deploy the Provided Hisecweb.inf Security Template</h2>
+<p>We have included a security template named Hisecweb.inf as a baseline suitable for most secure Web sites. This template configures basic Windows 2000 system-wide policies.</p>
+<p><strong>Hisecweb.inf can be downloaded from the following address:</strong><br>
+<code>http://download.microsoft.com/download/win2000srv/SCM/1.0/NT5/EN-US/hisecweb.exe</code></p>
+<p>Perform the following steps to use the template:</p>
+<ol>
+<li>Copy the template to the %windir%\security\templates directory.</li>
+<li>Open the “Security Templates” tool and view the settings.</li>
+<li>Open the “Security Configuration and Analysis” tool and load the template.</li>
+<li>Right-click the “Security Configuration and Analysis” tool and choose “Analyze Computer Now” from the context menu.</li>
+<li>Wait for the operation to complete.</li>
+<li>Review the findings and update the template as needed.</li>
+<li>If you are satisfied with the template, right-click the “Security Configuration and Analysis” tool and choose “Configure Computer Now” from the context menu.</li>
+</ol>
+<h2 id="configure-ipsec-policies">Configure IPSec Policies</h2>
+<p>You should seriously consider setting an Internet Protocol Security (IPSec) packet filter policy on every Web server. If your firewall is breached, this policy will provide an additional level of security. Multi-level security technology is generally considered good practice.</p>
+<p>Generally speaking, all TCP/IP protocols should be blocked except those you clearly wish to support and the ports you wish to open. You can use the IPSec management tool or the IPSecPol command-line tool to deploy IPSec policies.</p>
+<h2 id="secure-the-telnet-server">Secure the Telnet Server</h2>
+<p>If you plan to use the Telnet server included with Windows 2000, you should consider restricting the users who can access the service. To do this, perform the following steps:</p>
+<ol>
+<li>Open the “Local Users and Groups” tool.</li>
+<li>Right-click the “Groups” node and choose “New Group” from the context menu.</li>
+<li>Type TelnetClients in the “Group name” box.</li>
+<li>Click “Add” to add users who have telnet access to the computer.</li>
+<li>Click “Create”, then click “Close”.</li>
+</ol>
+<p>When the TelnetClients group exists, the Telnet service will allow only those users defined in the group to access the server.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>IIS 5 Security Considerations</strong></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>This section specifically covers security issues related to Internet Information Services 5.</p>
+<h2 id="set-appropriate-acls-for-virtual-directories">Set Appropriate ACLs for Virtual Directories</h2>
+<p>Although this step depends to some extent on the application, some main rules still apply, as shown in Table F-1.</p>
+<table>
+	<thead>
+			<tr>
+					<th>File Type</th>
+					<th>Access Control List</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>CGI (.exe, .dll, .cmd, .pl) </td>
+					<td>Everyone (X)Administrators (Full Control)System (Full Control) </td>
+			</tr>
+			<tr>
+					<td>Script files (.asp) </td>
+					<td>Everyone (X)Administrators (Full Control)System (Full Control) </td>
+			</tr>
+			<tr>
+					<td>Include files (.inc, .shtm, .shtml) </td>
+					<td>Everyone (X)Administrators (Full Control)System (Full Control) </td>
+			</tr>
+			<tr>
+					<td>Static content (.txt, .gif, .jpg, .html) </td>
+					<td>Everyone (R)Administrators (Full Control)System (Full Control) </td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Recommended default ACLs for each file type</strong></p>
+<p>Rather than setting ACLs individually for each file, a better approach is to create a new directory for each file type, set ACLs on those directories, and allow the ACLs to be inherited by the files. For example, the directory structure might look like this:</p>
+<ul>
+<li>c:\inetpub\wwwroot\myserver\static (.html)</li>
+<li>c:\inetpub\wwwroot\myserver\include (.inc)</li>
+<li>c:\inetpub\wwwroot\myserver\script (.asp)</li>
+<li>c:\inetpub\wwwroot\myserver\executable (.dll)</li>
+<li>c:\inetpub\wwwroot\myserver\images (.gif, .jpeg)</li>
+</ul>
+<p>In addition, two directories require special attention:</p>
+<ul>
+<li>c:\inetpub\ftproot (FTP server)</li>
+<li>c:\inetpub\mailroot (SMTP server)</li>
+</ul>
+<p>The ACLs on both of these directories are “Everyone (Full Control)”, and should be overridden with more restrictive settings according to your functional level. If you need to support “Everyone (Write)”, place the folder on a volume different from the IIS server, or use Windows 2000 disk space quotas to limit the amount of data that can be written to these directories.</p>
+<h2 id="set-appropriate-iis-log-file-acls">Set Appropriate IIS Log File ACLs</h2>
+<p>Please ensure that the ACL on the log files generated by IIS (%systemroot%\system32\LogFiles) is:</p>
+<ul>
+<li>Administrators (Full Control)</li>
+<li>System (Full Control)</li>
+<li>Everyone (RWC)</li>
+</ul>
+<p>This helps prevent malicious users from deleting files to cover their tracks.</p>
+<h2 id="enable-logging">Enable Logging</h2>
+<p>Logging is very important when you want to determine whether a server is under attack. The W3C Extended Log File Format should be used through the following steps:</p>
+<ol>
+<li>Load the Internet Information Services tool.</li>
+<li>Right-click the site you suspect has a problem, then choose “Properties” from the context menu.</li>
+<li>Click the “Web Site” tab.</li>
+<li>Select the “Enable logging” check box.</li>
+<li>Select “W3C Extended Log File Format” from the “Active log format” drop-down list.</li>
+<li>Click “Properties”.</li>
+<li>Click the “Extended Properties” tab, then set the following properties:</li>
+</ol>
+<ul>
+<li>Client IP Address</li>
+<li>User Name</li>
+<li>Method</li>
+<li>URI Resource</li>
+<li>HTTP Status</li>
+<li>Win32 Status</li>
+<li>User Agent</li>
+<li>Server IP Address</li>
+<li>Server Port</li>
+</ul>
+<p>The last two properties are useful only when you have multiple Web servers on the same computer. The <em>Win32 Status</em> property is very well suited to debugging. When you examine the logs, note error 5, which is access denied. You can find out what other Win32 errors mean by entering <em>net helpmsg err</em> at the command line (where <em>err</em> represents the error number you are interested in).</p>
+<h2 id="set-ip-addressdns-address-restrictions">Set IP Address/DNS Address Restrictions</h2>
+<p>This is not a common option to set, but it can be a useful one if you want to restrict certain users from accessing your site. Note that if you enter a Domain Name System (DNS) name, IIS will have to perform a DNS check, which will be time-consuming.</p>
+<h2 id="verify-the-trustworthiness-of-executable-content">Verify the Trustworthiness of Executable Content</h2>
+<p>It is difficult to know whether executable content is trustworthy. One small test is to use the DumpBin tool to see whether the executable content calls certain APIs. Many Win32 development tools include DumpBin. For example, if you want to see whether a file named MyISAPI.dll calls <em>RevertToSelf</em>, use the following syntax:</p>
+<p><code>dumpbin /imports MyISAPI.dll | find &quot;RevertToSelf&quot;</code></p>
+<p>If no result appears on screen, MyISAPI.dll does not call <em>RevertToSelf</em> directly. It may call that API through <em>LoadLibrary</em>, in which case you can also use a similar command to search for it.</p>
+<h2 id="update-root-ca-certificates-on-the-iis-server">Update Root CA Certificates on the IIS Server</h2>
+<p>This process involves two steps: Step 1: Add all trusted new root Certificate Authority (CA) certificates—especially any new root CA certificates created using Microsoft Certificate Services 2.0. Step 2: Remove all untrusted root CA certificates. Note that if you do not know the name of the company that issued a root certificate, you should not trust it!</p>
+<p>All root CA certificates used by IIS are stored in the computer&rsquo;s machine store. That machine store can be accessed through the following steps:</p>
+<ol>
+<li>Open Microsoft Management Console (MMC).</li>
+<li>Choose “Add/Remove Snap-in” from the “Console” menu, then click “Add”.</li>
+<li>Select “Certificates” and click “Add”.</li>
+<li>Click the “Computer account” option button.</li>
+<li>Click “Next”.</li>
+<li>Select the machine in question.</li>
+<li>Click “Finish”.</li>
+<li>Click “Close”, then click “OK”.</li>
+<li>Expand the Certificates node.</li>
+<li>Expand Trusted Root Certification Authorities.</li>
+<li>Select Certificates.</li>
+</ol>
+<p>The right pane will display all currently trusted root CA certificates. If needed, multiple certificates can be deleted.</p>
+<p><strong>Note:</strong> Do not delete the Microsoft or VeriSign roots. The operating system makes extensive use of them.</p>
+<h2 id="disable-or-remove-all-sample-applications">Disable or Remove All Sample Applications</h2>
+<p>Samples are just samples; they are not installed by default and should never be installed on a production server. Note that some samples are installed in such a way that they can only be accessed via http://localhost or 127.0.0.1; even so, they should be removed.</p>
+<p>Table F-2 lists the default locations of some samples.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Sample</th>
+					<th>Virtual Directory</th>
+					<th>Location</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>IIS Samples </td>
+					<td>\IISSamples </td>
+					<td>c:\inetpub\iissamples </td>
+			</tr>
+			<tr>
+					<td>IIS Documentation </td>
+					<td>\IISHelp </td>
+					<td>c:\winnt\help\iishelp </td>
+			</tr>
+			<tr>
+					<td>Data Access </td>
+					<td>\MSADC </td>
+					<td>c:\program files\common files\system\msadc </td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Sample files included with Internet Information Server 5.</strong></p>
+<h2 id="disable-or-remove-unneeded-com-components">Disable or Remove Unneeded COM Components</h2>
+<p>Some COM components are not needed by most applications and should be removed. In particular, consider disabling the “File System Object” component, but note that doing so also removes the Dictionary object. Note that some programs may require the components you disable. For example: Site Server 3.0 uses the “File System Object”. The following command will disable the “File System Object”:</p>
+<p><code>regsvr32 scrrun.dll /u</code></p>
+<h2 id="remove-the-iisadmpwd-virtual-directory">Remove the IISADMPWD Virtual Directory</h2>
+<p>This directory allows you to reset Windows NT and Windows 2000 passwords. It was designed primarily for Intranet scenarios and is not installed as part of IIS 5, but it is not removed when an IIS 4 server is upgraded to IIS 5. If you do not use Intranet, or if you connect your server to a Web site, you should remove it. For more information about this feature, refer to Microsoft Knowledge Base article Q184619.</p>
+<h2 id="remove-unused-script-mappings">Remove Unused Script Mappings</h2>
+<p>IIS is preconfigured to support common file extensions such as .asp and .shtm files. When IIS receives a request for a file of one of these types, the call is handled by a DLL. If you will not use some of these extensions or features, remove them by following these steps:</p>
+<ol>
+<li>Open Internet Service Manager.</li>
+<li>Right-click the Web server and choose “Properties” from the context menu.</li>
+<li>Master Properties</li>
+<li>Select “WWW Service”|“Edit”|“HomeDirectory”|“Configuration”</li>
+</ol>
+<p>Remove the following references:</p>
+<table>
+	<thead>
+			<tr>
+					<th>If you do not use&hellip;</th>
+					<th>Remove the item(s):</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Web-based password reset </td>
+					<td>.htr </td>
+			</tr>
+			<tr>
+					<td>Internet Database Connector (all IIS 5 Web sites should use ADO or similar technology) </td>
+					<td>.idc </td>
+			</tr>
+			<tr>
+					<td>Server-side include programs </td>
+					<td>.stm, .shtm and .shtml </td>
+			</tr>
+			<tr>
+					<td>Internet Printing </td>
+					<td>.printer </td>
+			</tr>
+			<tr>
+					<td>Index Server </td>
+					<td>.htw, .ida and .idq </td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Note:</strong> “Internet Printing” can be configured through Group Policy and Internet Service Manager. If Group Policy settings conflict with Internet Manager settings, the Group Policy settings take precedence. If you remove “Internet Printing” through Internet Service Manager, be sure to verify that it cannot be re-enabled through local or domain Group Policy. (The default Group Policy neither enables nor disables “Internet Printing”.) In the MMC Group Policy snap-in, select “Computer Configuration”|“Administrative Templates”|“Printers”|“Web-based Printing”.</p>
+<p><strong>Note:</strong> Unless the .htr feature is needed for mission-critical reasons, the .htr extension should be removed.</p>
+<h2 id="check--and-query-string-input-in-asp-code">Check <FORM> and Query String Input in ASP Code</h2>
+<p>Many sites use input received from users to directly call other code or create SQL statements. In other words, they treat that input as valid, well-formed, non-malicious input. But for the sake of security, they should not. Because in practice there are many attacks in which user input is mistakenly treated as valid input, allowing users to gain access to the server or cause damage. You should check every <FORM> input and query string before passing it to another process or method call that might use external resources such as the file system or a database.</p>
+<p>You can use the regular expression features of JScript V5 and VBScript V5 to perform text checks. The following sample code strips strings that contain only invalid characters (characters that are not 0-9a-zA-Z or _):</p>
+<p><code>Set reg = New RegExp    reg.Pattern = &quot;\W+&quot; ' One or more characters which   ' are NOT 0-9a-zA-Z or '_'    strUnTainted = reg.Replace(strTainted, &quot;&quot;)</code></p>
+<p>The following example strips all text after the | operator:</p>
+<p><code>Set reg = New RegExp    reg.Pattern = &quot;^(.+)\|(.+)&quot; ' Any character from the start of   ' the string to a | character.   strUnTainted = reg.Replace(strTainted, &quot;$1&quot;)</code></p>
+<p>Likewise, be careful when using the “Scripting File System Object” to open or create files. If the file name is based on user input, the user may attempt to open a series of ports or printers. The following JScript code strips invalid file names:</p>
+<p><code>var strOut = strIn.replace(/(AUX|PRN|NUL|COM\d|LPT\d)+\s*$/i,&quot;&quot;);</code></p>
+<p>The pattern syntax in version 5 of the scripting engine is the same as in Perl 5.0. Refer to the V5 scripting engine documentation at <em><code>http://msdn.microsoft.com/scripting/default.htm</code></em> for details, and visit <em><code>http://msdn.microsoft.com/workshop/languages/clinic/scripting051099.asp</code></em> for examples.</p>
+<h2 id="disable-parent-paths">Disable Parent Paths</h2>
+<p>Parent paths allow you to use “..” when calling functions such as <em>MapPath</em>. This option is enabled by default, and you should disable it. Follow these steps to disable it:</p>
+<ol>
+<li>Right-click the root directory of the Web site, then choose “Properties” from the context menu.</li>
+<li>Click the “Home Directory” tab.</li>
+<li>Click “Configuration”.</li>
+<li>Click the “App Options” tab.</li>
+<li>Clear the “Enable parent paths” check box.</li>
+</ol>
+<h2 id="disable-ip-addresses-in-content--location">Disable IP Addresses in “Content – Location”</h2>
+<p>The “Content – Location” header can expose internal IP addresses that are normally hidden behind Network Address Translation (NAT) firewalls or proxy servers.</p>
+<p>Source: Microsoft Technical Support Center</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/273.html"><span>← Newer</span>IIS Security Configuration in WIN2000  </a>
+  <a class="post-nav-link post-nav-right" href="../archives/275.html"><span>Older →</span>A Collection of Firefox Usage Tips</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/496.html">Worm Virus Prevention and Removal</a><span>→</span></li>
+    <li><a href="../archives/456.html">A Universal Technique for Removing Computer Viruses</a><span>→</span></li>
+    <li><a href="../archives/432.html">The 500 Worst User Passwords</a><span>→</span></li>
+    <li><a href="../archives/273.html">IIS Security Configuration in WIN2000  </a><span>→</span></li>
+    <li><a href="../archives/257.html">Building a High-Security Web Server with IIS</a><span>→</span></li>
+    <li><a href="../archives/151.html">The Ultimate Method for Preventing Database Downloads in ASP</a><span>→</span></li>
+    <li><a href="../archives/96.html">A Function for Preventing SQL Injection Vulnerabilities</a><span>→</span></li>
+    <li><a href="../archives/89.html">Three Methods for Disabling the FileSystemObject Component</a><span>→</span></li>
+    <li><a href="../archives/72.html">Measures to Prevent ASP Trojan Horses</a><span>→</span></li>
+    <li><a href="../archives/71.html">A Complete Guide to ASP Vulnerabilities - Advanced Edition</a><span>→</span></li>
+    <li><a href="../archives/70.html">A Complete Guide to ASP Vulnerabilities - Intermediate Edition</a><span>→</span></li>
+    <li><a href="../archives/69.html">A Complete Guide to ASP Vulnerabilities - Beginner&#39;s Edition</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

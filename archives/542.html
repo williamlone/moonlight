@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today is Saturday, and I went to the company to work overtime.
+In the morning, I needed to search for something, so I opened my browser and found that …">
+  <meta name="author" content="William Long">
+  <title>Google.CN Suffers Domain Hijacking | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/542.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Google.CN Suffers Domain Hijacking | Moonlight Blog">
+  <meta property="og:description" content="Today is Saturday, and I went to the company to work overtime.
+In the morning, I needed to search for something, so I opened my browser and found that …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/542.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Google.CN Suffers Domain Hijacking</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/seo.html">seo</a></p>
+    <h1>Google.CN Suffers Domain Hijacking</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-06-24">June 24, 2006</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today is Saturday, and I went to the company to work overtime.</p>
+<p>In the morning, I needed to search for something, so I opened my browser and found that Google.com was inaccessible again. I then opened Google.cn, and I couldn&rsquo;t believe my eyes: Google.cn had turned into Maimai.com.</p>
+<p><img src="https://static.williamlong.org/upload/542_1.jpg" alt="Google becomes Maimai.com" loading="lazy">
+</p>
+<p>I pinged Google.cn&rsquo;s IP and found its IP address was no longer 59.151.21.100 but had changed to 218.244.143.224, which is HiChina&rsquo;s Maimai.com.</p>
+<p>To verify that it wasn&rsquo;t a problem with my own network, I deliberately went to an IP address lookup website to check. Indeed, Google.cn&rsquo;s domain had been hijacked to HiChina.</p>
+<p><img src="https://static.williamlong.org/upload/542_2.jpg" alt="Google&rsquo;s IP address" loading="lazy">
+</p>
+<p>This isn&rsquo;t the first time Google&rsquo;s domain has been hijacked. <a href="https://www.williamlong.info/archives/377.html" target="_blank" rel="noopener noreferrer">Back in 2002, Google&rsquo;s domain was once hijacked to sites such as Baidu</a>
+. This time it&rsquo;s Google.cn&rsquo;s turn to be hijacked. Google bought the Google.cn domain for a staggering sum of millions of dollars, once setting the record for the highest transaction price in the history of CN domains. Today we find that this domain still doesn&rsquo;t belong to Google — it has been illegally hijacked.</p>
+<p>When a thug possesses enormous power, what kind of disaster is that for ordinary people like us? HiChina is indeed one of China&rsquo;s largest domain registrars and is also a gold-certified registration service organization accredited by CNNIC, the highest authority for Chinese and English CN domains. Yet what is HiChina doing with all this power now? It is showing off its arrogance of power and the thrill of abusing that power to kind-hearted Chinese netizens. From this we can see how risky and unwise it is to register and operate CN domains.</p>
+<p>Illegal domain hijacking is unquestionably a criminal act in any country governed by law. Precisely because of the importance of DNS root servers, all 13 DNS root servers in the world are located in countries with sound legal systems (such as the United States and Japan). Why isn&rsquo;t a single DNS root server located in China? Today&rsquo;s events are enough to illustrate what terrible threats and disasters placing DNS root servers in China could pose to the global Internet.</p>
+<p>Of course, the DNS root server for CN domains is located in China, which is one of the reasons I&rsquo;d rather register a .info domain than a .cn domain. After all, even Google.cn, purchased for millions of dollars, doesn&rsquo;t truly belong to Google, let alone other .cn domains.</p>
+<p>Regarding this DNS resolution error, I still hope it&rsquo;s just a system failure rather than domain hijacking. If it&rsquo;s a system failure, I hope the technicians resolve it as soon as possible; if it really is domain hijacking, I hope the people involved immediately stop this foolish behavior. In addition, the current way to access Google.cn normally is this: add 59.151.21.100  <a href="https://www.google.cn" target="_blank" rel="noopener noreferrer">www.google.cn</a>
+ to the \WINNT\system32\drivers\etc\hosts file, then delete the Internet temporary files in IE.</p>
+<p>Related news: <a href="http://tech.sina.com.cn/i/2006-06-24/11431006402.shtml" target="_blank" rel="noopener noreferrer">Google and MSN China domains hijacked this morning, both pointing to Maimai.com</a>
+</p>
+<p>Sina Tech, June 24 — This morning, during certain periods, Google China (Google) domain <a href="https://www.google.cn" target="_blank" rel="noopener noreferrer">www.google.cn</a>
+ and MSN China domain <a href="https://www.msn.com.cn" target="_blank" rel="noopener noreferrer">www.msn.com.cn</a>
+ both experienced pointing errors. During that time, both domains pointed to Maimai.com (<a href="https://www.com.cn" target="_blank" rel="noopener noreferrer">www.com.cn</a>
+).</p>
+<p>The Chinese websites of these two international companies both registered their CN domains with HiChina. And Maimai.com is a subsidiary of HiChina.</p>
+<p>TechWeb co-founder Gu Xiaobin pointed out: “Some friends guess the domains were hijacked, and there are also reports that MSN.com.cn had just switched its domain name resolution servers to China, and something went wrong during the transfer. MSN.com.cn&rsquo;s domain service provider is HiChina, and by coincidence the ‘error’ pointed to HiChina&rsquo;s own Maimai.com, which inevitably gives rise to a lot of speculation.”</p>
+<p>On the morning of June 24, Maimai.com general manager Zhou Mao told Sina Tech that he had only just learned the news, but since it was the weekend, no technicians had yet checked the specific cause. He stated, however, that HiChina is a legitimate domain registration service provider and would not do anything improper. A spokesperson from Google China&rsquo;s marketing department also said she was not yet clear about the specifics and needed to learn more. She later told Sina Tech that, according to Google China&rsquo;s technical staff, there was no problem with the google.cn domain in the early hours of that morning, and the situation on the morning of the 24th still needs further verification.</p>
+<p>By the time of writing, the domain pointing had returned to normal. (Junjie)</p>
+<p>Reference: <strong>Domain hijacking</strong> (from Wikipedia)</p>
+<p>Domain hijacking is the interception of domain name resolution requests within the hijacked network range, analyzing the requested domain name, allowing requests outside the scope of review to pass, while directly returning a fake IP address or doing nothing at all so that the request goes unanswered. The effect is that specific URLs cannot be accessed, or what you access is a fake website.</p>
+<p>The basic principle of domain name resolution (DNS) is to map a network address (a domain name, in the form of a string, such as <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">www.google.com</a>
+) to a real network address that computers can recognize (an IP address, in a form such as 216.239.53.99), so that computers can communicate further and transmit URLs and content.</p>
+<p>Since domain hijacking can usually only be carried out within a specific hijacked network range, DNS servers outside that range can return normal IP addresses. Advanced users can point their DNS to these normal domain name servers in their network settings to achieve normal access to the website. Therefore, domain hijacking is usually accompanied by a measure — blocking the IPs of normal DNS servers.</p>
+<p>If you know the true IP address of the domain, you can access it directly using that IP in place of the domain name. For example, to visit <a href="http://www.google.com/" target="_blank" rel="noopener noreferrer">http://www.google.com/</a>
+, you can change the address to http://216.239.53.99/, thereby bypassing the domain hijacking.</p>
+<p>Disadvantages of domain hijacking</p>
+<p>It is not very stable. In places where the network is fast, the real IP address is returned more quickly than the fake address provided by the hijacking software, because monitoring and returning such a huge volume of data traffic also takes time.</p>
+<p>It is very easy to look up the correct IP of a domain online. One way is to use overseas online IP address lookup services, which can find the real IP address of a website. Searching for &ldquo;nslookup&rdquo; on Google will turn up many similar services.</p>
+<p>Reference: <strong>Distribution of the world&rsquo;s 13 DNS root servers</strong></p>
+<p>US company VeriSign　2 servers</p>
+<p>Network management organization IANA (Internet Assigned Number Authority)　1 server</p>
+<p>European network management organization RIPE-NCC (Resource IP Europeens Network Coordination Centre)　1 server</p>
+<p>US company PSINet　1 server</p>
+<p>US ISI (Information Sciences Institute)　1 server</p>
+<p>US ISC (Internet Software Consortium)　1 server</p>
+<p>University of Maryland, USA (University of Maryland)　1 server</p>
+<p>US National Aeronautics and Space Administration (NASA)　1 server</p>
+<p>US Department of Defense　1 server</p>
+<p>US Army Research Institute　1 server</p>
+<p>NORDUnet, Norway　1 server</p>
+<p>Japan&rsquo;s WIDE (Widely Integrated Distributed Environments) research project　1 server</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/googlecn.html" rel="tag">GoogleCN</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/541.html"><span>← Newer</span>Free WordPress Hosting Providers</a>
+  <a class="post-nav-link post-nav-right" href="../archives/543.html"><span>Older →</span>The Power of Discourse in Blogs: My Perspective</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/544.html">Is Google Failing in China?</a><span>→</span></li>
+    <li><a href="../archives/533.html">Google.CN Servers Moved to Beijing</a><span>→</span></li>
+    <li><a href="../archives/470.html">Google&#39;s Chinese Name—Google</a><span>→</span></li>
+    <li><a href="../archives/421.html">My View on Google&#39;s Suspected Unlicensed Operation</a><span>→</span></li>
+    <li><a href="../archives/397.html">Chinese Google Bursts onto the Scene</a><span>→</span></li>
+    <li><a href="../archives/520.html">Solutions for When Google Won&#39;t Open</a><span>→</span></li>
+    <li><a href="../archives/504.html">Google Talk&#39;s Latest Developments</a><span>→</span></li>
+    <li><a href="../archives/502.html">Which Is Better at Searching for Pornographic Information, Baidu or Google?</a><span>→</span></li>
+    <li><a href="../archives/497.html">More on the Baidu and Google Issue</a><span>→</span></li>
+    <li><a href="../archives/492.html">Baidu&#39;s Seven Deadly Sins</a><span>→</span></li>
+    <li><a href="../archives/487.html">Random Thoughts on Trying Out Google Writely</a><span>→</span></li>
+    <li><a href="../archives/486.html">Baidu Snapshot Violates the Creative Commons License</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

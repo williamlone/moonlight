@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This is a set of interim code-writing conventions for the VB group established by the software department of a company. It provides some help and guidance for …">
+  <meta name="author" content="William Long">
+  <title>VB Code Writing Conventions | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/133.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="VB Code Writing Conventions | Moonlight Blog">
+  <meta property="og:description" content="This is a set of interim code-writing conventions for the VB group established by the software department of a company. It provides some help and guidance for …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/133.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">VB Code Writing Conventions</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>VB Code Writing Conventions</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-05-11">May 11, 2005</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This is a set of interim code-writing conventions for the VB group established by the software department of a company. It provides some help and guidance for the collaborative development of VB projects.</p>
+<p><strong>I. Variables and Objects</strong></p>
+<p>    Variables in a program follow Hungarian notation, i.e. “prefix + variable meaning”. The meaning of a variable is expressed by one or more English words, with the first letter of each word capitalized; do not substitute Chinese pinyin. The variable prefix consists of three lowercase letters indicating its type, and the prefixes to be added follow Microsoft&rsquo;s recommendations in MSDN. The list is as follows:</p>
+<p> </p>
+<p>    <strong>Basic data types</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Variable type</td>
+					<td>Prefix</td>
+					<td>Example</td>
+			</tr>
+			<tr>
+					<td>Boolean</td>
+					<td>bln</td>
+					<td>blnFound</td>
+			</tr>
+			<tr>
+					<td>Byte</td>
+					<td>byt</td>
+					<td>bytRasterData</td>
+			</tr>
+			<tr>
+					<td>Collection object</td>
+					<td>col</td>
+					<td>colWidgets</td>
+			</tr>
+			<tr>
+					<td>Currency</td>
+					<td>cur</td>
+					<td>curRevenue</td>
+			</tr>
+			<tr>
+					<td>Date (Time)</td>
+					<td>dtm</td>
+					<td>dtmStart</td>
+			</tr>
+			<tr>
+					<td>Double</td>
+					<td>dbl</td>
+					<td>dblTolerance</td>
+			</tr>
+			<tr>
+					<td>Error</td>
+					<td>err</td>
+					<td>errOrderNum</td>
+			</tr>
+			<tr>
+					<td>Integer</td>
+					<td>int</td>
+					<td>intQuantity</td>
+			</tr>
+			<tr>
+					<td>Long</td>
+					<td>lng</td>
+					<td>lngDistance</td>
+			</tr>
+			<tr>
+					<td>Object</td>
+					<td>obj</td>
+					<td>objCurrent</td>
+			</tr>
+			<tr>
+					<td>Single</td>
+					<td>sng</td>
+					<td>sngAverage</td>
+			</tr>
+			<tr>
+					<td>String</td>
+					<td>str</td>
+					<td>strFName</td>
+			</tr>
+			<tr>
+					<td>User-defined type</td>
+					<td>udt</td>
+					<td>udtEmployee</td>
+			</tr>
+			<tr>
+					<td>Variant</td>
+					<td>vnt</td>
+					<td>vntCheckSum</td>
+			</tr>
+	</tbody>
+</table>
+<p>   </p>
+<p>    <strong>Controls or form and module objects</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Control type</td>
+					<td>Prefix</td>
+					<td>Example</td>
+			</tr>
+			<tr>
+					<td>3D Panel</td>
+					<td>pnl</td>
+					<td>pnlGroup</td>
+			</tr>
+			<tr>
+					<td>ADO Data</td>
+					<td>ado</td>
+					<td>adoBiblio</td>
+			</tr>
+			<tr>
+					<td>Animated button</td>
+					<td>ani</td>
+					<td>aniMailBox</td>
+			</tr>
+			<tr>
+					<td>Check box</td>
+					<td>chk</td>
+					<td>chkReadOnly</td>
+			</tr>
+			<tr>
+					<td>Combo box, drop-down list box</td>
+					<td>cbo</td>
+					<td>cboEnglish</td>
+			</tr>
+			<tr>
+					<td>Command button</td>
+					<td>cmd</td>
+					<td>cmdExit</td>
+			</tr>
+			<tr>
+					<td>Common dialog</td>
+					<td>dlg</td>
+					<td>dlgFileOpen</td>
+			</tr>
+			<tr>
+					<td>Communications</td>
+					<td>com</td>
+					<td>comFax</td>
+			</tr>
+			<tr>
+					<td>Control (a control variable of unspecified type used within a procedure)</td>
+					<td>ctr</td>
+					<td>ctrCurrent</td>
+			</tr>
+			<tr>
+					<td>Data</td>
+					<td>dat</td>
+					<td>datBiblio</td>
+			</tr>
+			<tr>
+					<td>Data-bound combo box</td>
+					<td>dbcbo</td>
+					<td>dbcboLanguage</td>
+			</tr>
+			<tr>
+					<td>Data-bound grid</td>
+					<td>dbgrd</td>
+					<td>dbgrdQueryResult</td>
+			</tr>
+			<tr>
+					<td>Data-bound list box</td>
+					<td>dblst</td>
+					<td>dblstJobType</td>
+			</tr>
+			<tr>
+					<td>Data combo</td>
+					<td>dbc</td>
+					<td>dbcAuthor</td>
+			</tr>
+			<tr>
+					<td>Data grid</td>
+					<td>dgd</td>
+					<td>dgdTitles</td>
+			</tr>
+			<tr>
+					<td>Data list</td>
+					<td>dbl</td>
+					<td>dblPublisher</td>
+			</tr>
+			<tr>
+					<td>Data repeater</td>
+					<td>drp</td>
+					<td>drpLocation</td>
+			</tr>
+			<tr>
+					<td>Date picker</td>
+					<td>dtp</td>
+					<td>dtpPublished</td>
+			</tr>
+			<tr>
+					<td>Directory list box</td>
+					<td>dir</td>
+					<td>dirSource</td>
+			</tr>
+			<tr>
+					<td>Drive list box</td>
+					<td>drv</td>
+					<td>drvTarget</td>
+			</tr>
+			<tr>
+					<td>File list box</td>
+					<td>fil</td>
+					<td>filSource</td>
+			</tr>
+			<tr>
+					<td>Flat scroll bar</td>
+					<td>fsb</td>
+					<td>fsbMove</td>
+			</tr>
+			<tr>
+					<td>Form</td>
+					<td>frm</td>
+					<td>frmEntry</td>
+			</tr>
+			<tr>
+					<td>Frame</td>
+					<td>fra</td>
+					<td>fraLanguage</td>
+			</tr>
+			<tr>
+					<td>Gauge</td>
+					<td>gau</td>
+					<td>gauStatus</td>
+			</tr>
+			<tr>
+					<td>Graph</td>
+					<td>gra</td>
+					<td>graRevenue</td>
+			</tr>
+			<tr>
+					<td>Grid</td>
+					<td>grd</td>
+					<td>grdPrices</td>
+			</tr>
+			<tr>
+					<td>Hierarchical flexgrid</td>
+					<td>flex</td>
+					<td>flexOrders</td>
+			</tr>
+			<tr>
+					<td>Horizontal scroll bar</td>
+					<td>hsb</td>
+					<td>hsbVolume</td>
+			</tr>
+			<tr>
+					<td>Image</td>
+					<td>img</td>
+					<td>imgIcon</td>
+			</tr>
+			<tr>
+					<td>Image combo</td>
+					<td>imgcbo</td>
+					<td>imgcboProduct</td>
+			</tr>
+			<tr>
+					<td>ImageList</td>
+					<td>ils</td>
+					<td>ilsAllIcons</td>
+			</tr>
+			<tr>
+					<td>Label</td>
+					<td>lbl</td>
+					<td>lblHelpMessage</td>
+			</tr>
+			<tr>
+					<td>Lightweight check box</td>
+					<td>lwchk</td>
+					<td>lwchkArchive</td>
+			</tr>
+			<tr>
+					<td>Lightweight combo box</td>
+					<td>lwcbo</td>
+					<td>lwcboGerman</td>
+			</tr>
+			<tr>
+					<td>Lightweight command button</td>
+					<td>lwcmd</td>
+					<td>lwcmdRemove</td>
+			</tr>
+			<tr>
+					<td>Lightweight frame</td>
+					<td>lwfra</td>
+					<td>lwfraSaveOptions</td>
+			</tr>
+			<tr>
+					<td>Lightweight horizontal scroll bar</td>
+					<td>lwhsb</td>
+					<td>lwhsbVolume</td>
+			</tr>
+			<tr>
+					<td>Lightweight list box</td>
+					<td>lwlst</td>
+					<td>lwlstCostCenters</td>
+			</tr>
+			<tr>
+					<td>Lightweight option button</td>
+					<td>lwopt</td>
+					<td>lwoptIncomeLevel</td>
+			</tr>
+			<tr>
+					<td>Lightweight text box</td>
+					<td>lwtxt</td>
+					<td>lwoptStreet</td>
+			</tr>
+			<tr>
+					<td>Lightweight vertical scroll bar</td>
+					<td>lwvsb</td>
+					<td>lwvsbYear</td>
+			</tr>
+			<tr>
+					<td>Line</td>
+					<td>lin</td>
+					<td>linVertical</td>
+			</tr>
+			<tr>
+					<td>List box</td>
+					<td>lst</td>
+					<td>lstPolicyCodes</td>
+			</tr>
+			<tr>
+					<td>ListView</td>
+					<td>lvw</td>
+					<td>lvwHeadings</td>
+			</tr>
+			<tr>
+					<td>MAPI message</td>
+					<td>mpm</td>
+					<td>mpmSentMessage</td>
+			</tr>
+			<tr>
+					<td>MAPI session</td>
+					<td>mps</td>
+					<td>mpsSession</td>
+			</tr>
+			<tr>
+					<td>MCI</td>
+					<td>mci</td>
+					<td>mciVideo</td>
+			</tr>
+			<tr>
+					<td>Menu</td>
+					<td>mnu</td>
+					<td>mnuFileOpen</td>
+			</tr>
+			<tr>
+					<td>Month view</td>
+					<td>mvw</td>
+					<td>mvwPeriod</td>
+			</tr>
+			<tr>
+					<td>MS Chart</td>
+					<td>ch</td>
+					<td>chSalesbyRegion</td>
+			</tr>
+			<tr>
+					<td>MS Flex grid</td>
+					<td>msg</td>
+					<td>msgClients</td>
+			</tr>
+			<tr>
+					<td>MS Tab</td>
+					<td>mst</td>
+					<td>mstFirst</td>
+			</tr>
+			<tr>
+					<td>OLE container</td>
+					<td>ole</td>
+					<td>oleWorksheet</td>
+			</tr>
+			<tr>
+					<td>Option button</td>
+					<td>opt</td>
+					<td>optGender</td>
+			</tr>
+			<tr>
+					<td>Picture box</td>
+					<td>pic</td>
+					<td>picVGA</td>
+			</tr>
+			<tr>
+					<td>Picture clip</td>
+					<td>clp</td>
+					<td>clpToolbar</td>
+			</tr>
+			<tr>
+					<td>ProgressBar</td>
+					<td>prg</td>
+					<td>prgLoadFile</td>
+			</tr>
+			<tr>
+					<td>Remote Data</td>
+					<td>rd</td>
+					<td>rdTitles</td>
+			</tr>
+			<tr>
+					<td>RichTextBox</td>
+					<td>rtf</td>
+					<td>rtfReport</td>
+			</tr>
+			<tr>
+					<td>Shape</td>
+					<td>shp</td>
+					<td>shpCircle</td>
+			</tr>
+			<tr>
+					<td>Slider</td>
+					<td>sld</td>
+					<td>sldScale</td>
+			</tr>
+			<tr>
+					<td>Spin</td>
+					<td>spn</td>
+					<td>spnPages</td>
+			</tr>
+			<tr>
+					<td>StatusBar</td>
+					<td>sta</td>
+					<td>staDateTime</td>
+			</tr>
+			<tr>
+					<td>SysInfo</td>
+					<td>sys</td>
+					<td>sysMonitor</td>
+			</tr>
+			<tr>
+					<td>TabStrip</td>
+					<td>tab</td>
+					<td>tabOptions</td>
+			</tr>
+			<tr>
+					<td>Text box</td>
+					<td>txt</td>
+					<td>txtLastName</td>
+			</tr>
+			<tr>
+					<td>Timer</td>
+					<td>tmr</td>
+					<td>tmrAlarm</td>
+			</tr>
+			<tr>
+					<td>Toolbar</td>
+					<td>tlb</td>
+					<td>tlbActions</td>
+			</tr>
+			<tr>
+					<td>TreeView</td>
+					<td>tre</td>
+					<td>treOrganization</td>
+			</tr>
+			<tr>
+					<td>UpDown</td>
+					<td>upd</td>
+					<td>updDirection</td>
+			</tr>
+			<tr>
+					<td>Vertical scroll bar</td>
+					<td>vsb</td>
+					<td>vsbRate</td>
+			</tr>
+	</tbody>
+</table>
+<p> </p>
+<p>    <strong>Database objects</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Database object</td>
+					<td>Prefix</td>
+					<td>Example</td>
+			</tr>
+			<tr>
+					<td>Container</td>
+					<td>con</td>
+					<td>conReports</td>
+			</tr>
+			<tr>
+					<td>Database</td>
+					<td>db</td>
+					<td>dbAccounts</td>
+			</tr>
+			<tr>
+					<td>DBEngine</td>
+					<td>dbe</td>
+					<td>dbeJet</td>
+			</tr>
+			<tr>
+					<td>Document</td>
+					<td>doc</td>
+					<td>docSalesReport</td>
+			</tr>
+			<tr>
+					<td>Field</td>
+					<td>fld</td>
+					<td>fldAddress</td>
+			</tr>
+			<tr>
+					<td>Group</td>
+					<td>grp</td>
+					<td>grpFinance</td>
+			</tr>
+			<tr>
+					<td>Index</td>
+					<td>ix</td>
+					<td>idxAge</td>
+			</tr>
+			<tr>
+					<td>Parameter</td>
+					<td>prm</td>
+					<td>prmJobCode</td>
+			</tr>
+			<tr>
+					<td>QueryDef</td>
+					<td>qry</td>
+					<td>qrySalesByRegion</td>
+			</tr>
+			<tr>
+					<td>Recordset</td>
+					<td>rec</td>
+					<td>recForecast</td>
+			</tr>
+			<tr>
+					<td>Relation</td>
+					<td>rel</td>
+					<td>relEmployeeDept</td>
+			</tr>
+			<tr>
+					<td>TableDef</td>
+					<td>tbd</td>
+					<td>tbdCustomers</td>
+			</tr>
+			<tr>
+					<td>User</td>
+					<td>usr</td>
+					<td>usrNew</td>
+			</tr>
+			<tr>
+					<td>Workspace</td>
+					<td>wsp</td>
+					<td>wspMine</td>
+			</tr>
+	</tbody>
+</table>
+<p> </p>
+<p>    In addition, extra prefixes should be added for variables at different levels. Examples are as follows:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Level</td>
+					<td>Prefix</td>
+					<td>Example</td>
+			</tr>
+			<tr>
+					<td>Global variable</td>
+					<td>g</td>
+					<td>gstrUserName</td>
+			</tr>
+			<tr>
+					<td>Module-level variable</td>
+					<td>m</td>
+					<td>mblnCalcInProgress</td>
+			</tr>
+			<tr>
+					<td>Procedure-level variable</td>
+					<td>None</td>
+					<td>dblVelocity</td>
+			</tr>
+	</tbody>
+</table>
+<p> </p>
+<p>    For data types defined by users with the type keyword, add u before the three-letter prefix. For example, a user-defined variable of type Client has the prefix ucli.</p>
+<p> </p>
+<p>    Regarding the use of variables, the recommendations are as follows:</p>
+<ol>
+<li>
+<p>Variables must be declared before use (add Option Explicit on the first line of the form&rsquo;s code to prohibit calls to undeclared variables, or select the Require Variable Declaration item in the menu Tools-&gt;Options-&gt;Editor.)</p>
+</li>
+<li>
+<p>Use Long-type variables instead of Integer variables wherever possible; this can reduce some data-overflow errors, and on the Win32 platform the CPU processes 32-bit data faster than 16-bit data.</p>
+</li>
+<li>
+<p>Use Variant variables as little as possible, and give every variable an explicit type wherever possible</p>
+</li>
+<li>
+<p>Avoid using As Any in API declarations as much as possible. If you encounter a case where the default parameter is As Any, declare the API function separately for each required parameter type. For example, the default declaration of the ReadFile function is:</p>
+</li>
+</ol>
+<p>Public Declare Function <strong>ReadFile</strong> Lib &ldquo;kernel32&rdquo; Alias &ldquo;ReadFile&rdquo; (ByVal hFile As Long, <strong>lpBuffer As Any</strong>, ByVal nNumberOfBytesToRead As Long, lpNumberOfBytesRead As Long, lpOverlapped As OVERLAPPED) As Long</p>
+<p>Team members must change it to:</p>
+<p>Public Declare Function <strong>ReadFileByt</strong> Lib &ldquo;kernel32&rdquo; Alias &ldquo;ReadFile&rdquo; (ByVal hFile As Long, <strong>lpBuffer As Byte</strong>, ByVal nNumberOfBytesToRead As Long, lpNumberOfBytesRead As Long, lpOverlapped As OVERLAPPED) As Long</p>
+<p>Public Declare Function <strong>ReadFileInt</strong> Lib &ldquo;kernel32&rdquo; Alias &ldquo;ReadFile&rdquo; (ByVal hFile As Long, <strong>lpBuffer As Integer</strong>, ByVal nNumberOfBytesToRead As Long, lpNumberOfBytesRead As Long, lpOverlapped As OVERLAPPED) As Long</p>
+<p>Public Declare Function <strong>ReadFileLng</strong> Lib &ldquo;kernel32&rdquo; Alias &ldquo;ReadFile&rdquo; (ByVal hFile As Long, <strong>lpBuffer As Long</strong>, ByVal nNumberOfBytesToRead As Long, lpNumberOfBytesRead As Long, lpOverlapped As OVERLAPPED) As Long</p>
+<p> </p>
+<ol start="5">
+<li>Do not leave type conversion work to VB&rsquo;s automatic handling; instead, use the following type conversion functions</li>
+</ol>
+<p>CBool(expression)</p>
+<p>CByte(expression)</p>
+<p>CCur(expression)</p>
+<p>CDate(expression)</p>
+<p>CDbl(expression)</p>
+<p>CDec(expression)</p>
+<p>CInt(expression)</p>
+<p>CLng(expression)</p>
+<p>CSng(expression)</p>
+<p>CStr(expression)</p>
+<p>CVar(expression)</p>
+<p> </p>
+<p><strong>II. Form Layout</strong></p>
+<p>    The layout of the various controls within a form is recommended as follows:</p>
+<p>    1. All controls adjacent to the form&rsquo;s top, bottom, left, and right boundaries should be 120 twips from the edge of the form</p>
+<p>    2. The spacing between controls is: 60 twips for related controls, 120 twips for unrelated controls</p>
+<p>    3. The recommended size for button controls is 300 twips in height and 1200 twips in length, which is also the default button size of the operating system</p>
+<p>    4. The font for each control is recommended to be SimSun, size 5</p>
+<p> </p>
+<p><strong>III. Code</strong></p>
+<ol>
+<li>The program&rsquo;s startup object</li>
+</ol>
+<p>The program always begins execution from the Main() function (select the menu View-&gt;Project Explorer, right-click the current project in the Project window, select the menu “… Properties”-&gt;General, and choose sub main in the Startup Object drop-down list)</p>
+<ol start="2">
+<li>Code indentation and spacing</li>
+</ol>
+<p>Each unit of code is indented by one TAB, and one blank line is left between unrelated code. For example:</p>
+<p>Private Function GetMax(Byref lngArray() As Long) As Long</p>
+<p>GetMax=0</p>
+<p>Dim lngMax As Long</p>
+<p>Dim lngCount as long</p>
+<p>For lngCount =0 to Ubound(lngArray)</p>
+<p>If lngArray (lngCount)&gt;lngMax Then</p>
+<p>lngMax=lngArray(lngCount)</p>
+<p>End If</p>
+<p>Next</p>
+<p>End Function</p>
+<ol start="3">
+<li>Comments</li>
+</ol>
+<p>The more detailed and careful the program&rsquo;s comments, the better. Comments must be added for the items mentioned below.</p>
+<p>It is best to add comments to every variable declared in the program; at the very least, variables used for computation or for storing key data must be commented.</p>
+<p>For each block of code that logically implements a basic function, it is best to add a brief comment on the line above it.</p>
+<p>Every custom function, regardless of size, must be commented, and the comment format is as follows:</p>
+<p>&lsquo;******************************************************</p>
+<p>'</p>
+<p>&lsquo;The function&rsquo;s purpose</p>
+<p>&lsquo;Meaning of parameter 1 of the function: XXXXX</p>
+<p>&lsquo;Meaning of parameter 2 of the function: XXXXX</p>
+<p>&lsquo;……</p>
+<p>&lsquo;Error information represented by the function&rsquo;s return value: XXXXX (declare the function as Function rather than Sub wherever possible,</p>
+<p>&lsquo;a return value of 0 means success, and any other value means failure)</p>
+<p>'</p>
+<p>&lsquo;******************************************************</p>
+<p>Public(Private) Function ForExample(……………………) As Long</p>
+<p>&lsquo;………………………………………</p>
+<p>End Function</p>
+<ol start="4">
+<li>Error handling (to be determined)</li>
+</ol>
+<p>Add the following code to the Main() function or the main form&rsquo;s Load procedure:</p>
+<p>&lsquo;******************************************************</p>
+<p>'</p>
+<p>&lsquo;Open the error log file; close it in Form_Unload()</p>
+<p>'</p>
+<p>&lsquo;******************************************************</p>
+<p>Dim strExePath As String</p>
+<p>If Right(App.Path, 1) = &quot;&quot; Then</p>
+<p>strExePath = App.Path</p>
+<p>Else</p>
+<p>strExePath = App.Path &amp; &quot;&quot;</p>
+<p>End If</p>
+<p>intErrLogFileHandle = FreeFile()</p>
+<p>Open strExePath + &ldquo;Err.log&rdquo; For Append Shared As intErrLogFileHandle</p>
+<p>Add the following code to the main form&rsquo;s exit function:</p>
+<p>&lsquo;******************************************************</p>
+<p>'</p>
+<p>&lsquo;Close the error log file</p>
+<p>'</p>
+<p>&lsquo;******************************************************</p>
+<p>Close #intErrLogFileHandle</p>
+<p>Add the following to a certain Module:</p>
+<p>&lsquo;******************************************************</p>
+<p>'</p>
+<p>&lsquo;Write to the error log</p>
+<p>'</p>
+<p>&lsquo;******************************************************</p>
+<p>Public Sub WriteErrLogFile(ByVal strSub As String, ByVal strErr As String)</p>
+<p>Print #intErrLogFileHandle, Date, Time, strSub, strErr</p>
+<p>End Sub</p>
+<p>In every procedure or custom function, use the following system error-trapping mechanism:</p>
+<p>Public Function ForExample(…………) As Long</p>
+<p>On Error Goto FuncError</p>
+<p>ForExample=True</p>
+<p>…………………………</p>
+<p>…………………………</p>
+<p>Exit Function</p>
+<p>FuncError:</p>
+<p>ForExample=False</p>
+<p>WriteErrLogFile &quot; ForExample &ldquo;, &ldquo;Error number: &quot; &amp; Err.Number &amp; &ldquo;, error source: &quot; &amp; Err.Source &amp; &ldquo;, error description: &quot; &amp; Err.Description</p>
+<p>MsgBox  &ldquo;……… &ldquo;, vbCritical</p>
+<p>&lsquo;Perform memory resource cleanup here</p>
+<p>End Function</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/132.html"><span>← Newer</span>My Blog Was Blocked for the First Time</a>
+  <a class="post-nav-link post-nav-right" href="../archives/134.html"><span>Older →</span>Several Methods for Including Other HTML Files in an HTML File</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/475.html">Solution to Chinese Garbled Text When PHP Reads MYSQL</a><span>→</span></li>
+    <li><a href="../archives/469.html">Tomcat Chinese Garbled Text: Principles and Solutions</a><span>→</span></li>
+    <li><a href="../archives/461.html">Some Thoughts on Configuring a Java Development Environment</a><span>→</span></li>
+    <li><a href="../archives/460.html">A Technical Comparison of Perl, PHP, ASP, and JSP</a><span>→</span></li>
+    <li><a href="../archives/433.html">Common Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/171.html">Completely Eliminating PHP&#39;s Session Cookie Errors</a><span>→</span></li>
+    <li><a href="../archives/119.html">Initial Value and Increment for Access AutoNumber Fields</a><span>→</span></li>
+    <li><a href="../archives/93.html">Ingenious SQL Statements</a><span>→</span></li>
+    <li><a href="../archives/92.html">Solving Garbled Characters in JSP Parameter Passing</a><span>→</span></li>
+    <li><a href="../archives/88.html">Writing a COM Component: Turning Database Connection Statements into a COM Component</a><span>→</span></li>
+    <li><a href="../archives/85.html">Methods for Clearing SQLSERVER Database Logs</a><span>→</span></li>
+    <li><a href="../archives/550.html">Using Google Toolbar to Baidu It</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

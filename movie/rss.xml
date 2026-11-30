@@ -1,0 +1,73 @@
+&lt;?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Movies</title>
+    <link>https://www.williamlong.org/movie/index.html</link>
+    <description>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <managingEditor>William Long</managingEditor>
+    <lastBuildDate>Mon, 30 Nov 2026 21:52:09 &#43;0800</lastBuildDate>
+    <atom:link href="https://www.williamlong.org/movie/index.html" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Last Screening — A Quiet American Drama</title>
+      <link>https://www.williamlong.org/movie/archives/the-last-screening.html</link>
+      <pubDate>Tue, 10 Nov 2026 19:30:00 -0500</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/archives/the-last-screening.html</guid><category>American</category>
+      <description>&amp;lt;p&amp;gt;&amp;lt;img src=&amp;#34;/images/placeholder-film.svg&amp;#34; alt=&amp;#34;Poster still&amp;#34; loading=&amp;#34;lazy&amp;#34;&amp;gt;
+&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;The Last Screening&amp;lt;/em&amp;gt; is the kind of film that trusts silence. A aging projectionist and a teenage usher spend one final week together before the local theater closes for good.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;There is no scandal, no rescue, and no montage of saved memories. Instead, the camera stays in the booth, listening to the machine hum and the occasional laugh from the empty auditorium.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;It is a modest film, and that is its strength. By the end, the closing of a theater feels like the closing of a small civic institution — which, of course, it was.&amp;lt;/p&amp;gt;</description>
+    </item>
+    <item>
+      <title>All posts</title>
+      <link>https://www.williamlong.org/movie/archives/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/archives/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>American</title>
+      <link>https://www.williamlong.org/movie/cat/american.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/cat/american.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Asian</title>
+      <link>https://www.williamlong.org/movie/cat/asian.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/cat/asian.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Drama</title>
+      <link>https://www.williamlong.org/movie/tag/drama.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/tag/drama.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Indie</title>
+      <link>https://www.williamlong.org/movie/cat/indie.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/cat/indie.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reviews</title>
+      <link>https://www.williamlong.org/movie/tag/reviews.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/tag/reviews.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>World Cinema</title>
+      <link>https://www.williamlong.org/movie/cat/world-cinema.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/cat/world-cinema.html</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

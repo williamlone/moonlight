@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Movable Type and WordPress are the two most widely used blogging systems in the world. Both are extremely powerful, each with its own strengths, and, of course, …">
+  <meta name="author" content="William Long">
+  <title>How to Migrate from Movable Type to WordPress | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/373.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How to Migrate from Movable Type to WordPress | Moonlight Blog">
+  <meta property="og:description" content="Movable Type and WordPress are the two most widely used blogging systems in the world. Both are extremely powerful, each with its own strengths, and, of course, …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/373.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to Migrate from Movable Type to WordPress</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>How to Migrate from Movable Type to WordPress</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-01-06">January 6, 2006</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Movable Type and WordPress are the two most widely used blogging systems in the world. Both are extremely powerful, each with its own strengths, and, of course, the differences between them are also very substantial.</p>
+<p>Movable Type is written in PERL, and CGI inherently makes it likely to consume more CPU resources. Movable Type generates genuine static HTML files, and its URLs are very friendly to search engines; static HTML files consume fewer system resources and can support extremely high traffic volumes. Unfortunately, precisely because it generates static HTML files, publishing posts in Movable Type is relatively slow: every article published requires several pages to be updated. In addition, <a href="https://www.williamlong.info/archives/161.html" target="_blank" rel="noopener noreferrer">installing Movable Type is quite complicated</a>
+, so it is difficult to get started.</p>
+<p>WordPress is written in PHP and is almost exactly the opposite of Movable Type: installation is extremely simple and fast, and it can be fully set up in about 5 minutes; it is also easy to get started. WordPress does not generate static HTML files; all posts are stored in the database, so publishing posts is faster than with Movable Type. However, because the pages are dynamic, the default configuration is not very friendly to search engines. UrlWrite can nevertheless simulate static HTML files so convincingly that they are nearly indistinguishable from the real thing. Moreover, with the introduction of an efficient Cache feature, support for very large volumes of traffic is becoming better all the time.</p>
+<p>Because WordPress has always been free—including its multi-user version—while Movable Type as a whole seems to be moving toward a paid model, migrating a personal blog from Movable Type to WordPress seems to be growing increasingly popular. I have summarized several data conversion methods here for reference.</p>
+<p>First, use Movable Type&rsquo;s export feature to export all your posts to a text file.</p>
+<p>Then, configure WordPress.</p>
+<p>Since your previous Movable Type posts have already been indexed by search engines such as Google, we can force WordPress&rsquo;s URLs to use Movable Type&rsquo;s permalink structure. From the outside, the two will then have identical URLs, so you will not lose any search-engine traffic. In WordPress, click Permalinks and set it to /archives/%year%/%monthnum%/%postname%.html. Because %postname% in WordPress uses “-” in place of spaces, while Movable Type uses “_”, you need to install an “Underscore Permalinks Plugin” in WordPress.</p>
+<p>This plugin is very simple. First, create a file named underscorepermalinks.php with the following content:</p>
+<p>/*</p>
+<p>Plugin Name: Underscore Permalinks</p>
+<p>Plugin URI: <a href="http://wordpress.org/#" target="_blank" rel="noopener noreferrer">http://wordpress.org/#</a>
+.</p>
+<p>Description: Converts spaces to underscores when sanitizing post titles for use in permalinks.  This is handy for those moving from Movable Type who want to maintain their old permalink style.</p>
+<p>Version: 1.0.1</p>
+<p>Author: Ryan Boren</p>
+<p>Author URI: <a href="http://boren.nu/" target="_blank" rel="noopener noreferrer">http://boren.nu/</a>
+</p>
+<p>*/</p>
+<p>function sanitize_title_with_underscores($title) {</p>
+<p>$title = strtolower($title);</p>
+<p>$title = preg_replace(&rsquo;/&amp;.+?;/&rsquo;, &lsquo;&rsquo;, $title); // kill entities</p>
+<p>$title = preg_replace(&rsquo;/[^a-z0-9 _-]/&rsquo;, &lsquo;&rsquo;, $title);</p>
+<p>$title = preg_replace(&rsquo;/\s+/&rsquo;, &rsquo; &lsquo;, $title);</p>
+<p>$title = str_replace(&rsquo; &lsquo;, &lsquo;_&rsquo;, $title);</p>
+<p>$title = preg_replace(&rsquo;|_+|&rsquo;, &lsquo;_&rsquo;, $title);</p>
+<p>return $title;</p>
+<p>}</p>
+<p>remove_action(&lsquo;sanitize_title&rsquo;, &lsquo;sanitize_title_with_dashes&rsquo;);</p>
+<p>add_action(&lsquo;sanitize_title&rsquo;, &lsquo;sanitize_title_with_underscores&rsquo;);</p>
+<p>Then copy it into the plugins directory and activate it.</p>
+<p>Now you can import your Movable Type posts into WordPress. After the import, the URLs in WordPress will be exactly the same as those in Movable Type, achieving a smooth migration.</p>
+<p>Note that the host for WordPress must support UrlRewrite for the above method to work; otherwise, Permalinks will not function.</p>
+<p>Update: A bug in the WordPress MovableType importer plugin: the length specified on line 120 of the movabletype-importer.php file is too small, which prevents long single-line text from being imported. The solution is to change function fgets($fp, $len=8192) to function fgets($fp, $len=81920).</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/wordpress.html" rel="tag">WordPress</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/372.html"><span>← Newer</span>PHP Code for Binding Multiple Domains</a>
+  <a class="post-nav-link post-nav-right" href="../archives/374.html"><span>Older →</span>How to Migrate from Z-Blog to WordPress</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/558.html">Eight Invaluable WordPress Plugins</a><span>→</span></li>
+    <li><a href="../archives/374.html">How to Migrate from Z-Blog to WordPress</a><span>→</span></li>
+    <li><a href="../archives/560.html">The Ten Biggest Website Design Mistakes</a><span>→</span></li>
+    <li><a href="../archives/559.html">Fourteen Ways to Increase Blog Page Views</a><span>→</span></li>
+    <li><a href="../archives/557.html">New Methods for Preventing Spam Ads and Hotlinking</a><span>→</span></li>
+    <li><a href="../archives/555.html">Blog Usability: The Top Ten Design Mistakes</a><span>→</span></li>
+    <li><a href="../archives/552.html">Do Not Blindly Believe in Blog Marketing</a><span>→</span></li>
+    <li><a href="../archives/547.html">Correctly Understanding the Meaning of Traceback</a><span>→</span></li>
+    <li><a href="../archives/541.html">Free WordPress Hosting Providers</a><span>→</span></li>
+    <li><a href="../archives/539.html">How to Add Watermarks Using ASPJPEG</a><span>→</span></li>
+    <li><a href="../archives/526.html">Security Vulnerabilities in the eWebEditor Editor</a><span>→</span></li>
+    <li><a href="../archives/518.html">Buying a Domain Name and a Membership Service</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

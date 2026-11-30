@@ -1,0 +1,49 @@
+&lt;?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pages</title>
+    <link>https://www.williamlong.org/pages/index.html</link>
+    <description>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <managingEditor>William Long</managingEditor>
+    <lastBuildDate>Mon, 30 Nov 2026 21:52:09 &#43;0800</lastBuildDate>
+    <atom:link href="https://www.williamlong.org/pages/index.html" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Privacy</title>
+      <link>https://www.williamlong.org/privacy/</link>
+      <pubDate>Wed, 25 Nov 2026 08:10:00 -0500</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/privacy/</guid>
+      <description>&amp;lt;h2 id=&amp;#34;short-version&amp;#34;&amp;gt;Short version&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;This site does not track you. There are no analytics scripts, advertising cookies, or third-party embeds that follow you around the web.&amp;lt;/p&amp;gt;
+&amp;lt;h2 id=&amp;#34;what-is-stored&amp;#34;&amp;gt;What is stored&amp;lt;/h2&amp;gt;
+&amp;lt;ul&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;Theme preference.&amp;lt;/strong&amp;gt; If you switch to dark mode, your choice is saved in your browser&amp;amp;rsquo;s local storage. It never leaves your device.&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;Server logs.&amp;lt;/strong&amp;gt; The host may keep standard access logs for security and reliability. These are not used for advertising.&amp;lt;/li&amp;gt;
+&amp;lt;/ul&amp;gt;
+&amp;lt;h2 id=&amp;#34;external-links&amp;#34;&amp;gt;External links&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;Outbound links open in a new tab and use &amp;lt;code&amp;gt;rel=&amp;amp;quot;noopener noreferrer&amp;amp;quot;&amp;lt;/code&amp;gt;. Search queries are sent to the search engine you choose, governed by that engine&amp;amp;rsquo;s own privacy policy.&amp;lt;/p&amp;gt;</description>
+    </item>
+    <item>
+      <title>About Moonlight Blog</title>
+      <link>https://www.williamlong.org/about/</link>
+      <pubDate>Wed, 25 Nov 2026 08:00:00 -0500</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/about/</guid>
+      <description>&amp;lt;h2 id=&amp;#34;a-note-from-the-author&amp;#34;&amp;gt;A note from the author&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;Moonlight Blog is a personal notebook about the web and the tools that shape it. I write about search, software, maps, design, and the small practical details that make technology more useful.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The English edition is a work in progress. Some posts are translations of earlier writing; others are written here first. If something looks rough, it is probably still being polished.&amp;lt;/p&amp;gt;
+&amp;lt;h2 id=&amp;#34;what-youll-find-here&amp;#34;&amp;gt;What you&amp;amp;rsquo;ll find here&amp;lt;/h2&amp;gt;
+&amp;lt;ul&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;Notes&amp;lt;/strong&amp;gt; — short observations and quick links.&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;Maps &amp;amp;amp; Earth&amp;lt;/strong&amp;gt; — satellite imagery, landmarks, and travel.&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;Film Reviews&amp;lt;/strong&amp;gt; — honest takes on movies, with minimal spoilers.&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;Web &amp;amp;amp; Business&amp;lt;/strong&amp;gt; — building and running websites.&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;App Watch&amp;lt;/strong&amp;gt; — software worth your time.&amp;lt;/li&amp;gt;
+&amp;lt;/ul&amp;gt;
+&amp;lt;h2 id=&amp;#34;get-in-touch&amp;#34;&amp;gt;Get in touch&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;Prefer a plain text email to a contact form: &amp;lt;strong&amp;gt;&amp;lt;a href=&amp;#34;mailto:hello@moonlight.example&amp;#34;&amp;gt;hello@moonlight.example&amp;lt;/a&amp;gt;
+&amp;lt;/strong&amp;gt;. You can also subscribe with the &amp;lt;a href=&amp;#34;/rss.xml&amp;#34;&amp;gt;RSS feed&amp;lt;/a&amp;gt;
+.&amp;lt;/p&amp;gt;</description>
+    </item>
+  </channel>
+</rss>

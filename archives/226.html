@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I&rsquo;ve been using the ZBLOG version of the BLOG program for a while now, and overall it feels quite good. It performs well in both search engine indexing …">
+  <meta name="author" content="William Long">
+  <title>ZBLOG&#39;s Upgrade and the Release of the Static Patch | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/226.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="ZBLOG&#39;s Upgrade and the Release of the Static Patch | Moonlight Blog">
+  <meta property="og:description" content="I&rsquo;ve been using the ZBLOG version of the BLOG program for a while now, and overall it feels quite good. It performs well in both search engine indexing …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/226.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">ZBLOG&#39;s Upgrade and the Release of the Static Patch</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>ZBLOG&#39;s Upgrade and the Release of the Static Patch</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-08-12">August 12, 2005</time>
+      <span aria-hidden="true">·</span>
+      2 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I&rsquo;ve been using the ZBLOG version of the BLOG program for a while now, and overall it feels quite good. It performs well in both search engine indexing and spam-comment prevention, and its templates are very rich—truly an outstanding ASP single-user BLOG program.</p>
+<p>A new version 1.4 of ZBLOG has come out these past few days, and I&rsquo;m planning to upgrade my currently modified 1.2 SP3 version. The code in version 1.4 has changed a great deal. To turn it into the current static version, I took a rough look and found that this version is actually already a static version, with all the features of a static version; it&rsquo;s just that the author, perhaps for forward compatibility, still displays it as dynamic pages.</p>
+<p>The process of making this modification was genuinely satisfying. I found that by adding only a few dozen lines of code, I could fully implement the static version; for the rest, I just needed to maintain the template pages. It seems Z-BLOG is getting better and better.</p>
+<p>The code changes only modified two files, c_system_event.asp and c_system_lib.asp. I&rsquo;m very satisfied with this modification. Since many people have asked me for the static-version code, I&rsquo;ve decided to offer the files from this modification for download.</p>
+<p>Downloading, using, and installing this patch is simple. First download <a href="https://www.williamlong.info/download/Z-Blog_1_4_50810.zip" target="_blank" rel="noopener noreferrer">Z-Blog 1.4 official version</a>
+, then download <a href="https://www.williamlong.info/download/zblog-patch0810.zip" target="_blank" rel="noopener noreferrer">Z-Blog 1.4 Moonlight static version patch</a>
+. Note that this patch can only be used with this version; don&rsquo;t use it with other versions. Just overwrite the two ASP files from the patch into the original version&rsquo;s directory.</p>
+<p>After installation, the display effect is just like my <a href="https://www.williamlong.info/" target="_blank" rel="noopener noreferrer">Blue Moonlight Blog</a>
+ now—not bad, right?</p>
+<p>Postscript: The <a href="https://www.williamlong.info/archives/245.html" target="_blank" rel="noopener noreferrer">Z-Blog 1.4 SP1 Moonlight static version patch</a>
+ has also been completed; <a href="https://www.williamlong.info/archives/245.html" target="_blank" rel="noopener noreferrer">click here to download</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/zblog.html" rel="tag">Zblog</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/225.html"><span>← Newer</span>A Guide to Taking Chinese Shareware International</a>
+  <a class="post-nav-link post-nav-right" href="../archives/227.html"><span>Older →</span>Learning XHTML</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/383.html">Z-Blog 1.5 Staticization Patch Plug-In Download</a><span>→</span></li>
+    <li><a href="../archives/334.html">Z-BLOG&#39;s FCKEditor May Have a Vulnerability</a><span>→</span></li>
+    <li><a href="../archives/314.html">How to Modify Related Posts in Z-BLOG</a><span>→</span></li>
+    <li><a href="../archives/313.html">A Roundup of Common Z-BLOG Tips</a><span>→</span></li>
+    <li><a href="../archives/305.html">The Code for Z-BLOG&#39;s Sensitive Keyword Filtering Feature</a><span>→</span></li>
+    <li><a href="../archives/300.html">Z-Blog 1.4 SP3 Full Static Patch Plugin Download</a><span>→</span></li>
+    <li><a href="../archives/268.html">Z-Blog 1.4 SP2 Full-Static Patch and Plugin Downloads</a><span>→</span></li>
+    <li><a href="../archives/245.html">Static Patch and Plugin Release for ZBLOG 1.4 SP1</a><span>→</span></li>
+    <li><a href="../archives/205.html">Migrating from 7LOG to ZBLOG</a><span>→</span></li>
+    <li><a href="../archives/546.html">Z-Blog Anti-Spam Comment Filtering Plugin</a><span>→</span></li>
+    <li><a href="../archives/436.html">Z-Blog Has Reached a Crossroads</a><span>→</span></li>
+    <li><a href="../archives/435.html">A Program for Converting Z-Blog to Blogbus</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="While sorting through old documents, I came across this very dated paper. It was the first paper I wrote ten years ago, my first paper published in a magazine, …">
+  <meta name="author" content="William Long">
+  <title>Peer-to-Peer Communication on a Local Area Network | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/455.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Peer-to-Peer Communication on a Local Area Network | Moonlight Blog">
+  <meta property="og:description" content="While sorting through old documents, I came across this very dated paper. It was the first paper I wrote ten years ago, my first paper published in a magazine, …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/455.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Peer-to-Peer Communication on a Local Area Network</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Peer-to-Peer Communication on a Local Area Network</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-03-29">March 29, 2006</time>
+      <span aria-hidden="true">·</span>
+      23 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>While sorting through old documents, I came across this very dated paper. It was the first paper I wrote ten years ago, my first paper published in a magazine, and also my graduation thesis at university.</p>
+<p>Ten years ago, when I was writing my graduation thesis, I spent a great deal of time and effort on it, holing up in the library all day long. Looking at this article again today, it strangely feels as though it came from another age. Back then, what even was a network? Windows 95 had just been released, Windows NT and Windows 2000 were not yet widespread, and networking was still a mysterious and arcane technology. At that time, we all used Novell systems to build local area networks—there was no graphical environment, and the setup was extremely tedious and complicated. And now, all of these things are completely obsolete. The once-advanced TCP/IP now faces accusations of being insecure and riddled with vulnerabilities, while NETBIOS and IPX have long since disappeared. In just ten years, the entire field of networking technology underwent such earth-shattering changes. I can only sigh that I have almost been unable to keep up with this era.</p>
+<p>I will repost this article as a memento.</p>
+<p>　</p>
+<p><strong>Peer-to-Peer Communication on a Local Area Network</strong></p>
+<p>　</p>
+<p>**Abstract:**This paper discusses three methods for achieving real-time communication between workstations in a local area network environment. It focuses on implementing peer-to-peer communication (Peer to Peer) between workstations based on the NetBIOS and TCP/IP protocols, and presents examples of the designed application programs.</p>
+<p>**Keywords:**Local Area Network Peer-to-Peer Communication NetBIOS TCP/IP IPX/SPX</p>
+<p>　</p>
+<h1 id="i-introduction">I  Introduction</h1>
+<p>In an information society, people all hope to obtain information quickly and easily; the emergence of computer networks has made this wish a reality. Through computer networks, people can conveniently communicate and share resources: computer networks bring the devices and tools for information dissemination and information processing together with unprecedented closeness, and the progress and development of this technology have a tremendous pushing effect on raising the level of informatization of human society.</p>
+<p>In actual computer networks, however, it is often necessary to interconnect machines from different manufacturers, requiring the ability to interconnect heterogeneous machines. Since machines from each manufacturer have their own bus architectures, file systems, input/output systems, and character sets, such interconnection becomes a very difficult undertaking.</p>
+<p>In addition, looking at the operation of local area networks—taking the Novell Netware network as an example—the file server is the core of the network, running the Netware operating system software on it to provide shared resources and services to the workstations on the network. Therefore, the quality of the file server is extremely important to network performance. As the network expands and more workstations are connected, service requests increase rapidly and the server&rsquo;s load grows accordingly; the server may become the &ldquo;bottleneck&rdquo; of network operation.</p>
+<p>In response to the above situation, this paper uses the idea of point-to-point communication on the network to achieve file transfer and shared printing between different workstations without using a server.</p>
+<p>　</p>
+<h1 id="ii-overview-of-local-area-networks">II  Overview of Local Area Networks</h1>
+<p>With the rapid development and increasing maturity of microcomputer technology, the price of microcomputers keeps falling, so people are able to connect a dozen or so microcomputers and peripherals according to network communication protocols to form a Local Area Network (Local Area Network). It has the following characteristics:</p>
+<ol>
+<li>
+<p>Uses baseband transmission, with relatively high transmission speed.</p>
+</li>
+<li>
+<p>The network covers a relatively small area, so modems are not needed.</p>
+</li>
+<li>
+<p>Low transmission error rate.</p>
+</li>
+</ol>
+<p>The functions of a local area network can be summarized as follows:</p>
+<ol>
+<li>
+<p>Resource sharing, including large-capacity hard disks, high-speed printers, data, and software.</p>
+</li>
+<li>
+<p>Electronic mail systems.</p>
+</li>
+<li>
+<p>Using distributed processing to achieve load balancing.</p>
+</li>
+</ol>
+<p>In computer networks, the various conventions are defined as follows: communication conventions between equivalent layers in a computer network are called network protocols; communication conventions between different layers are called interfaces. To date there are two most representative network layering models. One is the seven-layer Open Systems Interconnection (OSI) protocol reference model proposed by the International Organization for Standardization (ISO); the other is the reference model proposed by the 802 committee of the Institute of Electrical and Electronics Engineers (IEEE) in the United States.</p>
+<h2 id="i-isoosi-seven-layer-protocol-and-reference-model">(I) ISO/OSI Seven-Layer Protocol and Reference Model</h2>
+<p>The seven-layer hierarchical structure of the OSI reference model is shown in Figure 1. This model is layered by logically combining functions; each upper layer is built on the foundation of the layer below, with higher layers making service requests to lower layers and lower layers providing services to higher layers. The so-called open system means that networks constructed according to this model can be interconnected and are open to one another, thereby facilitating the interconnection of networks throughout the world.</p>
+<p>The layers of the OSI model are defined as follows:</p>
+<p>  Application Layer: network application software in the network runs at this layer.</p>
+<p>  Presentation Layer: assists the user in performing tasks such as file transfer and program execution.</p>
+<p>  Session Layer: manages the connection between the lower layers and the user; it is the user&rsquo;s interface to the network.</p>
+<p>  Transport Layer: checks the integrity of network data and, when necessary, adjusts data packets to the proper pos   ition. It sets packet headers so that data groups can be sent to their destination.</p>
+<p>  Network Layer: sends data in the form of packets, selecting the path. Each packet must pass through the two lower layers to reach its destination.</p>
+<p>  Data Link Layer: manages input/output at the network interface and organizes and inspects raw data.</p>
+<p>  Physical Layer: defines the rules and protocols used in network cable connections and wiring, including routine handshake handling and transmission specifications, and also defines the cable types and connectors used.</p>
+<h2 id="ii-ieee-802-standard-local-area-network-reference-model">(II) IEEE 802 Standard Local Area Network Reference Model</h2>
+<p>The IEEE 802 standard follows the principles of the ISO/OSI reference model, addressing the functions of the lowest two layers&mdash;-the physical layer and the data link layer&mdash;-as well as the interface services with the network layer and the higher-layer functions related to internetworking. The correspondence between the IEEE 802 LAN reference model and the ISO/OSI reference model is shown in Figure 3.</p>
+<h3 id="1-five-standard-documents-of-ieee-802">1 Five Standard Documents of IEEE 802</h3>
+<p>  IEEE ( Institute of Electical and Electronics Engincers ), that is, the Institute of Electrical and Electronics Engineers, is a professional society. It has conducted extensive research on the protocol standards of the lower two layers of the OSI model, namely the physical layer and the data link layer. The purpose of the IEEE 802 standard is to achieve compatibility among devices manufactured by different vendors, so that users of the network and equipment manufacturers can communicate smoothly among these devices at relatively little cost. After many years of research and revision, the institute formally proposed five standard documents for local area network standards in 1984.</p>
+<p>IEEE 802.1 It describes the relationship between the 802 scheme and the ISO interconnection reference model.</p>
+<p>IEEE 802.2 Logical Link Control standard.</p>
+<p>IEEE 802.3 Bus topology standard using CSMA/CD access.</p>
+<p>IEEE 802.4 Bus topology standard using the token access method.</p>
+<p>IEEE 802 The relationships among the standards are shown in Figure 2.</p>
+<h3 id="2-ieee-802-lan-standard-local-area-network-reference-model">2 IEEE 802 LAN Standard Local Area Network Reference Model</h3>
+<p>From the discussion of the ISO reference model, it is clear that the physical layer, data link layer, and network layer jointly accomplish the function of transmitting message packets; therefore the physical layer and data link layer are indispensable. But considering the characteristics of local area networks, IEEE 802 revised the OSI reference model. IEEE 802 divides the data link layer into two sublayers, namely the Logical Link Control sublayer (LLC) and the Media Access Control sublayer (MAC). In the MAC sublayer there are several media access control methods such as CSMA/CD, Token Bus, and Token Ring. At the interface between the data link layer and the network layer, a Service Access Point (SAP) is set up.</p>
+<p>　</p>
+<h1 id="iii-network-communication-and-examples">III  Network Communication and Examples</h1>
+<h2 id="i-process-communication">(I) Process Communication</h2>
+<p>A process refers to one execution of a program. Process communication refers to the information exchange method in which processes share resources and transfer data to one another. The OSI transport layer provides services for process communication.</p>
+<p>Methods of implementing process communication:</p>
+<ol>
+<li>
+<p>Establish and tear down connections between processes</p>
+</li>
+<li>
+<p>Information transfer and control</p>
+</li>
+</ol>
+<h2 id="ii-peer-to-peer-communication">(II) Peer-to-Peer Communication</h2>
+<p>From the perspective of the application layer of the OSI reference model, a network can be considered to consist of workstations and servers; but from the perspective of the transport and network layers, there is no essential difference between workstations and servers—they are both a machine connected to the network and can be represented by a network address or name. The communication between them is what is called point-to-point communication, also known as peer-to-peer communication. On a local area network, point-to-point communication means that two workstations can talk directly without going through a file server as an intermediary.</p>
+<h2 id="iii-example-the-peer-to-peer-network-communication-function-of-windows-95">(III) Example:  The Peer-to-Peer Network Communication Function of Windows 95:</h2>
+<p>The three important parts of Network Neighborhood (网络邻居) in the Windows 95 operating system are: Netware client services, peer-to-peer services, and Internet or /TCP/IP services.</p>
+<p>The built-in peer-to-peer networking function in Windows 95 makes it very easy to share files and printers within a small workgroup without a file server. One of the most distinctive features of Windows 95 compared with Windows for Workgroups 3.11 is that it has a greatly improved security scheme, in which each user can share resources such as files and printers at both the user level and the resource level.</p>
+<p>Under Windows 95, peer-to-peer networking has greater flexibility, because it can establish peer-to-peer connections among Netware multi-users (running under the IPX/SPX or TCP/IP protocols). Windows 95 can do everything that a Windows for Workgroups client can do, and can do it better.</p>
+<p>No matter what platform users choose, they can use Network Neighborhood to browse network resources very conveniently. By selecting an icon on the desktop, a user can directly enter the Network Neiborhood working window; after that, without concerning themselves with network connections, drive mappings, printer queues, and the like, they can connect to any type of network server and browse files or other shared resources on the server.</p>
+<p>The specific procedure for installing the peer-to-peer network service is as follows: open the Network dialog box from the Control Panel, move to the Configuration tab, click the add button, and then select Client in the pop-up window. After that, a Select Network Client (选择网络客户) dialog box will pop up; select Client for Microsoft Network and click the OK button. After restarting the machine, Network Neighbour hood will display all clients in the same workgroup that are sharing files. At the same time, Network Neighborhood also lists the Microsoft, Warp Connect, and IBM LAN Server domain names on the network, Microsoft workgroups, and Netware network servers reached through the Universal Naming Convention,UNC rather than through drive mapping.</p>
+<p>For file sharing, set the File and Print Sharing (文件与打印共享) option in the Configuration tab, then select Share Level Access Control in the Access Control (访问控制) tab. To configure the sharing options, you must return to the Desk top or Explorer and right-click with the mouse on the resource you want to share (such as a keyboard or CD-ROM drive). After that, a Sharing dialog box for share settings will pop up. If you are using a Netware network, the result will be either that all other users on the network can access your shared files, or that no one can.</p>
+<p>　</p>
+<h1 id="iv-implementation-of-peer-to-peer-communication">IV  Implementation of Peer-to-Peer Communication</h1>
+<p>Communication programs between workstations in a local area network are generally developed in four ways: the first is by modifying the network&rsquo;s existing communication software. But such modification must be based on a thorough understanding of that software; otherwise it is difficult to guarantee that the overall performance of the network will not be affected after the modification, and it may even cause the system to operate unreliably, while the quality of communication after modification is not necessarily ideal. The second is to use Novell&rsquo;s own network protocol IPX/SPX; since development using this method is rather troublesome, it is not widely adopted. The third is through NetBIOS function calls. NetBIOS is the communication interface standard for PC LANs, widely applicable to many microcomputer networks, making designs and application development based on it highly portable. It does not depend on any network hardware; it is an interface protocol situated between the network hardware and the user&rsquo;s application program. Its communication principle is: two workstations that want to communicate establish a virtual circuit through names, and then send or receive information via the corresponding virtual circuit number, thereby achieving peer-to-peer communication between the two workstations through the virtual circuit. Using NetBIOS to achieve real-time communication between workstations is relatively powerful and fairly easy to program, so it is widely used. The fourth is through the TCP/IP protocol. Below we will discuss the implementation of each of these techniques in detail.</p>
+<h2 id="i-implementation-technology-based-on-ipxspx">(I) Implementation Technology Based on IPX/SPX</h2>
+<p>Since IPX/SPX cannot support communication between multiple protocols, this paper omits it.</p>
+<h2 id="ii-programming-interface-based-on-netbios">(II) Programming Interface Based on NetBIOS</h2>
+<p>NetBIOS is the abbreviation of Network Basic Input/Output System, i.e., the network basic input/output system; it is an application program interface. Users can call the various NetBIOS functions without having to deal with the lowest-level communication protocols, thereby achieving information exchange between the data source and the data destination.</p>
+<h3 id="1-overview-of-netbios">1 Overview of NetBIOS</h3>
+<p>NetBIOS was first introduced by IBM in 1984. It can support various well-known communication protocols, such as TCP/IP, MAP/TOP, XNS, IEEE, and OSI; it applies not only to the DOS environment but also to UNIX, OS/2, and WINDOWS environments.</p>
+<p>As a kind of network support software, the position of NetBIOS in the ISO Open Systems Interconnection (OSI) model is shown in Figure 3.</p>
+<h3 id="2-basic-concepts-of-netbios">2 Basic Concepts of NetBIOS</h3>
+<p>Commands</p>
+<p>The functions of NetBIOS are accomplished by executing a series of commands. There are two forms: Wait and No_wait.</p>
+<p>Names</p>
+<p>NetBIOS is a system that works by names. Each network workstation and server has one (or several) names, and each node also has a permanent node name, which is formed by prefixing the 6-byte network address on the network adapter card with 10 bytes of zeros.</p>
+<p>Datagrams and Sessions</p>
+<p>A datagram is a connectionless service, meaning that each datagram is independent of the others and is transmitted separately. Between any two names on the network, one session or multiple sessions can be established.</p>
+<p>Network Control Block (NCB)</p>
+<p>For an application program to call a NetBIOS command, it must first construct a Network Control Block (NCB) and then execute an interrupt 5CH.</p>
+<p>Information Frames</p>
+<p>Information transmitted in the network is organized in the form of frames. NetBIOS automatically generates and manages information frames according to the user&rsquo;s commands, the NCB, and the information it knows about sessions and names; the user need not be directly concerned.</p>
+<p>Server Message Block</p>
+<h3 id="3-key-points-in-netbios-design">3 Key Points in NetBIOS Design</h3>
+<p>When designing a dialogue between two or more workstations, attention should be paid to properly handling the following issues:</p>
+<ol>
+<li>Choose the communication method</li>
+</ol>
+<p>Communication in a network can use either the datagram method or the session method.</p>
+<p>The characteristic of the session method is that the communication protocol guarantees that each message is correctly delivered to its destination. If an error occurs during transmission of a message, the communication protocol automatically retransmits it to correct the error. Moreover, if you send more than one message, the communication protocol can also guarantee that the order in which messages are received matches the order in which they were sent. These guarantees are provided transparently to the user&rsquo;s application, so the user need not worry at all. However, the main disadvantage of the session method is that the process is relatively complex: a session must be established before sending messages and torn down after the messages have been sent. Therefore, the session method is more suitable for point-to-point dialogues with multiple back-and-forth exchanges.</p>
+<p>The datagram method has exactly the opposite characteristics. It treats each message as an independent datagram, thereby avoiding the trouble of establishing and tearing down sessions. But precisely for this reason, it cannot guarantee that the order of received messages matches the sending order, nor even that every message will reach the recipient correctly and without error. When a message is lost or an error occurs, the system does not provide error information to the sender. If the dialogue environment you design consists of a series of mutually unrelated messages, or if each exchange is very simple, then using datagram transmission can greatly speed up the dialogue. In addition, if relatively important messages are sent by datagram, you can add error-checking and sequence-numbering functions to the messages in the application program to prevent errors and loss.</p>
+<ol start="2">
+<li>Choose the command return method</li>
+</ol>
+<p>NetBIOS commands can be executed in wait mode or no-wait mode. For the no-wait mode, there are two different approaches: one is the polling method, which cyclically checks the final return code field in the Network Control Block (NCB); when its value changes from 0xFF to another value, it indicates that the command has finished executing. The other is the asynchronous event processing method, which tells NetBIOS the pointer to the program stored in the NCB&rsquo;s POST program address field after the current command completes, so that a specified program segment can continue to execute. It should be pointed out that although these two approaches differ in difficulty, both operate in the background; for foreground operations, both return immediately to the user program without waiting for the command to complete. Their main difference lies in their impact on network load. For example, one workstation issues a command asking another workstation to perform a rather time-consuming task. If the first workstation uses polling and continually asks whether the other has finished, it will greatly increase the network load. In that case, although polling is easier to program, it is not a good choice.</p>
+<h3 id="4-basic-netbios-programs">4 Basic NetBIOS Programs</h3>
+<ol>
+<li>Calling NetBIOS</li>
+</ol>
+<p>  To call a NetBIOS function, you need to do the following three things:</p>
+<p>   (1) Construct an NCB containing all the information that needs to be told to NetBIOS.</p>
+<p>　</p>
+<p>#define USGC unsigned char</p>
+<p>#define USGI unsigned int</p>
+<p>#define USGL unsigned long</p>
+<p>　</p>
+<p>struct NCB  {</p>
+<p>USGC NcbCommand;</p>
+<p>USGC NcbRetCode;</p>
+<p>USGC NcbLsn;</p>
+<p>USGC NcbNum;</p>
+<p>char * NcbBufferOffset;</p>
+<p>USGI NcbBufferSegment;</p>
+<p>USGI NcbLength;</p>
+<p>char NcbCallName[16];</p>
+<p>char NcbName[16];</p>
+<p>USGC NcbRto;</p>
+<p>USGC NcbSto;</p>
+<p>char * NcbPostRtnOffset;</p>
+<p>USGI NcbPostRtnSegment;</p>
+<p>USGC NcbLanaNum;</p>
+<p>USGC NcbCmdCplt;</p>
+<p>char NcbReseredArea[14];</p>
+<p>} ZeroNcb;</p>
+<p>　</p>
+<p>   (2) Write the address of the Network Control Block into the ES:BX registers, as a far address pointer to the NCB.</p>
+<p>   (3) Execute interrupt 5CH. When the interrupt is executed, NetBIOS automatically goes to the address specified by the ES:BX registers, reads the Network Control Block, and learns all information about the operation. The following is the program segment for setting the pointer and executing the interrupt:</p>
+<p>void NETBIOS  (struct NCB *NcbPtrNear)</p>
+<p>　</p>
+<p>{</p>
+<p>union REGS InRegs,OutRegs;</p>
+<p>struct NCB far *NcbPtrFar=(struct NCB far*)NcbPtrNear;</p>
+<p>　</p>
+<p>segread(&amp;SegRegs);</p>
+<p>SegRegs.es=FP_SEG(NcbPtrFar);</p>
+<p>InRegs.x.bx=FP_OFF(NcbPtrFar);</p>
+<p>　</p>
+<p>int86x(NetbiosInt5c,&amp;InRegs,&amp;OutRegs,&amp;SegRegs);</p>
+<p>　</p>
+<p>}</p>
+<ol start="2">
+<li>Defining NetBIOS Commands</li>
+</ol>
+<p>The program segment also includes definitions for all NetBIOS commands (including WAIT and NO_WAIT).</p>
+<ol start="3">
+<li>POST Program</li>
+</ol>
+<p>When executing a no-wait command, you can tell NetBIOS the address of a POST program and then return directly to foreground operations. When the background command completes, it will automatically branch to execute the POST program. From this description it can be seen that we must write the POST program as an interrupt handler.</p>
+<p>　</p>
+<p>unsigned  es_reg,bx_reg,msg_received_flag;</p>
+<p>NCB far *posted_ncb_ptr;</p>
+<p>void interrupt POST (void)</p>
+<p>{</p>
+<p>  es_reg=_ES;</p>
+<p>  bx_reg=_BX;</p>
+<p>  posted_ncb_ptr=MK_FP (es_reg,bx_reg);</p>
+<p>  msg_received_flag=TRUE;</p>
+<p>}</p>
+<p>　</p>
+<ol start="4">
+<li>Datagram Service</li>
+</ol>
+<p>Assuming workstation A and workstation B communicate in datagram mode, the main steps are as follows:</p>
+<p>  Workstation A   Workstation B</p>
+<p>Add name A  Add name B</p>
+<p>Send message to B  &mdash;&mdash;&mdash;&ndash;&gt;  Receive a message</p>
+<p>Receive a message &lt;&mdash;&mdash;&mdash;&mdash;  Send message to A</p>
+<p>Delete name A   Delete name B</p>
+<ol start="5">
+<li>Session Service</li>
+</ol>
+<p>The steps for communication in session mode between workstation A and workstation B are as follows:</p>
+<p>  Workstation A Workstation B</p>
+<p>Add name A   Add name B</p>
+<p>Listen  Call  Station A</p>
+<p>Send message to B  &mdash;&mdash;&mdash;&ndash;&gt;  Receive a message</p>
+<p>Receive a message &lt;&mdash;&mdash;&mdash;&mdash;  Send message to A</p>
+<p>Hang up  Station B   Hang up  Station A</p>
+<p>Delete name A   Delete name B</p>
+<p>　</p>
+<h3 id="5-characteristics-of-windows-communication-programs">  5 Characteristics of Windows Communication Programs</h3>
+<p>In Windows, because it is a non-preemptive multitasking system, NetBIOS is best used in asynchronous mode (no-wait mode). After the CPU issues a NetBIOS call, it processes other messages; when NetBIOS finishes, it automatically executes the post routine POST, and POST places a user-defined message into the appropriate queue via PostMessage. After the Windows application receives the message, it processes the received network data.</p>
+<p>Secondly, because Windows code segments and data segments are movable, this is fatal to asynchronous NetBIOS. After an asynchronous NetBIOS command is issued, if a code segment or data segment moves, then when the command completes the buffer indicated by the NCB has changed. The solution is to make the code and data segments non-movable. Define as follows in the DEF file:</p>
+<p>   CODE PRELOAD FIXED</p>
+<p>   DATA PRELOAD FIXED SINGLE</p>
+<p>　</p>
+<h3 id="6-source-code-of-the-peer-to-peer-communication-program-based-on-netbios">6 Source Code of the Peer-to-Peer Communication Program. (Based on NetBIOS)</h3>
+<p>The complete source program is given in the appendix.</p>
+<p>　</p>
+<h2 id="iii-programming-interface-based-on-the-tcpip-protocol">(III) Programming Interface Based on the TCP/IP Protocol</h2>
+<h3 id="1-introduction-to-tcpip">1 Introduction to TCP/IP</h3>
+<p>The history of TCP/IP dates back to the mid-1970s, when ARPA, in order to achieve the interconnection and intercommunication of heterogeneous networks, heavily funded research and development of internetworking technology and introduced the present form of the TCP/IP architecture and protocol specifications between 1977 and 1979. Today, TCP/IP technology and the Internet internetwork have been accepted by the vast majority of computer professionals, computer manufacturers, and computer users. According to statistics, by 1990 the Internet already contained 5,000 active networks spread throughout Europe and America and more than 300,000 computers. As a de facto industry standard, TCP/IP technology is flourishing.</p>
+<h3 id="2-the-layered-structure-of-tcpip-networks">2 The Layered Structure of TCP/IP Networks</h3>
+<p>For the TCP/IP protocols, TCP provides transport-layer services and IP provides network-layer services. The layered structure of the TCP/IP protocol suite (or Internet protocol suite) and its correspondence with the OSI model are shown in Figure 4. The names and basic meanings of the protocols involved in the figure are as follows:</p>
+<p>(1) TCP.  It is the Transmission Control Protocol (Transmission Control Protocol), a reliable, connection-oriented protocol that provides a full-duplex byte stream to user processes. Most Internet applications use TCP. Because TCP uses IP, the entire Internet protocol suite is often referred to as the TCP/IP protocol suite.</p>
+<p>(2) UDP. The User Datagram Protocol (User Datagram Protocol).</p>
+<p>(3) ICMP. The Internet Control Message Protocol (Internet Control Message Protocol).</p>
+<p>(4) IP. The Internet Protocol (Internet Protocol). The IP protocol is the protocol that provides packet delivery services for TCP, UDP, and ICMP.</p>
+<p>(5) ARP. Address Resolution Protocol.</p>
+<p>(6) RARP. Reverse Address Resolution Protocol.</p>
+<h3 id="3-the-socket-programming-interface">3 The Socket Programming Interface</h3>
+<p>(1) Socket Principles</p>
+<p>The Socket programming interface was first proposed by 4BSD UNIX with the aim of solving the problem of internetwork process communication. The Socket interface provides a new means for interprocess communication; it can be used not only for communication between processes on the same machine but also supports network communication. Sockets have types, reflecting communication characteristics that are transparent to the user.</p>
+<p>A complete Socket connection is described by an association:</p>
+<p>   { protocol, local address, local port, remote address, remote port }</p>
+<p>Sockets are designed for the client-server model and provide different Socket system calls for client and server programs.</p>
+<p>(2) Socket System Calls</p>
+<p>Regardless of the internal mechanism of Sockets, the interface they ultimately present to the application programmer is a set of system function calls. Below, we present the important Socket system calls one by one.</p>
+<p>   1. Create a Socket &mdash;&ndash; socket()</p>
+<p>   The call format is as follows:</p>
+<p>   sockid = socket (af,type,protocol)</p>
+<p>  af : address family, indicating the type of address used by this socket.</p>
+<p>  type :  type, indicating the type of communication service desired by the application creating the socket.</p>
+<p>  protocol : protocol, indicating the protocol requested by this socket.</p>
+<p>   2. Specify the local address &mdash;- the bind() call</p>
+<p>   bind() associates the local socket address with the created socket, that is, assigns a local address to the socket in order to specify the local half-association. The effect of bind() is equivalent to naming the socket; the call format is:</p>
+<p>   bind (sockid,localaddr,addrlen)</p>
+<p>   sockid : socket number.</p>
+<p>   localaddr : local socket address.</p>
+<p>   addrlen : address length.</p>
+<p>   3. Establish a socket connection &mdash;- connect () and accept () calls</p>
+<p>   These two system calls are used to complete the establishment of the entire association. Among them, connect is used to establish the connection. The call format is:</p>
+<p>   connect (sockid,destaddr,addrlen)</p>
+<p>destaddr : a pointer to the structure of the other party&rsquo;s socket address (destination address).</p>
+<p>accept : used for connection-oriented servers; its call format is:</p>
+<p>   newsock = accept (sockid,clientaddr,paddrlen)</p>
+<p>clientaddr : a pointer to the client socket address.</p>
+<p>paddrlen : the length of the client socket address.</p>
+<ol start="4">
+<li>The listen() call</li>
+</ol>
+<p>   This call is used by connection-oriented servers to indicate their willingness to accept connections. listen() is called before accept(), with the format:</p>
+<p>listen (sockid,quelen)</p>
+<p>  quelen : the length of the request queue.</p>
+<ol start="5">
+<li>Sending data &mdash;- write(),writev(),send() and sendto(),sendmsg()</li>
+</ol>
+<p>   There are five system calls for sending socket data, of which three—write(), writev(), and send()—are used for connection-oriented transmission, while the other two are used for connectionless transmission. Connection-oriented calls need not specify a destination address, whereas connectionless calls must. If both parties of a connectionless socket have called connect(), the socket can be regarded as connection-oriented, and connection-oriented calls can also be used to send data.</p>
+<p>   The formats of the three connection-oriented calls are roughly the same:</p>
+<p>   write (sockid,buff,bufflen) : buffered sending</p>
+<p>   writev (sockid,iovector,vectorlen) : vectored (gather) sending</p>
+<p>   send (sockid,buff,bufflen,flags) : controllable buffered sending</p>
+<p>   Here buff is a pointer to the send buffer, and bufflen is the size of the send buffer.</p>
+<p>   There are two calls used for connectionless data sending:</p>
+<p>   sendto (sockid,buff,bufflen,flags,dsadd,addrlen)</p>
+<p>   sendmsg (sockid,message,flags): controllable gathered connectionless sending.</p>
+<ol start="6">
+<li>Receiving data &mdash;- read(),readv(),recv() and recvfrom(),recvmsg()</li>
+</ol>
+<p>The system calls for receiving data correspond one-to-one with those for sending data. The biggest difference in their parameters is that, for the former, buffer is a pointer whose pointed-to location is initialized with the length of the data to be read and, after the call, holds the value actually read.</p>
+<h3 id="4-socket-implementation-framework-of-the-clientserver-model">4 Socket Implementation Framework of the Client&ndash;Server Model</h3>
+<p>   1) Timing diagram of the client&ndash;server model</p>
+<p>   The following is a typical timing diagram of the connection-oriented client&ndash;server model.</p>
+<p>Server   Client</p>
+<p>   socket()  socket()</p>
+<p>bind()bind()</p>
+<p>   listen()</p>
+<p>  accept() waits for client connection requests</p>
+<p>Blocked   &lt;━━━━━━━━━━━━━━━ connect()</p>
+<p>   read() &lt;━━━━━━━━━━━━━━━&gt; write()</p>
+<p>　</p>
+<p>   2) Determining the server socket address</p>
+<p>   In the client&ndash;server model, all actions are initiated by the client (such as connection requests and service requests), so the client must know the server&rsquo;s socket address. In addition, before calling the server, the client can provide the domain name of the server&rsquo;s host on the command line; from the domain name, the address of the server host can be obtained with the system call: hp=gethostbyname(host). Here host can be the server host&rsquo;s domain name, and the returned hp is a pointer to a host address structure.</p>
+<p>　</p>
+<h1 id="v-conclusion">V  Conclusion</h1>
+<p>In summary, TCP/IP has extremely strong interconnection capability for heterogeneous machines and is likely to become the standard for future network protocols; its communication programming has a whole set of convenient and practical tools. Therefore, developing communication software with it is convenient, easy, and scalable.</p>
+<p>NetBIOS, on the other hand, is a loadable module characterized by the ability to conveniently achieve communication between different protocols; it is extremely versatile and can be easily ported between different local area networks.</p>
+<p>The two methods above have different emphases, but in recent years, with the rise of the Internet, TCP/IP has gradually become more important. TCP/IP has made the interconnection of UNIX terminals, WINDOWS terminals, and even MAC terminals a reality, becoming the largest network in the world. At present, major companies around the world are scrambling to develop resources on the Internet. Therefore, it can be predicted that in the near future, point-to-point communication based on TCP/IP will certainly become an important means of network communication.</p>
+<p>  References</p>
+<ol>
+<li>
+<p>Gu Junxiu et al.   &laquo;Principles and Applications of Computer Local Area Networks&raquo;   China Broadcasting and Television Press   1993</p>
+</li>
+<li>
+<p>Chen Luozi et al.   &laquo;Computer Network Software Design, Development, and Programming&raquo;   Science Press 1994</p>
+</li>
+<li>
+<p>Tang Yijian   &laquo;Practical Computer Network Programming&raquo;   Posts and Telecommunications Press   1993</p>
+</li>
+<li>
+<p>Zhang Gongzhong et al.   &laquo;Novell Network Networking Principles and Practical Techniques&raquo;   Tsinghua University Press   1992</p>
+</li>
+<li>
+<p>Xu Jianping and Yue Dong   &laquo;Novell Network Principles, Operation, and Development Guide&raquo;   Publishing House of Electronics Industry   1994</p>
+</li>
+<li>
+<p>Tang Yueqing   &laquo;Novell Networks and Their Interconnection Technology&raquo;   Publishing House of Electronics Industry   1992</p>
+</li>
+<li>
+<p>Zhou Mingtian   &laquo;TCP/IP Network Principles, Operation, and Development Guide&raquo;   Tsinghua University Press   1993</p>
+</li>
+<li>
+<p>Tim Farrell,Runnoe Connally   &laquo;Windows 3.1 Programming Guide&raquo;   Tsinghua University Press   1994</p>
+</li>
+<li>
+<p>Daniel Appleman   &laquo;Visual Basic and Windows API Interface Reference&raquo;   Publishing House of Electronics Industry   1995</p>
+</li>
+<li>
+<p>Chen Jiahai et al.   &laquo;Visual C++ Program Development Guide&raquo;   Science Press   1995</p>
+</li>
+<li>
+<p>Tang Wenwei and Bao Min   Peer-to-Peer Communication on Novell Networks   &laquo;Microcomputer Applications&raquo;   1995(6)</p>
+</li>
+<li>
+<p>Qiu Yongpan   Implementation of Real-Time Workstation Communication Based on IPX   &laquo;Microcomputer Applications&raquo;   1995(2)</p>
+</li>
+</ol>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/internet.html" rel="tag">Internet</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/454.html"><span>← Newer</span>Modified the Code That Generates Feeds</a>
+  <a class="post-nav-link post-nav-right" href="../archives/456.html"><span>Older →</span>A Universal Technique for Removing Computer Viruses</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/208.html">The Internet Is More Than a Masquerade Ball</a><span>→</span></li>
+    <li><a href="../archives/509.html">Are Universities Most Afraid of Fang Zhouzi?</a><span>→</span></li>
+    <li><a href="../archives/508.html">The Shameful Hanxin and Kylin</a><span>→</span></li>
+    <li><a href="../archives/505.html">Tech Portals Should Be Decent</a><span>→</span></li>
+    <li><a href="../archives/51.html">China Cannot Stage a Turnaround in the Information Wave</a><span>→</span></li>
+    <li><a href="../archives/50.html">Monopolies Born of Free Competition and Monopolies Born Without Free Competition</a><span>→</span></li>
+    <li><a href="../archives/556.html">Personal Internet Access Registration and the Frog in Warm Water</a><span>→</span></li>
+    <li><a href="../archives/531.html">Withdrawing PayPal Funds Through China Merchants Bank Hong Kong&#39;s All-In-One Card</a><span>→</span></li>
+    <li><a href="../archives/524.html">The Functions of a Proxy Server</a><span>→</span></li>
+    <li><a href="../archives/516.html">My Blog Tools</a><span>→</span></li>
+    <li><a href="../archives/496.html">Worm Virus Prevention and Removal</a><span>→</span></li>
+    <li><a href="../archives/489.html">A Comparison of Offline RSS Readers and Online RSS Reading Services</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

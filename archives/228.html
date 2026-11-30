@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lately everyone keeps arguing endlessly about standards. In fact, some related articles have already made these issues quite clear. Below I&rsquo;ll share my …">
+  <meta name="author" content="William Long">
+  <title>An Analysis of the Concept of “Website Refactoring” | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/228.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="An Analysis of the Concept of “Website Refactoring” | Moonlight Blog">
+  <meta property="og:description" content="Lately everyone keeps arguing endlessly about standards. In fact, some related articles have already made these issues quite clear. Below I&rsquo;ll share my …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/228.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">An Analysis of the Concept of “Website Refactoring”</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>An Analysis of the Concept of “Website Refactoring”</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-08-14">August 14, 2005</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Lately everyone keeps arguing endlessly about standards. In fact, some related articles have already made these issues quite clear. Below I&rsquo;ll share my views. There are too many “I think”s in this article, which shows that I just want to put forward my ideas for discussion with everyone. There may be many things I&rsquo;ve got wrong, so please point them out one by one.</p>
+<ol>
+<li>My understanding of web standards</li>
+</ol>
+<p>The so-called web standards have already been defined in some tutorial articles: structural standards (XHTML, XML), presentation standards (CSS, XSLT?), and behavioral standards (DOM, ECMAScript). A quick search online turns up a wealth of material on these, so I won&rsquo;t dwell on them here. I&rsquo;ll only talk about my own thoughts:</p>
+<p>a. Standards are relative and have certain limitations</p>
+<p>As standards themselves, they are also continuously being improved. We can join in and improve them, rather than blindly follow them. There is no best, only better. (A while ago LeXRus said he wanted to set up his own web standards organization; I wonder how that&rsquo;s going.)</p>
+<p>b. Standards are only recommended for use; good standards are ones everyone will consciously follow</p>
+<p>We use standards because they benefit us. Just like the ISO9000 standard currently being promoted, it is only advocated, not imposed. I think it&rsquo;s useful to me, so I use it; likewise, if you think it&rsquo;s really not up to much, you don&rsquo;t have to use it. Standards themselves should not carry any element of compulsion. It&rsquo;s like playing basketball: the NBA has a 24-second shot clock, while we have 30 seconds; if we want to join the NBA, we have to play by their rules. The same goes for our joining the “WTO”. If we were tough enough, we could set up our own “WTO” and publish our own set of standards.</p>
+<p>c. Standards do not explicitly say whether to use div or table</p>
+<p>Some friends tend to equate standards simply with “replacing table with div”. I don&rsquo;t see it that way, because table also conforms to xml rules. Pages containing table can still pass XHTML1.0 validation.</p>
+<p>d. “div layout” is not only about using div for layout</p>
+<p>We can use every possible tag (including table) to lay out a page, with the goal of achieving the best result. It only proposes a concept, a brand-new model. Someone on the forum has also said, “What matters is an update in thinking, not the code.” Of course, our ultimate goal is to update the code.</p>
+<p>e. XHTML validation is a means, not an end</p>
+<p>Sometimes we use javascript to generate flash movie code to fool the validator and pass validation. With this method, there&rsquo;s no page that can&rsquo;t pass validation. If it&rsquo;s just for fun, that&rsquo;s fine. But I worry that some beginners take the validator too seriously, even treating passing validation as the ultimate goal. My view is: the validator is merely a tool that helps us check whether our pages conform to standards, nothing more. In the end, we still have to design our pages according to the client&rsquo;s requirements.</p>
+<ol start="2">
+<li>Why I use standards</li>
+</ol>
+<p>Some people may think the purpose of using standards is simply to meet standards. In fact, Website Refactoring hits the nail on the head: in order for a website to “live” longer, to improve its accessibility, and even more to reduce costs, we must adopt Web standards! There are three “in order to”s here, and not one of them is for the sake of standards. Standards are only a means.</p>
+<p>After coming into contact with “standards”, I tried to make some pages that conformed to “standards”. At the time, I wasn&rsquo;t very clear about why I should use standards; it was just out of curiosity. Along the way I ran into some difficulties, both technical and conceptual. But now I&rsquo;m quite happy to use div+css to build web pages for clients.</p>
+<p>After using standards, my feeling is: the code is leaner and maintenance is easier.</p>
+<p>Leaner code can shorten page loading time. Even under current broadband conditions, we shouldn&rsquo;t relax our requirements for ourselves——streamlining code (which I think is every programmer&rsquo;s requirement for himself), especially since there are still many dial-up users, as well as users accessing and browsing the web on mobile phones. This is a society where every minute and second counts.</p>
+<p>Strict adherence to standards yields greater compatibility. A qualified web page creator always tries to achieve the highest compatibility for his pages. Of course, he must strike some balance between effect and compatibility. It&rsquo;s like how we pick a husband nowadays: he has to be rich and good-looking.</p>
+<p>Easy maintenance: I can even change the entire page to a completely different style just by tweaking the css. This can save a lot of work.</p>
+<p>Of course, I think the most important point about using standards is backward compatibility. In professional terms: sustainable development. The web is always evolving, and a good web page creator must have some foresight about future developments. As far as I know, the coming period will indeed belong to xml, until something better comes along to replace it.</p>
+<p>Every year, too many websites spend a great deal of money on redesigns just to keep up with the times. Because a redesign means starting over from scratch, including the code and even the programs.</p>
+<p>Standards also require us to entrust data to XHTML (or html, xml) and presentation to css; each has its own role, and the two are combined.</p>
+<ol start="3">
+<li>In Defense of table</li>
+</ol>
+<p>After the book Website Refactoring came out, perhaps there was a great deal of misinterpretation; some friends confused standards with refactoring, even equating the two. I haven&rsquo;t read the book, so I&rsquo;m not in a position to judge.</p>
+<p>“Modifying code without changing its external behavior, in order to improve the program&rsquo;s internal structure”, that is refactoring. I think “website refactoring” carries both the meanings of “div layout” and “web standards”. Layout is about a method; standards are about a specification. These are two different things.</p>
+<p>web standards don&rsquo;t mean not using table. I&rsquo;ve searched through articles online and haven&rsquo;t found a single one saying web standards oppose the use of, or even advise against, the table tag. I think what they say is this: it is recommended not to use table for “layout”, but to use div+cs for “layout” instead.</p>
+<p>Take a data table, for example. I think using table to organize it is the best solution. Of course, you can implement it in other ways, but I dare say none are as simple and concise as table. (Maybe there are; I just haven&rsquo;t found them?) Of course, during the learning stage, forcing yourself not to use tables to solve every problem is quite useful.</p>
+<p>Having said all this, it&rsquo;s less my own ideas than a summary of everyone&rsquo;s. I only hope I won&rsquo;t make an expert laugh; if it can be of any help to beginners, then may Amitabha have mercy.</p>
+<p>Author: wyf122Source: <a href="http://wyf122.spaces.live.com/Blog/cns!2667AFC0FD72EB7!203.entry" target="_blank" rel="noopener noreferrer">http://wyf122.spaces.live.com/Blog/cns!2667AFC0FD72EB7!203.entry</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/webdesign.html" rel="tag">WebDesign</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/227.html"><span>← Newer</span>Learning XHTML</a>
+  <a class="post-nav-link post-nav-right" href="../archives/229.html"><span>Older →</span>Commemoration Day for the End of World War II</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/560.html">The Ten Biggest Website Design Mistakes</a><span>→</span></li>
+    <li><a href="../archives/517.html">Basic Steps and Methods for Website Design</a><span>→</span></li>
+    <li><a href="../archives/227.html">Learning XHTML</a><span>→</span></li>
+    <li><a href="../archives/212.html">7 Great Secrets for Making Websites Open Faster</a><span>→</span></li>
+    <li><a href="../archives/28.html">Website Building: Strategies for Increasing Website Traffic</a><span>→</span></li>
+    <li><a href="../archives/27.html">Optimize Your Site to Make It Load Faster</a><span>→</span></li>
+    <li><a href="../archives/26.html">Making Your Website More Professional——On Website Optimization</a><span>→</span></li>
+    <li><a href="../archives/168.html">The Use of Beauty Pictures on Websites</a><span>→</span></li>
+    <li><a href="../archives/559.html">Fourteen Ways to Increase Blog Page Views</a><span>→</span></li>
+    <li><a href="../archives/558.html">Eight Invaluable WordPress Plugins</a><span>→</span></li>
+    <li><a href="../archives/557.html">New Methods for Preventing Spam Ads and Hotlinking</a><span>→</span></li>
+    <li><a href="../archives/555.html">Blog Usability: The Top Ten Design Mistakes</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

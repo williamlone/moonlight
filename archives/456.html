@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This article is the second one I wrote ten years ago to be published in a magazine. It appeared in the third issue of Microcomputer World in 1997.
+Back then I …">
+  <meta name="author" content="William Long">
+  <title>A Universal Technique for Removing Computer Viruses | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/456.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Universal Technique for Removing Computer Viruses | Moonlight Blog">
+  <meta property="og:description" content="This article is the second one I wrote ten years ago to be published in a magazine. It appeared in the third issue of Microcomputer World in 1997.
+Back then I …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/456.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Universal Technique for Removing Computer Viruses</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>A Universal Technique for Removing Computer Viruses</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-03-30">March 30, 2006</time>
+      <span aria-hidden="true">·</span>
+      28 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This article is the second one I wrote ten years ago to be published in a magazine. It appeared in the third issue of Microcomputer World in 1997.</p>
+<p>Back then I was also very interested in computer viruses. In 1992, when I had just entered university, I actually had no concept of computer viruses at all; I only felt they were something mysterious and profound. That virus programs could spread between different computers seemed utterly incredible to me at the time.</p>
+<p>That was truly an ancient era. The operating system we used was DOS 3.31, we studied TRUE BASIC, our computers were PC/ATs with a 33M clock speed, and the 286 was the most advanced machine around. The computer viruses of those days were interesting too. The Little Ball virus, for example, was a lively little dot that kept moving and bounced back the instant it hit the edge of the screen. The Raindrop virus was falling raindrops or characters. The 64/Bloody virus displayed blood-red Bloody text on the screen.</p>
+<p>The university teachers in the computer science department were also quite interested in viruses. I remember one teacher pointing at the assembly code of the Little Ball virus and telling us: there are no more than 10 people in all of China who can write this virus.</p>
+<p>The earliest viruses were not very destructive; seen from today&rsquo;s perspective, they even seem rather cute. I imagine they were all written by experts, and the purpose was probably to show off their programming skills. DOS viruses were almost all written in assembly. Assembly language is actually much like binary machine language, and writing programs with it is a real nightmare. I once wrote an assembly program of more than eight hundred lines, and it left me dizzy and exhausted. I know that writing a virus in assembly is truly no easy task, especially since some viruses even had self-encryption and mutation capabilities, so those people really did have something to show off. But now I have almost completely forgotten assembly, for a simple reason: programming in machine code is very poorly maintainable, so naturally fewer and fewer people use it.</p>
+<p>In the years after I graduated from university, I gradually lost interest in all this, mainly because some black sheep of the computer industry spoiled my mood. The CIH virus set a terrible precedent, maliciously destroying computer users&rsquo; data and information and even their hardware, and the viruses that followed seemed to compete to see which could be the most shameless. With the spread of the Internet today and the popularity of scripting languages, the barrier to writing Trojan viruses has become very low; even newbies can write them, and today&rsquo;s Trojan viruses are without exception malicious—stealing passwords, popping up ads, or altering IE. There was even a “success story” like HAO123 that got its start through Trojan viruses. But the motives behind these viruses all disgust me. As for those inferior virus writers, I only feel sorry for them. Let them keep writing viruses for their base ideals and desires; I have more important things to do.</p>
+<p>Below is the paper I wrote; it no longer has any practical significance now, because the external environment has changed dramatically. The premise of that paper was that “most computer viruses are not malicious”, and it even executed virus code to restore and recover the original program. In today&rsquo;s environment that is simply impossible. What kind of world is this now? Who would dare run a virus!</p>
+<p>　</p>
+<p><strong>A Universal Technique for Removing Computer Viruses</strong></p>
+<p>　</p>
+<p><strong>Abstract</strong> Starting from the file-infecting viruses prevalent today, this paper analyzes and presents a technique for removing computer viruses by beginning with the structural characteristics of files.</p>
+<p><strong>Keywords</strong>   virus  infection  load-and-execute (EXEC)  program prefix segment (PSP)  process</p>
+<p>　</p>
+<h2 id="chapter-1introduction">Chapter 1Introduction</h2>
+<p>Computer viruses have a long history of development, spreading widely from the mid-to-late 1980s. Today, according to statistics, there are more than 5000 kinds of computer viruses in the world, and the number increases at an average rate of dozens each month. The development of computer viruses has, to some extent, influenced the development of antivirus products; existing antivirus technology appears outdated and powerless in the face of new viruses. Virus-detection products are judgment technologies aimed at specific viruses and based on virus signatures, so viral variants and unknown viruses create considerable difficulties for detection software. Virus removal is built on virus detection, and at present virus removal is in practice aimed at known viruses. This passive approach keeps antivirus technology perpetually lagging behind virus technology. Although the containment of viruses by such products cannot be ignored, the loopholes they expose are increasing. A new generation of open antivirus technology has emerged in response. This open antivirus technology describes virus structures with a unified data structure, allows users to analyze viruses according to their own needs, and offers more flexible upgrade advantages. For the new generation of multidimensional mutant viruses with anti-tracing and encryption technologies, this approach demonstrates its flexibility and high efficiency. Broad-spectrum virus-detection and removal systems will gradually become the development trend of antivirus products.</p>
+<p>Below, this paper will introduce a universal virus-removal technique based on the structural characteristics of executable files.</p>
+<h2 id="chapter-2the-mechanisms-of-computer-viruses">Chapter 2The Mechanisms of Computer Viruses</h2>
+<p>First, let us understand the structural features of computer viruses and how they work.</p>
+<p>The structure of a computer virus determines its characteristics, which can be broadly summarized as follows:</p>
+<p>(1) A computer virus is an executable program</p>
+<p>Like other legitimate programs, it is an illegal program that can be stored and executed. It can run directly or indirectly and can hide in executable programs and data files, making it difficult for people to notice or discover. When the virus program runs, it competes with legitimate programs for control of the system.</p>
+<p>(2) The widespread infectivity of computer viruses</p>
+<p>Since the word “virus” comes from “biology”, infection has accordingly become an important characteristic of computer viruses. Infectivity is the primary criterion for judging whether a program is a virus. The infectivity of a computer virus is its regeneration mechanism; once a virus program enters a system and attaches itself to a program in that system, it begins infecting other programs after the infected program is run. In this way, the virus quickly spreads throughout the entire computer system.</p>
+<p>(3) The latency of computer viruses</p>
+<p>The latency of a computer virus is its ability to parasitize by attaching itself to other media. A cleverly written computer virus program can hide in legitimate files for weeks, months, or even years, infecting other systems without being discovered. The latency and infectivity of computer viruses complement each other: the better the latency, the longer it exists in the system, and the wider the virus&rsquo;s range of infection.</p>
+<p>(4) The triggerability of computer viruses</p>
+<p>Computer viruses generally have a trigger condition: either triggering their infection or, under certain conditions, activating the virus&rsquo;s display portion or destructive portion. Triggering is essentially a form of conditional control; a virus program can, according to its designer&rsquo;s requirements, activate at a certain point and launch an attack on the system.</p>
+<p>(5) The targeting of computer viruses</p>
+<p>The computer viruses appearing in the world today do not infect all computer systems. For example, some target IBM PCs and their compatibles, some target Apple&rsquo;s Macintosh, and others target the Unix operating system. The vast majority of viruses prevalent today target IBM PCs and compatibles based on MS DOS.</p>
+<p>(6) The derivability of computer viruses</p>
+<p>Because a computer virus is itself an executable file (program) in a computer system, this kind of program reflects a design idea of its creator. At the same time, because a virus is also composed of several parts—such as an installation part, an infection part, and a destructive part—these modules are easily modified by the virus itself or by other imitators, turning it into a computer virus different from the original.[1]</p>
+<p>Computer viruses can be classified into the following categories by linking method:</p>
+<p>(1) source-code virus (Source Code Virus) (2) intrusive virus (Intrusive Virus) (3) operating-system virus (Operating System Virus)  (4) shell virus (Shell Virus).</p>
+<p>(1) and (2) attack source files and object files written in high-level languages and are rarely seen on microcomputers; (3) refers to boot-sector viruses, which mainly attack a computer&rsquo;s Boot area, and their diagnosis and treatment are relatively simple—tools such as DEBUG or NU can usually remove them easily. The viruses referred to in this paper are specifically shell viruses that attack executable files and are currently the most widespread on PCs.</p>
+<p>A computer shell virus wraps itself around the host program without modifying the original program. Shell viruses are easy to write and fairly common, but their diagnosis and treatment are rather troublesome.</p>
+<p>Shell viruses have the following characteristics:</p>
+<p>They replicate themselves around the target file (that is, at the end of the file); do not modify the original normal file[2]; and, when run, the virus enters memory first. After the virus finishes executing, it transfers back to the original file&rsquo;s entry point to run (concealment).</p>
+<p>On PCs based on the DOS operating system, shell viruses mainly attack two types of executable files: COM files and EXE files. COM files have a relatively simple structure and are easier to disinfect. The widely prevalent EXE files are relatively complex, but their operation is more flexible; they are suitable for programs larger than 64K and are more easily compatible with future operating systems, so they have come into widespread use.</p>
+<h2 id="chapter-3-com-virus-removal">Chapter 3 COM Virus Removal</h2>
+<h3 id="iimplementation-principle">IImplementation Principle</h3>
+<p>A COM file is a DOS executable file containing binary code; its structure is relatively simple and the loading process is very fast. The entire program has only one segment, so the total code length must be less than 64K, and its entry code address is CS:100H. When DOS loads a COM file, it first creates in memory a program prefix segment (PSP, created by DOS, which serves as the interface between a DOS user program and the command line) of length 100H, then loads the entire file above the PSP without performing any relocation, initializes the four segment address registers DS (Data Segment), CS (Code Segment), SS (Stack Segment), and ES (Extra Segment) to the segment address of the program prefix segment (PSP), and finally hands control of the program to CS:100H, as shown in Table 1.</p>
+<p>  Table 1:  Loading and Execution of a COM File</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Address</td>
+					<td>Content</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>XXXX:0000</td>
+					<td>PSP</td>
+					<td>← CS,DS,ES,SS</td>
+			</tr>
+			<tr>
+					<td>XXXX:0100</td>
+					<td>Program Code</td>
+					<td>← IP</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Data</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Stack</td>
+					<td>← SP</td>
+			</tr>
+	</tbody>
+</table>
+<p>Viruses that parasitize COM files mostly save several bytes of the file header and change the first instruction to ”JMP virus entry” to ensure the virus executes first; some viruses are attached at the beginning of the file, and after the virus finishes executing they restore the host program to its original state and use instructions such as JMP FAR to make the program return to CS:100H again, thereby ensuring consistency between the host program and the PSP.</p>
+<p>It is clear that, after the virus finishes executing, it must restore and run the original file in order to spread; once it has restored all the original file&rsquo;s parameters, it hands control to CS:100H. Therefore, the criterion for determining the true entry point of a COM file is: the program segment executed at CS:100H for the last time (CS = current PSP segment address, IP = 100H).</p>
+<p>Thus, we can imagine a tracer that, after each instruction is executed, checks whether the above conditions are met. If they are, then the code at CS:100H at that moment is the image of the original file. Since a COM file has only one segment, the image in memory at that point is also the content of the disk file. Write the code at CS:100H back to the original file, and the virus is eliminated; if the virus&rsquo;s length is known, the useless code at the end of the file can also be removed, thereby physically eliminating the virus.</p>
+<h3 id="iiimplementation-scheme">IIImplementation Scheme</h3>
+<p>Implementing the proposed tracer is the core problem and also the main difficulty. In fact, the single-step trap interrupt (INT 1) fully meets the conditions for a tracer, but because today&rsquo;s computer viruses widely employ techniques that destroy single-step breakpoints, implementing such a tracer in practice still involves certain difficulties.</p>
+<p>There is currently a convenient alternative: the DOS EXEC function (INT 21H function 4BH, load and execute). This function has an interesting property: after the loaded program has finished executing, it restores all registers to their pre-execution state and does not clear memory. This method is easy to implement and simple to operate, but it places certain requirements and limitations on the files being processed.</p>
+<p>The specific implementation is as follows: first save the interrupt vector table, then allocate a block of memory and call the DOS EXEC function to execute the infected COM file. After execution ends, rewrite the interrupt vector table to clear the virus from memory, then write the code at memory offset 100H to the file, with the file length set to the original file length. Finally, if the virus&rsquo;s length is known, remove the virus code at the end of the file, and the cleanup is complete.</p>
+<p>This technique can deal with any file-infecting virus, but it imposes a requirement on COM files: the file must not modify the contents of its code segment during execution. Files that are not encrypted or compressed generally satisfy this condition.</p>
+<p>IV  Using the DEBUG.COM Debugger&rsquo;s EXEC Function</p>
+<p>A simpler approach is to use DEBUG: first load a file with the L command, then run it with the G command. When the EXEC function finishes, the returned registers are exactly the same as before the run; at this point, save with the W command, and the virus has been removed. (The whole process uses only three commands)</p>
+<p>　</p>
+<h2 id="chapter-4removal-of-exe-viruses">Chapter 4Removal of EXE Viruses</h2>
+<h3 id="iimplementation-principle-1">IImplementation Principle</h3>
+<p>EXE files are the most common and flexible executable files in DOS systems and are very widely used. However, the structure of EXE files is much more complex than that of COM files. An EXE file consists of two major parts: a file header (Header) and a load module (Load Module). The file header consists of a format area (Format Area) and a relocation table (Relocation Table). The load module is the program code portion, starting at offset 100H bytes. When the DOS system invokes an EXE file, it first creates a program prefix segment (PSP) at the bottom of a memory block, then reads the load module into a designated memory area (above the PSP), initializes DS and ES to the PSP segment address, and determines CS, IP, SS, and SP from the format area of the file header, adjusting them through relocation parameters. It then modifies the code and data according to the relocation entries, and finally transfers program control from CS:IP to the target program. (as shown in Table 2)</p>
+<p>  Table 2:  Loading and Execution of an EXE File</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Address</td>
+					<td>Content</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>XXXX:0000</td>
+					<td>PSP</td>
+					<td>← DS,ES</td>
+			</tr>
+			<tr>
+					<td>XXXX:0100</td>
+					<td>Data</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Program Code</td>
+					<td>← CS:IP</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Stack</td>
+					<td>← SS:SP</td>
+			</tr>
+	</tbody>
+</table>
+<p>For EXE files, computer viruses mainly attach themselves to the end of the host file. Because they must gain control of the program first, they have to modify the file header. Generally speaking, as long as the correct file header is restored, the goal of virus removal is achieved.</p>
+<p>When an EXE file is loaded, the system determines the first instruction to execute from the CS:IP parameters in the EXE file header, so the virus only needs to modify the CS:IP address pointer in order to execute first. In fact, most viruses modify only the file header and leave the original file contents untouched. This provides the conditions for fully restoring the original program code.</p>
+<p>From the analysis above, we can see that the tail of a virus-infected EXE file forms distinct layers, with CS:IP pointing to the virus body. No matter what measures the virus takes, it must eventually restore all the host program&rsquo;s true parameters in memory and return to the original program with a long jump instruction. At that point, we can directly extract the correct CS:IP and SS:SP parameter pointers, use them to modify the file header, and then remove the outer virus code, thereby completely restoring the original EXE file.</p>
+<p>The problem lies in how to find the correct entry point of an EXE file. Determining the true entry point of an EXE file is very complex, but for viruses based on DOS systems, the language used is basically assembly, so they possess some distinctive characteristics. Extensive analysis shows that, in general, when an EXE virus reaches the true beginning of the file, both CS and DS change, the contents of DS are necessarily the PSP segment address, the SS:SP pointer is initialized, and for viruses that do not modify the relocation table, the CS:IP pointer should lie within the relocation area.</p>
+<p>Thus, we can again imagine a tracer that, after each instruction is executed, checks whether the above conditions are met. If they are, then the code at CS:IP is the image of the original file; based on the contents of the CPU&rsquo;s registers, the EXE file header can be correctly restored to achieve virus removal.</p>
+<h3 id="iiimplementation-scheme-1">IIImplementation Scheme</h3>
+<p>As with removing viruses from COM files, this theoretical tracer is in practice very difficult to make work. Therefore, we must once again turn to our old friend&ndash;the EXEX function.</p>
+<p>MS DOS function 4B has two important subfunctions: 4B00 is load and execute, and 4B01 is load without execution (an undocumented function). 4B00 is used to execute all executable programs, while 4B01 is used for the load function in the DEBUG debugger. (For the specific parameters of function 4B01, see Appendix 1).</p>
+<p>Since the key to the problem is how to find the first instruction of the original program—that is, to cause an interrupt when execution reaches that first instruction—we can artificially change the first instruction into an interrupt instruction. To accomplish this, we only need to use function 4B01 to emulate function 4B00.</p>
+<p>Specifically, here is what we do: when the system calls the load-and-execute function 4B00, we first load with function 4B01 and initialize all parameters; the memory image at this point should be as shown in Table 3.</p>
+<p>Table 3:  Memory Image of an EXE Program Infected by a Virus</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Address</td>
+					<td>Content</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Original Program Code Area</td>
+			</tr>
+			<tr>
+					<td>  CS:IP→</td>
+					<td>Virus Code Area</td>
+			</tr>
+	</tbody>
+</table>
+<p>Assuming the virus&rsquo;s first instruction lies at the very beginning of the virus code, the memory image of the original program should be PSP:100~CS:IP (the virus&rsquo;s first instruction); fill this entire region with ASCII code CD. In this way, every instruction of the original program becomes the interrupt instruction INT CD (we do not use the INT 3 breakpoint interrupt because most viruses have the ability to destroy single-step breakpoint interrupts). That is to say, no matter which address of the original program execution starts from, the first instruction executed will be INT CD. Thus, once the virus code has finished executing and intends to return to the original program with a long jump, it will trigger the software interrupt INT CD, and the interrupt service routine for INT CD can obtain the true initial CS:IP and SS:SP pointers for the EXE file header.</p>
+<p>It is also worth noting that the modified INT 21 must be recursive, because some viruses (such as the New Century virus) return by loading the original program a second time; therefore, the memory filling must be performed twice, and 4B01 must also be called twice.</p>
+<p>The efficiency and accuracy of this method are far higher than the manual virus-removal method that uses tools such as DEBUG to trace and analyze step by step. It can remove virus shells from files infected with known or unknown viruses. Unlike shell-removal programs such as RCOPY, this method restores an EXE program in a completely faithful way; it does not alter any content of the original EXE file. The EXE program code it recovers should be exactly the same as the original EXE program code. In addition, because this method uses a shell-peeling restoration approach, it can also be used to remove cross-infected viruses: peel off the layers one by one from outside to inside, and finally restore the innermost host file completely.</p>
+<p>　</p>
+<h2 id="chapter-5-conclusion">Chapter 5 Conclusion</h2>
+<p>The implementation principle of the virus-removal method discussed in this paper is very distinctive. Of course, the implementation scheme given here cannot remove all computer viruses, but it offers an idea: abandon the old notion that one antivirus algorithm can kill only one virus, and instead let one algorithm kill an entire class of viruses. Based on this idea, I have written this universal antivirus program in C and assembly language and tested it with a large number of viruses, with good results. Viruses are, of course, extremely varied, so a unified anti-virus program must undergo broad testing; its specific effectiveness still needs verification from many sides. I only hope that this idea can play a positive role in the field of antivirus technology.</p>
+<p>　</p>
+<p><strong>References</strong></p>
+<p>1.  by Li Xiangyu   &laquo;Introduction to Computer Viruses&raquo; IDG International Data Group  1990</p>
+<p>2.  Ray Dancan  &laquo;Advanced MS DOS Programming&raquo; Publishing House of Electronics Industry  1988</p>
+<p>   Ray Dancan  Advanced MS-DOS Programing Microsoft Press  1988</p>
+<p>3 . Ray Dancan   &laquo;MS DOS Encyclopedia&raquo;　Publishing House of Electronics Industry  1990</p>
+<p>   Ray Duncan  the MS-DOS EncyclopediaMicrosoft Press  1990</p>
+<p>Appendix: <strong>Details of the MS-DOS EXEC Function</strong></p>
+<p>Translated by: William Long in 1996　Translated from: MS DOS Encyclopedia（Ray Duncan: the MS-DOS Encyclopedia）</p>
+<p>Loading in the MS-DOS system—that is, loading COM and EXE files from disk into memory and executing them—can be brought about by any program using the MS-DOS function (function 4BH, load and execute). DOS&rsquo;s command interpreter, COMMAND.COM, uses EXEC to load its external commands, such as CHKDSK, or other applications. Many popular commercial programs, such as databases and word processors, use EXEC to run auxiliary programs (for example, spelling checkers), or to load another copy of COMMAND.COM, allowing users to run an auxiliary program or enter MS-DOS commands without losing their current work context.</p>
+<p>When EXEC is called by one program (the parent process) to load another program (the child process), the parent can transmit certain information to the child through a series of strings—namely the environment block, the command line, and two file control blocks. The child also inherits the parent&rsquo;s MSDOS standard device handles and handles for other devices opened by the parent (unless the open operation carries a &ldquo;non-inheritable&rdquo; option). Any operation can be performed through the child&rsquo;s inherited handles, such as seeking or file input/output, and these operations also affect the file pointers associated with the parent&rsquo;s handles. The child may in turn load another program, and so on until system memory is exhausted.</p>
+<p>Because MSDOS is not a multitasking operating system, the child process does not relinquish system control until it finishes running; the parent process is suspended in the meantime. This kind of process operation is sometimes called synchronous execution. When the child process terminates, the parent regains control and can use another system function call (INT 21H function 4DH) to retrieve the child&rsquo;s return code and check whether the child terminated normally or because of a significant hardware error, such as the user pressing Ctrl-C.</p>
+<p>Besides loading child processes, EXEC can also be used to load overlay files for subroutines or applications that, being written in assembly or a high-level language, cannot be included in their library files. This type of overlay file cannot run on its own; most need &ldquo;help&rdquo; work or data within the main program&rsquo;s segment.</p>
+<p>The EXEC function exists only in MSDOS version 2.0 and above. In MSDOS 1.X, a parent process could use INT 21H function 26H to create a child process&rsquo;s program prefix segment, but it had to complete the loading, relocation, and code execution process itself rather than relying on the operating system&rsquo;s help.</p>
+<p>How EXEC Works</p>
+<p>When the EXEC function receives a request to execute a program, it first tries to open and locate the specified program file. If the file is not found, EXEC immediately fails and returns an error code to the caller.</p>
+<p>If the file exists, EXEC opens it, determines its size, and examines the file&rsquo;s first block. If the first two bytes of the block are the ASCII code MZ, the file is set to EXE load mode. The sizes of the program code segment, data segment, and stack segment can be obtained from the file header. Otherwise, the entire file is set as an absolute load image (COM program). The actual filename extension (COM or EXE) is ignored in this test.</p>
+<p>At this point, the amount of memory needed to load the program is known. If there is enough space to load the program, EXEC allocates two blocks in memory: one containing the new program&rsquo;s environment block, and the other containing the program&rsquo;s code segment, data segment, and stack segment. The actual allocated sizes differ for different types of programs. A COM program receives all the free memory in the system (unless memory space becomes fragmented prematurely), while the space allocated to an EXE program is controlled by two fields in the file header, MINALLOC and MAXALLOC, which are set by LINK.</p>
+<p>EXEC then copies the parent process&rsquo;s environment block into the child process&rsquo;s environment block, creates a program prefix segment (PSP) at the bottom of the child process&rsquo;s memory block, and copies the command line and default file control blocks into the PSP. The previous termination address (INT 22H) and Ctrl-C (INT 23H)</p>
+<p>and severe-error (INT 24H) interrupt vector entries are stored in the new PSP; the termination address vector is updated so that control can return to the parent process when the child process terminates or fails.</p>
+<p>Then the child process&rsquo;s actual code and some of its data are read from the disk file into the program memory block above the new PSP structure. If the child process is an EXE file, the relocation table in the file header is used to locate segment references within the program so that they reflect its actual load address.</p>
+<p>Finally, the EXEC function sets up the CPU registers and stack for the program and transfers control to it. The entry pointer for a COM file is usually at offset 100H in the program memory block (the first byte after the PSP), while the entry address for an EXE file is specified by the file header and can be located anywhere in the program.</p>
+<p>When EXEC is used to load and execute an overlay file rather than a child program, its operation is even simpler than the above. For an overlay file, EXEC does not try to allocate memory or create a PSP and environment block; it simply loads the file&rsquo;s contents into the address specified by the calling file and performs any necessary relocation (if the overlay file has an EXE file header). The segment values used are also supplied by the caller. EXEX then does not transfer control to the newly loaded file&rsquo;s code, but instead returns to the program that generated it; the requesting program is responsible for calling the overlay at the appropriate point.</p>
+<p>Loading Programs with EXEC</p>
+<p>When one program loads and executes another, it must perform the following steps:</p>
+<ol>
+<li>
+<p>Confirm that there is enough free memory to load the child process&rsquo;s code, data, and stack.</p>
+</li>
+<li>
+<p>Set up the information required by EXEC and the child process.</p>
+</li>
+<li>
+<p>Call the MSDOS EXEC function to run the child process.</p>
+</li>
+<li>
+<p>Resume and test the child process&rsquo;s termination and return code.</p>
+</li>
+</ol>
+<p>Allocating Memory</p>
+<p>MSDOS typically allocates all available memory to the COM or EXE file being loaded. An uncommon exception occurs when an EXE program linked with the /CPARMAXALLOC switch or modified by EXEMOD splits off a small program block from data or code that was previously resident. Therefore, before one program loads another, it must release all memory not used by its own code, data, and stack.</p>
+<p>To release surplus memory, call MSDOS&rsquo;s reallocate-memory-block function (INT 21H, function 4AH). At this point, set the ES register to the parent process&rsquo;s PSP segment address and the BX register to the number of memory blocks the program itself must use. If the parent process in question is a COM program and it reduces its memory allocation to below 64K, it must move its stack to a safe area.</p>
+<p>Preparing EXEC&rsquo;s Parameters</p>
+<p>When using load and execute for a program, two parameters must be supplied to the EXEC function:</p>
+<ol>
+<li>
+<p>The address of the child program&rsquo;s pathname.</p>
+</li>
+<li>
+<p>The address of the parameter block.</p>
+</li>
+</ol>
+<p>The parameter block in turn contains the addresses of the information needed by the child program.</p>
+<p>Program Name</p>
+<p>The child program&rsquo;s pathname must be explicit, zero-terminated (ASCIIZ), and specify a filename (with no unrecognized characters). If no path is included, the program is searched for in the current directory; if no drive name is given, the default drive is used.</p>
+<p>Parameter Block</p>
+<p>The parameter block contains the addresses of four data items:</p>
+<ol>
+<li>
+<p>Environment block</p>
+</li>
+<li>
+<p>Command line</p>
+</li>
+<li>
+<p>Two default file control blocks (FCBs)</p>
+</li>
+</ol>
+<p>The space reserved in the parameter block for the environment block pointer is only two bytes, containing a segment address. This is because environment blocks are always aligned on paragraph boundaries (their addresses are always divisible by 16). A value of 0000H indicates that the child process&rsquo;s environment should be inherited unchanged. The remaining three addresses are all double-word addresses in standard Intel format: a low word containing the segment offset and a high word containing the segment address.</p>
+<p>Environment Block</p>
+<p>An environment block always starts on a paragraph boundary and contains a series of zero-terminated strings (ASCIIZ) in the following form:</p>
+<p>name = variable　The end of all strings is indicated by an additional 0.</p>
+<p>If the environment block pointer supplied to an EXEC call in the parameter block contains 0, the child process simply copies the parent process&rsquo;s environment block. The parent process can supply a segment pointer to a different or expanded set of strings. On the other hand, in MSDOS 3.0</p>
+<p>and later versions, EXEC gives the child program&rsquo;s environment block a full pathname. The maximum environment block size is 32 bytes. In this way, information of this size can also be recognized by the program.</p>
+<p>The original (or master) system environment block belongs to the command interpreter loaded after the system is powered on or rebooted (usually COMMAND.COM). COMMAND.COM writes the strings PATH, SHELL, PROMPT, and the results of SET commands into the system&rsquo;s master environment block. The first two usually use default values. For example, if an MSDOS 3.2 system boots from drive C, with no PATH command in AUTOEXEC.BAT and no SHELL command in CONFIG.SYS, the master environment block will contain the following two strings:</p>
+<p>PATH =</p>
+<p>COMSPEC = C: \COMMAND.COM</p>
+<p>COMMAND.COM looks for these description lists in order to run &ldquo;external&rdquo; commands, and also to locate its own executable file on disk so that it can reload its transient portion when necessary. When a PROMPT string is present (the result of a previous PROMPT or SET PROMPT command), COMMAND.COM uses it to modify the user&rsquo;s prompt display.</p>
+<p>Other strings in the environment block merely provide information for specific programs; they do not affect the operating system&rsquo;s operation. For example, the Microsoft C compiler and the Microsoft Object Linker look for the INCLUDE, LIB, and TMP strings in the environment block to determine the designated locations of header files, library files, and temporary files. Figure 2 shows a hexadecimal display of a typical environment block.</p>
+<p>Command Line</p>
+<p>The command line passed to the child process consists of one byte indicating the length of the remaining command line, followed immediately by an ASCII string terminated by an ASCII carriage return (0DH). The carriage return is not included in the length value. The command line may include all switches, filenames, and other parameters that the child process can inspect to affect the program&rsquo;s operation. The command line is copied to offset 80H of the child process&rsquo;s PSP.</p>
+<p>When COMMAND.COM uses EXEC to run a program, its command line includes everything the user typed except the program name and redirection parameters. I/O redirection is handled internally by COMMAND.COM, which means the child process inherits the active standard device handles. Other programs that use EXEC to run a child process must perform any necessary redirection themselves and must supply an appropriate command line so that the child behaves as if it had been loaded by COMMAND.COM.</p>
+<p>Default File Control Blocks</p>
+<p>The two default FCBs in the EXEC parameter block point to the data copied to offsets 5CH and 6CH of the child process&rsquo;s PSP.</p>
+<p>Currently very few applications use FCBs for file and record I/O. This is because FCBs do not support directory tree structures. But some programs check the default file control blocks as a quick way to separate the first two switches or other command-line parameters. However, to make itself transparent to the child process, the parent should emulate COMMAND.COM by loading the first two command-line parameters into the default file control blocks. This allows MSDOS&rsquo;s parse-filename function (INT 21H, function 29H) to be used conveniently.</p>
+<p>If the child process does not need these two default file control blocks, the appropriate addresses in the parameter block in the application&rsquo;s memory should be initialized to point to two empty FCBs, each consisting of one byte of 0 and eleven bytes of ASCII space (20H).</p>
+<p>Running the Child Process</p>
+<p>Once the parent process has constructed the necessary parameters, it can call EXEC through interrupt 21H, with the registers set as follows:</p>
+<p>AH = 4BH</p>
+<p>AL = 00H　(EXEC subfunction, load and execute program)</p>
+<p>DS:DX = segment address:offset address of the program pathname</p>
+<p>ES:BX = segment address:offset address of the parameter block</p>
+<p>After returning from the above software interrupt, the parent process must test the carry flag in order to detect whether the child process actually ran. If the carry flag is clear, the child process was successfully loaded and control was transferred to it. If the carry flag is set, the EXEC function failed, and an error code is returned in AX so that the cause can be determined. The usual causes are:</p>
+<p>The specified file was not found</p>
+<p>The file was found, but there is not enough memory to load it</p>
+<p>Other uncommon service errors can be recognized by their system-wide symptoms (such as a damaged disk file or damaged MSDOS in memory). With MSDOS 3.0 and later, more detailed reasons for an EXEC failure can be obtained by calling INT 21H function 59 (get extended error information).</p>
+<p>In general, supplying EXEC with an invalid address in the parameter block, or an invalid address for the parameter block itself, will not cause an EXEC error, but it will produce unpredictable consequences in the child process.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/455.html"><span>← Newer</span>Peer-to-Peer Communication on a Local Area Network</a>
+  <a class="post-nav-link post-nav-right" href="../archives/457.html"><span>Older →</span>Microsoft Satellite Maps</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/496.html">Worm Virus Prevention and Removal</a><span>→</span></li>
+    <li><a href="../archives/432.html">The 500 Worst User Passwords</a><span>→</span></li>
+    <li><a href="../archives/274.html">Windows IIS WEB Server Configuration Security Standards</a><span>→</span></li>
+    <li><a href="../archives/273.html">IIS Security Configuration in WIN2000  </a><span>→</span></li>
+    <li><a href="../archives/257.html">Building a High-Security Web Server with IIS</a><span>→</span></li>
+    <li><a href="../archives/151.html">The Ultimate Method for Preventing Database Downloads in ASP</a><span>→</span></li>
+    <li><a href="../archives/96.html">A Function for Preventing SQL Injection Vulnerabilities</a><span>→</span></li>
+    <li><a href="../archives/89.html">Three Methods for Disabling the FileSystemObject Component</a><span>→</span></li>
+    <li><a href="../archives/72.html">Measures to Prevent ASP Trojan Horses</a><span>→</span></li>
+    <li><a href="../archives/71.html">A Complete Guide to ASP Vulnerabilities - Advanced Edition</a><span>→</span></li>
+    <li><a href="../archives/70.html">A Complete Guide to ASP Vulnerabilities - Intermediate Edition</a><span>→</span></li>
+    <li><a href="../archives/69.html">A Complete Guide to ASP Vulnerabilities - Beginner&#39;s Edition</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

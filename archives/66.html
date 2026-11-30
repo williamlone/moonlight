@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A. Hosting Space
+How to check the space size
+Why rented space cannot be used for local online streaming and downloads
+Friends who want 1G of space—I wonder what …">
+  <meta name="author" content="William Long">
+  <title>Lifting the Veil on Virtual Hosting Providers | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/66.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Lifting the Veil on Virtual Hosting Providers | Moonlight Blog">
+  <meta property="og:description" content="A. Hosting Space
+How to check the space size
+Why rented space cannot be used for local online streaming and downloads
+Friends who want 1G of space—I wonder what …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/66.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Lifting the Veil on Virtual Hosting Providers</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Lifting the Veil on Virtual Hosting Providers</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-02-23">February 23, 2005</time>
+      <span aria-hidden="true">·</span>
+      29 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>A. Hosting Space</p>
+<ol>
+<li>
+<p>How to check the space size</p>
+</li>
+<li>
+<p>Why rented space cannot be used for local online streaming and downloads</p>
+</li>
+<li>
+<p>Friends who want 1G of space—I wonder what you are thinking</p>
+</li>
+<li>
+<p>Does our enhanced plan really have no limit on the number of online users</p>
+</li>
+<li>
+<p>The difference between a few-hundred-yuan space and setting up your own server</p>
+</li>
+<li>
+<p>Recently I actually saw someone online claiming a server with four Xeon CPUs—too fake, I have to say something</p>
+</li>
+<li>
+<p>Where are our servers located</p>
+</li>
+</ol>
+<p>B. Domain Names</p>
+<ol>
+<li>
+<p>Can a domain be pointed to a directory within the space</p>
+</li>
+<li>
+<p>Behind the 20 second-level domains and wildcard DNS support given with domain registration</p>
+</li>
+<li>
+<p>Can a domain use a hidden redirect</p>
+</li>
+<li>
+<p>About domain name certificates</p>
+</li>
+<li>
+<p>How to set up the domain management panel</p>
+</li>
+<li>
+<p>Does having your own DNS prove a company has strength</p>
+</li>
+</ol>
+<p>C. Mail</p>
+<ol>
+<li>
+<p>Can mail use your own domain as its suffix</p>
+</li>
+<li>
+<p>Can you add users and freely allocate space sizes yourself</p>
+</li>
+<li>
+<p>Behind the several hundred MB of mail given away with a space purchase</p>
+</li>
+</ol>
+<p>D. FTP</p>
+<ol>
+<li>
+<p>Reasons FTP cannot log in</p>
+</li>
+<li>
+<p>Why FTP uploads are very slow</p>
+</li>
+</ol>
+<p>E. Others</p>
+<ol>
+<li>
+<p>Clever uses of the Ajiang ASP Probe</p>
+</li>
+<li>
+<p>The meaning of CPU usage</p>
+</li>
+<li>
+<p>How often the server is restarted</p>
+</li>
+<li>
+<p>The difference between Xeon and ordinary P4 CPUs</p>
+</li>
+<li>
+<p>The difference between IDE and SCSI hard drives</p>
+</li>
+<li>
+<p>What a real ICP license is</p>
+</li>
+<li>
+<p>The misconception that CGI and PHP are safer than ASP</p>
+</li>
+<li>
+<p>Is placing a server in Beijing, Shanghai, etc. really faster</p>
+</li>
+</ol>
+<p>A. Hosting Space</p>
+<ol>
+<li>How to check the space size</li>
+</ol>
+<p>After logging into FTP, the information box will show</p>
+<p>Maximum disk quota limited to 300000 Kbytes (your space is 300M)</p>
+<p>Used disk quota 10000 Kbytes (you have used 10M of space)</p>
+<p>available 290000 Kbytes (you have 290M of space remaining)</p>
+<ol start="2">
+<li>Why rented space cannot be used for local online streaming and downloads</li>
+</ol>
+<p>Before discussing this question, let us first quote a price list from a certain domestic server colocation provider:</p>
+<p>For downloads, music, and movies, you can use the following broadband services:</p>
+<p>Maximum 10M usage, broadband fee: 10000 yuan/year, 7000 yuan/half-year</p>
+<p>Maximum 20M usage, broadband fee: 18000 yuan/year, 11000 yuan/half-year</p>
+<p>Maximum 30M usage, broadband fee: 26000 yuan/year, 15000 yuan/half-year</p>
+<p>And even theirs only means letting you exclusively use a certain amount within shared bandwidth. And whether they really let you use that much, and whether they have really rented that much bandwidth—only the ancestors of ghosts know. Truly dedicated 10M bandwidth in the Beijing market averages 10M for 10000 yuan a year; the lowest price for 100M dedicated bandwidth is generally around 700000 yuan.</p>
+<p>Finally, as for us: our servers sit in data centers, and virtual hosting and downloads have separate prices. After reading the above, if you want to put local online streaming and downloads on a space costing a few hundred yuan—this is a most definitely big-money-losing proposition—do you think we would let you do it? Some users even say: &ldquo;I only have a bit over 300M of stuff!&rdquo; We were completely dumbfounded.</p>
+<p>So now every virtual hosting provider across China writes declarations on its website saying it does not do Jianghu, online streaming, or downloads. We understand what is in many users&rsquo; minds: they want to become famous and then earn money from ads. That is not impossible; the China Webmaster Site is a good example—after one year it now has tens of thousands of yuan a month in ad revenue and will never need to look for a job again in its life. But they began by setting up a single server and built up bit by bit; merely collecting and organizing tens of thousands of software titles takes nearly a year of work. Many people think that by renting a few-hundred-yuan space plus hotlinking (or putting the files in the rented space) they can become famous—that is simply not possible. If you want fame, you must pay the price!</p>
+<p>Of course, we have also seen ads offering 1G of space for a few hundred yuan. They are certainly renting 100M of shared bandwidth for a few thousand yuan. If they said they had rented dedicated bandwidth for hundreds of thousands, even after being killed 100 times and coming back to life we would still say: &ldquo;We don&rsquo;t believe it.&rdquo; Even if they let you do it, you can imagine the download speed. And you would go around crying, &ldquo;I am wronged more than Dou E!&rdquo; because the 1G space you rented for a few hundred yuan fails to deliver the result you wanted—although, in the eyes of people who know better, using a few-hundred-yuan space for local downloads is an ignorant and unworkable thing. As for the truth of it and how long they can last before disappearing, that depends on how long your own cheap-seeking mentality can endure.</p>
+<ol start="3">
+<li>Friends who want 1G of space—I wonder what you are thinking</li>
+</ol>
+<p>We find that some friends ask for 1G of space. We need not even ask—99% want it for online streaming and downloads. Whether rented space is feasible for this we have already answered in the question above, &ldquo;Why rented space cannot be used for local online streaming and downloads.&rdquo;</p>
+<p>Finally, we must state: do not ask us—we do not do it.</p>
+<ol start="4">
+<li>Does our enhanced plan really have no limit on the number of online users</li>
+</ol>
+<p>For the enhanced plan we set the IIS connections at 9999. Some friends ask: can several thousand people really be online at once? Of course that is impossible. On one of our servers the simultaneous IIS connections are generally between 500 and 1000. If a single user takes up half the resources, even if it were actually feasible, we would have no need at all to do such a big-money-losing business.</p>
+<p>That said, many users say their sites will someday have thousands of people online, yet in practice, to date we have not seen even a few with more than dozens online at once. Most are personal endeavors: people just come online when they have time to do a bit of maintenance; reaching thousands online that way is unrealistic. Even the forums of large sites such as Dongnet and k666 have only a few hundred online, and that is generally the total number of visitors who arrived within 5 minutes; some are set to 8 minutes, so the truly simultaneous number is far lower.</p>
+<p>So if your traffic really is very large, our enhanced space will definitely be enough. Because we use dual-CPU servers with SCSI hard drives, there is no worry at all about processing speed and stability. Of course, if your site really reached several thousand simultaneous users: first, we don&rsquo;t believe it—it is unlikely, for to date we have not found a single forum in China with over a thousand simultaneous users. Having said that, many people will not accept it; talking is useless, only actual results count. Second, if it really happened, you would not need to ask any hosting provider—just set up your own server. For no hosting provider would spend tens of thousands on a server just so you could pay a few hundred yuan and take up all of a server&rsquo;s resources. If you meet one, please tell us; we will make regular visits to the mental hospital to see this &ldquo;number one person of all time&rdquo; among hosting providers. For chances are that provider was chatting with you on a laptop from a mental hospital bed for a few hours, and finally, moved by your sincerity, agreed to the deal.</p>
+<ol start="5">
+<li>The difference between a few-hundred-yuan space and setting up your own server</li>
+</ol>
+<p>Too many users think that renting a few-hundred-yuan space is the same as, or not much different from, setting up your own server. In fact that is impossible; we need to explain this seriously.</p>
+<p>We are all young people, so let us speak plainly. Why do we set up servers? Simple: these days it is not easy to earn a living; it is to make a bit of money to eat. We spent tens of thousands buying dual-Xeon servers (there are pictures on the website), and each one holds over 100 users, each paying a few hundred yuan. We must strictly restrict every user in every respect. When you rent space, you have only the right to upload via FTP and access via the web. The content of the space must also be subject to various restrictions by the provider so as not to affect other users.</p>
+<p>So for many reasons, renting space can really only be called a personal hobby; you cannot do just anything with it. Setting up your own server is the only way to be truly unrestricted.</p>
+<ol start="6">
+<li>Recently I actually saw someone online claiming a server with four Xeon CPUs—too fake, I have to say something</li>
+</ol>
+<p>Recently I saw an online introduction claiming that a server with four Xeon CPUs was being used for hosting. Too fake. If you see this, close it at once; it is 100% a site made by someone who knows nothing about technology. Who knows when they will run off—do not judge only by the low price.</p>
+<p>Servers with four Xeon CPUs are generally professional servers used by industries with very strict requirements, such as banks, and cost over a hundred thousand yuan; just the four Xeon CPUs alone currently cost 8000 yuan. Moreover, such servers are huge, generally with four wheels underneath that require people to push them. I dare say this fellow has never even seen what such a server looks like.</p>
+<p>Could such a high-end server possibly be used for a virtual hosting space costing only a few hundred yuan? Do the math. Unless he puts 10000 users on a single server—and would you dare use that?</p>
+<p>When some personal hosting providers see others using dual-Xeon servers, they follow suit and write whatever they please. That is fine, but they should first find someone who knows better. I actually saw one written up as a &ldquo;P4 quad-Xeon CPU&rdquo; server. Sigh—P4 quad-Xeon CPU, the first time I have heard of such a thing. P4 is P4 and Xeon is Xeon. Some personal hosting services are so ignorant that it is truly astonishing. I might as well call it a &ldquo;Celeron P4 octo-Xeon&rdquo;—now that would be fierce!</p>
+<p>If you see any hosting provider writing something like this about four Xeons, just spit a few times, close the page, and go elsewhere!</p>
+<p>Actually it is easy to expose them: just upload an Ajiang ASP Probe and you will see through them at once. Because current motherboards all support hyper-threading, one CPU can be virtualized into two. That is, if a server uses dual-Xeon CPUs like ours, the Ajiang ASP Probe will show 4 CPUs; if it truly had four Xeon CPUs, it would show eight. I uploaded an Ajiang ASP Probe to test this gentleman&rsquo;s server and it showed only one CPU. I&rsquo;m floored by you—it turns out to be a truly lousy home PC!</p>
+<ol start="7">
+<li>Where are our servers located</li>
+</ol>
+<p>We have placed servers in both China Netcom and China Telecom data centers, because China&rsquo;s interconnectivity is currently poor. Generally this shows up as follows: if you use China Telecom broadband to upload a website to our server placed with China Netcom, the speed may be slower, though access speed is usually fine. For the south is China Telecom&rsquo;s domain and the north is China Netcom&rsquo;s. But the internet in the south is relatively developed, and over 90% of those renting our space are southern users, so our servers are placed mainly in China Telecom data centers, with China Netcom as secondary.</p>
+<p>B. Domain Names</p>
+<ol>
+<li>Can a domain be pointed to a directory within the space?</li>
+</ol>
+<p>Two methods can achieve the same result. One is a hidden redirect. The other is server-side configuration. But we will not do the second. The reason is this:</p>
+<p>To point to a directory within the space, the only way is to create a new site mapped to that directory. The result is that if every user makes several such requests, our server, which originally held 100 sites, ends up holding several hundred sites, while we still collect payment from only 100 users. Some people with a bit of know-how use this to buy one space and sell it to many people. We are online to earn money to eat, not to do charity. Having said that, I think you all understand.</p>
+<p>However, you can achieve this entirely through hidden redirects. Many users dislike this method; in that case, unless you pay for another space, we can think of no other way.</p>
+<p>Over 90% of users who point to a subdirectory want several people to share a few-hundred-yuan space. If you do a redirect without our knowing, so be it. But some users actually come to us and reveal themselves: &ldquo;Admin, I want to share with a friend and point to a subdirectory; I don&rsquo;t like redirects, so set it up server-side for me. Oh, and add another FTP if you can. Let me know when it&rsquo;s done. I&rsquo;m busy now, logging off!!&rdquo; We can only smile bitterly. Sharing a space and still asking us to configure it—that is hardly reasonable, is it?</p>
+<p>Ah, the sky is so blue today!</p>
+<ol start="2">
+<li>Behind the 20 second-level domains and wildcard DNS support given with domain registration</li>
+</ol>
+<p>Many people ask this question, but after reading this passage, please do not ask again. Although there are numerous registrars at every level in China, registered domains are all ultimately registered through top-level providers such as Xinnet, Xinnet Interconnect, and China Channel. Whatever you ask, they all have the features you describe.</p>
+<p>As for these 20 subdomains, hosting providers generally let you bind only a few second-level domains; even if they let you support 200 subdomains, what use would that be?</p>
+<p>As for wildcard DNS, technically only one site per server can support wildcard resolution, and providers will not give that to users. If you want to use it, you must set up your own server. Renting space cannot achieve it.</p>
+<p>Finally, what I want to tell you is this: domains all support 20 subdomains and wildcard DNS, but the hosting side does not support them, so the result is equivalent to not supporting them. If you are only renting space, first check how many subdomains the space allows you to bind.</p>
+<ol start="3">
+<li>Can a domain use a hidden redirect?</li>
+</ol>
+<p>That depends on your domain registrar. But nowadays most registrars support this feature. Some just make it more troublesome: you must submit a form and wait for manual review by the registrar, generally because they fear redirects to pornographic or political sites and having to bear responsibility if something goes wrong later.</p>
+<ol start="4">
+<li>About domain name certificates</li>
+</ol>
+<p>Many users ask for a registration certificate after registering a domain. There is absolutely no need for one. They are all made by the registrar itself, with a so-called official seal added. In our view, it is merely a picture consisting of a red circle with a few red Chinese characters written inside. Attentive friends will notice that at the very, very bottom of that certificate—in the most inconspicuous place (they would love to put it on the back so that nobody sees it)—it states that the certificate has no legal force or words to that effect. If the registrars themselves say this, what do you want it for? We can guess what is in your heart: you just want to comfort yourself!</p>
+<p>So you need not ask us either—we have not made this red picture! For in time everyone will discover the small print at the bottom. And to date we have not found a way to place the sentence &ldquo;this certificate has no legal force&rdquo; in an even more hidden place, where it is harder to find. When technology has advanced enough to truly write it on the back, we will do so then.</p>
+<ol start="5">
+<li>How to set up the domain management panel</li>
+</ol>
+<p>Many users find setting up the domain management panel a real headache. Let us look at the pictures and see. Click here</p>
+<ol start="6">
+<li>Does having your own DNS prove a company has strength?</li>
+</ol>
+<p>From time to time, some better-informed friends ask us: you do not even have your own DNS, that is not proper. If you truly understood, you would not ask that. But never mind—knowledge is learned bit by bit. Let me explain.</p>
+<p>First, a brief explanation of DNS. After you register a domain and log into the domain management panel, generally at the top there are two DNS entries: the first is the primary DNS, the other the backup DNS. These two DNS servers are responsible for resolving your domain to a certain IP.</p>
+<p>Generally each DNS requires at least one server; top-level registrars such as Xinnet or China Channel will certainly use clusters of many servers to ensure that resolution works properly at all times.</p>
+<p>That is where the problem lies. DNS is only a component of Windows 2000 Server; it takes a few minutes to install and costs not a cent, so there is no reason at all why having DNS should prove a company has strength. Hosting providers across China that have DNS generally use just one server for DNS, and the second backup DNS is mostly a made-up fake. And to earn money, that DNS server also hosts 100-200 users&hellip;</p>
+<p>For you should understand: hosting provider, hosting provider—they sell space. That server exists to sell space and hold users, with DNS as a side job; not primarily DNS with a few hundred users on the side.</p>
+<p>If you registered your domain with this company, they will certainly use their only DNS server to resolve your domain. If that server is restarted or develops a fault, your domain will be inaccessible. We sometimes have users suddenly come and say, &ldquo;something is wrong with the server, check it quickly, I cannot reach my space through my domain.&rdquo; We check and find that the domain we gave you works, but this user&rsquo;s domain does not. 99% of the time it is just as described above: the provider uses its own server for DNS resolution, and at that moment its server must have a fault or be restarting!</p>
+<p>So if we may say so, it is actually best not to register your domain with a hosting provider that has DNS. Choose a company that directly resells a top-level registrar&rsquo;s management panel, because that is much, much safer.</p>
+<p>C. Mail</p>
+<ol>
+<li>Can mail use your own domain as its suffix?</li>
+</ol>
+<p>Many users ask this question. The answer is simple: yes. But the prerequisite is that you have your own domain. We have found users who only have the second-level domain we gave them and who say, &ldquo;your website says you give a mailbox, why won&rsquo;t you give me one?&rdquo; There was once a user like this who, without a domain of their own, asked us for a mailbox for several days; no matter how we explained, it was no use—they simply said that if we did not give it, we were liars.</p>
+<ol start="2">
+<li>Can you add users and freely allocate space sizes yourself?</li>
+</ol>
+<p>Yes. After you purchase our space, a mailbox administrator account, webmaster, is assigned automatically. Log in with this account and you are free to do as you wish.</p>
+<ol start="3">
+<li>Behind the several hundred MB of mail given away with a space purchase</li>
+</ol>
+<p>Many users are very concerned about the size of the free mailbox after buying space. Heh, we think there is little need. For even if you are given a 300M mailbox, your messages are generally just a few Chinese characters—plain text—not even using 0.1M.</p>
+<p>Now you all understand, don&rsquo;t you? Your question is simply you comforting yourself. We do not know whether other providers will say these things; we only want users to understand what is actually going on in some matters. Because we have found that in over 90% of cases the answer a user finally gets is exactly the opposite of what they imagined. So we suggest that friends take a good look at our FAQ. You will learn a great deal.</p>
+<p>D. FTP</p>
+<ol>
+<li>Reasons FTP cannot log in</li>
+</ol>
+<p>Many users say our server has a problem when FTP will not connect; in fact you only need to change a setting in the FTP client software. We have found that over 95% of users do not know this. Let us explain.</p>
+<p>FTP has two transfer modes, active and passive. The server supports both; the problem lies with the client. Many FTP client programs today (such as Cuteftp/Flashfxp), after installation, default to supporting only one mode. But many broadband connections nowadays are LANs or ADSL without a public IP, or have firewalls installed, resulting in an inability to connect to the server—when in fact you only need to switch to the other transfer mode. However, most FTP software versions change quickly and the settings differ from version to version; we cannot possibly take the time to tell every user of every version how to configure it. So we recommend that everyone use LeapFtp. It has one tremendous advantage: it supports both transfer modes alternately when connecting to the server, so you can connect no matter what. To date we have not found any other FTP software with this feature. You can find the software on our download site.</p>
+<ol start="2">
+<li>Why FTP uploads are very slow</li>
+</ol>
+<p>First, let us state that our servers are in data centers directly connected to the backbone; there is no problem on our side. We also find that most users upload at around tens of K, while a few manage only a few K—an unavoidable fact. The reasons for this are not easy to explain clearly.</p>
+<p>China&rsquo;s major broadband providers are China Netcom in the north, China Telecom in the south, China Unicom, China Railcom, and a few others. Given China&rsquo;s current situation, interconnectivity between them has always been poor. If you are on China Telecom ADSL and connect to a server hosted with China Unicom, access is generally fine but uploads may be slow. For even if each of the two has a huge outgoing capacity—say hundreds of G apiece—if the link between them is only 10M, then when all users across China come online after dinner with nothing better to do and share that pitiful 10M, you can imagine the speed. Of course this is merely an example. The point is that many problems are caused by poor interconnectivity among China&rsquo;s major providers. And it usually shows up in FTP uploads: this space is fast, that space is slow. Yet it is not a server problem.</p>
+<p>Of course, sometimes the problem lies with the user: the broadband provider they subscribe to has an extremely, extremely small outgoing link. Let me give a personal example.</p>
+<p>When I was in Beijing, my building and several surrounding buildings were wired by a company with the so-called &ldquo;fiber to the building, twisted pair to the home&rdquo; setup. The lines ran right up to the door—what more was there to say—let us apply for it. It was fine at first, but later I learned that this was only because there were few users. Naturally, it grew slower day by day, and some days we could not get online at all. Later I asked their administrator (since they were merely hired hands, they told me the truth): their company had rented only a 2M link from China Telecom, shared by over 100 users in these few buildings, and more people were signing up and paying without knowing any better—the company would open an account for anyone who paid. Who doesn&rsquo;t love money? The promised service was of course &ldquo;later, later.&rdquo; Robbery and murder are illegal, but making false promises and telling lies—I have never heard of anyone being arrested for that. Nowadays when you apply for ADSL they give each user 2M—it is truly outrageous.</p>
+<p>We are doing virtual hosting now; if a user of this broadband provider happens to buy our space, even if we hung ten wings on them and invited the Buddha himself to blow divine breath on them, we still could not make them fast. And of course they would still curse: &ldquo;what a crappy server, so slow—I&rsquo;m going to sue you&hellip;&rdquo;</p>
+<p>And this phenomenon is not isolated. Because the internet industry in the south is relatively developed, bandwidth resources are tight—to put it plainly, very expensive. Many providers rent a very small outgoing link on one end while endlessly expanding their user base on the other. The result is easy to imagine. I think many friends online have seen &ldquo;X broadband is not broad, and they won&rsquo;t solve the problem&rdquo;—users from Beijing to the south are very dissatisfied, and this has been exposed nationwide online. If even so large a company provides this kind of service, do not even think about small and medium broadband providers!</p>
+<p>Nowadays most ADSL users in China are doing fairly well; no matter what, they are given a dedicated 521K-2M, unaffected by others. But there is one problem: it is affected by interconnectivity. Simply put, even if your broadband provider gives you a dedicated 100M, it will not be fast everywhere; that is a misconception many people hold. Unless all the servers in the world were placed around your home and you could point anywhere and hit your mark—then it certainly would not be slow.</p>
+<p>At this point, some people may think: I use China Telecom ADSL, so I should rent space on a China Telecom server; barring accidents, of course I will not be slow. But you are making a website for people all over the country to see, not just for yourself. Heh, others do not necessarily use China Telecom—they use every kind of connection. A friend may ask, so what should we do? The answer: nothing can be done, for China&rsquo;s interconnectivity is itself poor, so there is no point dwelling on this problem—it is not something you alone can solve. It requires the major ISPs to spend money together to enlarge their interconnect links. I think if they ever gathered together and said, &ldquo;For the sake of netizens all across China, let us all chip in to increase interconnect bandwidth,&rdquo; would you believe it? I do not think a single netizen in China would believe it. But if they gathered to work out how to swindle more money out of netizens, I am sure everyone would approve unanimously.</p>
+<p>Another example, since I have nothing else to do: many users get online at internet cafés. Nowadays many cafés rent small outgoing links to save money, yet generally have dozens to over a hundred machines. Everyone is browsing or playing online games, consuming bandwidth heavily. To a large extent, it is the café&rsquo;s low outgoing capacity that makes uploads slow.</p>
+<p>One more reason. Many users now use ADSL, and its very principle makes it rather unstable. Your ADSL must be within 5 kilometers of the telephone exchange for speed and stability to be guaranteed. And aging phone lines, high-voltage equipment nearby, large vehicles passing by, strong magnetic fields, and so on can all cause ADSL to drop and reconnect. Reconnection takes about 30 seconds. Many users suddenly ask us why they cannot reach the server, urging us to check it at once, only to say a moment later, &ldquo;it&rsquo;s fine, it&rsquo;s fine.&rdquo; Sigh—most likely the ADSL was reconnecting. But we cannot say so, because nobody wants to admit there is something wrong on their own end. If we say even a little more, many users will argue with you for an hour or several hours. If we do not reply, they say the service is bad. Sigh.</p>
+<p>So once your website is up and people across the country are visiting, some will inevitably be fast and some slow; do not blame our server merely because some of your users visit slowly.</p>
+<p>We do not mean that our server can never have problems—since it sits in a backbone data center, the chance of a problem is very small. If something does happen, the phones will ring like crazy and QQ will flash nonstop. That is how we know there is a problem. We will handle it immediately and restore the server as quickly as possible. But if the phone does not ring and nobody asks on QQ, and we are using it normally ourselves, and then some fellow pops onto QQ and frantically fires off: &ldquo;server&rsquo;s broken, check it, check it&rdquo;—we simply will not reply. We believe that at that moment he genuinely cannot connect, but it is his problem, yet he calls it ours, and we have no time to waste on it.</p>
+<p>E. Others</p>
+<ol>
+<li>Clever uses of the Ajiang ASP Probe</li>
+</ol>
+<p>Now many friends use the Ajiang ASP Probe to test space speed, looking only at the integer and floating-point operation times at the very bottom; as long as these are the smallest, they assume that space is the fastest and best. We consider this approach highly inadvisable. For most providers put their fastest server up for testing, and differences of a few hundred in each provider&rsquo;s figures are normal, since the unit is milliseconds. Here is an example: one provider uses a really crappy home PC, with not a single user on it, for everyone to test, while another space is a genuine dual-CPU server that already has dozens of users. After testing, because of a difference of a few milliseconds, you will happily conclude that the crappy machine is fast and stable. In reality it is exactly the opposite of what you think.</p>
+<p>In fact the Ajiang ASP Probe can test much more useful data, allowing you to see the lies providers tell that do not match what their websites claim.</p>
+<p>First look at the server IP field. If it begins with something like 192.168, it is generally port mapping, mostly a so-called server set up on a home machine over household ADSL or other broadband. Its hallmark is a low price—and running off after half a year.</p>
+<p>Next look at the number of CPUs. Current motherboards all support hyper-threading, which can virtualize one CPU into two. That is, if the probe shows 2, it may actually be 1 CPU. Our dual-Xeon servers show 4 in the ASP Probe, but are actually 2.</p>
+<p>Next look at the server disk information field. What we want you to see is not the hard-drive speed test, but whether it is a SCSI or an IDE drive, judged by the number of partitions and the drive size. Currently mainstream SCSI drives are 36G and IDE drives are 80G. With the latter, most people&rsquo;s habit is to split it into several partitions such as C/D/E/F; with the former, generally only C/D. Nowadays every partition is usually set to administrator permissions, so the Ajiang Probe generally cannot detect the drive size; if it can, the 80G one is 99% an IDE drive.</p>
+<ol start="2">
+<li>The meaning of CPU usage</li>
+</ol>
+<p>Simply put, programs running in the space consume CPU resources, and we set a server-side limit on the maximum CPU any one may use. A user asks: if the enhanced plan gives one user 4%, would not 100 users make 400%? Heh—when we put over 100 users on one server, CPU usage is only around 20-30%. It is not calculated the way you imagine. This is merely one parameter; do not take it to represent everything.</p>
+<ol start="3">
+<li>How often the server is restarted</li>
+</ol>
+<p>We use genuine dual-CPU servers, very stable; generally we do not restart more than a few times in a month. But there is no network that never has problems—a fact everyone knows. If a user consumes large amounts of resources and affects others, we need to restart IIS, taking about 30 seconds; if a major problem requires restarting the server, it takes a few minutes. That is all.</p>
+<p>Many servers built from home PCs, unable to handle large volumes of concurrent data in time, often hit 100% CPU and need frequent restarts; their users, of course, complain endlessly. So everyone must be careful and choose a hosting provider correctly.</p>
+<ol start="4">
+<li>The difference between Xeon and ordinary P4 CPUs</li>
+</ol>
+<p>Xeon CPUs are made specifically for genuine server motherboards and easily handle thousands of concurrent database requests in a virtual hosting environment. An ordinary P4 often cannot keep up, repeatedly hitting 100% CPU and requiring a restart, because it is after all a consumer-grade component.</p>
+<ol start="5">
+<li>The difference between IDE and SCSI hard drives</li>
+</ol>
+<p>IDE hard drives are far inferior to server-grade SCSI drives in rotational speed and transfer rate, and the biggest drawback of IDE is that read/write operations consume large amounts of CPU resources. The simplest example: everyone&rsquo;s own machine is IDE; when copying data, CPU usage is generally over 60-70%, and doing anything else at the same time becomes very slow. Just imagine virtual hosting with over 100 users reading and writing simultaneously—how slow would it be? A SCSI drive is different: it has its own &ldquo;processor,&rdquo; which handles large-volume read/write operations, consuming very few CPU resources and freeing the CPU to handle thousands upon thousands of data requests.</p>
+<ol start="6">
+<li>What a real ICP license is</li>
+</ol>
+<p>We have found users who said they were cheated by a company with an ICP license. When we looked, it turned out they had merely put a picture of an ICP license at the bottom of the website, and clicking it led only to a company business license. That is not an ICP license at all!</p>
+<p>So what is a real ICP license? Simply put, it is like the one at the bottom of our website: clicking it leads to an introduction to the company and the location of its servers, and at the very bottom there is the URL of the Administration for Industry and Commerce. If you still do not believe it, go to the AIC website and look it up, or call the AIC directly to verify.</p>
+<ol start="7">
+<li>The misconception that CGI and PHP are safer than ASP</li>
+</ol>
+<p>The source code of CGI and PHP both require installation and configuration before they can be used correctly, and require someone who truly understands them. Many users fail to install them and then say our server does not support them; even when they do succeed, they run into many problems because they do not know how to configure them, making things less secure instead. In our experience, ASP actually runs much faster than those, and only needs to be uploaded to work.</p>
+<p>We want to tell you that not knowing how to configure is the most insecure thing of all. If you are not very familiar with it, just use ASP.</p>
+<ol start="8">
+<li>Is placing a server in Beijing, Shanghai, etc. really faster?</li>
+</ol>
+<p>First, a disclaimer: our analysis represents only personal views. We often hear people in the know say that the network bandwidth and the outgoing links to the major ISPs in big cities such as Beijing, Shanghai, and Guangzhou are ample. Nobody wants to deny that, after all these are currently China&rsquo;s most developed cities. So many people go to great lengths to ship their servers to these places for colocation. We thought the same and did so ourselves. But what was the result? Let us recount our experiences and you will see.</p>
+<p>We first placed ours in Shanghai. At the start it was fine, but later it became terribly slow, because we heard that everyone in China doing online movies and downloads was colocating servers in Shanghai, and the provider took anyone who paid—over 100 servers packed into a single 100M. Eventually our server was so slow that it was practically unusable, so we had to ask for a refund. When refunding, the provider deducted half the money on various pretexts. Later we heard that Shanghai had cleaned things up and was much better than before.</p>
+<p>Then we placed it in Beijing, because we heard that the Yizhuang data center in Beijing had a 40G outgoing link; the provider said they had rented 200M with no traffic limit. We sent someone to pay and go to the data center. Sure enough, the data center was very properly run, and they really had rented 200M—but nearly 200 servers were packed into that 200M! Just as some personal hosting providers say: &ldquo;our space is only 50 yuan for 100M (though I will run off after half a year).&rdquo;</p>
+<p>The Beijing one was also fine at first, but later terribly slow, and our users cursed us. We approached the Beijing side and they said the other servers were all normal and that it was our server&rsquo;s traffic that was too large. Pah—another refund, and of course more money deducted. We moved that server to the Chuanfu Hotline data center and it was blazing fast. Only then did we understand that the problem was never on our side at all—it was a pack of black-hearted colocation providers.</p>
+<p>Source: IDC Observer</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/hosting.html" rel="tag">Hosting</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/65.html"><span>← Newer</span>A Review of Using the BlogChina Website</a>
+  <a class="post-nav-link post-nav-right" href="../archives/67.html"><span>Older →</span>Yesterday&#39;s Website Data Statistics</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/256.html">A Complete Firsthand Account of Server Colocation from Start to Finish</a><span>→</span></li>
+    <li><a href="../archives/200.html">Seven Tips for Easily Choosing an Excellent Web Hosting Plan</a><span>→</span></li>
+    <li><a href="../archives/182.html">How to Choose an Overseas Virtual Hosting Space Provider</a><span>→</span></li>
+    <li><a href="../archives/181.html">Six Key Points for Choosing a Virtual Hosting Service</a><span>→</span></li>
+    <li><a href="../archives/180.html">Considerations Before Choosing Overseas Virtual Hosting</a><span>→</span></li>
+    <li><a href="../archives/177.html">Some Experiences and Insights on Choosing Overseas Virtual Hosting</a><span>→</span></li>
+    <li><a href="../archives/79.html">Dedicated Servers and Virtual Hosting</a><span>→</span></li>
+    <li><a href="../archives/68.html">The Complete Manual of First-Time Server Colocation Experience</a><span>→</span></li>
+    <li><a href="../archives/293.html">Server Moved Back to the Hongbo Data Center Again</a><span>→</span></li>
+    <li><a href="../archives/276.html">Evaluating Server Performance and Bandwidth</a><span>→</span></li>
+    <li><a href="../archives/270.html">My Server Colocation Experience and Its Outcome</a><span>→</span></li>
+    <li><a href="../archives/258.html">Assembling a Server and Colocating It</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

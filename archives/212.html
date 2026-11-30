@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Many friends use virtual hosting to build websites, storing web page files in virtual space, but once a page contains a lot of content, the site opens extremely …">
+  <meta name="author" content="William Long">
+  <title>7 Great Secrets for Making Websites Open Faster | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/212.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="7 Great Secrets for Making Websites Open Faster | Moonlight Blog">
+  <meta property="og:description" content="Many friends use virtual hosting to build websites, storing web page files in virtual space, but once a page contains a lot of content, the site opens extremely …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/212.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">7 Great Secrets for Making Websites Open Faster</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>7 Great Secrets for Making Websites Open Faster</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-07-29">July 29, 2005</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Many friends use virtual hosting to build websites, storing web page files in virtual space, but once a page contains a lot of content, the site opens extremely slowly. If you run into this situation, rather than looking for better hosting, you might as well obtain satisfactory speed by optimizing your web page code. The author has summarized some practical methods; when creating a homepage, the methods below can greatly improve your web page speed.</p>
+<ol>
+<li>Remember to slim down the page</li>
+</ol>
+<p>When we browse web pages, we are actually downloading the page content from the virtual host to the local hard disk and then interpreting and viewing it with a browser. Download speed accounts for a large share of display speed, so the smaller the space occupied by the web page itself, the faster it will load. This requires following the principle of simplicity in everything when making web pages: for example, do not use oversized Flash animations, images, or other resources. Clean, concise pages give people a sense of clear thinking.</p>
+<ol start="2">
+<li>Use static HTML pages wherever there is no need not to</li>
+</ol>
+<p>As everyone knows, programs such as ASP, PHP, and JSP enable dynamic interaction on web pages. They are indeed very convenient to run because of their good data interactivity, which makes it easy to access, store, and change database content and to make a website “move,” as with forums and message boards. However, such programs must first be executed and processed by the server, which generates an HTML page and then “sends” it to the client for browsing; this inevitably consumes a certain amount of server resources. If such programs are used excessively on a virtual host, web page display speed will certainly be slow, so if there is no need, please use static HTML pages as much as possible.</p>
+<ol start="3">
+<li>Do not cram the entire page’s content into one Table</li>
+</ol>
+<p>This is a matter of web page design. Many webmasters, seeking uniform page alignment, cram the entire page’s content into a single Table and then use td cells to divide the layout into various “blocks.” Such websites are absolutely slow to display, because a Table appears only after all its contents have finished loading; if certain content cannot be accessed, it will delay access to the whole page. The correct approach is to divide the content among several Tables with the same layout, rather than putting everything into one Table.</p>
+<ol start="4">
+<li>Convert access to files such as ASP, ASPX, and PHP into .js references</li>
+</ol>
+<p>This should be noted when designing programs in ASP, ASPX, PHP, and so on. If you want to embed dynamic data in a static HTML page, and that dynamic data is supplied by programs such as ASP or PHP, you will use the following statement to reference it: , in that case, each time someone visits your website, the server must execute and process the tongji.asp file once, extract the corresponding data from the database, and then output it for display on the web page. If tens of thousands of people visit at the same time, it must be executed tens of thousands of times, and the consequences can be imagined. It is recommended that in these programs you have the data dynamically generated into a 1.js file and then reference that 1.js file on the homepage with code such as SCRIPT src=&ldquo;<a href="http://www.site.com/1.js%22%3e" target="_blank" rel="noopener noreferrer">http://www.site.com/1.js"></a>
+ /SCRIPT&gt;. In this way, the task of displaying the data is handed over to the client’s browser, no server resources are consumed, and display speed will naturally be fast.</p>
+<ol start="5">
+<li>Use iframe to nest another page</li>
+</ol>
+<p>If you want to insert some advertising code on your website but do not want those advertising sites to affect your speed, then iframe is the most suitable option. The method is to place the advertising code on a separate page and then embed that page in the homepage using the code below; in this way, delays from the advertising page will not hold up display of the entire homepage. The code is as follows:</p>
+<p>IFRAME marginWidth=0 marginHeight=0 src=&ldquo;<a href="http://www.williamlong.com/default.asp%22" target="_blank" rel="noopener noreferrer">http://www.williamlong.com/default.asp"</a>
+ frameBorder=0 width=468 scrolling=no height=60 leftmargin=&ldquo;0&rdquo; topmargin=&ldquo;0&rdquo;&gt; /IFRAME&gt;</p>
+<p>Here <a href="http://www.williamlong.com/default.asp" target="_blank" rel="noopener noreferrer">http://www.williamlong.com/default.asp</a>
+ is the path of the referenced file.</p>
+<ol start="6">
+<li>Pay attention to the placement of website counter code</li>
+</ol>
+<p>Placing a counter in a web page can track a site’s visitor traffic and provide webmasters and advertisers with a basis for visits. But no matter how powerful a website statistics system is, it can malfunction. If you place the tracking code directly at the front of the page content, or inside a Table or div tag, then when the counter cannot be accessed, that Table or div on your page will cause a delay of tens of seconds, making the page take a long time to load. Therefore, to improve website speed, you should pay attention to where the tracking code is placed. The correct method is to put the tracking code at the very bottom of the page and not in the same Table or div as the page content. You can place the tracking code directly at the very bottom of the page code, or create a separate Table or div at the bottom just for the counter. In this way, even if the counter cannot be accessed, your website speed will not be affected in the slightest.</p>
+<ol start="7">
+<li>The knowledge of reciprocal links</li>
+</ol>
+<p>Linking to each other between websites can increase promotional effect, and using LOGO image links can describe a site’s theme and positioning more accurately, greatly enhancing the promotional effect. But too many image links will inevitably affect web page display speed. Many webmasters like to reference images directly from the URLs on partner sites. In that case, the images must be loaded before they can appear, access speeds differ among partner sites, and the entire table must wait until all images have downloaded before it can be displayed, greatly slowing the web page. Therefore, when making reciprocal links, you should try to do the following:</p>
+<ol>
+<li>
+<p>Use text links only: text links will not delay web page speed.</p>
+</li>
+<li>
+<p>Put all links on a separate page and link to that page from the homepage.</p>
+</li>
+<li>
+<p>If reciprocal links must appear on the homepage, place the entire Table containing the links at the very bottom of the page, because the page is displayed line by line from top to bottom; putting them at the bottom will not delay the display of other content.</p>
+</li>
+<li>
+<p>Download the reciprocal-link LOGO images first and then upload them to your own web space, so that speed is determined by your own site’s hosting space and is not affected by partner sites.</p>
+</li>
+</ol>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/webdesign.html" rel="tag">WebDesign</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/211.html"><span>← Newer</span>What Is a Blog?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/213.html"><span>Older →</span>Also on So-Called Real-Name Online Use: I’m Anonymous, and I Like It</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/560.html">The Ten Biggest Website Design Mistakes</a><span>→</span></li>
+    <li><a href="../archives/517.html">Basic Steps and Methods for Website Design</a><span>→</span></li>
+    <li><a href="../archives/228.html">An Analysis of the Concept of “Website Refactoring”</a><span>→</span></li>
+    <li><a href="../archives/227.html">Learning XHTML</a><span>→</span></li>
+    <li><a href="../archives/28.html">Website Building: Strategies for Increasing Website Traffic</a><span>→</span></li>
+    <li><a href="../archives/27.html">Optimize Your Site to Make It Load Faster</a><span>→</span></li>
+    <li><a href="../archives/26.html">Making Your Website More Professional——On Website Optimization</a><span>→</span></li>
+    <li><a href="../archives/168.html">The Use of Beauty Pictures on Websites</a><span>→</span></li>
+    <li><a href="../archives/559.html">Fourteen Ways to Increase Blog Page Views</a><span>→</span></li>
+    <li><a href="../archives/558.html">Eight Invaluable WordPress Plugins</a><span>→</span></li>
+    <li><a href="../archives/557.html">New Methods for Preventing Spam Ads and Hotlinking</a><span>→</span></li>
+    <li><a href="../archives/555.html">Blog Usability: The Top Ten Design Mistakes</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

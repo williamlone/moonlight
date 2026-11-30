@@ -1,0 +1,90 @@
+&lt;?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Weiboes</title>
+    <link>https://www.williamlong.org/weibo/index.html</link>
+    <description>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <managingEditor>William Long</managingEditor>
+    <lastBuildDate>Mon, 30 Nov 2026 21:52:09 &#43;0800</lastBuildDate>
+    <atom:link href="https://www.williamlong.org/weibo/index.html" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Small Software, Big Difference</title>
+      <link>https://www.williamlong.org/weibo/archives/small-software.html</link>
+      <pubDate>Tue, 24 Nov 2026 08:45:00 -0500</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/archives/small-software.html</guid><category>Software</category>
+      <description>&amp;lt;p&amp;gt;A useful reminder: software does not have to be large to be valuable. The tools I keep returning to are the ones that open fast, stay out of the way, and close cleanly.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Today&amp;amp;rsquo;s pick is a plain text launcher that never asks for an account. No sync, no telemetry, no onboarding tour. It just finds the file.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;That is the whole note.&amp;lt;/p&amp;gt;</description>
+    </item>
+    <item>
+      <title>Weekend Links: Reading the Web Slowly</title>
+      <link>https://www.williamlong.org/weibo/archives/weekend-links.html</link>
+      <pubDate>Mon, 16 Nov 2026 16:00:00 -0500</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/archives/weekend-links.html</guid><category>News</category>
+      <description>&amp;lt;ul&amp;gt;
+&amp;lt;li&amp;gt;A long-form piece on how public libraries quietly became internet infrastructure.&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;A well-illustrated explainer of how satellite images are color-corrected.&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;A personal site that still uses hand-written HTML and loads in under a second.&amp;lt;/li&amp;gt;
+&amp;lt;/ul&amp;gt;
+&amp;lt;p&amp;gt;No theme this week, just good reading.&amp;lt;/p&amp;gt;</description>
+    </item>
+    <item>
+      <title>All posts</title>
+      <link>https://www.williamlong.org/weibo/archives/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/archives/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Life</title>
+      <link>https://www.williamlong.org/weibo/cat/life.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/cat/life.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Links</title>
+      <link>https://www.williamlong.org/weibo/tag/links.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/tag/links.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>News</title>
+      <link>https://www.williamlong.org/weibo/cat/news.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/cat/news.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reviews</title>
+      <link>https://www.williamlong.org/weibo/cat/reviews.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/cat/reviews.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Software</title>
+      <link>https://www.williamlong.org/weibo/cat/software.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/cat/software.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Tools</title>
+      <link>https://www.williamlong.org/weibo/tag/tools.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/tag/tools.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Web</title>
+      <link>https://www.williamlong.org/weibo/cat/web.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/cat/web.html</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

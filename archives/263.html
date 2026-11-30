@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today I accidentally used Google to search for a sensitive keyword and found that results actually came up. It seems Google has been removed from the …">
+  <meta name="author" content="William Long">
+  <title>Google&#39;s Packet Filtering and Firewall | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/263.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Google&#39;s Packet Filtering and Firewall | Moonlight Blog">
+  <meta property="og:description" content="Today I accidentally used Google to search for a sensitive keyword and found that results actually came up. It seems Google has been removed from the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/263.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Google&#39;s Packet Filtering and Firewall</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/seo.html">seo</a></p>
+    <h1>Google&#39;s Packet Filtering and Firewall</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-09-18">September 18, 2005</time>
+      <span aria-hidden="true">·</span>
+      22 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today I accidentally used Google to search for a sensitive keyword and found that results actually came up. It seems Google has been removed from the packet-filtering list. Of course, cached pages are still unavailable.</p>
+<p>Addendum: When I searched again in the afternoon, it didn&rsquo;t work. Looks like packet filtering is still affecting Google; perhaps the time threshold and hit count were adjusted, so it only kicks in after a certain number of hits.</p>
+<p>Reference: Getting to Know Firewalls</p>
+<p>Nowadays, whether for enterprises or individuals, information security has increasingly become a focus of widespread attention. Not to mention the vast majority of non-professional corporate websites, even well-known professional sites such as Yahoo！ and eBay have been breached by hackers using primitive DoS attack methods, and the website of Microsoft, the giant of software systems, has not escaped an “hacked” fate either. In such an environment, network security issues have captured people&rsquo;s attention; enterprises large and small have been “building walls” around their internal networks, and antivirus and anti-hacker measures have become the basic means of ensuring enterprise information system security. The “wall” mentioned here largely refers to the “firewall” this article will introduce. It is the guardian angel of LANs in enterprises and institutions. But because of its lofty price (often well over a hundred thousand), let alone most networking enthusiasts and the heads of small and medium-sized enterprises and institutions having no chance to gaze upon it, even network administrators at small and medium-sized enterprises who specialize in network management can only know it by “hearsay.” For a time, the firewall seemed an unattainable device in people&rsquo;s minds. For this reason, this tutorial will provide a fairly detailed introduction, hoping it will be of benefit to you all.</p>
+<p>I. The Concept of Firewalls</p>
+<p>The English name for a firewall is “FireWall”, and it is currently one of the most important network protection devices. In network diagrams it often appears as the two icons shown in Figure 1. The one on the left is very vivid, truly like a wall. The one on the right visualizes the filtering mechanism of a firewall, containing a diode symbol. As we know, a diode has unidirectional conductivity, which graphically illustrates that a firewall has one-way conduction. This may seem somewhat at odds with modern firewall filtering mechanisms, but it fully reflects the original design philosophy of firewalls and, to a considerable extent, still reflects current filtering mechanisms. Because the original design idea was to always trust internal networks and never trust external networks, early firewalls filtered only communications coming in from outside and placed no restrictions on communications sent by internal users. Of course, today&rsquo;s firewalls have changed in their filtering mechanisms: they filter not only connection requests from external networks but also some connection requests and packets sent by internal users. Yet firewalls still pass only communications that comply with the security policy, which can also be described as having “one-way conduction”.</p>
+<p>The literal meaning of firewall refers to ancient times, when people built and used wooden houses; to prevent fires from starting and spreading, they piled solid stones around the houses as barriers, and such protective structures were called “firewalls.” In fact, what worked together with the firewall was the “door.” Without doors, how could people in the various rooms communicate, and how could those people get in? When a fire broke out, how could they escape? This door corresponds to what we call the firewall&rsquo;s “security policy.” So the firewall we speak of here is not actually a solid wall, but a wall with small holes. These holes are reserved for communications that are permitted, and filtering mechanisms are installed in them—the “one-way conduction” described above.</p>
+<p>The network firewall introduced here borrows its metaphor from the ancient firebreaks actually used to stop fires; it refers to a defense system separating a local network from the outside network. A firewall can isolate an enterprise&rsquo;s internal network from the Internet or from other external networks, restricting mutual access in order to protect the internal network.</p>
+<p>The above is only a macro-level explanation; there is still no precise, standard definition of a firewall. Generally, people consider a firewall to be a collection of components placed between two (or more) networks that implements access control between them. It has the following three basic characteristics:</p>
+<p>All network traffic between the internal and external networks must pass through the firewall</p>
+<p>This is a characteristic of the firewall&rsquo;s network position, and also a prerequisite. Only when the firewall is the sole channel for communication between internal and external networks can it comprehensively and effectively protect the enterprise&rsquo;s internal network from harm.</p>
+<p>According to the Information Assurance Technical Framework drawn up by the U.S. National Security Agency, firewalls apply to the boundary of a user&rsquo;s network system and are security protection devices at the user network boundary. A network boundary is the connection point between two networks that use different security policies—for example, the connection between a user network and the Internet, a connection to the network of another business partner, or connections between different departments within a user&rsquo;s internal network. The purpose of a firewall is to establish a security control point at network connections, achieving auditing and control of services and access entering and leaving the internal network by allowing, denying, or redirecting data flows through the firewall.</p>
+<p>A typical firewall system network structure is shown in Figure 1. As can be seen, one end of the firewall connects to the internal LAN of an enterprise or institution, while the other connects to the Internet. All communication between internal and external networks must pass through the firewall.</p>
+<p>Only data flows that comply with the security policy can pass through the firewall</p>
+<p>This is the working-principle characteristic of a firewall. The reason a firewall can protect an enterprise&rsquo;s internal network is precisely this working principle, or protection mechanism. It allows administrators to freely set the internal network&rsquo;s security policy, so permitted communications are unaffected while all disallowed communications are kept outside the internal network.</p>
+<p>The firewall itself should have very strong resistance to attacks</p>
+<p>This is a prerequisite for a firewall to shoulder the heavy responsibility of protecting enterprise network security. Just like public security officers, if they themselves lack the “immune to all poison” will and skills, how could they withstand the various temptations and attacks of criminals? A firewall sits at the network edge; like a border guard, it faces hacker intrusions every moment, so the firewall itself must have very strong intrusion resistance. The key to such strength lies in the firewall&rsquo;s operating system itself; only an operating system with a complete trust relationship can even be said to have system security. Next, the firewall itself offers very few services: apart from the dedicated embedded firewall system, no other applications run on it. Of course, even these security guarantees are only relative.</p>
+<p>II. Classifying Firewalls</p>
+<p>Now that we understand firewalls, let us classify the firewalls on the current market. There are a great many firewall products available, and the criteria for classification are rather mixed. Here we introduce the mainstream classification standards.</p>
+<ol>
+<li>By the Firewall&rsquo;s Software and Hardware Form</li>
+</ol>
+<p>Clearly, if classified by software and hardware form, firewalls can be divided into software firewalls and hardware firewalls.</p>
+<p>The earliest firewalls, like the hubs and switches we usually see, were all hardware products. Figure 2 shows a 3Com SuperStack 3 firewall from 3Com. In appearance it resembles the hubs and switches we commonly see, except that it has only a few interfaces, used respectively to connect internal and external networks—determined by the firewall&rsquo;s basic function.</p>
+<p>As firewall use gradually spread and computer software technology developed, to meet the needs of users at different levels, many network security software vendors developed purely software-based firewalls, commonly known as “personal firewalls.” They are called “personal firewalls” because they are installed on a host and protect only that single machine rather than an entire network.</p>
+<ol start="2">
+<li>By Firewall Technology</li>
+</ol>
+<p>Although many firewall technologies have appeared, broadly speaking they fall into two categories: “packet-filtering” and “application-proxy.” The former is represented by Israel&rsquo;s Checkpoint firewall and Cisco&rsquo;s PIX firewall; the latter by the United States&rsquo; NAI Gauntlet firewall.</p>
+<p>(1). Packet-Filtering (Packet filtering) Type</p>
+<p>Packet-filtering firewalls operate at the network and transport layers of the OSI reference model. They determine whether to allow passage based on markers in the packet header such as source address, destination address, port number, and protocol type. Only packets that meet the filtering criteria are forwarded to their proper destinations; all others are dropped from the data stream.</p>
+<p>Packet filtering is a universal, inexpensive, and effective security measure. It is universal because it does not use special handling for each individual network service and applies to all network services; inexpensive because most routers provide packet-filtering functionality, so such firewalls are mostly integrated into routers; and effective because it largely satisfies the security requirements of the vast majority of enterprises.</p>
+<p>Throughout the development of firewall technology, packet filtering appeared in two different versions, known as “first-generation static packet filtering” and “second-generation dynamic packet filtering.”</p>
+<p>●First-generation static packet-filtering firewall</p>
+<p>This type of firewall came into being almost simultaneously with routers. It examines every packet against predefined filtering rules to determine whether it matches any packet-filtering rule. The rules are formulated based on packet header information, which includes IP source address, IP destination address, transport protocol (TCP, UDP, ICMP, and so on), TCP/UDP destination port, ICMP message type, etc.</p>
+<p>●Second-generation dynamic packet-filtering firewall</p>
+<p>These firewalls use dynamically configured packet-filtering rules, avoiding the problems inherent in static packet filtering. This technology later developed into packet state monitoring (Stateful Inspection) technology. Firewalls using this technology track every connection established through them and can dynamically add or update entries in the filtering rules as needed.</p>
+<p>The advantage of packet filtering is that applications on clients and hosts need not be modified, because it operates at the network and transport layers and is independent of the application layer. But its weaknesses are equally obvious: filtering decisions are based only on the limited information at the network and transport layers, so it cannot fully satisfy all security requirements; in many filters the number of rules is limited, and performance is greatly affected as the number of rules grows; because contextual information is lacking, protocols such as UDP and RPC cannot be filtered effectively; in addition, most filters lack auditing and alarm mechanisms—they can only rely on packet header information and cannot verify user identities, making them highly vulnerable to “address-spoofing” attacks. It places high demands on the quality of security administrators: when establishing rules, they must have a fairly deep understanding of the protocols themselves and their roles in different applications. Therefore, filters are usually used together with application gateways to form a firewall system.</p>
+<p>(2). Application-Proxy (Application Proxy) Type</p>
+<p>Application-proxy firewalls work at the highest layer of the OSI model, namely the application layer. Their characteristic is that they completely &ldquo;block&rdquo; network communication flows, using dedicated proxy programs written for each application service to monitor and control application-layer traffic. A typical network structure is shown in Figure 3.</p>
+<p>During the development of proxy firewall technology, it also went through two different versions: the first-generation application-gateway proxy firewall and the second-generation adaptive proxy firewall.</p>
+<p>●First-generation application gateway (Application Gateway) firewall</p>
+<p>This type of firewall participates in the entire process of a TCP connection through proxy (Proxy) technology. After packets sent from the internal network pass through such a firewall, they appear to originate from the firewall&rsquo;s external network card, thereby hiding the internal network structure. This type of firewall is widely recognized by network security experts and the media as the safest firewall. Its core technology is proxy server technology.</p>
+<p>●Second-generation adaptive proxy (Adaptive proxy) firewall</p>
+<p>It is a new type of firewall that has only come into widespread use in recent years. It combines the security of proxy firewalls with the high speed of packet-filtering firewalls, boosting proxy firewall performance by more than 10 times without any loss of security. This type of firewall has two basic elements: an adaptive proxy server (Adaptive Proxy Server) and a dynamic packet filter (Dynamic Packet filter).</p>
+<p>There is a control channel between the “adaptive proxy server” and the “dynamic packet filter.” When configuring the firewall, users only need to set the required service type, security level, and other information through the corresponding Proxy management interface. Then, based on the configuration, the adaptive proxy decides whether to use the proxy service to proxy requests at the application layer or to forward packets at the network layer. If the latter, it dynamically tells the packet filter to add or remove filtering rules, satisfying the user&rsquo;s dual requirements for speed and security.</p>
+<p>The most outstanding advantage of a proxy firewall is security. Because it operates at the highest layer, it can filter and protect data communications at any layer of the network, rather than filtering only network-layer data as packet filtering does.</p>
+<p>Moreover, a proxy firewall adopts a proxy mechanism: it can create a dedicated proxy for every application service, so communication between internal and external networks is not direct. All of it must first be reviewed by the proxy server; only after approval does the proxy server establish the connection on behalf of the parties. There is no opportunity at all for internal and external computers to hold a direct session, thereby preventing intruders from using data-driven attacks to infiltrate the internal network. A packet-filtering firewall finds it hard to eliminate this vulnerability completely. It is like submitting a statement to a stranger: if you first give the statement to your lawyer, the lawyer will review it and, after confirming there is nothing negative about it, hand it to the stranger. During this time, the stranger knows nothing of your existence, because he deals only with your lawyer. If he wants to infringe on you, he will face your lawyer directly—and your lawyer naturally understands far better than you how to deal with such a person.</p>
+<p>Where there are advantages there are disadvantages, as with everything. The biggest drawback of a proxy firewall is that it is relatively slow. When users demand high throughput from the internal-external network gateway, the proxy firewall becomes a bottleneck between the two networks. This is because the firewall must create dedicated proxy services for different network services, and its proxy programs need time to establish connections for internal and external users, which has some negative impact on system performance—though usually not very noticeable.</p>
+<ol start="3">
+<li>By Firewall Architecture</li>
+</ol>
+<p>By architecture, firewalls mainly come in three types: single-host firewalls, router-integrated firewalls, and distributed firewalls.</p>
+<p>The single-host firewall is the most traditional kind. Like the 3Com firewall introduced in Figure 2 of this article, it is independent of other network devices and sits at the network boundary.</p>
+<p>Such a firewall is actually much like a computer in structure (Figure 4 shows a hardware firewall), including basic components such as CPU, memory, and hard disk; of course the motherboard is indispensable too, and it has southbridge and northbridge chips. The main difference from an ordinary computer is that firewalls generally integrate two or more Ethernet network cards, because they need to connect to more than one internal or external network. The hard disk stores the firewall&rsquo;s basic programs, such as packet-filtering and proxy-server programs, and some firewalls also keep logs on it. Even so, we cannot say it is just like the PCs we use every day, because the nature of its work requires very high stability, practicality, and system throughput. Precisely for this reason, although its configuration may look similar to a PC&rsquo;s, its price is far removed.</p>
+<p>As firewall technology developed and application demands increased, the firewall that was originally a single host has undergone many changes. The most obvious change is that many mid-range and high-end routers now integrate firewall functions, and some firewalls are no longer a standalone hardware entity but a system composed of multiple software and hardware components—commonly known as a “distributed firewall.”</p>
+<p>Because original single-host firewalls were extremely expensive and only a few large enterprises could afford them, to reduce network investment many mid-range and high-end routers now integrate firewall functions, such as the Cisco IOS firewall series. But such firewalls are usually relatively low-end packet-filtering types. In this way enterprises no longer have to buy a router and a firewall separately, greatly reducing network equipment purchase costs.</p>
+<p>A distributed firewall is no longer located merely at the network boundary; it permeates every host on the network, protecting all hosts across the internal network. A firewall system management software is usually installed on the network server, and PCI firewall cards with integrated network card functionality are installed on the server and each host , so that one card serves both as a network card and a firewall. Such a firewall system can thoroughly protect the internal network. Each host treats communication connections sent by any other host as “untrusted” and subjects them to strict filtering. Unlike a traditional boundary firewall, which “distrusts” only communication requests coming from external networks. Regarding this point, we will introduce it in detail in the chapter on new firewall technologies.</p>
+<ol start="4">
+<li>By Firewall Deployment Location</li>
+</ol>
+<p>By application deployment location, firewalls can be divided into three major categories: boundary firewalls, personal firewalls, and hybrid firewalls.</p>
+<p>Boundary firewalls are the most traditional kind. They sit at the boundary between internal and external networks, serving to isolate the two and protect the network inside the boundary. Such firewalls are generally hardware-based, relatively expensive, and offer good performance.</p>
+<p>A personal firewall is installed on a single host and protects only that host. This type is used by the broad mass of individual users, is usually a software firewall, and is the cheapest and worst-performing.</p>
+<p>A hybrid firewall can be said to be a “distributed firewall” or an “embedded firewall.” It is a complete firewall system made up of several software and hardware components distributed at internal/external network boundaries and among internal hosts. It filters communication between internal and external networks as well as traffic between hosts inside the network. It is one of the newest firewall technologies, with the best performance and the highest price.</p>
+<ol start="5">
+<li>By Firewall Performance</li>
+</ol>
+<p>By performance, firewalls can be divided into two classes: 100 Mbps-class firewalls and 1000 Mbps-class firewalls. Because firewalls usually sit at network boundaries, they cannot be merely 10 Mbps-class. This refers mainly to the firewall&rsquo;s channel bandwidth, or throughput. Of course, the wider the channel bandwidth, the higher the performance, and the smaller the delay caused by packet filtering or application proxying, so the less impact on overall network communication performance.</p>
+<p>III. The Main Functions of Firewalls</p>
+<p>We have introduced the meaning of firewalls above; in fact, from these explanations we can understand their functions. Specifically, firewalls mainly have the following functions:</p>
+<p>Create a choke point;<br>
+Isolate different networks and prevent internal information from leaking<br>
+Strengthen security policies<br>
+Effectively audit and record activity on internal and external networks</p>
+<ol>
+<li>Create a Choke Point</li>
+</ol>
+<p>A firewall establishes a checkpoint between a company&rsquo;s internal and external networks. This implementation requires all traffic to pass through that checkpoint. Once such checkpoints are clearly established, the firewall device can monitor, filter, and inspect all incoming and outgoing traffic. Such a checkpoint is called a “choke point” in the network security industry. By forcing all inbound and outbound traffic through these checkpoints, network administrators can concentrate their security efforts in fewer places. Without such a point for monitoring and controlling information, system or security administrators would have to monitor in a large number of places.</p>
+<ol start="2">
+<li>Isolate Different Networks and Prevent Internal Information Leaks</li>
+</ol>
+<p>This is the firewall&rsquo;s most basic function: it ensures internal network security by isolating internal and external networks. It also limits the impact that security problems in a key or sensitive local network can have on the network as a whole. Corporate secrets are a matter of widespread concern; an inconspicuous detail in an internal network may contain clues about security that arouse the interest of outside attackers, and may even expose certain security holes in the internal network. Using a firewall can conceal services such as Finger and DNS that reveal internal details. Finger displays the login name, real name, last login time, shell type, and so on for all users of a host. But the information Finger displays is very easily intercepted by attackers; from it they can learn how frequently a system is used, whether any users are currently online, and similar information. A firewall can likewise block DNS information about the internal network, so that a host&rsquo;s domain name and IP address cannot be learned by outsiders.</p>
+<ol start="3">
+<li>Strengthen Network Security Policies</li>
+</ol>
+<p>By configuring security solutions centered on the firewall, all security software (such as passwords, encryption, identity authentication, auditing, etc.) can be placed on the firewall. Compared with dispersing network security issues across individual hosts, centralized security management through a firewall is more economical. The organic combination of various security measures can more effectively strengthen network security performance.</p>
+<ol start="4">
+<li>Effectively Audit and Record Activity on Internal and External Networks</li>
+</ol>
+<p>A firewall can monitor and audit access to and from internal and external networks. If all access passes through the firewall, it can record those accesses in logs and also provide statistics on network usage. When suspicious activity occurs, the firewall can raise an appropriate alarm and provide detailed information about whether the network is being probed or attacked. This gives network administrators very important security management information, letting them know clearly whether the firewall can withstand attackers&rsquo; probes and attacks and whether its controls are sufficient.</p>
+<p>The above is a comprehensive macro-level description of firewall functions. If examined from a micro technical perspective, they are mainly reflected in the following areas:</p>
+<ol>
+<li>Packet Filtering</li>
+</ol>
+<p>Packet filtering is the most basic function a firewall must implement. Today&rsquo;s firewalls have evolved from the original address- and port-based decisions to examining all parts of communication packet protocol headers, as well as application-layer commands and content of communication protocols, user authentication, user rules, and even state inspection, and so on.</p>
+<ol start="2">
+<li>Auditing and Alarm Mechanisms</li>
+</ol>
+<p>After the firewall has analyzed relevant data in combination with network configuration and security policies, it must decide whether to accept, reject, drop, or encrypt. If an access violates the security policy, the auditing and alarm mechanisms come into play, recording and reporting it. Auditing is an important security measure used to monitor communication behavior, improve security policies, and check for security holes and misconfigurations. The alarm mechanism allows the firewall to alert administrators promptly in a variety of ways when traffic violates the relevant security policy, such as by sound, email, telephone, or mobile phone SMS.</p>
+<p>The auditing and alarm mechanisms are very important in a firewall system; only with auditing and alarms can administrators know in time whether the network is under attack. Firewall logs can also provide insights for statistics and analysis, revealing the greatest deficiencies and hidden risks in system security, so that targeted improvements can be made.</p>
+<p>But note that because all network communication must be logged, the volume of firewall log data is large, and it is impossible for the firewall itself to store such huge log files. An external arrangement is usually adopted, that is, logs are attached to a dedicated log server on the internal network that stores them.</p>
+<p>3.NAT(Network Address Translation, network address translation)</p>
+<p>Network address translation has now also become one of the standard features of firewalls. This function can effectively mask the IP addresses of the internal network, protecting internal network users.</p>
+<p>NAT is further divided into “SNAT (Source NAT)” and “DNAT (Destination NAT).” SNAT changes the source address of forwarded packets, translating internal network addresses and hiding them from external networks. This makes it harder for outside users to attack internal hosts, and at the same time conserves limited public IP resources by allowing many internal users to share one or a few public IP addresses. DNAT, on the other hand, changes the destination address of forwarded packets. When an external host initiates a connection to an internal host, the firewall first translates the destination address to its own and then forwards the connection, so that in effect communication between the external host and the internal host becomes communication between the firewall and the internal host. In firewalls it is used mainly for external hosts accessing hosts on the internal network or in the DMZ (demilitarized zone).</p>
+<p>4.Proxy(Proxy)</p>
+<p>In firewall proxy services, there are mainly the following two implementation methods:</p>
+<p>Transparent Proxy (Transparent proxy)</p>
+<p>Transparent proxy means that when an internal host needs to access an external host, no configuration is required and the user is completely unaware of the firewall&rsquo;s existence. The basic principle is that the firewall intercepts communication between the internal host and the external network, communicates with the external host itself, and then returns the result to the internal host that initiated the connection. Throughout this process, neither the internal nor the external host is aware that they are actually communicating with the firewall. From the external network, only the firewall can be seen, which hides the internal network and improves security.</p>
+<p>Traditional Proxy</p>
+<p>The traditional proxy works on a similar principle to the transparent proxy, except that it requires a proxy server to be configured on the client. As mentioned above, proxies provide higher security, but their drawback is slower response.</p>
+<p>5.Traffic Control (Bandwidth Management), Statistical Analysis, and Traffic Accounting</p>
+<p>Traffic control can be divided into IP-address-based control and user-based control. IP-based control manages traffic passing through each firewall network interface; user-based control manages each user&rsquo;s traffic through user login, thereby preventing certain applications or users from consuming excessive resources. Traffic control can also guarantee connectivity for important users and important interfaces.</p>
+<p>Traffic statistics are built on top of traffic control. Firewalls generally gather statistics by IP, service, time, protocol, and so on, and can link these to a management interface, outputting results in real time or as statistical reports. Traffic accounting is therefore very easy to implement.</p>
+<p>6.VPN(Virtual Private Network)</p>
+<p>Traditional firewall devices did not allow VPN communication, and VPN network devices used to appear as standalone products. Now more manufacturers integrate the two technologies. As a new network technology, VPN has strong communication advantages. Supporting VPN communication has become a trend—not only for firewalls but also for switches and routers. This is more reasonable than developing a separate VPN device, both economically and functionally.</p>
+<p>7.URL-Level Information Filtering</p>
+<p>As Internet applications have become widespread, enterprises have grown increasingly dependent on the Internet. The old days when simple email sending and receiving was enough are gone; such simple Internet applications can no longer meet enterprise needs. Like VPN communication, enterprises may need two-way communication with partners, suppliers, or branch offices; such communication is quite frequent. If every communication request were strictly reviewed according to traditional firewall filtering principles, a communication bottleneck would very likely arise, degrading performance. At such times, if certain sites or directories are granted privileged access or blocked, there is no need for such frequent review. This is the most mainstream configuration for filtering websites, content, and other information today. Many proxy server software packages can do this, and some firewalls also have this feature.</p>
+<ol start="8">
+<li>Other Special Functions</li>
+</ol>
+<p>Besides the six main functions introduced above, some firewalls also have special features designed purely to meet the needs of particular customers or to win selling points. These include specific user permission configurations (including usage time, email-sending permissions, file-transfer permissions, hosts that may be used, Internet applications that may be run, etc.), varying with different requirements. Some firewalls also include virus scanning.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/google.html" rel="tag">Google</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/262.html"><span>← Newer</span>Starting to Play Dynasty Warriors 4: Xtreme Legends</a>
+  <a class="post-nav-link post-nav-right" href="../archives/264.html"><span>Older →</span>Google Offers BLOG Search Service</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/437.html">The Complete Collection of Google Services and Software</a><span>→</span></li>
+    <li><a href="../archives/414.html">A Comparison of Google, Yahoo, and MSN</a><span>→</span></li>
+    <li><a href="../archives/390.html">Google&#39;s Confrontation with the U.S. Government Sends Its Share Price Plunging</a><span>→</span></li>
+    <li><a href="../archives/202.html">Google&#39;s Black Whistle</a><span>→</span></li>
+    <li><a href="../archives/159.html">Precautions for Programmatic Google Calls</a><span>→</span></li>
+    <li><a href="../archives/150.html">Google Hacking: Implementation and Applications</a><span>→</span></li>
+    <li><a href="../archives/125.html">The Ten Greatest Truths Discovered by Google</a><span>→</span></li>
+    <li><a href="../archives/122.html">Google: The Turmoil over Rankings</a><span>→</span></li>
+    <li><a href="../archives/544.html">Is Google Failing in China?</a><span>→</span></li>
+    <li><a href="../archives/542.html">Google.CN Suffers Domain Hijacking</a><span>→</span></li>
+    <li><a href="../archives/533.html">Google.CN Servers Moved to Beijing</a><span>→</span></li>
+    <li><a href="../archives/520.html">Solutions for When Google Won&#39;t Open</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

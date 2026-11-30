@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This merely represents my own view. I&rsquo;m not afraid of being laughed at. If there are any problems, please set me straight! I think if you&rsquo;re an …">
+  <meta name="author" content="William Long">
+  <title>A Function for Preventing SQL Injection Vulnerabilities | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/96.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Function for Preventing SQL Injection Vulnerabilities | Moonlight Blog">
+  <meta property="og:description" content="This merely represents my own view. I&rsquo;m not afraid of being laughed at. If there are any problems, please set me straight! I think if you&rsquo;re an …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/96.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Function for Preventing SQL Injection Vulnerabilities</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>A Function for Preventing SQL Injection Vulnerabilities</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2005-04-02">April 2, 2005</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This merely represents my own view. I&rsquo;m not afraid of being laughed at. If there are any problems, please set me straight! I think if you&rsquo;re an expert, this isn&rsquo;t something worth your time; I just felt it might still have some practical value for many ASP programmers who are just starting out, so I wasn&rsquo;t afraid of being mocked and wrote it up here!</p>
+<p> </p>
+<p>&lt;%<br>
+Function checkStr(str)</p>
+<p>if isnull(str) then</p>
+<p>checkStr = &quot;&quot;</p>
+<p>exit function</p>
+<p>end if</p>
+<p>checkStr=replace(str,&quot; &ldquo;,&rdquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;&rsquo;&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;;&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;&ndash;&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;(&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;[&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;$&quot;,&quot;&rsquo;&quot;)</p>
+<p>end function</p>
+<p>%&gt;</p>
+<p>Related functions<br>
+Left(string, length)<br>
+ Returns a specified number of characters counted from the left side of a string<br>
+ <br>
+Asc(string)<br>
+ Returns the ANSI character code corresponding to the first letter of a string.<br>
+ <br>
+Mid(string, start[, length])<br>
+ Returns a specified number of characters from a string.<br>
+ <br>
+***********************************<br>
+My own approach is to limit strings to 8 characters, heh! (Tens of millions of records, come on—who could possibly have that many? 99,999,999, heh! No way that wouldn&rsquo;t be enough! Unless your data never gets updated or deleted, in which case there&rsquo;s nothing to be done about it; the question is, how fast will SQL be at that point?)</p>
+<p>&mdash;&lt;%<br>
+if len(request.querystring(&ldquo;ddd&rdquo;))&gt; 8 then<br>
+response.write(Hack me? No thanks. Cut it out)<br>
+response.end &rsquo; Best to include this line</p>
+<p>&rsquo;&rsquo;&rsquo; First, determine whether it is a number=======IsNumeric function<br>
+if IsNumeric(request.querystring(&ldquo;ddd&rdquo;)) then</p>
+<p>Execute(&ldquo;select * from [table]&rdquo;)</p>
+<p>&hellip;.</p>
+<p>else</p>
+<p>response.write(Hack me? No thanks. Cut it out)<br>
+response.end &rsquo; Best to include this line</p>
+<p>%&gt;</p>
+<p>Of course, if you add the function above to your SQL processes, the effect will be perfectly wonderful!</p>
+<p>Heh!!! Let&rsquo;s make it a bit more perverse and write another function.</p>
+<p>&mdash;&lt;%<br>
+Function checkStr(str)</p>
+<p>if isnull(str) then</p>
+<p>checkStr = &quot;&quot;</p>
+<p>exit function</p>
+<p>end if</p>
+<p>checkStr=replace(str,&quot; &ldquo;,&rdquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;&rsquo;&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;;&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;&ndash;&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;(&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;[&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&quot;$&quot;,&quot;&rsquo;&quot;)</p>
+<p>checkStr=replace(str,&ldquo;asc&rsquo;,&rdquo; &ldquo;)</p>
+<p>checkStr=replace(str,&ldquo;mid&rdquo;,&rdquo; &ldquo;)</p>
+<p>checkStr=replace(str,&ldquo;delete&rdquo;,&rdquo; &ldquo;)</p>
+<p>checkStr=replace(str,&ldquo;drop&rdquo;,&rdquo; &ldquo;)</p>
+<p>&rsquo;&rsquo;&rsquo; Heh!! I didn&rsquo;t block select or count here, ha! I laugh whenever I think of it—it&rsquo;s so over the top. Wouldn&rsquo;t it be even safer if I didn&rsquo;t use anything at all?!! Heh!! <del>^)^</del><br>
+end function</p>
+<p>%&gt;</p>
+<p>That&rsquo;s more than enough. Load this function wherever your SQL selects recordsets.<br>
+For example: rsql=&ldquo;select * from table where xxx=&quot;&amp;checkstr(request.querystring(&ldquo;xxyy&rdquo;))&amp;&rdquo;&rdquo;<br>
+Or simply check the string directly.</p>
+<p>What I&rsquo;ve said is a bit scattered, but that&rsquo;s about it. For ordinary &ldquo;hackers&rdquo;, it&rsquo;s enough to cost them quite a bit of time. But for seasoned, genuine hackers, none of this is a panacea. They can hack the server itself—what can you do about that? Hey!!</p>
+<p>I read some material, combined it with my own experience, and wrote it here. Consider it a review for myself; friends who see it can join in the discussion too!</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/95.html"><span>← Newer</span>Implementation Method for Automatically Downloading Controls on WEBS</a>
+  <a class="post-nav-link post-nav-right" href="../archives/97.html"><span>Older →</span>Why a 160G Hard Drive Is Recognized as Only 120G under WIN2000, and How to Fix It</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/496.html">Worm Virus Prevention and Removal</a><span>→</span></li>
+    <li><a href="../archives/456.html">A Universal Technique for Removing Computer Viruses</a><span>→</span></li>
+    <li><a href="../archives/432.html">The 500 Worst User Passwords</a><span>→</span></li>
+    <li><a href="../archives/274.html">Windows IIS WEB Server Configuration Security Standards</a><span>→</span></li>
+    <li><a href="../archives/273.html">IIS Security Configuration in WIN2000  </a><span>→</span></li>
+    <li><a href="../archives/257.html">Building a High-Security Web Server with IIS</a><span>→</span></li>
+    <li><a href="../archives/151.html">The Ultimate Method for Preventing Database Downloads in ASP</a><span>→</span></li>
+    <li><a href="../archives/89.html">Three Methods for Disabling the FileSystemObject Component</a><span>→</span></li>
+    <li><a href="../archives/72.html">Measures to Prevent ASP Trojan Horses</a><span>→</span></li>
+    <li><a href="../archives/71.html">A Complete Guide to ASP Vulnerabilities - Advanced Edition</a><span>→</span></li>
+    <li><a href="../archives/70.html">A Complete Guide to ASP Vulnerabilities - Intermediate Edition</a><span>→</span></li>
+    <li><a href="../archives/69.html">A Complete Guide to ASP Vulnerabilities - Beginner&#39;s Edition</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/life.html">life</a><span>168</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>87</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>85</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>63</span></li>
+      <li><a href="../cat/program.html">program</a><span>60</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>43</span></li>
+      <li><a href="../cat/software.html">software</a><span>23</span></li>
+      <li><a href="../cat/map.html">map</a><span>20</span></li>
+      <li><a href="../cat/tech.html">tech</a><span>11</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/webevent.html">WebEvent</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/blog.html">Blog</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/stat.html">Stat</a>
+      <a class="tag" href="../tag/health.html">Health</a>
+      <a class="tag" href="../tag/script.html">Script</a>
+      <a class="tag" href="../tag/weblog.html">Weblog</a>
+      <a class="tag" href="../tag/webmaster.html">Webmaster</a>
+      <a class="tag" href="../tag/zblog.html">Zblog</a>
+      <a class="tag" href="../tag/history.html">History</a>
+      <a class="tag" href="../tag/movie.html">Movie</a>
+      <a class="tag" href="../tag/entertainment.html">Entertainment</a>
+      <a class="tag" href="../tag/hosting.html">Hosting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>
