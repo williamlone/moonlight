@@ -88,6 +88,6 @@ apps:
   list_tags: true
   nav:
     - { label: Home, url: /apps/ }
-    - { label: iPhone, url: /apps/tag/iphone.html }
-    - { label: iPad, url: /apps/tag/ipad.html }
-    - { label: Android, url: /apps/tag/android.html }
+    - { label: iPhone, url: /apps/tag/iPhone.html }
+    - { label: iPad, url: /apps/tag/iPad.html }
+    - { label: Android, url: /apps/tag/Android.html }

@@ -7,7 +7,7 @@
   <div class="post-card-body">
     {{- with index .Params.categories 0 }}
     <p class="post-eyebrow">
-      <a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" (anchorize .)) }}">{{ . }}</a>
+      <a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" (partial "term-slug.html" .)) }}">{{ . }}</a>
     </p>
     {{- end }}
     <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
@@ -22,7 +22,7 @@
       {{- if $sec.list_tags }}
       <div class="tag-cloud tag-cloud-compact">
         {{- range first 3 (.Params.tags | default (slice)) }}
-        <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" (anchorize .)) }}">{{ . }}</a>
+        <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" (partial "term-slug.html" .)) }}">{{ . }}</a>
         {{- end }}
       </div>
       {{- end }}

@@ -3,7 +3,7 @@
 <div class="post-tags">
   <span class="post-tags-label">Filed under</span>
   {{- range . }}
-  <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" (anchorize .)) }}" rel="tag">{{ . }}</a>
+  <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" (partial "term-slug.html" .)) }}" rel="tag">{{ . }}</a>
   {{- end }}
 </div>
 {{- end }}

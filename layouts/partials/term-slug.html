@@ -1,0 +1,9 @@
+{{- /*
+  Build a URL-safe slug for a category/tag name while preserving the original
+  letter case. Unlike anchorize, this does not lowercase the name.
+*/ -}}
+{{- $slug := strings.TrimSpace . -}}
+{{- $slug = replaceRE "\\s+" "-" $slug -}}
+{{- $slug = replaceRE "[^\\p{L}\\p{N}._-]" "" $slug -}}
+{{- $slug = replaceRE "-+" "-" $slug -}}
+{{- return strings.Trim $slug "-" -}}

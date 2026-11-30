@@ -38,7 +38,7 @@
     {{- end -}}
   {{- end -}}
   {{- range $name := $catNames -}}
-    {{- $slug := anchorize $name -}}
+    {{- $slug := partial "term-slug.html" $name -}}
     {{- $group := index $catGroups $slug -}}
     {{- if not $group -}}{{- $group = dict "names" (slice) "count" 0 -}}{{- end -}}
     {{- $group = dict
@@ -58,7 +58,7 @@
     {{- end -}}
   {{- end -}}
   {{- range $name := $tagNames -}}
-    {{- $slug := anchorize $name -}}
+    {{- $slug := partial "term-slug.html" $name -}}
     {{- $group := index $tagGroups $slug -}}
     {{- if not $group -}}{{- $group = dict "names" (slice) "count" 0 -}}{{- end -}}
     {{- $group = dict

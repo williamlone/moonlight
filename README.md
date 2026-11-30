@@ -40,7 +40,7 @@ Each section has its own `_content.gotmpl`, so `/cat/`, `/tag/` and paginated ar
 hugo new archives/my-new-post.md
 ```
 
-Set `draft: false`, choose one or more English categories and tags. Categories and tags are turned into URLs automatically (`Web Design` → `/cat/web-design.html`). Navigation items that point to a term with no posts yet are kept as placeholder pages, so no menu link breaks.
+Set `draft: false`, choose one or more English categories and tags. Categories and tags keep their original letter case in URLs (`Web Design` → `/cat/Web-Design.html`). Navigation items that point to a term with no posts yet are kept as placeholder pages, so no menu link breaks.
 
 ## Before publishing
 
