@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <managingEditor>William Long</managingEditor>
-    <lastBuildDate>Mon, 30 Nov 2026 14:28:15 &#43;0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 14:44:59 &#43;0000</lastBuildDate>
     <atom:link href="https://www.williamlong.org/index.html" rel="self" type="application/rss+xml" />
     <item>
       <title>Pages</title>
@@ -17,10 +17,31 @@
       <description></description>
     </item>
     <item>
+      <title>Weiboes</title>
+      <link>https://www.williamlong.org/weibo/index.html</link>
+      <pubDate>Fri, 20 Nov 2026 02:15:52 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/weibo/index.html</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Archives</title>
       <link>https://www.williamlong.org/archives/index.html</link>
       <pubDate>Wed, 18 Nov 2026 23:15:47 &#43;0800</pubDate>
       <guid isPermaLink="true">https://www.williamlong.org/archives/index.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Movies</title>
+      <link>https://www.williamlong.org/movie/index.html</link>
+      <pubDate>Fri, 04 Sep 2026 23:38:03 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/movie/index.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Googles</title>
+      <link>https://www.williamlong.org/google/index.html</link>
+      <pubDate>Fri, 01 Nov 2019 22:01:30 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/google/index.html</guid>
       <description></description>
     </item>
     <item>
@@ -38,24 +59,10 @@
       <description></description>
     </item>
     <item>
-      <title>Googles</title>
-      <link>https://www.williamlong.org/google/index.html</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/google/index.html</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Infoes</title>
       <link>https://www.williamlong.org/info/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
       <guid isPermaLink="true">https://www.williamlong.org/info/index.html</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Movies</title>
-      <link>https://www.williamlong.org/movie/index.html</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/movie/index.html</guid>
       <description></description>
     </item>
     <item>
@@ -70,13 +77,6 @@
       <link>https://www.williamlong.org/tag/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
       <guid isPermaLink="true">https://www.williamlong.org/tag/index.html</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Weiboes</title>
-      <link>https://www.williamlong.org/weibo/index.html</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 &#43;0000</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/weibo/index.html</guid>
       <description></description>
     </item>
   </channel>
