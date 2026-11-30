@@ -1,14 +1,5 @@
 {{ define "main" }}
-{{- $terms := index hugo.Data.terms "main" -}}
+{{- $terms := partialCached "terms-data.html" "main" "main" -}}
 {{- $pages := partial "section-pages.html" . -}}
-<header class="section-header hero">
-  <p class="section-eyebrow">Independent technology writing</p>
-  <h1>{{ site.Title }}</h1>
-  <p class="section-subtitle">{{ site.Params.description }}</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="{{ relURL "archives/" }}">Browse all posts</a>
-    <a class="btn btn-ghost" href="{{ partial "site-url.html" "/about/" }}">About this site</a>
-  </div>
-</header>
 {{ partial "render-list.html" (dict "pages" $pages "page" 1 "total" $terms.list_page_count "base" "") }}
 {{ end }}

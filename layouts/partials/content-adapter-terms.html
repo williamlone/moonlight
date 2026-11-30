@@ -1,6 +1,6 @@
 {{- $key := .key -}}
 {{- $ctx := .ctx -}}
-{{- $terms := index hugo.Data.terms $key -}}
+{{- $terms := partialCached "terms-data.html" $key $key -}}
 {{- $prefix := "" -}}
 {{- if ne $key "main" -}}{{- $prefix = printf "/%s" $key -}}{{- end -}}
 

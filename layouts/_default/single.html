@@ -1,13 +1,11 @@
 {{ define "main" }}
 {{- $key := partial "section-key.html" . -}}
 {{- $sec := index hugo.Data.sections $key -}}
-{{- $catMap := index hugo.Data.terms $key "cats" -}}
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="{{ partial "site-url.html" $sec.home }}">{{ $sec.name }}</a>
   <span aria-hidden="true">/</span>
   {{- with index .Params.categories 0 }}
-    {{- $slug := index $catMap . }}
-    {{- if $slug }}<a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" $slug) }}">{{ . }}</a>{{ else }}<span>{{ . }}</span>{{ end }}
+    <a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" (anchorize .)) }}">{{ . }}</a>
     <span aria-hidden="true">/</span>
   {{- end }}
   <span aria-current="page">{{ .Title }}</span>
@@ -16,8 +14,7 @@
 <article class="post">
   <header class="post-header">
     {{- with index .Params.categories 0 }}
-    {{- $slug := index $catMap . }}
-    <p class="post-eyebrow">{{ if $slug }}<a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" $slug) }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</p>
+    <p class="post-eyebrow"><a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" (anchorize .)) }}">{{ . }}</a></p>
     {{- end }}
     <h1>{{ .Title }}</h1>
     <p class="post-meta">

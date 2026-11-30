@@ -1,5 +1,4 @@
 # Moonlight Blog — English edition
-# Override at build time with: hugo --baseURL "https://your-domain.com/"
 baseURL = 'https://williamlone.github.io/moonlight/'
 locale = 'en-US'
 defaultContentLanguage = 'en'
@@ -14,7 +13,7 @@ disablePathToLower = true
   tag = 'tags'
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 40
   path = 'page'
 
 [params]
@@ -22,9 +21,10 @@ disablePathToLower = true
   author = 'William Long'
   description = 'Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.'
   keywords = 'technology, web development, search, SEO, software, maps, film reviews, apps'
+  image_cdn = 'https://static.williamlong.org'
   pagerWindow = 2
-  relatedCount = 4
-  pageSize = 10
+  relatedCount = 12
+  pageSize = 40
   # US-style date format used across templates
   dateFormat = 'January 2, 2006'
 

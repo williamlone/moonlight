@@ -1,3 +1,24 @@
-{{- /* Kept for template compatibility with the Chinese edition. The English
-       edition serves images from the repository, so no CDN rewrite is needed. */ -}}
-{{- return .destination -}}
+{{- /* Rewrite uploaded images to the configured CDN. Main section stays at
+     the CDN root; other sections get their section key as a prefix. */ -}}
+{{- $dest := .destination -}}
+{{- $cdn := site.Params.image_cdn -}}
+{{- if $cdn -}}
+  {{- $base := strings.TrimSuffix "/" $cdn -}}
+  {{- $relative := "" -}}
+  {{- if hasPrefix $dest "upload/" -}}
+    {{- $relative = $dest -}}
+  {{- else if hasPrefix $dest "/upload/" -}}
+    {{- $relative = strings.TrimPrefix "/" $dest -}}
+  {{- end -}}
+  {{- if $relative -}}
+    {{- $key := "" -}}
+    {{- with .page -}}{{- $key = partial "section-key.html" . -}}{{- end -}}
+    {{- if and $key (ne $key "main") -}}
+      {{- $dest = printf "%s/%s/%s" $base $key $relative -}}
+    {{- else -}}
+      {{- $dest = printf "%s/%s" $base $relative -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $dest -}}
+

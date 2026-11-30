@@ -1,16 +1,13 @@
 {{- $key := partial "section-key.html" . -}}
 {{- $sec := index hugo.Data.sections $key -}}
-{{- $catMap := index hugo.Data.terms $key "cats" -}}
-{{- $tagMap := index hugo.Data.terms $key "tags" -}}
 <article class="post-card">
   {{- if $sec.list_image }}
   <a class="post-card-image" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "list-image.html" . }}</a>
   {{- end }}
   <div class="post-card-body">
     {{- with index .Params.categories 0 }}
-    {{- $slug := index $catMap . }}
     <p class="post-eyebrow">
-      {{- if $slug }}<a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" $slug) }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}
+      <a href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "cat" "slug" (anchorize .)) }}">{{ . }}</a>
     </p>
     {{- end }}
     <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
@@ -25,8 +22,7 @@
       {{- if $sec.list_tags }}
       <div class="tag-cloud tag-cloud-compact">
         {{- range first 3 (.Params.tags | default (slice)) }}
-        {{- $slug := index $tagMap . }}
-        {{- if $slug }}<a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" $slug) }}">{{ . }}</a>{{ end }}
+        <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" (anchorize .)) }}">{{ . }}</a>
         {{- end }}
       </div>
       {{- end }}

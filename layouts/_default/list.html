@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $key := partial "section-key.html" . -}}
 {{- $sec := index hugo.Data.sections $key -}}
-{{- $terms := index hugo.Data.terms $key -}}
+{{- $terms := partialCached "terms-data.html" $key $key -}}
 {{- $pages := partial "section-pages.html" . -}}
 {{- $base := cond (eq $key "main") "/archives" (printf "/%s" $key) -}}
 {{- if or (eq .Section "cat") (eq .Section "tag") }}

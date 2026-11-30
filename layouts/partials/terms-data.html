@@ -1,0 +1,131 @@
+{{- /*
+  Build section-scoped category/tag data from Markdown front matter.
+  Call with partialCached "terms-data.html" $key $key
+*/ -}}
+{{- $key := . -}}
+{{- $sectionDir := "archives" -}}
+{{- if ne $key "main" -}}{{- $sectionDir = printf "%s/archives" $key -}}{{- end -}}
+{{- $dir := printf "content/%s" $sectionDir -}}
+{{- $pageSize := int (site.Params.pageSize | default 10) -}}
+{{- $prefix := "" -}}
+{{- if ne $key "main" -}}{{- $prefix = printf "/%s" $key -}}{{- end -}}
+
+{{- $posts := slice -}}
+{{- range $entry := readDir $dir -}}
+  {{- if and (not $entry.IsDir) (eq (path.Ext $entry.Name) ".md") -}}
+    {{- $raw := readFile (printf "%s/%s" $dir $entry.Name) -}}
+    {{- $parts := split $raw "---" -}}
+    {{- if ge (len $parts) 3 -}}
+      {{- $fm := index $parts 1 | transform.Unmarshal -}}
+      {{- if not (index $fm "draft") -}}
+        {{- $posts = $posts | append $fm -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $catGroups := dict -}}
+{{- $tagGroups := dict -}}
+
+{{- range $post := $posts -}}
+  {{- $rawCats := index $post "categories" -}}
+  {{- $catNames := slice -}}
+  {{- if $rawCats -}}
+    {{- if eq (printf "%T" $rawCats) "string" -}}
+      {{- $catNames = slice $rawCats -}}
+    {{- else -}}
+      {{- $catNames = $rawCats -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $name := $catNames -}}
+    {{- $slug := anchorize $name -}}
+    {{- $group := index $catGroups $slug -}}
+    {{- if not $group -}}{{- $group = dict "names" (slice) "count" 0 -}}{{- end -}}
+    {{- $group = dict
+      "names" (uniq ($group.names | append $name))
+      "count" (add $group.count 1)
+    -}}
+    {{- $catGroups = merge $catGroups (dict $slug $group) -}}
+  {{- end -}}
+
+  {{- $rawTags := index $post "tags" -}}
+  {{- $tagNames := slice -}}
+  {{- if $rawTags -}}
+    {{- if eq (printf "%T" $rawTags) "string" -}}
+      {{- $tagNames = slice $rawTags -}}
+    {{- else -}}
+      {{- $tagNames = $rawTags -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $name := $tagNames -}}
+    {{- $slug := anchorize $name -}}
+    {{- $group := index $tagGroups $slug -}}
+    {{- if not $group -}}{{- $group = dict "names" (slice) "count" 0 -}}{{- end -}}
+    {{- $group = dict
+      "names" (uniq ($group.names | append $name))
+      "count" (add $group.count 1)
+    -}}
+    {{- $tagGroups = merge $tagGroups (dict $slug $group) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $catPages := slice -}}
+{{- range $slug, $group := $catGroups -}}
+  {{- $names := sort $group.names -}}
+  {{- $count := $group.count -}}
+  {{- $catPages = $catPages | append (dict
+    "slug" $slug
+    "title" (index $names 0)
+    "names" $names
+    "article_count" $count
+    "page_count" (int (math.Max 1 (math.Ceil (div (float $count) (float $pageSize)))))
+  ) -}}
+{{- end -}}
+{{- $catPages = sort $catPages "article_count" "desc" -}}
+
+{{- $tagPages := slice -}}
+{{- range $slug, $group := $tagGroups -}}
+  {{- $names := sort $group.names -}}
+  {{- $count := $group.count -}}
+  {{- $tagPages = $tagPages | append (dict
+    "slug" $slug
+    "title" (index $names 0)
+    "names" $names
+    "article_count" $count
+    "page_count" (int (math.Max 1 (math.Ceil (div (float $count) (float $pageSize)))))
+  ) -}}
+{{- end -}}
+{{- $tagPages = sort $tagPages "article_count" "desc" -}}
+
+{{- /* Keep nav links to terms with no posts resolvable. */ -}}
+{{- $nav := index hugo.Data.sections $key "nav" -}}
+{{- range $item := $nav -}}
+  {{- $matches := findRESubmatch (printf "^%s/(cat|tag)/([^.]+)\\.html$" $prefix) $item.url -}}
+  {{- if $matches -}}
+    {{- $segment := index (index $matches 0) 1 -}}
+    {{- $slug := index (index $matches 0) 2 -}}
+    {{- $title := $item.label -}}
+    {{- if eq $segment "cat" -}}
+      {{- if not (index $catGroups $slug) -}}
+        {{- $catPages = $catPages | append (dict
+          "slug" $slug "title" $title "names" (slice $title)
+          "article_count" 0 "page_count" 1
+        ) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- if not (index $tagGroups $slug) -}}
+        {{- $tagPages = $tagPages | append (dict
+          "slug" $slug "title" $title "names" (slice $title)
+          "article_count" 0 "page_count" 1
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict
+  "article_count" (len $posts)
+  "list_page_count" (int (math.Max 1 (math.Ceil (div (float (len $posts)) (float $pageSize)))))
+  "cat_pages" $catPages
+  "tag_pages" $tagPages
+) -}}

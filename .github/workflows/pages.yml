@@ -27,9 +27,6 @@ jobs:
           hugo-version: '0.165.0'
           extended: true
 
-      - name: Regenerate term pages
-        run: python scripts/generate_terms.py
-
       - name: Build site
         # Use SITE_BASEURL when configured; otherwise keep hugo.toml's default.
         env:

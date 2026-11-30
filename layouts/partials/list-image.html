@@ -5,6 +5,7 @@
   {{- $alt := index $groups 1 -}}
   {{- $src := index $groups 2 -}}
   {{- if not $alt -}}{{- $alt = $page.Title -}}{{- end -}}
+  {{- $src = partial "upload-url.html" (dict "destination" $src "page" $page) -}}
   {{- if and (hasPrefix $src "/") (not (hasPrefix $src "//")) -}}{{- $src = partial "site-url.html" $src -}}{{- end -}}
 <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
 {{- end -}}

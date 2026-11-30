@@ -1,11 +1,9 @@
 {{- $key := partial "section-key.html" . -}}
-{{- $tagMap := index hugo.Data.terms $key "tags" -}}
 {{- with .Params.tags }}
 <div class="post-tags">
   <span class="post-tags-label">Filed under</span>
   {{- range . }}
-  {{- $slug := index $tagMap . }}
-  {{- if $slug }}<a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" $slug) }}" rel="tag">{{ . }}</a>{{ else }}<span class="tag">{{ . }}</span>{{ end }}
+  <a class="tag" href="{{ partial "term-url.html" (dict "key" $key "taxonomy" "tag" "slug" (anchorize .)) }}" rel="tag">{{ . }}</a>
   {{- end }}
 </div>
 {{- end }}

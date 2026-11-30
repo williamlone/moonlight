@@ -1,6 +1,6 @@
 {{- $key := partial "section-key.html" . -}}
 {{- $sec := index hugo.Data.sections $key -}}
-{{- $terms := index hugo.Data.terms $key -}}
+{{- $terms := partialCached "terms-data.html" $key $key -}}
 {{- $search := hugo.Data.search -}}
 {{- $engine := index (where $search.engines "id" $search.default) 0 -}}
 {{- if not $engine -}}{{- $engine = index $search.engines 0 -}}{{- end -}}
@@ -8,15 +8,6 @@
 {{- $sitePrefix := "" -}}
 {{- if and $engine.site $search.site -}}{{- $sitePrefix = printf "site:%s" $search.site -}}{{- end -}}
 <aside class="sidebar" aria-label="Sidebar">
-  <section class="card about-card">
-    <h2 class="card-title">About</h2>
-    <div class="about-card-body">
-      <span class="avatar" aria-hidden="true">M</span>
-      <p>Notes on technology, search, the web, and the tools worth keeping.</p>
-    </div>
-    <a class="text-link" href="{{ partial "site-url.html" "/about/" }}">Meet the author →</a>
-  </section>
-
   <section class="card" id="site-search">
     <h2 class="card-title">Search</h2>
     <form class="search-form" method="get" action="{{ $action }}"{{ with $sitePrefix }} data-site-prefix="{{ . }}"{{ end }} role="search">
