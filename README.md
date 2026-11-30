@@ -54,29 +54,14 @@ Deployment notes:
 - `static/CNAME` declares `www.williamlong.org`; point that domain's DNS at the GitHub Pages site.
 - Keep `baseURL` in `hugo.toml` as the canonical domain root. Do not override it with `/moonlight/`; the build is designed to be served from either location.
 - The workflow in `.github/workflows/pages.yml` builds once with Hugo 0.165.0 extended and no `SITE_BASEURL` variable.
-- Each successful build also publishes `public/` to the `gh-pages` branch. That branch is what the server pulls; it is a mirror of the generated site, not the Hugo source.
+- Each successful build also publishes `public/` to the `gh-pages` branch. This branch is a mirror of the generated site rather than the Hugo source, so it can be checked out directly as a static web root.
 
-## Mirroring to server104
+## Mirroring the generated site
 
-`/www/wwwroot/williamlong.org` on `server104` is a git clone of the `gh-pages` branch. To update the live site after pushing to `main`:
-
-```bash
-ssh server104
-cd /www/wwwroot/williamlong.org && git pull
-```
-
-One-time setup if the directory is empty:
+To mirror the generated site on another host, check out the `gh-pages` branch into the web root. Once it is set up with `origin/gh-pages` as its upstream, refresh the mirror with:
 
 ```bash
-ssh server104
-git config --global --add safe.directory /www/wwwroot/williamlong.org
-cd /www/wwwroot/williamlong.org
-git init -b gh-pages
-git remote add origin https://github.com/williamlone/moonlight.git
-git fetch origin gh-pages
-git reset --hard origin/gh-pages
-git branch --set-upstream-to=origin/gh-pages gh-pages
-chown -R www:www /www/wwwroot/williamlong.org
+cd <web-root> && git pull
 ```
 
-`safe.directory` is needed because the web root is owned by `www` while deployment is done as `root`.
+If the web root is owned by a different user than the one running the update, add that directory to Git's `safe.directory` list first.
