@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="On the evening of July 5, internal data from Hacking Team, an Italian remote control software vendor, was leaked. The impact was no less significant than the …">
+  <meta name="author" content="William Long">
+  <title>A Brief Analysis of the Hacking Team Remote Control System | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4293.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Brief Analysis of the Hacking Team Remote Control System | Moonlight Blog">
+  <meta property="og:description" content="On the evening of July 5, internal data from Hacking Team, an Italian remote control software vendor, was leaked. The impact was no less significant than the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4293.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Brief Analysis of the Hacking Team Remote Control System</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>A Brief Analysis of the Hacking Team Remote Control System</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-07-12">July 12, 2015</time>
+      <span aria-hidden="true">·</span>
+      14 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>On the evening of July 5, internal data from Hacking Team, an Italian remote control software vendor, was leaked. The impact was no less significant than the Snowden incident or the WikiLeaks incident. The leak of 400GB of data it held, and the turmoil it could trigger, caused an uproar in the industry. As of press time, multiple organizations have claimed responsibility for the act, including Gamma Group Hacker. Although there is currently no factual evidence showing that this claim is credible, it has exposed a &ldquo;new&rdquo; form within the black industry chain, namely the shift from attacking end users to attacking intermediate links and even mutual clashes among attacker organizations. This form has escalated from the black industry to issues among vendors and government agencies, which, it must be said, sounds an alarm for organizations involved in intermediate links.</p>
+<p>Hacking Team registered a software company in Milan, Italy, mainly selling intrusion and surveillance software to governments and legal institutions of various countries. Its remote control system can monitor Internet users&rsquo; communications, decrypt users&rsquo; encrypted files and emails, record Skype and other VoIP communications, and also remotely activate users&rsquo; microphones and cameras. Its headquarters is in Italy, with more than 40 employees, and it has branches in Annapolis and Singapore. Its products are used in dozens of countries.</p>
+<p>Coincidentally, the organization that claimed responsibility for this incident, Gamma Group International, was also hacked in August 2014. In that incident, 40GB of internal documents and malicious program code were leaked from the organization. Whether in background or business, this organization is similar to Hacking Team, but it is a British company.</p>
+<h3 id="leak-hacking-team">Leak: Hacking Team</h3>
+<p>The leaked Hacking Team data package mainly contains several major parts:</p>
+<ul>
+<li>Remote control software source code, which is also its core, hereafter referred to as Hacking Team RCS</li>
+<li>Anti-detection analysis tools and related discussion documents</li>
+<li>0Day exploits, vulnerabilities and related intrusion tools</li>
+<li>Information related to intrusion projects, including account passwords, data and audio-visual materials</li>
+<li>Office documents, emails and images</li>
+<li>Others</li>
+</ul>
+<h3 id="analysis-remote-control-system">Analysis: Remote Control System</h3>
+<p>As everyone knows, remote control software such as Dameware is often used in IT operations management, but compared with common remote control software on the market, Hacking Team RCS differs mainly as follows:</p>
+<ul>
+<li>It systematically manages the entire process from intrusion to target information collection and analysis, with a complete architecture
+<ul>
+<li>This architecture contains different functional modules that cooperate with one another to accomplish functions such as intrusion, installation, information collection, monitoring and centralized management.</li>
+</ul>
+</li>
+<li>Information collection: The software collects and uploads target user information in the background, including various types of data, images, audio and video, etc.</li>
+<li>Intrusion tools: The software is accompanied by various vulnerabilities, exploitation methods and automated tools to force the installation of the Agent on the target.</li>
+<li>Strong adaptability: Desktop OSes range from Windows to Mac OS X, and mobile OSes basically cover the systems popular on the market.</li>
+<li>Anti-tracking: The software encrypts both local data and data during propagation, making it difficult for trackers to find the attacker.</li>
+<li>Anti-uninstallation and anti-detection: The software Agent provides no uninstallation method and uses various means to evade antivirus software.</li>
+</ul>
+<h3 id="hacking-team-rcs-system-architecture">Hacking Team RCS System Architecture</h3>
+<p>RCS (Remote Control System) is a hacking suite used for government interception, implementing a monitoring system across all platforms.</p>
+<h4 id="main-rcs-components">Main RCS Components</h4>
+<p>The specific functions of each component are as follows:</p>
+<ul>
+<li>
+<p>Front-End: Receives the agents running on intercepted devices and serves as an isolation barrier for the Back-End, ensuring the security of the RCS installation. The system requirement is Windows 2003 or 2008.</p>
+</li>
+<li>
+<p>Back-end: The core of the entire facility. It stores all data collected from agents and processes requests from the management console. All RCS data is stored in a standard relational database, so this service also provides additional functions, such as automatic backup and customized data mining according to customer requirements.System requirements are Windows 2003 or 2008.</p>
+</li>
+<li>
+<p>Management console: The RCS console is the application used to access and control all Remote Control System (RCS) functions. Operators can be granted different levels of access to the system: Admin can create users and groups, grant permissions, manage investigations, and audit the system; Technician is the carrier for creating target infections and configuring/reconfiguring agent behavior; Viewer browses information from targets, classifies it, or exports it. System requirements are Windows, MacOS X or Linux.</p>
+</li>
+<li>
+<p>Target: The RCS Agent is a software component that monitors a target computer or smartphone. Once successfully installed, the Agent will transmit the collected data to the Front-End through the device&rsquo;s network. This data comes in many varieties, such as screenshots, phone calls, and more.</p>
+<ul>
+<li>The RCS Agent has two installation methods: local and remote. Local installation is mainly bootstrapped via CD and USB storage devices on desktop systems, or via USB on smartphones. Remote installation is carried out through the Melting tool, Exploit portal, Network Injector, and Remote Mobile Installation. Moreover, each RCS Agent can be uninstalled via remote command.</li>
+<li>System requirements for RCS Agents:</li>
+<li>Windows XP, Vista, 7 (32/64 bit)</li>
+<li>MacOs X 10.6 Snow Leopard, 10.7 Lion</li>
+<li>Windows Mobile 6, 6.5</li>
+<li>iOS 3, 4 (iPhone/iPad)</li>
+<li>Symbian S60 3rd and 5th edition</li>
+<li>BlackBerry 4.5 or newer</li>
+</ul>
+</li>
+<li>
+<p>The purpose of Anonymizers is to hide the real IP address of the Front End. Since the data transmitted between Anonymizers is fully encrypted and no decrypted data is present, they can be placed in any untrusted network and country.</p>
+</li>
+<li>
+<p>Collection Node: The information collection function is accomplished through the Collection Node, which collects information uploaded by clients and allows clients to download new configurations and plugins from the server. This node handles interaction by providing ASP services. This node is the only node in the entire control system that can be accessed from the outside, so its protection is also critical—for example, using measures such as firewalls for a certain degree of isolation, and also using an Anonymizer chain to hide the real IP address of the ASP.</p>
+</li>
+<li>
+<p>RSSM (Mobile Collection Node) serves as a supplement to the Collection Node, accomplishing the functions of the Collection Node through means such as Bluetooth, and this node will also complete the synchronization process with the Collection Node.</p>
+</li>
+<li>
+<p>Log Repository Log Repository (RCSDB) is the storage component of the RCS system. The information stored includes:</p>
+<ul>
+<li>Websites visited</li>
+<li>File operations</li>
+<li>Keystroke logging</li>
+<li>Document and image information</li>
+<li>VoIP call monitoring (e.g., Skype)</li>
+<li>Program execution information</li>
+<li>Audio surveillance</li>
+<li>Webcam surveillance</li>
+<li>Screenshots</li>
+<li>Instant messaging (Skype, Windows Live Messenger, WeChat, etc.)</li>
+<li>Clipboard information</li>
+<li>Password information (email accounts, Windows Live accounts, etc.)</li>
+<li>Sent and received emails</li>
+<li>Call recordings</li>
+<li>GPS location</li>
+<li>Contact information</li>
+</ul>
+</li>
+</ul>
+<p>From the analysis above, it can be seen that among the various programs leaked this time from Hacking Team, there is a relatively complete coverage of some of the control and exploitation tools needed at each stage of carrying out an attack. For some of the more classic code among them, after research, we have provided the functions of these toolkits and given a rough description of their scope of use. In this RCS suite, control and information collection are carried out against phones, PCs, and networks alike.</p>
+<h3 id="basic-functions-of-hacking-team-rcs">Basic Functions of Hacking Team RCS</h3>
+<h4 id="telephone-monitoring">Telephone Monitoring</h4>
+<p>For telephone monitoring, agent programs were developed for different platforms. Below is a list</p>
+<ul>
+<li>core-winphone: A remote control trojan client for the Windows Phone mobile platform, used to collect target system status information, GPS, contacts, call and SMS records, calendar schedules and other private information in real time. It can also execute scheduled tasks such as recording audio and capturing phone screenshots, and has functions such as remotely turning on the phone camera and microphone.</li>
+<li>core-winmobile: A remote control trojan client for the outdated Windows Mobile mobile platform. It is also used to collect target private information and has functions such as remote-controlled collection of audio recordings and screenshots.</li>
+<li>core-symbian: A remote control trojan agent for the Symbian mobile platform, used to collect sensitive records such as GPS location, communication records and short messages, and can remotely eavesdrop on the microphone in real time.</li>
+<li>core-android-audiocapture: A voice monitoring tool under the Android platform, which achieves the function of recording microphone and earpiece audio by injecting into AudioFlinger-related processes. The entire tool includes the injection tool hijack and the injected library libt.so. After injection, audio information is recorded to a dump file, and hackers can use the decoder.py script to restore the dump file into a wav file. It can run under Android 3.x to 4.x.</li>
+<li>core-android: An RCS application on Android, presumably a fairly full-featured tool that can collect information from social apps; the application also bundles many exploitation tools.</li>
+<li>core-blackberry: RCS software for BlackBerry.</li>
+</ul>
+<h4 id="desktop-system-monitoring">Desktop System Monitoring</h4>
+<ul>
+<li>core-macos: Contains a packer/encryption/obfuscation program for Mach-O executables on the Mac OS X platform. It also includes a remote-control trojan client for Mac OS X, used to collect information such as network connections and the file system of the target system, and can also steal sensitive information from applications such as iMessage, Skype, and the clipboard; it can also perform keylogging, take screenshots, and open the camera, etc.</li>
+<li>core-win32: A Windows platform trojan whose main functions include: 1. Stealing information such as cookies from mainstream browsers like Chrome, FireFox, and IE; 2. Monitoring users&rsquo; use of GMail, Outlook, Facebook, Twitter, MSN, Skype, ICQ, Yahoo, Google Talk, Mozilla Thunderbird, etc., and collecting related information such as account information and related contact information.The monitored MSN versions range from 6.0 to 2011, Yahoo Messenger versions from 7.x to 10.x, and ICQ Messenger v7.x. 3. Monitor the microphone and camera</li>
+<li>core-win64: Corresponds to core-win32; it is likewise a Windows platform trojan, but the project only contains the API hook framework specific to 64-bit systems.</li>
+<li>soldier-win: A Windows platform trojan whose functions include: obtaining basic information about the target computer; stealing Chrome, Firefox, and IE passwords and cookies; stealing Facebook, Gmail, Twitter, and Yahoo-related information; screen monitoring, camera monitoring, etc.</li>
+<li>scout-win: A Windows platform trojan with relatively simple functions: screenshot, obtaining basic information about the target computer such as CPU, memory, username, etc. It has a small number of simple anti-detection mechanisms, such as AntiVM, dynamic API address retrieval, blacklists, etc.The subproject VMProtectDumper is an unpacker targeting a specific version of VMProtect.</li>
+</ul>
+<h4 id="auxiliary-intrusion-features">Auxiliary Intrusion Features</h4>
+<p>In order to install the controlled-end software on the target and gain host control, some necessary features are also provided.</p>
+<ul>
+<li>
+<p>driver-macos: contains a kernel-level rootkit for the Mac OS X platform, with features such as user process hiding and file system hiding; it can also hook system calls and the mach_trap_table, and track the running status of the user-space backdoor in real time.</p>
+</li>
+<li>
+<p>core-packer: a packer, encryption and obfuscation program for PE executables on the Windows platform.</p>
+</li>
+<li>
+<p>core-android-market: presumably an Android app similar to news push, including an Android APK application named org.benews.BeNews and a locally running server, with communication data in bson format.The apk application has an auto-start feature that launches the push service</p>
+</li>
+<li>
+<p>core-android-native: A collection of Android-related exploitation tools, including all exploitation tools for Android versions prior to 4.1, such as put_user_exploit, the exploitation tools in towelroot, and SELinux exploitation tools, etc.</p>
+</li>
+<li>
+<p>vector-ipa: ipa is the abbreviation of Injection Proxy Appliance. Injection Proxy Appliance is part of the RCS system.</p>
+<ul>
+<li>RCS Injection Proxy Appliance (RCS IPA) is a security device used for attacks. It uses man-in-the-middle attack technology and the streamline injection mechanism, and it can operate transparently under different network conditions, whether on a LAN or on an internal switch.</li>
+<li>IPA can detect HTTP connections from monitored network traffic and conduct man-in-the-middle attacks. There are mainly three attack methods: EXE injection, HTML injection, and replacement attacks. When a monitored HTTP connection matches a preconfigured rule, IPA will execute an injection attack. IPA can set rules such as the users to be injected (e.g., IP addresses) and resources (e.g., executable files).</li>
+</ul>
+</li>
+<li>
+<p>driver-win32: The kernel driver module corresponding to core-win32, providing functions such as privilege escalation, manipulation of sensitive registry entries, and restoration of the SSDT, etc.</p>
+</li>
+<li>
+<p>driver-win64: Relative to the 32-bit version of the driver, it merely comments out a lot of functional code.</p>
+</li>
+<li>
+<p>vector-silent: Trojan auxiliary programs: Dropper and depacker</p>
+</li>
+<li>
+<p>vector-applet: Should be a Java Applet used for drive-by downloads. It may exploit an unknown vulnerability; the vulnerability is described in the readme under the twostage and weaponized folders: &ldquo;Obtain a reference to a Bridge instance through XMLDecoder, thereby causing a class confusion.&rdquo;</p>
+</li>
+<li>
+<p>vector-edk: Intel UEFI (Unified Extensible Firmware Interface) BIOS backdoor implantation tool</p>
+</li>
+<li>
+<p>vector-offline2: Offline installation RCS toolkit, capable of implanting an RCS backdoor upon physical contact. The offline installation tool can be burned onto bootable media such as CD-DVD/USB; when physical access to a computer system is available, this media can be used to boot the system and implant the backdoor directly into the operating system on the computer. It currently supports offline installation on Linux/OS X/Windows systems. It provides a friendly graphical interface, can automatically identify the different operating systems present on the computer, and can identify the users present on each operating system, then implant different types of backdoors for different users respectively.</p>
+</li>
+<li>
+<p>vector-offline: Source code of the Windows version of the offline installation tool.</p>
+</li>
+<li>
+<p>vector-recover: A Windows downloader. The downloader itself modifies its icon and version information to disguise itself as Toshiba&rsquo;s Bluetooth assistant tool: btassist.exe. The downloader itself repeatedly accesses a fixed URL at two addresses: GET /gh/3735928545/deadbee2, checks whether the first 32 bytes of the downloaded data are &ldquo;3j9WmmDgBqyU270FTid3719g64bP4s52&rdquo;, and if so, saves the subsequent data starting from the 33rd byte to the msupd64.exe file in the temporary directory, then executes that file.</p>
+</li>
+<li>
+<p>vector-rmi: A command-line tool for sending WAP PUSH messages, capable of sending links in SMS form to mobile phones that support the WAP PUSH function. Various parameters can be customized.</p>
+</li>
+</ul>
+<h3 id="hacking-team-rcs-intrusion-methods">Hacking Team RCS Intrusion Methods</h3>
+<p>Hacking Team RCS software intrudes into targets mainly through the following three methods:</p>
+<h4 id="infecting-removable-media">Infecting Removable Media</h4>
+<p>Like the propagation methods of many Trojans, viruses and rogue software, this software first adopts this low-cost approach, infecting some removable media that can come into contact with the target, such as CD-ROMs, USB drives, etc. Even if the OS or BIOS is password-protected, it can still infect them, thereby obtaining some environmental data, such as whether the computer can access the Internet, to provide reference for subsequent actions.</p>
+<h4 id="proxy-attack">Proxy Attack</h4>
+<p>This employs software or hardware systems capable of modifying and injecting data during network sessions; in some cases, it can be injected into the system and is difficult to detect. At the same time, it can also infect executable files on the Windows platform. If the target computer downloads and executes these executable files from a website, the Agent will automatically install itself in the background without the user&rsquo;s knowledge.</p>
+<h4 id="apt">APT</h4>
+<p>When neither of the above two methods works, a combination of multiple forms of intrusion is used, employing related vulnerabilities, intrusion tools, and additional exploitation techniques. Detailed analysis and protection plans will be presented in subsequent reports.</p>
+<h3 id="hacking-team-rcs-information-upload">Hacking Team RCS Information Upload</h3>
+<p>The upload channel used for collecting information from client-side collectors is a strongly encrypted and authenticated communication process. At the same time, the design of the entire upload channel is based on complex network environments, taking into account firewalls, proxies with domain authentication capabilities, and so on, and it carries out these operations by imitating the process of a normal user browsing the web.</p>
+<p>The information collection function is accomplished through Collection Node, which collects information uploaded by clients and allows clients to download new configurations and plugins from the server. This node completes interaction by providing ASP services. This node is the only node in the entire control system that can be accessed from the outside, so its protection is also critical—for example, using measures such as firewalls for a certain degree of isolation, and also using an Anonymizer chain to hide the ASP&rsquo;s real IP address.</p>
+<p>RSSM (Mobile Collection Node) serves as a supplement to the Collection Node, accomplishing the functions of the Collection Node through means such as Bluetooth, and this node will also complete a synchronization process with the Collection Node.</p>
+<h3 id="threat-intelligence">Threat Intelligence</h3>
+<p>Judging from the current situation of the Hacking Team leak incident, the reaction it has caused is comparable to the impact of the Snowden and WikiLeaks incidents. The key lies in understanding the relevant intelligence as quickly as possible so as to activate the emergency response mechanism as quickly as possible. Both the acquisition of and response to threat intelligence reflect the degree of development of defensive capabilities. A threat intelligence service system at minimum encompasses threat monitoring and response, data analysis and organization, business intelligence and delivery, risk assessment and consulting, security hosting and application, and various other aspects, involving every link of research, products, services, operations and marketing. NSFOCUS, through a three-dimensional emergency response system spanning research, the cloud, products and services, provides enterprises and organizations with timely threat intelligence, and continuously monitors Anonymous attack incidents to ensure the smooth operation of customers&rsquo; businesses.</p>
+<p>Source: Contributed by NSFOCUS.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4292.html"><span>← Newer</span>360 Dianjing Search Promotion Golden Combination Account Analysis</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4294.html"><span>Older →</span>Security Risks After Losing Your Phone</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7039.html">iPhone Password Manager: A Cross-Platform Password Management Tool</a><span>→</span></li>
+    <li><a href="../archives/7038.html">Password Security Guidelines and Best Practices</a><span>→</span></li>
+    <li><a href="../archives/6975.html">Administrative Measures for the Filing of Network Product Security Vulnerability Collection Platforms</a><span>→</span></li>
+    <li><a href="../archives/6925.html">Macau says health code was attacked more than 3 million times from Europe and the United States</a><span>→</span></li>
+    <li><a href="../archives/6919.html">Several banks have disabled the QR code deposit function on ATMs.</a><span>→</span></li>
+    <li><a href="../archives/6915.html">Foreign Ministry: The United States has been conducting long-term surveillance on Chinese mobile phone users.</a><span>→</span></li>
+    <li><a href="../archives/6832.html">Cloudflare Blocks the Largest HTTPS DDoS Attack</a><span>→</span></li>
+    <li><a href="../archives/6460.html">US Recovers Bitcoin Ransom from Hackers</a><span>→</span></li>
+    <li><a href="../archives/6154.html">The United States announces &#34;Clean Network&#34; measures targeting China.</a><span>→</span></li>
+    <li><a href="../archives/5753.html">Cloudflare Large-Scale Network Outage</a><span>→</span></li>
+    <li><a href="../archives/5705.html">Uniqlo website leaks information of 460,000 customers</a><span>→</span></li>
+    <li><a href="../archives/5639.html">Japanese 13-Year-Old Schoolgirl Arrested by Police for Posting Pop-up Code</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

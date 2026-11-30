@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I saw a CCTV news report on cnBeta claiming that a company in Beijing could actually use satellite real-time monitoring to find cars, and the footage shown on …">
+  <meta name="author" content="William Long">
+  <title>Can Google Earth Deliver “Real-Time Satellite Monitoring”? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/803.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Can Google Earth Deliver “Real-Time Satellite Monitoring”? | Moonlight Blog">
+  <meta property="og:description" content="I saw a CCTV news report on cnBeta claiming that a company in Beijing could actually use satellite real-time monitoring to find cars, and the footage shown on …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/803.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/map.html">map</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Can Google Earth Deliver “Real-Time Satellite Monitoring”?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/map.html">map</a></p>
+    <h1>Can Google Earth Deliver “Real-Time Satellite Monitoring”?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-02-21">February 21, 2007</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I saw a CCTV news report on cnBeta claiming that a company in Beijing could actually use satellite real-time monitoring to find cars, and the footage shown on TV clearly used Google Earth (<a href="http://news.cctv.com/law/20070203/101920.shtml" target="_blank" rel="noopener noreferrer">Watch the video [with transcript]</a>
+), which may come as a surprise to many. So, does Google Earth really have the ability to provide “real-time satellite monitoring”? Let us analyze the Google Earth software itself.</p>
+<p>The “News Community” segment on the news channel aired a report saying that a Beijing company uses satellite maps to find vehicles belonging to “deadbeat debtors.” According to the report, a manager at the company uses satellite positioning every day to locate those debtors&rsquo; vehicles. The satellite tracking imagery shown in the news actually came from Google&rsquo;s Google Earth software, and Google Earth is simply incapable of high-precision, timely tracking.</p>
+<p>According to the official Google Earth homepage, Google Earth currently has four versions. The functions of each version are as follows:</p>
+<p><strong>1. Google Earth Free</strong></p>
+<p>The first version is the free Google Earth (Google Earth Free), that is, the widely used Google Earth available to all of us. This version has only the most basic functions and is free for everyone. Anyone who has used it surely knows that most of its imagery is from 2 or 3 years ago; images from just a few months ago are almost impossible to find, let alone “real-time monitoring.”</p>
+<p><strong>2. Google Earth Plus</strong></p>
+<p>The next version is Google Earth Plus (annual fee: US$20). This version offers more features, such as faster network access, import of real-time GPS (Global Positioning System) tracking (importing data from GPS devices into Google Earth; export to GPS devices is not supported), higher print resolution, email technical support, and spreadsheet import.</p>
+<p>The GPS tracking in Google Earth Plus merely outputs a located position from a GPS device into Google Earth, allowing that device&rsquo;s coordinates to be located within Google Earth. This is similar to the <a href="https://www.williamlong.info/archives/788.html" target="_blank" rel="noopener noreferrer">mobile in-car GPS device</a>
+ I mentioned earlier. Clearly, this feature cannot return real-time satellite maps.</p>
+<p><img src="https://static.williamlong.org/upload/788_2.jpg" alt="In-car GPS device" loading="lazy">
+</p>
+<p><strong>3. Google Earth Pro</strong></p>
+<p>The third version is Google Earth Pro (annual fee: US$400), with a free 7-day trial. Through the trial we found that the clarity (resolution) of Pro-version imagery is no different from that of the Free version; both use the same imagery data. In addition to Plus&rsquo;s functions, the Pro version offers better printing, can output high-quality image files, and includes more commercial layers that can be applied in various business fields such as real estate and insurance.</p>
+<p><strong>4. Google Earth Enterprise</strong></p>
+<p>Finally, there is Google Earth Enterprise, which can integrate Google Earth applications with enterprise internal systems and combine Google Earth data into an enterprise ASP (Application Service Provider — an application service provider) to make enterprise operations more efficient.</p>
+<p>Those are the four versions of Google Earth software. As we can see, none of these products has a “real-time satellite monitoring” function. Common sense tells us that “real-time satellite monitoring” would have extremely high military value and would certainly be controlled by the militaries of all countries; it could not possibly leak into civilian hands, still less be made available to everyone for free. This CCTV report lacks basic common sense, substitutes one concept for another, and is a textbook piece of fake news.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/googleearth.html" rel="tag">GoogleEarth</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/802.html"><span>← Newer</span>DreamHost&#39;s Renewal Strategy</a>
+  <a class="post-nav-link post-nav-right" href="../archives/804.html"><span>Older →</span>Google Image Search Restores Its Original Style</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5380.html">Google Earth can measure the distance and area between multiple points.</a><span>→</span></li>
+    <li><a href="../archives/4799.html">Viewing a Global Nighttime Map via Google Earth</a><span>→</span></li>
+    <li><a href="../archives/4796.html">Google Earth VR released</a><span>→</span></li>
+    <li><a href="../archives/3546.html">American Scholars Release Nuclear Explosion Simulation Map</a><span>→</span></li>
+    <li><a href="../archives/3495.html">Google Earth launches time-lapse landscape travel feature</a><span>→</span></li>
+    <li><a href="../archives/2432.html">Google Earth 6 Beta released</a><span>→</span></li>
+    <li><a href="../archives/1897.html">American netizens gather around to view North Korean Kim Jong-il&#39;s official residence.</a><span>→</span></li>
+    <li><a href="../archives/1791.html">Five Mini-Games Based on Google Earth</a><span>→</span></li>
+    <li><a href="../archives/1776.html">Simulated Submarine Diving in Google Earth</a><span>→</span></li>
+    <li><a href="../archives/1774.html">Google Earth puzzle game</a><span>→</span></li>
+    <li><a href="../archives/1702.html">Google Earth exposes a secret U.S. air base in Pakistan.</a><span>→</span></li>
+    <li><a href="../archives/1680.html">Latest Google Earth 5.0 Simplified Chinese Version Released</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

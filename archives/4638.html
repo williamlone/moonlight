@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I wonder how many of you stayed up all night to watch this year&rsquo;s WWDC developer conference. Although there was no hardware release as anticipated, the …">
+  <meta name="author" content="William Long">
+  <title>WWDC2016: Apple Updates Four Major OS Systems | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4638.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="WWDC2016: Apple Updates Four Major OS Systems | Moonlight Blog">
+  <meta property="og:description" content="I wonder how many of you stayed up all night to watch this year&rsquo;s WWDC developer conference. Although there was no hardware release as anticipated, the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4638.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">WWDC2016: Apple Updates Four Major OS Systems</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>WWDC2016: Apple Updates Four Major OS Systems</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2016-06-14">June 14, 2016</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I wonder how many of you stayed up all night to watch this year&rsquo;s WWDC developer conference. Although there was no hardware release as anticipated, the updates to the &ldquo;four major OSes&rdquo; were by no means short of highlights. iOS, macOS (OS X renamed), watchOS, and tvOS together form the Apple system matrix, which means Cook&rsquo;s ecological strategic deployment across the four major domains of mobile devices, desktop office work, wearable devices, and home entertainment has become more mature.</p>
+<p>After the keynote began, Cook announced that the number of developers had reached 13 million, an increase of 2 million over last year. Cook said the App Store has been around for eight years, and at its inception there were only 500 apps. Now there are over 2 million apps. To date, through the App Store, app downloads have exceeded 130 billion, and more than $50 billion has been paid directly to developers.</p>
+<ol>
+<li>The Dazzling iOS 10</li>
+</ol>
+<p>iOS 10 was placed last as the finale, and the presenters also spent a great deal of time introducing it.</p>
+<p>iOS 10 brings important updates to the lock screen, Siri, Maps, and several other areas, and will be pushed to all users in the fall.</p>
+<p>First, the lock screen has been redesigned. Raising the phone automatically wakes it up so you can see notifications. Calendar notifications can be tapped directly to see details. Through 3D Touch, text messages can be replied to directly from the lock screen, and third-party apps can also be accessed directly from the lock screen interface. Pressing firmly on the screen clears all notifications at once.</p>
+<p>The Control Center has been redesigned. For example, opening the camera can be done directly by swiping right.</p>
+<p>3D Touch can support real-time updated information without launching the app, and apps can be added directly to the Notification Center, and even video can be viewed.</p>
+<p>A major upgrade was made to Siri. Siri now serves 2 billion users a week. Users can send WeChat messages directly through Siri. Siri also supports ride-hailing apps such as Didi and Uber. It also supports payments, allowing users to transfer money to friends via Alipay. Apple announced that Siri will also be opened up to developers.</p>
+<p>Apple said the keyboard is also integrating Siri features. Through QuickType, Siri can make keyboard replies smarter—when someone asks where you are, Siri will directly bring up a map to tell them your location. Siri can help you plan your schedule and recommend movies, and it also supports CarPlay.</p>
+<p>Regarding the Photos feature. Apple supports facial recognition search on the phone. Apple says this recognition technology is embedded directly into the phone&rsquo;s chip, performing 11 billion calculations for each photo, and it can also recognize objects and scenes.</p>
+<p>Regarding the Maps feature. Maps will stay one step ahead of users and recommend places they may want to go; at the same time, the navigation interface is cleaner and real-time traffic information has been added; the new Maps features will be integrated into the CarPlay system. At the same time, it connects with services—through the Maps app, users can find restaurants with OpenTable, hail a ride with Uber, and pay with Apple Pay. These services will all be opened up to third-party developers.</p>
+<p>Regarding Apple Music.</p>
+<p>Apple Music now has 15 million paid subscribers, supports multitasking, can recommend music tailored to your preferences, and has added a recently played list.The Apple News app has been redesigned. This upgraded app offers a subscription feature, allowing users to read every article within the service and then receive real-time pushes from subscribed media outlets on the lock screen.</p>
+<p>Regarding HomeKit, Apple released a major update this time, launching the Home app. Through this app, you can control many smart devices in your home—essentially a smart home control platform. With this app, you can even directly turn on lights and open doors.</p>
+<p>Apple has updated the phone feature. For Chinese users, it can directly identify nuisance calls when they come in. At the same time, Apple has also improved contact cards, adding new services.</p>
+<p>In terms of messaging, rich media features have been added: you can directly send videos and web links in the text box, and directly connect to the camera to share real-time photos. For emoji, a prediction feature has been added—when the text you type is related to emoji, it will directly recommend relevant emoji.</p>
+<p>II. macOS in Name and in Reality</p>
+<p>At this year&rsquo;s WWDC developer conference, OS X was officially renamed macOS, and you can also search with Siri and then pay with Apple Pay.</p>
+<p>OS X has been in use for a long time, but its naming style is not very consistent with that of the other systems. So Apple officially renamed OS X to macOS, and its first version is called Sierra.</p>
+<p>In terms of security, users can now unlock their Macs with a watch—this feature is quite a show-off when you use it.In terms of cloud synchronization, iCloud has stronger application scenarios, and content in files on a Mac can also be seen on an iPhone. To better free up space for new files, the disk cleanup feature in macOS will go deeper.</p>
+<p>Using Apple Pay on the web has been made possible on macOS, though fingerprint verification on an iPhone is still required. Many e-commerce websites are preparing to support this feature, and it will gradually roll out in multiple regions. Picture-in-picture lets you shrink the video you are watching into a small window so that you can open other windows at the same time.</p>
+<p>Siri is now available on the Mac as well, which greatly improves the convenience of searching. It also supports dragging search results directly into local app files. Wireless copy and paste can transfer content from an iPad to a Mac.</p>
+<p>It appears that macOS has integrated these new features very well. For example, on a Mac you can ask Siri what new movies are available, and Siri will provide the corresponding search results and offer a preview on the web page. Then you purchase on the web page via Apple Pay and verify your fingerprint on an iPhone. The entire decision-making process for buying a ticket is greatly shortened, and a movie ticket is thus simply “secured”.</p>
+<p>A public beta version of macOS will be released in July, while the official version will not be released until autumn.</p>
+<p>Three, the deeply breathing watchOS</p>
+<p>Apple Watch has been on the market for two years, and this WWDC still did not update the hardware, but on the system side it released the all-new watchOS 3.This update mainly modifies details, and the response speed will be significantly improved—noticeably faster, seven times faster than version 2.0.</p>
+<p>watchOS 3 introduces a scenario-based experience in terms of interaction. Unlike the previous approach of tapping apps, the new watchOS 3 turns app scenarios into something you can bring up by pressing the Dock key to switch to the scenario interface. You can create scenario interfaces for contacts, fitness, calendar reminders, and more, and call them up at any time.</p>
+<p>Scribble is a brand-new feature introduced in watchOS 3. Simply put, Scribble allows handwriting input on Apple Watch and supports Chinese (if you watched the Demo, you&rsquo;d know that no matter how bad your Chinese handwriting is, Watch can still recognize it).</p>
+<p>Although Apple Watch cannot support 3G calls, the new watchOS 3 will support emergency calls. No matter where you are, as long as you long-press the Dock key, you can bring up the “SOS” option and make a call.</p>
+<p>The “Activity sharing” feature in watchOS 3 is like “WeChat Sports” in WeChat. But the difference is that it can display not only step count, but also standing time and exercise time together, and you can interact online via voice, voice-to-text, or the Scribble handwriting feature.</p>
+<p>For people with disabilities who have limited mobility, watchOS 3 recognizes exercise by identifying the user&rsquo;s posture when pushing a wheelchair. Of course, if you sit still for too long, it will also remind you to wiggle the wheels and move a bit.</p>
+<p>As for watch face selection, there isn&rsquo;t much of an update this time.</p>
+<p>The Mickey watch face previously available in watchOS 2 now has a couples&rsquo; &ldquo;Minnie&rdquo; version, with more color choices available.Finally, watchOS 3 introduces a &ldquo;Breathe&rdquo; feature. Users can set a time to be reminded to take a deep breath and give themselves a chance to relax. After the deep breathing session ends, it also summarizes information such as heart rate and time, so you can better get back into your next task.</p>
+<p>watchOS 3 will be released this fall.</p>
+<ol start="4">
+<li>tvOS with voice remote control</li>
+</ol>
+<p>Apple said that since the next-generation tvOS was launched last fall, there are now more than 1,300 video channels and 6,000 native apps on Apple TV. More than 100 live channels will also launch next month.</p>
+<p>At the same time, Apple announced a new remote app for Apple TV. The new remote app supports a voice assistant, allowing users to interact with the TV through Siri: simply tell Siri what program you want to watch. Currently, Siri can search across 650,000 TV programs, and it now also supports searching directly on yutube.</p>
+<p>For automatic updates, apps downloaded on your phone will also be synced and updated to Apple TV. Likewise, the Apple TV update will be pushed out this fall.</p>
+<p>Summary</p>
+<p>In addition to the &ldquo;four major OSes,&rdquo; Apple also released Swift Playgrounds to cultivate the next generation of developers through iPad.Swift Playgrounds lets children learn how to program on an iPad, and the code they write can run in real time. Learners can drag a piece of code directly from the code library to implement a certain function, which makes programming look more like a jigsaw puzzle. However, Swift Playgrounds not only offers basic programming instruction, but also has a professional writing mode.</p>
+<p>What is eye-catching is that the iPad&rsquo;s hardware features can also be used to verify how the code runs. This feels like giving a physical simulator compiler capabilities. Swift Playgrounds will be officially launched in the fall and will be available free to all schools.</p>
+<p>It can be seen that this year&rsquo;s WWDC, with no hardware unveiled, is a pure developer conference. From Apple&rsquo;s changes, it can be seen that they are embracing developers more actively.</p>
+<p>Apple spent 2 hours updating its four major systems, but there were no major revolutionary new features. What they want to do is more connections between devices, such as unlocking a computer with a watch, using Apple Pay on web pages, drawing on an iPad and then sending it to a Mac, as well as the evolution and opening up of iMessage.</p>
+<p>Therefore, to get a better experience, you still have to be enclosed within the Apple ecosystem. It is best to have every type of hardware, and preferably all of the latest generation.</p>
+<p>Source: Sina Tech</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/apple.html" rel="tag">Apple</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4637.html"><span>← Newer</span>Did Google actually do evil for Hillary?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4639.html"><span>Older →</span>How does website operations find &#34;seed users&#34;?</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7457.html">Official media refutes rumors that Apple phones can be remotely detonated</a><span>→</span></li>
+    <li><a href="../archives/7444.html">Apple shifts some production capacity back to China.</a><span>→</span></li>
+    <li><a href="../archives/7434.html">Apple announces the winners of the 2024 Apple Design Awards</a><span>→</span></li>
+    <li><a href="../archives/7410.html">Apple Cancels Electric Car Project</a><span>→</span></li>
+    <li><a href="../archives/7403.html">Apple Makes Historic Concession in the EU: The &#34;Apple Tax&#34; Cut in Half</a><span>→</span></li>
+    <li><a href="../archives/7370.html">Apple&#39;s new patent can monitor cardiac workload.</a><span>→</span></li>
+    <li><a href="../archives/7322.html">Apple is reportedly developing a foldable-screen iPad</a><span>→</span></li>
+    <li><a href="../archives/7308.html">Cook Sells 510,000 Apple Shares, Netting $41 Million</a><span>→</span></li>
+    <li><a href="../archives/7293.html">Apple responds to iPhone 12 radiation exceeding standards</a><span>→</span></li>
+    <li><a href="../archives/7287.html">Apple holds iPhone 15 launch event</a><span>→</span></li>
+    <li><a href="../archives/7284.html">Wall Street tycoon plans to short Apple</a><span>→</span></li>
+    <li><a href="../archives/7261.html">The 30th Anniversary of Apple&#39;s Entry into the Chinese Market</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

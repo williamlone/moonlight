@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Windows Server is Microsoft&rsquo;s server-oriented operating system. Server operating systems and client operating systems are different. From a hardware …">
+  <meta name="author" content="William Long">
+  <title>Windows Server Operating System Installation Tutorial | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4110.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Windows Server Operating System Installation Tutorial | Moonlight Blog">
+  <meta property="og:description" content="Windows Server is Microsoft&rsquo;s server-oriented operating system. Server operating systems and client operating systems are different. From a hardware …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4110.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Windows Server Operating System Installation Tutorial</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>Windows Server Operating System Installation Tutorial</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-01-12">January 12, 2015</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Windows Server is Microsoft&rsquo;s server-oriented operating system. Server operating systems and client operating systems are different. From a hardware perspective, servers have relatively high hardware requirements and demand high stability and security, while clients have relatively low hardware requirements. From a software perspective, Microsoft&rsquo;s server operating system software mainly includes Windows Server 2003, Windows Server 2008, Windows Server 2012, etc., and Microsoft&rsquo;s client operating system software mainly includes Windows XP, Windows 7, Windows 8, etc.</p>
+<p>Common types of servers include file servers (FTP), print servers, mail servers, Internet information servers, database servers (SQL 2000/2005), etc. Here, taking Windows Server 2003 as an example, we will explain in detail the installation and setup of Windows Server.</p>
+<p>First format the server hard drive, then insert the Windows Server disc and boot from the disc to enter the Windows Server installation program. Press Enter to begin the Windows Server 2003 installation.</p>
+<p><img src="https://static.williamlong.org/upload/4110_1.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>On the software license agreement screen, press F8 to accept the agreement and proceed to the next step. The installation program will automatically search for operating systems already installed on the system and prompt the user to select the partition where the operating system will be installed.</p>
+<p><img src="https://static.williamlong.org/upload/4110_2.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>After selection, the system will ask which file system to use when formatting the partition. To take advantage of the security and stability features of Windows Server 2003, choose the NTFS partition.</p>
+<p><img src="https://static.williamlong.org/upload/4110_3.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>After configuring the relevant installation information, the installation program begins copying system files from the CD to the hard drive. Once the files have been copied, the installation program will prompt you to restart the computer.</p>
+<p><img src="https://static.williamlong.org/upload/4110_4.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>After restarting, the installation program begins collecting the necessary installation information and displays the estimated time to complete the installation in the lower-left corner.</p>
+<p><img src="https://static.williamlong.org/upload/4110_5.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>Once the basic installation is complete, the system displays the &ldquo;Regional and Language Options&rdquo; dialog box. Generally, click the &ldquo;Next&rdquo; button and select the default settings to proceed to the next step. The system then displays the &ldquo;Customize Software&rdquo; dialog box, where you enter your name and organization information.</p>
+<p><img src="https://static.williamlong.org/upload/4110_6.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>Click the &ldquo;Next&rdquo; button, and the system prompts you to enter the product key. If a valid product key cannot be provided, the system will be unable to continue the installation.</p>
+<p><img src="https://static.williamlong.org/upload/4110_7.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>After entering it, click the &ldquo;Next&rdquo; button, and the system displays the &ldquo;Licensing Modes&rdquo; dialog box, where you need to set the licensing mode. Windows Server 2003 supports two licensing modes, namely &ldquo;Per Server&rdquo; mode and &ldquo;Per User&rdquo; mode. For servers, you can set how many clients are allowed to connect to this server simultaneously; for stand-alone users, simply choose the default setting.</p>
+<p><img src="https://static.williamlong.org/upload/4110_8.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>Click the &ldquo;Next&rdquo; button, and the system displays the &ldquo;Computer Name and Administrator Password&rdquo; dialog box. Set the computer name and administrator password.</p>
+<p><img src="https://static.williamlong.org/upload/4110_9.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>Click the &ldquo;Next&rdquo; button, and the system displays the &ldquo;Networking Settings&rdquo; dialog box.</p>
+<p>You can select the &ldquo;Typical settings&rdquo; radio button to configure the system using the default method, or select the &ldquo;Custom settings&rdquo; radio button to manually configure the network.<img src="https://static.williamlong.org/upload/4110_10.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>Click the &ldquo;Next&rdquo; button, and the system displays the &ldquo;Workgroup or Computer Domain&rdquo; dialog box. Set the workgroup or computer domain where the computer resides.</p>
+<p><img src="https://static.williamlong.org/upload/4110_11.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>Click the &ldquo;Next&rdquo; button, and the installation program will begin installing the &ldquo;Start&rdquo; options and registering components, etc. After waiting for a period of time, the system login interface appears.</p>
+<p><img src="https://static.williamlong.org/upload/4110_12.jpg" alt="Windows Server Operating System Installation Tutorial" loading="lazy">
+</p>
+<p>Press the Ctrl-Alt-Delete key combination to enter the system, and the &ldquo;Manage Your Server&rdquo; window is displayed, in which you can configure the &quot;</p>
+<p>&ldquo;file server&rdquo;, &ldquo;print server&rdquo;, &ldquo;IIS server&rdquo;, &ldquo;mail server&rdquo;, &ldquo;domain controller&rdquo;, &ldquo;DNS server&rdquo;, and &ldquo;DHCP server&rdquo;, etc. At this point, you can proceed to the detailed service configuration phase of Windows Server. The specific configuration points will be introduced later in this article.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/windows.html" rel="tag">Windows</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4109.html"><span>← Newer</span>The Death of Open Source</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4111.html"><span>Older →</span>Five Key Elements of P2P Online Lending Investment</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7443.html">Windows Blue Screen of Death Occurs on a Global Scale</a><span>→</span></li>
+    <li><a href="../archives/7166.html">Microsoft opens the new Phone Link app on Windows</a><span>→</span></li>
+    <li><a href="../archives/6778.html">Microsoft will disable the SMB1 transfer protocol in Win11.</a><span>→</span></li>
+    <li><a href="../archives/6579.html">Windows 11 official version rollout</a><span>→</span></li>
+    <li><a href="../archives/6475.html">Microsoft releases Windows 11 operating system</a><span>→</span></li>
+    <li><a href="../archives/6456.html">Microsoft to unveil its next-generation Windows system</a><span>→</span></li>
+    <li><a href="../archives/6158.html">Microsoft responds to &#34;cutting off Windows supply to China&#34;: Rumor</a><span>→</span></li>
+    <li><a href="../archives/5584.html">Microsoft will end support for Windows 7 in January next year</a><span>→</span></li>
+    <li><a href="../archives/5481.html">Microsoft Urgently Halts Windows 10 Update</a><span>→</span></li>
+    <li><a href="../archives/4977.html">Ransomware Recovery Software for Windows XP Systems</a><span>→</span></li>
+    <li><a href="../archives/4688.html">Windows 10 Anniversary Update is officially available for download starting today</a><span>→</span></li>
+    <li><a href="../archives/4684.html">Is Windows 10 no longer a free upgrade? Here&#39;s a new method</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

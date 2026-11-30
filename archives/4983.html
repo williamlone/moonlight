@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today, at the Artificial Intelligence Summit Forum of the Wuzhen Go Summit, Demis Hassabis, the father of AlphaGo and founder of DeepMind, and David Silver, …">
+  <meta name="author" content="William Long">
+  <title>AlphaGo in Depth | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4983.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="AlphaGo in Depth | Moonlight Blog">
+  <meta property="og:description" content="Today, at the Artificial Intelligence Summit Forum of the Wuzhen Go Summit, Demis Hassabis, the father of AlphaGo and founder of DeepMind, and David Silver, …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4983.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">AlphaGo in Depth</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>AlphaGo in Depth</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2017-05-24">May 24, 2017</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today, at the Artificial Intelligence Summit Forum of the Wuzhen Go Summit, Demis Hassabis, the father of AlphaGo and founder of DeepMind, and David Silver, Chief Scientist of DeepMind, revealed important information about AlphaGo and what AlphaGo really means. This allows people to understand in detail the secrets behind AlphaGo.</p>
+<p><strong>What is AlphaGo?</strong></p>
+<p>AlphaGo is the first program to defeat a human professional Go player and to defeat a Go world champion, and is one of the strongest players in the history of Go. In March 2016, watched by more than 100 million viewers worldwide, AlphaGo played five games and ultimately defeated Go world champion Lee Sedol with an overall score of 4 to 1. This match became an important milestone in the field of artificial intelligence. In the past, some experts predicted that it would take ten years for artificial intelligence to be capable of defeating human professional players. After this match, AlphaGo, with its &ldquo;creative and ingenious&rdquo; style of play, joined the ranks of the highest professional title in the Go world—professional 9-dan—becoming the first non-human player in history to receive this honor.</p>
+<p><strong>How is AlphaGo trained?</strong></p>
+<p>For a long time, Go has been regarded as the most challenging traditional game for artificial intelligence.</p>
+<p>This is not only because Go contains a vast search space, but also because evaluating the position of a move is far more difficult than simple heuristic algorithms can handle.
+To cope with the enormous complexity of Go, AlphaGo employs a novel machine learning technique that combines the strengths of supervised learning and reinforcement learning. Through training, it forms a policy network that takes the board position as input and generates a probability distribution over all feasible move locations. Then, it trains a value network to predict the outcome of self-play, using a scale from -1 (an absolute win for the opponent) to 1 (an absolute win for AlphaGo), to predict the result of all feasible move locations. Both networks are powerful in their own right, and AlphaGo integrates these two networks into a probabilistic Monte Carlo tree search (MCTS), achieving its true advantage. Finally, the new version of AlphaGo generates a large number of self-play games, providing training data for the next generation version, and this process repeats in a cycle.</p>
+<p><strong>How does AlphaGo decide where to play?</strong></p>
+<p>After obtaining the game information, AlphaGo uses the policy network to explore which locations simultaneously have high potential value and high probability, and then determines the best move location. At the end of the allotted search time, the location most frequently examined by the system during the simulation process becomes AlphaGo&rsquo;s final choice. After initial whole-board exploration and continuous deliberation on the best moves during the process, AlphaGo&rsquo;s search algorithm can add approximate human intuition to its computational power.</p>
+<p><strong>Data comparison of AlphaGo across generations</strong></p>
+<p>DeepMind roughly divides AlphaGo into several versions:</p>
+<p>The first generation is AlphaGo Fan, which defeated Fan Hui. Compared with previous Go software such as Zen/Crazy Stone, its playing strength was 4 stones higher.</p>
+<p>The second generation is AlphaGo Lee, which defeated Lee Sedol. Compared with the previous generation, its playing strength was 3 stones higher.</p>
+<p>The third generation is Ke Jie&rsquo;s current opponent, and also the one that won 60 consecutive games earlier this year: AlphaGo Master. Compared with the version that defeated Lee Sedol, its playing strength was again improved by 3 stones.</p>
+<p><img src="https://static.williamlong.org/upload/4983_1.jpg" alt="Alphago" loading="lazy">
+</p>
+<p>The new version of AlphaGo being &ldquo;three stones stronger&rdquo; than the old version of AlphaGo greatly surprised Ke Jie. Jiang Zhujiu and Rui Naiwei specifically sought out Hassabis to confirm what exactly this &ldquo;three stones&rdquo; meant, and Hassabis clearly stated that it meant placing three stones on the board in advance. Rui Naiwei privately joked that she would be willing to play a game against AlphaGo while receiving a three-stone handicap.</p>
+<p>AlphaGo Lee and AlphaGo Master are fundamentally different.</p>
+<p>The new version of AlphaGo Master uses a single TPU for computation and possesses stronger policy/value networks. Thanks to the application of more efficient algorithms, its computational load is only one-tenth that of the previous generation, AlphaGo Lee. Therefore, a single TPU machine is sufficient to support it.</p>
+<p>The older version, AlphaGo Lee, used 50 TPUs for computation, calculating 50 moves ahead with each search, at a computation speed of 10,000 positions per second.</p>
+<p>By comparison, IBM Deep Blue, which defeated Kasparov 20 years ago, could search and calculate 100 million positions. Silva stated that AlphaGo does not need to search that many positions.</p>
+<p>Based on public information, it can be inferred that the technical principles of AlphaGo 2.0 are vastly different from before:</p>
+<ol>
+<li>
+<p>It abandoned supervised learning and no longer used 30 million human game records for training. This was originally AlphaGo&rsquo;s most impressive algorithm and an unavoidable core condition of today&rsquo;s mainstream machine learning: reliance on high-quality data. In this specific problem, this constraint has once again been broken through.</p>
+</li>
+<li>
+<p>It abandoned Monte Carlo tree search and no longer performs brute-force computation. Theoretically, the dumber the algorithm, the more brute-force computation is needed as a supplement. The smarter the algorithm, the more brute-force computation can be greatly reduced. Judging from the historical behavior of AlphaGo 2.0&rsquo;s &ldquo;alias&rdquo; Master, it played moves very quickly, making a move roughly every 10 seconds. Such speed very likely means it abandoned brute-force computation.</p>
+</li>
+<li>
+<p>It greatly strengthened the role of reinforcement learning. The algorithm that previously played a supporting role has officially become the main workhorse.</p>
+</li>
+</ol>
+<p>Think about how inspiring it is: two idiot machines, following the rules of making moves and winning, start from random moves and spar day and night, sum up experience, engage in constant criticism and self-criticism, and after a week they finally achieve greatness.
+Under such an algorithm, AlphaGo 2.0 has extremely low computational resource overhead: input the current board position into the neural network, current flows through, and the output is the best move. I suspect that under such an algorithm, it might be possible to work with just a single GPU, with the energy consumed per move approaching that of the human brain.</p>
+<p>In other words, DeepMind&rsquo;s goal is to build artificial general intelligence. So-called artificial general intelligence means, first, that AI has the ability to learn, and second, that it can draw inferences from one instance and perform various different tasks. How to reach this goal? Hassabis says there are two tools: deep learning and reinforcement learning.</p>
+<p>AlphaGo is the combination of deep learning and reinforcement learning. AlphaGo is also a step toward DeepMind&rsquo;s goal of artificial general intelligence, although for now it is more focused on the field of Go.</p>
+<p>Hassabis expressed the hope that through AlphaGo research, machines can acquire intuition and creativity.</p>
+<p>The so-called intuition here is preliminary perception obtained directly through experience. It cannot be expressed, but its existence and correctness can be confirmed through behavior.</p>
+<p>And creativity is the ability to produce novel or unique ideas by combining existing knowledge. AlphaGo has clearly demonstrated these abilities, although in a limited domain.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/go.html" rel="tag">GO</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4982.html"><span>← Newer</span>In the first game of the man-versus-machine match, AlphaGo defeated Ke Jie.</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4984.html"><span>Older →</span>Man vs. Machine Match Game 2: Ke Jie resigns in the middlegame, AlphaGo wins</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4945.html">AlphaGo: Humanity&#39;s millennia-old way of playing Go is wrong</a><span>→</span></li>
+    <li><a href="../archives/4501.html">Chen Jing: Google&#39;s Go Algorithm Has Flaws and Cannot Reach the Highest Human Level</a><span>→</span></li>
+    <li><a href="../archives/4496.html">Google&#39;s Artificial Intelligence Software Defeats European Go Champion</a><span>→</span></li>
+    <li><a href="../archives/7554.html">Shin Jinseo 9-dan defeats KataGo in a handicap game.</a><span>→</span></li>
+    <li><a href="../archives/7552.html">Shin Jinseo 9-dan challenges KataGo with a two-stone handicap</a><span>→</span></li>
+    <li><a href="../archives/7360.html">Playing Go Well with AI: A Curated Selection of Go Software for Desktop and Mobile</a><span>→</span></li>
+    <li><a href="../archives/5226.html">Ke Jie loses to Go AI in a handicap game</a><span>→</span></li>
+    <li><a href="../archives/5185.html">AlphaGo launches a Go teaching tool</a><span>→</span></li>
+    <li><a href="../archives/5175.html">Google launches &#34;Searching for Go Pioneers&#34; youth Go promotion campaign</a><span>→</span></li>
+    <li><a href="../archives/5132.html">The new version of AlphaGo will be used for drug research and development</a><span>→</span></li>
+    <li><a href="../archives/5131.html">Self-Taught Master AlphaGo Zero Bursts onto the Scene</a><span>→</span></li>
+    <li><a href="../archives/4995.html">What exactly happened in the three games between Ke Jie and AlphaGo?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

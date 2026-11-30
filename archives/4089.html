@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="On December 25, the domestic vulnerability reporting platform WooYun disclosed on its official website that a large amount of 12306 user data was spreading …">
+  <meta name="author" content="William Long">
+  <title>Massive User Data Leak at 12306 | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4089.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Massive User Data Leak at 12306 | Moonlight Blog">
+  <meta property="og:description" content="On December 25, the domestic vulnerability reporting platform WooYun disclosed on its official website that a large amount of 12306 user data was spreading …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4089.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Massive User Data Leak at 12306</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>Massive User Data Leak at 12306</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2014-12-25">December 25, 2014</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>On December 25, the domestic vulnerability reporting platform WooYun disclosed on its official website that a large amount of 12306 user data was spreading wildly across the Internet, including user accounts, plaintext passwords, ID card numbers, email addresses and other information.</p>
+<p>Regarding this 12306 user data leak incident, a domestic security research team verified the accuracy of the report and obtained the sample data mentioned in the article. The file was titled &ldquo;12306 Email-Password-Name-ID Card-Mobile (After-sales Group: 31109xxxx).txt&rdquo;, containing a total of 131,653 records with a file size of 14M. A random sample of accounts (about 50) all successfully logged into 12306, proving that the batch of data was accurate. As for the plaintext user passwords appearing in it, the team preliminarily speculated that existing user data was used for &ldquo;credential stuffing&rdquo;.</p>
+<p>In response to the user information leak, the 12306 official website subsequently issued an announcement stating that after investigation, all the leaked information contained users&rsquo; plaintext passwords, and claiming that all user passwords in the 12306 website database are non-plaintext conversion codes encrypted multiple times, while implying that the users&rsquo; plaintext passwords were leaked by third-party ticket-grabbing software.</p>
+<p>Previously, 12306 had been exposed for vulnerabilities multiple times. As early as January this year, some netizens reported that the 12306 ticket booking website could be used to complete ticket bookings using fake passports and fake ID cards. Afterwards, a guide on using 12306 vulnerabilities to buy tickets and select upper or lower berths was forwarded online. On July 15 this year, WooYun again exposed a vulnerability in the 12306 ticket purchasing software, whereby one person could buy tickets for an entire carriage.</p>
+<p><img src="https://static.williamlong.org/upload/4090_1.jpg" alt="12306 data leak" loading="lazy">
+</p>
+<p>Besides vulnerabilities in the 12306 website itself, the large number of third-party ticket-grabbing platforms that have emerged in recent years have also become a possible channel for user data leaks. Experts say that to make ticket purchasing faster, third-party platforms may skip some steps when running. Most of these programs have not undergone security testing, so their security is hard to guarantee. Users should try to buy tickets through the official website and avoid third-party ticket-purchasing channels.</p>
+<p>At present, public security authorities have intervened in the investigation.</p>
+<p>Brief comment: I think the leak of user data from the 12306 website may have been caused by vulnerabilities in 12306&rsquo;s own website that invited database scraping, leading to the leakage of information such as user accounts, ID numbers and email addresses; others then used the accounts and emails to perform credential-stuffing attacks against CSDN and Tianya to obtain plaintext passwords. The likelihood of ticket-grabbing software leaking user data is relatively small, because ticket-grabbing software usually does not store information such as user ID numbers.</p>
+<p><img src="https://static.williamlong.org/upload/4089_1.jpg" alt="12306 data leak" loading="lazy">
+</p>
+<p>Follow-up report: News on December 26: China Railway&rsquo;s official Weibo account announced on the 26th that railway police have quickly arrested the suspect in the 12306 leak incident. The case is currently under trial.The following is the full text of the official announcement:</p>
+<p><strong>Railway public security organs quickly apprehended criminal suspects who stole others&rsquo; electronic information</strong></p>
+<p>On the evening of December 25, 2014, the railway public security organs apprehended the criminal suspects suspected of stealing and leaking others&rsquo; electronic information. Investigation revealed that the suspects, Jiang XX and Shi XX, by collecting encrypted usernames leaked from a certain gaming website on the Internet and several other websites, attempted to log in to other websites to conduct &ldquo;credential stuffing,&rdquo; illegally obtaining other information about users and seeking illegal profits.</p>
+<p>The railway public security organs remind all passengers that, in order to protect the security of your personal electronic information, do not use the same password for logging in to the 12306 website as you use on other websites, and do not purchase tickets through third-party websites.</p>
+<p>At present, the case is under trial.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4088.html"><span>← Newer</span>Apple announces 2014 App Store most popular list</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4090.html"><span>Older →</span>Several ticket-grabbing software providers respond to the 12306 data leak</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7039.html">iPhone Password Manager: A Cross-Platform Password Management Tool</a><span>→</span></li>
+    <li><a href="../archives/7038.html">Password Security Guidelines and Best Practices</a><span>→</span></li>
+    <li><a href="../archives/6975.html">Administrative Measures for the Filing of Network Product Security Vulnerability Collection Platforms</a><span>→</span></li>
+    <li><a href="../archives/6925.html">Macau says health code was attacked more than 3 million times from Europe and the United States</a><span>→</span></li>
+    <li><a href="../archives/6919.html">Several banks have disabled the QR code deposit function on ATMs.</a><span>→</span></li>
+    <li><a href="../archives/6915.html">Foreign Ministry: The United States has been conducting long-term surveillance on Chinese mobile phone users.</a><span>→</span></li>
+    <li><a href="../archives/6832.html">Cloudflare Blocks the Largest HTTPS DDoS Attack</a><span>→</span></li>
+    <li><a href="../archives/6460.html">US Recovers Bitcoin Ransom from Hackers</a><span>→</span></li>
+    <li><a href="../archives/6154.html">The United States announces &#34;Clean Network&#34; measures targeting China.</a><span>→</span></li>
+    <li><a href="../archives/5753.html">Cloudflare Large-Scale Network Outage</a><span>→</span></li>
+    <li><a href="../archives/5705.html">Uniqlo website leaks information of 460,000 customers</a><span>→</span></li>
+    <li><a href="../archives/5639.html">Japanese 13-Year-Old Schoolgirl Arrested by Police for Posting Pop-up Code</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

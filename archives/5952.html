@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A team from the Institute of Computing Technology at the Chinese Academy of Sciences launched the &ldquo;Mulan&rdquo; programming language, which was …">
+  <meta name="author" content="William Long">
+  <title>The programming language independently developed by the Chinese Academy of Sciences has been accused of being a Python wrapper. | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/5952.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The programming language independently developed by the Chinese Academy of Sciences has been accused of being a Python wrapper. | Moonlight Blog">
+  <meta property="og:description" content="A team from the Institute of Computing Technology at the Chinese Academy of Sciences launched the &ldquo;Mulan&rdquo; programming language, which was …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/5952.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The programming language independently developed by the Chinese Academy of Sciences has been accused of being a Python wrapper.</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>The programming language independently developed by the Chinese Academy of Sciences has been accused of being a Python wrapper.</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2020-01-17">January 17, 2020</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>A team from the Institute of Computing Technology at the Chinese Academy of Sciences launched the &ldquo;Mulan&rdquo; programming language, which was &ldquo;completely independently designed, developed and implemented.&rdquo; However, many developers found that the unpacked Mulan language is actually built on top of Python, compiling the environments, packages and projects built with Python into a single executable file. It appears that Mulan only creates an interface at the top level, delegating much of the underlying compilation, optimization and other work to the original Python. The &ldquo;Mulan&rdquo; programming language is a rebranded product of the Python language.</p>
+<p>In response to this online questioning, on January 17, project leader Liu Lei, an employee of the Compiler Laboratory at the Institute of Computing Technology, Chinese Academy of Sciences, published a response on ScienceNet, stating that the Mulan language&rsquo;s compiler for 8-bit microcontrollers was developed by his team, while the compiler for 32-bit microcontrollers was a secondary development based on Python&rsquo;s open-source compiler, but that in interviews he had exaggerated the Mulan programming language and compiler as being completely independently developed.</p>
+<p>Liu Lei&rsquo;s full statement regarding the &ldquo;Mulan&rdquo; programming language is as follows:</p>
+<blockquote>
+<p>I am an employee of the Compiler Laboratory at the Institute of Computing Technology, Chinese Academy of Sciences. Based on my research achievements in compiler technology, I founded Zhongke Zhixin (Beijing) Technology Co., Ltd., which focuses on youth programming education and designs and develops products such as programming languages, compilers and integrated development environments.</p>
+<p>In order to better popularize computational thinking in primary and secondary schools, I led a team to develop a programming language called &ldquo;Mulan.&rdquo;</p>
+<p>It consists of three components: First, the language specification draws on and extends the features of the Lua language, adding new features such as data expression methods; second, a visual programming environment supporting programming education for children has been developed; third, for 8-bit AVR microcontrollers, a corresponding compiler and runtime system have been implemented, and a virtual machine capable of simulating multitasking execution has been developed. The above products have been used to carry out programming popularization activities for 100,000 person-times in hundreds of primary and secondary schools.
+For STM32 microcontrollers, we conducted secondary development based on the Python open-source compiler, that is, first converting the source program of the Mulan language into Python&rsquo;s intermediate representation (AST), and then running it on the Python virtual machine. This is the reason why the development and runtime environments include the Python system.</p>
+<p>In an interview with the media on January 15, in my introduction to the Mulan programming language, I made the following mistakes:</p>
+<ol>
+<li>
+<p>The Mulan programming language is mainly used for primary and secondary education, but in the introduction it was expanded to the field of intelligent IoT.</p>
+</li>
+<li>
+<p>The compiler of the Mulan language on 8-bit microcontrollers was developed by this team, and the compiler on 32-bit microcontrollers was secondary development based on the Python open-source compiler, but in the interview the Mulan programming language and compiler were exaggerated as being completely independently developed.</p>
+</li>
+</ol>
+<p>Regarding the adverse impact caused on the Internet this time, I solemnly apologize and express my sincere apologies for the adverse consequences brought to the Chinese Academy of Sciences and the Institute of Computing Technology of the Chinese Academy of Sciences. I thank everyone for their supervision and criticism, and I will deeply reflect on this and ensure that similar problems do not occur again.</p>
+</blockquote>
+<p>Previously, according to reports by China News Service and several other media outlets, the Institute of Computing Technology of the Chinese Academy of Sciences officially released on January 15 the &ldquo;Mulan&rdquo; programming language system, independently developed by the compiler technology team of the institute&rsquo;s State Key Laboratory of Computer Architecture and aimed at new-generation artificial intelligence and Internet of Things applications, and launched the &ldquo;Mulan&rdquo; open-source software package for users worldwide to download free of charge.</p>
+<p>The download channel for &ldquo;Mulan&rdquo; is on the website of a company named &ldquo;Zhongke Zhixin.&rdquo; According to the company&rsquo;s homepage, Zhongke Zhixin (Beijing) Technology Co., Ltd. is an incubated enterprise of the Institute of Computing Technology of the Chinese Academy of Sciences, established originating from the State Key Laboratory of Computer Architecture of the Institute of Computing Technology, CAS.</p>
+<p>The &ldquo;Mulan&rdquo; programming language is a key product of the company. The corporate introduction states that &ldquo;Mulan&rdquo; is &ldquo;a programming language with independent Chinese intellectual property born specifically for artificial intelligence education, independently developed by Zhongke Zhixin. In its language design, it shields the characteristics of any other programming language designed for adults, such as the complexity of debugging in the programming environment, so that students are not encumbered by details at the beginning of learning a programming language, and it has characteristics such as being easier to understand, easier to learn, easier to read, and easier to maintain; it also supports cross-platform operation and is well compatible with Android, UNIX, and Windows.&rdquo;</p>
+<p>Some computer industry insiders said that, judging from what can be ascertained so far, the &ldquo;Mulan&rdquo; language is more like a &quot;</p>
+<p>a &ldquo;shell-wrapped&rdquo; product. &ldquo;This software is just a thin shell wrapped around the Python language, and a rather simple one at that—essentially an interface, it didn&rsquo;t even change the icon.&rdquo;
+According to previous reports, Liu Lei introduced that &ldquo;Mulan&rdquo; is a programming language completely independently designed, developed and implemented by the team at the Institute of Computing Technology, Chinese Academy of Sciences, and its accompanying compiler and integrated development tools were also entirely independently implemented by the team, &ldquo;it is a programming language whose core technology we truly master.&rdquo;</p>
+<p>He introduced that &ldquo;Mulan&rdquo; is positioned as a programming language for developing the next generation of important applications—IoT applications—to build an IoT intelligent execution platform. It adopts the latest programming language design concepts and compilation techniques. At the device processing layer, where performance is a consideration, it provides programming features for lightweight IoT devices and domain-specific accelerators; at the application layer, it provides a programming language for general-purpose computing devices and supports customized metaprogramming across multiple domains.</p>
+<p>It is understood that independently developed programming software, artificial intelligence textbooks, and teaching equipment built on &ldquo;Mulan&rdquo; have now been put into use in primary and secondary schools and kindergartens. As of now, the application scope of &ldquo;Mulan&rdquo; covers 700 primary and secondary schools across 18 provinces and cities in China.</p>
+<p>Business registration information shows that the 70% controlling shareholder of Zhongke Zhixin (Beijing) Technology Co., Ltd. is Zhongke Bianyi (Beijing) Technology Co., Ltd., and the controlling shareholder of the latter is none other than Liu Lei.</p>
+<p>The website of the State Key Laboratory of Computer Architecture at the Institute of Computing Technology, Chinese Academy of Sciences, shows that Liu Lei, Ph.D. and first-grade engineer, has extensive research and engineering experience in programming languages and parallel compilation technology. He has successively undertaken sub-projects of the National 863 Program and the National Core High-end Generic Chips and Basic Software Major Project. The technical achievements he has developed have reached the world&rsquo;s advanced level, and he has published more than 10 papers at several top international conferences and authoritative journals. The acceleration effect of the automatic parallelizing compiler he developed is significantly better than that of the world&rsquo;s best commercial compiler, the Intel compiler.</p>
+<p>Python was invented in 1991 by the Dutchman Guido van Rossum. It is a cross-platform computer programming language and has attracted attention in recent years due to the popularity of machine learning.</p>
+<p>Follow-up: A claim learned by reporters from within the Institute of Computing Technology, Chinese Academy of Sciences, is that the cause of the &ldquo;Mulan skin-changing&rdquo; incident was that &ldquo;employees in the compiler group started a company and exaggerated the research results for the company&rsquo;s benefit, and the institute was unaware,&rdquo; and the leaders of the institute were &ldquo;furious&rdquo; about this.</p>
+<p>On January 19, the Institute of Computing Technology, Chinese Academy of Sciences, issued a statement on its official website regarding this matter, saying: &ldquo;The person involved, Liu Lei, is alleged to have committed the research misconduct of deception and false statements in the act of claiming &lsquo;fully independent research and development,&rsquo; and has been suspended for inspection.&rdquo; </p>
+<p>Source: The Paper</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/software.html" rel="tag">Software</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/5951.html"><span>← Newer</span>The Story of Losing a DJI Drone in a Crash</a>
+  <a class="post-nav-link post-nav-right" href="../archives/5953.html"><span>Older →</span>Follow-up on the CAS &#34;Mulan&#34;: the person involved was demoted and barred from promotion for five years</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
+    <li><a href="../archives/6694.html">Using Regular Expressions for Chinese Typography</a><span>→</span></li>
+    <li><a href="../archives/6676.html">Top 10 Recommended Foreign Online Storage Services</a><span>→</span></li>
+    <li><a href="../archives/6410.html">LiveWebinar Video Conferencing System</a><span>→</span></li>
+    <li><a href="../archives/6144.html">India Bans Another 47 Chinese Apps</a><span>→</span></li>
+    <li><a href="../archives/6116.html">The Indian government bans 59 Chinese software apps.</a><span>→</span></li>
+    <li><a href="../archives/6020.html">Why are more and more Internet users turning to anonymity?</a><span>→</span></li>
+    <li><a href="../archives/5953.html">Follow-up on the CAS &#34;Mulan&#34;: the person involved was demoted and barred from promotion for five years</a><span>→</span></li>
+    <li><a href="../archives/5951.html">The Story of Losing a DJI Drone in a Crash</a><span>→</span></li>
+    <li><a href="../archives/5814.html">How was ZAO, the face-swapping app from the Momo family, created?</a><span>→</span></li>
+    <li><a href="../archives/5586.html">Installing the TCP BBR congestion algorithm on CentOS 7</a><span>→</span></li>
+    <li><a href="../archives/5415.html">Why haven&#39;t VR products taken off?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

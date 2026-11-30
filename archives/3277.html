@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Many people have consulted me (Mr. Zhao) about how Baidu determines whether an article is pseudo-original or original, what kind of articles Baidu likes, what …">
+  <meta name="author" content="William Long">
+  <title>How do search engines determine which articles are valuable? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3277.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How do search engines determine which articles are valuable? | Moonlight Blog">
+  <meta property="og:description" content="Many people have consulted me (Mr. Zhao) about how Baidu determines whether an article is pseudo-original or original, what kind of articles Baidu likes, what …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3277.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How do search engines determine which articles are valuable?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/seo.html">seo</a></p>
+    <h1>How do search engines determine which articles are valuable?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-11-11">November 11, 2012</time>
+      <span aria-hidden="true">·</span>
+      21 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Many people have consulted me (Mr. Zhao) about how Baidu determines whether an article is pseudo-original or original, what kind of articles Baidu likes, what kind of articles are more likely to rank for long-tail keywords, and so on. Faced with these questions, I often don&rsquo;t know how to answer. If I give a relatively general answer, such as emphasizing user experience, being meaningful, and so on, the questioners will feel that I am just brushing them off, and they often complain that these answers are too vague. But I can&rsquo;t offer anything more specific either—after all, I am not Baidu, and how could I presume to map out the landscape for you when it comes to specific algorithms?</p>
+<p>For this reason, I began writing this &ldquo;If It Were Me&rdquo; series of articles. In this series, I assume that if I were racking my brains to provide netizens with better search services, what would I do, how would I treat article content, how would I treat external links, how would I treat website structure, and other such site elements. Of course, my technical ability is limited, so I can only write about things I understand a little. As for Baidu and other commercial search engines, they have a large number of people more outstanding than me, and I believe their algorithms and the way they handle problems are far more sophisticated than mine. The reason I write these things is simply to offer a modest spur to induce others to come forward with valuable contributions, and I hope that after reading them, you will have a general idea in mind. After all, after walking the road of SEO for a while, no one can really be anyone else&rsquo;s teacher; these views are for reference only.</p>
+<p>************Important Statement*******************************</p>
+<p>Here, I want to solemnly declare that all the ideas, algorithms, and programs involved in this series of articles were not written by me; they were all collected from publicly available materials. At the same time, I believe everyone can understand that if these freely available public materials can achieve such a level, then there is even less need to mention those commercial secrets.</p>
+<p>******************************************************</p>
+<p>Alright, let&rsquo;s begin.</p>
+<p>If it were me, what kind of articles would I like? I would like the articles that my users like. If a judgment standard must be added, there are no more than two types: 1. Original and liked by users. 2. Non-original and liked by users. Here, my attitude is very clear: fake originality is non-original. So what kind of articles do users like? Obviously, some new viewpoints and new knowledge are often what users like. That is to say, usually original articles are what users like, and even if users do not like them, original sites, as producers of fresh content, should also receive certain protection. So does it necessarily mean that users do not like non-original articles? Certainly not. Some sites often have content formed by collecting, organizing, and aggregating information, so these sites are valuable to users, and their corresponding articles should rightly receive better rankings.</p>
+<p>It is thus evident that I only need to focus on two types of articles: first, original articles; second, articles on valuable information aggregation sites.</p>
+<p>First, it must be made clear that the scope of this discussion is limited to content pages, not topic pages, list pages, or home pages.</p>
+<p>So before I distinguish between these two types of articles, I need to first collect information. This article does not elaborate on the spider program portion. After the spider program downloads the webpage information, in the content processing module, I need to first denoise the content.</p>
+<p>Content denoising is not, as is often mistakenly assumed, merely removing code. For me, I also need to remove the text of non-body content on the page, such as navigation bars, footer text, and various article lists. After removing their influence, I will obtain a text passage containing only the body content of the webpage. Friends who have written collection rules as webmasters should know that this is not difficult. But a search engine is, after all, a program, and it is impossible to write something like collection rules for every site, so I need to establish a set of denoising algorithms.</p>
+<p>Before that, let us first clarify our purpose.</p>
+<p><img src="https://static.williamlong.org/upload/3277_1.jpg" alt="SEO" loading="lazy">
+</p>
+<p>In the figure above, it is obvious that Content 1 is what users need most, Content 2 is what users may be interested in, and the rest is all invalid noise.In light of this, we can identify the following characteristics:</p>
+<ol>
+<li>
+<p>All the call lists are contained within a single information block, which is largely composed of <a> tags. Even if there is content outside the <a> tags, its text is basically fixed and appears repeatedly across many pages within the site, making it relatively easy to identify.</p>
+</li>
+<li>
+<p>Content 2 is generally adjacent to Content 1. Moreover, the link anchor text in Content 2 is relevant to Content 1.</p>
+</li>
+<li>
+<p>The Content 1 portion is a mixture of textual text content and <a> tags, and under normal circumstances, the textual text content is unique within the set of pages on the website.</p>
+</li>
+</ol>
+<p>In light of this, I adopt the well-known tag-tree approach to decompose the content page.</p>
+<p>From the perspective of the tag layout of a web page, a web page provides content through a number of information blocks, and these information blocks are delineated by specific tags. Common tags include <div><ul><li><p><table><tr><td>, etc. Following these tags, we decompose the web page into a tree structure.</p>
+<p><img src="https://static.williamlong.org/upload/3277_2.jpg" alt="SEO" loading="lazy">
+</p>
+<p>The image above is a simple tag tree I drew by hand. In this way, I can identify each information block very easily. Then I set a certain threshold A as the content ratio threshold. The content ratio threshold is the ratio of the number of text characters in an information block to the number of <a> tags appearing there. I set that only when the content ratio threshold of an information block in a webpage is greater than A will it be listed as a valid content block (this is to prevent excessive internal links, because if an article is full of internal links, it is not good for user experience). Then I compare the text in the content blocks, and when it is unique, the set of one or more content blocks is the &ldquo;content 1&rdquo; I need.</p>
+<p>So how should I handle content 2? Before explaining how to handle content 2, let me first explain the meaning of content 2. As I said earlier, if it is an aggregation website that focuses on user experience, then its role is to carefully categorize and associate existing Internet content to make it easier and more effective for users to read. For such sites, even if their articles are not original but excerpted from the Internet, I will still give them sufficient attention and ranking, because their good aggregated content often better meets users&rsquo; needs.</p>
+<p>So for aggregation sites, I can make a rough judgment through &ldquo;content 2.&rdquo; In short, if it is a good aggregation site, then first its content page must have content 2, and at the same time content 2 must occupy an important part.</p>
+<p>Alright, identifying content 2 is simple. For any information block whose content proportion threshold is below a certain specific value, I classify it entirely as a link module. I extract topic B from content 1 through certain methods (the specific methods will be explained in the latter half of this article). I tokenize the anchor text of every <a> tag in the link module separately. If all anchor texts match topic B, then this link module is judged as content 2. Set a link threshold C, where the link threshold is the proportion obtained by dividing the number of <a> tag occurrences in content 2 by the number of <a> tag occurrences across all link modules. If it is greater than C, then this website may be an aggregator site, and a specific algorithm for aggregator sites will be referenced when calculating content rankings.</p>
+<p>******************Extended Reading 1 Begins***************************************</p>
+<p>I believe many SEO practitioners, when they first entered this industry, heard one thing: that the outbound links on a content page should be relevant. There is also another thing: that there should be related reading at the bottom of the page to attract users to click deeper. At the same time, they have probably also heard people say that internal links should be moderate and not too numerous.</p>
+<p>But few people explain why, and more and more people, because they do not understand the underlying reasoning, gradually ignore these details. Of course, the fact that some earlier search engine algorithms did not place enough emphasis on content also played a role in fueling this. However, from a conspiracy-theory perspective, I can hypothesize the following rationale.</p>
+<p>For the vast majority of users, the search page shows only 10 results on the first page. Excluding my own products, there are often only about 7 left, and most users will click at most to the third page. So I actually need fewer than 30 quality sites to maximally satisfy the user experience. Then, after 3-5 years of arrangement, gradually filtering out some sites that can endure loneliness and seriously attend to details, I will adjust this part of the algorithm to filter out these quality sites and push them to users. Of course, during the process there are many more reference factors, such as domain age, number of JS files, website speed, etc.</p>
+<p>******************End of Further Reading 1***************************************</p>
+<p>******************Start of Further Reading 2***************************************</p>
+<p>Tell me, why is it that when there is a large amount of identical content among articles on a site, it quickly triggers search engine penalties? Here I am not talking about the issue of excerpting versus original content, but about your site&rsquo;s own articles duplicating each other. The fundamental reason the search engine reacts so quickly and penalizes so severely is that in your articles, it cannot extract content 1.</p>
+<p>******************End of Extended Reading 2***************************************</p>
+<p>Alright, after this series of processing, I have obtained Content 1 and Content 2. Next comes the originality detection algorithm.</p>
+<p>At present, search engines generally use keyword matching combined with the vector space model to determine originality. This is what Google does, and there are corresponding articles on its official blog introducing it. Here, I will give a plain-language version of the introduction, striving to make it simple and easy to understand.</p>
+<p>So, by analyzing Content 1, I obtain the keyword k with the highest weight in Content 1. Then, sorting by weight magnitude, I name the set of the top N highest-weight keywords K, so K={k1, k2, ……, kn}. Each keyword corresponds to a weight feature value obtained from the page. I set the weight feature value corresponding to k1 as t1, so the set of feature values corresponding to the top N weight keywords is T={t1, t2, ……, tn}. With these feature items, we can calculate the corresponding feature vector W={w1, w2, ……, wn}. Next, I concatenate K into a string Z, and MD5(Z) represents the MD5 hash value of string Z.</p>
+<p>Now assume the two pages I am evaluating are i and j.</p>
+<p>Then I derive two formulas.</p>
+<ol>
+<li>
+<p>When MD5(Zi) = MD5(Zj), page i and page j are completely identical and are judged to be a reprint.</p>
+</li>
+<li>
+<p>Set a specific value α</p>
+</li>
+</ol>
+<p><img src="https://static.williamlong.org/upload/3277_3.jpg" alt="SEO" loading="lazy">
+</p>
+<p>When 0 ≤ α ≤ 1, I judge the pages to be similar and therefore duplicate.</p>
+<p>With that, the determination of original articles is finished. All right, that miserable, tedious, dry explanation has come to a pause; below I will restate it all in plain language.</p>
+<p>First, if your content is exactly the same, not a single character changed, then it is certainly copied, and at this point the MD5 hash value can determine that quickly.</p>
+<p>Second, many SEO people are lazy and engage in so-called pseudo-original writing. It would be one thing if, when doing pseudo-original writing, you inserted some of your own views and material, but instead you just swap in synonyms and the like, so I use feature vectors, and through feature-vector judgment I catch you low-quality pseudo-original writers. The idea behind this judgment is very simple: when your top N keyword sets with the highest weights are extremely similar, it is judged to be duplicate.The so-called similarity here includes but is not limited to the overlap of the top N keywords with the highest weights. Thus a feature vector is constructed. When comparing the angle and length of two vectors, if the difference between the angle and the length is less than a certain specific value, I define them as similar articles.</p>
+<p>********************Note 1 Start*************</p>
+<p>Friends who have been following the official blog of Google&rsquo;s anti-spam team should have seen Google&rsquo;s blog post about the similar-article detection algorithm. In that post, it mainly used the law of cosines, that is, it primarily calculated the angle. However, Mr.Zhao later read several papers and felt that the blog post was probably declassified only after Google had abandoned it. The current trend of the general algorithm should be to calculate both the angle and the length, so I have chosen to show you this algorithm now.</p>
+<p>********************Note 1 End*************</p>
+<p>Okay, here we have noticed several issues.</p>
+<ol>
+<li>
+<p>Is the value range of α when judged as duplicate variable?</p>
+</li>
+<li>
+<p>How are keywords extracted from the content?</p>
+</li>
+<li>
+<p>How are the weight values of keywords in the content assigned?</p>
+</li>
+</ol>
+<p>Let me answer these one by one.</p>
+<p>First, let me explain the value range used when α determines duplication—this range is absolutely variable. With the booming development of the SEO industry, more and more people want to cut corners, and this is something search engines cannot accept. So a major algorithm update is carried out every few years, and each major algorithm update comes with an advance notice of what percentage of search results will be affected. How is that percentage of affected results calculated? Of course it is not counted one by one; in terms of content (other aspects I will explain in other articles), it is calculated by adjusting the value space used when α determines similarity. Every time a page is processed by me, the α value I calculate is stored in the database, so that with each algorithm adjustment I can keep risk under the greatest possible control.</p>
+<p>So how are keywords extracted? That is word segmentation technology, which I will discuss later. The weight assignments for different keywords within a page will also be discussed later.</p>
+<p>Regarding article similarity, in short, it is the case where people used to just tweak an article—for example, changing &ldquo;More and more SEO practitioners are beginning to value the quality of articles.&rdquo; to &ldquo;High-quality articles are valued by more SEO practitioners.&rdquo; This was not identified in the past. It is not that I lacked the technology to identify you; rather, I had relaxed the range. I can at any time, when needed, reset the parameter value range to re-evaluate page value.</p>
+<p>All right, if you&rsquo;re a bit confused here, don&rsquo;t worry—I&rsquo;ll explain it slowly. In the algorithm above, I need to know the top N important keywords and their corresponding weight feature values. So how do I obtain these values?</p>
+<p>First, word segmentation is required. For segmentation, I&rsquo;ll first define a process, then use one of the methods such as forward maximum matching, reverse maximum matching, or minimum segmentation. I&rsquo;ll explain this in my blog post &ldquo;Introduction to Common Chinese Word Segmentation Techniques,&rdquo; so I won&rsquo;t repeat it here. Through segmentation, I obtain the keyword set K of this page content 1.</p>
+<p>When identifying content 1, I had already built the tag tree, so my content 1 has actually already been decomposed by the tag tree into a tree structure composed of paragraphs.</p>
+<p><img src="https://static.williamlong.org/upload/3277_4.jpg" alt="SEO" loading="lazy">
+</p>
+<p>The figure above is the tag tree of content 1. Here, I encounter a problem: when assigning weights to the tag tree, should it be for the tag tree of the entire page, or only for the tag tree of content 1?</p>
+<p>Many friends might think that since the assignment judgment is for the keywords of content 1, then only processing content 1 is enough. Actually, that&rsquo;s not the case. A search engine processes at least tens of millions of data entries, so search engines have extremely high requirements for efficient code and algorithms.</p>
+<p>Under normal circumstances, a web page on a website cannot exist in isolation. When ranking a page for a particular keyword, in addition to off-site factors, I need to consider the inheritance of on-site authority. When considering the inheritance of on-site authority, I inevitably cannot avoid the calculation of internal links. At the same time, internal links themselves should also be differentiated by different weights, and when calculating internal link weights, I certainly need to consider the relevance between the page where the link resides and the link itself. That being the case, I should assign weights to all the information blocks of the entire page at once—this is the efficient approach, and it also fully reflects the importance of the relevance between content and links. To use a phrase that everyone often sees online: relevance determines the validity of link votes.</p>
+<p>Good. Now that it is settled that weight assignment is performed across the entire tag tree, let us begin.</p>
+<p>First, I need to determine the lexicon of important keywords. Important keywords are determined through two methods:</p>
+<ol>
+<li>
+<p>Key keywords for different industries.</p>
+</li>
+<li>
+<p>Key keywords based on sentence structure and part of speech.</p>
+</li>
+</ol>
+<p>For every relatively mature commercial search engine, the algorithm differs by industry. The judgment of industry relies on the keyword lexicon of each industry. Recently, Baidu has been returning website filing information and certification information in search results for certain specific keywords, which shows that such lexicons have in fact long existed.</p>
+<p>Then where do sentence structures come into the picture? Chinese sentences are composed of nothing more than subject, predicate, object, attributive, adverbial, and complement, while parts of speech include only nouns, verbs, prepositions, adjectives, adverbs, onomatopoeia, pronouns, and numerals. I believe many people, when they first started doing SEO, must have heard that when search engines remove noise, they strip out the particles &ldquo;的&rdquo;, &ldquo;地&rdquo;, &ldquo;得&rdquo; and pronouns. Broadly speaking this is correct, but it is not entirely accurate. Fundamentally, it is a matter of treating sentence structures and parts of speech with different attitudes during processing. We can be certain that the subject is always the most important part; often when the subject of a sentence changes, the thing it targets and the meaning it intends to convey also change. And if the thing targeted changes, it is highly likely that the industry involved in the article will change as well. Therefore, the subject is certainly the key term I need. Why did I not say to remove pronouns from the subject part here? Because removing the subject often distorts the sentence, so I want to retain all the words with subject attributes, even pronouns that appear meaningless.</p>
+<p>What about attributives? An attributive often determines the degree or nature of a thing, so attributives are also important. But then the problem arises: to users, &ldquo;a beautiful painting&rdquo; and &ldquo;a pretty painting&rdquo; mean the same thing, while &ldquo;a beautiful painting&rdquo; and &ldquo;an ugly painting&rdquo; mean the opposite. Meanwhile, other sentence structures such as complements, as supplements to the sentence, often carry information such as place and time, which is also important. If so, how am I to determine what I consider the most important keywords?</p>
+<p>This problem is indeed very complex, but the method that can solve it is both simple and difficult. That is the accumulation of time and data.Some may think it irresponsible of me to say so, but that is the fact of the matter. If there were no SEO and no pseudo-original content in this world, search engines could rest easy, because without the interference of pseudo-original content, search engines could quickly identify reposted content and then calculate rankings with great ease. But with pseudo-original content in the picture, every adjustment to the content-judgment algorithm is in fact more about identifying the common pseudo-original practices currently in use. Precisely because pseudo-original content exists, if I were designing the strategy, I would design two lexicons: lexicon A would be used to distinguish the industry to which the content belongs, while lexicon B would be specific to different industries, and then I would set several rules and associate them with these two sub-lexicons.</p>
+<p>For example. Take the medical SEO field, where pseudo-original content runs rampant: through certain disease-type terms, one can quickly identify that the content belongs to the medical industry. Then, when making selections, given certain reasons, I would treat the medical field strictly, so I would consider that the only important part of medical article content is the nouns serving as subjects; among the nouns serving as subjects, disease-type nouns would take top priority, and then I would sort by priority. In the sorting, if the number of subject nouns is greater than N, then the principle that the information block closest to the root node is the most important would apply, and the same noun would be selected only once; then the top N important keywords would be chosen as the initial nodes for assignment, and weight assignment would be performed.</p>
+<p>Then, when assigning values, I would set an assignment coefficient e, and I could determine, on these assigned nodes, the proportion of the assignment according to the type of keyword. For example, for disease-type nouns that are repeated in the title, the corresponding coefficient would be e1; for disease-type nouns that do not correspond in the title, the coefficient would be e2; and for other nouns, the coefficient would be e3. Then I would begin traversing the tag tree.</p>
+<p>The entire page itself has a weight of Q, and it is traversed in order according to the first N keywords. My traversal principle is as follows:</p>
+<ol>
+<li>During the first traversal, the weight value of the first important node is Qe1, the weight value of its parent node is Qe1*b, and the weight value of its child node is Qe1*c. Then, following this principle, continue traversing the parent node&rsquo;s parent node and the parent node&rsquo;s child nodes, as well as the child node&rsquo;s child nodes and the child node&rsquo;s parent node.</li>
+</ol>
+<p>Here is an example. Assume Q is 1 and e1 is 3</p>
+<p>Then at the beginning it looks like the following figure</p>
+<p><img src="https://static.williamlong.org/upload/3277_5.jpg" alt="SEO" loading="lazy">
+</p>
+<p>Then assume a is the square root of the previous number, and b is the cube root of the previous number. Then it looks like the following figure</p>
+<p><img src="https://static.williamlong.org/upload/3277_6.jpg" alt="SEO" loading="lazy">
+</p>
+<p>Next, begin traversing the other nodes.</p>
+<p><img src="https://static.williamlong.org/upload/3277_7.jpg" alt="SEO" loading="lazy">
+</p>
+<p>When all nodes in the entire web page tag tree have been assigned values, the first traversal ends. At this point, the second traversal begins. Note that at this time, what is multiplied by e2 is no longer Q, but the current weight value of the node where the second important keyword is located.</p>
+<p>After N traversals, each information block will have its own corresponding weight value. Then I separately extract the information blocks of Content 1—I have drawn a diagram for this in the previous text, so I won&rsquo;t draw it again here. Quantify Content 1. After quantification, I can obtain the weight feature values I needed above: T={t1, t2, ……, tn}. With this, this algorithm layer is correspondingly completed from beginning to end. There are many quantification formulas, and I won&rsquo;t give examples here, because such an example is meaningless—it&rsquo;s not as if I&rsquo;m really writing a search engine.</p>
+<p>*******Extended Reading 3 Begins************************************</p>
+<p>The weight of the link module is finally transmitted through the hyperlink to the page it points to. This also shows that links in different positions transmit different weights. The position of an internal link determines the weight inheritance of the internal link. And the commonly heard requirement that keywords should appear in the context of internal links is actually a phenomenon derived from this algorithm.</p>
+<p>*******Extended Reading 3 Ends************************************</p>
+<p>At this point, this algorithm layer is basically finished.</p>
+<p>******Declaration 1 begins*****************************************</p>
+<ol>
+<li>
+<p>I want to emphasize once again that the algorithm in this article is not something I wrote myself—I borrowed it from others. From whom? I&rsquo;ve forgotten&hellip; from so many people.</p>
+</li>
+<li>
+<p>All experienced commercial search engines definitely use layered algorithms; there is absolutely never just a single algorithm layer. So this single algorithm layer can be said to have a significant impact on rankings, but rankings are definitely not determined entirely by this one algorithm layer.</p>
+</li>
+<li>
+<p>This article was first published on Mr.Zhao&rsquo;s SEO blog. Please retain the original source when reposting: <a href="http://www.seozhao.com/379.html" target="_blank" rel="noopener noreferrer">http://www.seozhao.com/379.html</a>
+</p>
+</li>
+</ol>
+<p>******Declaration 1 ends*****************************************</p>
+<p>So after roughly understanding this layer of the algorithm, does it offer any concrete help for our actual operations?</p>
+<ol>
+<li>
+<p>We can effectively know how to reasonably set up the column layout of content pages, so that when we repost articles, we let Baidu know that while reposting articles, we have aggregated articles with various viewpoints for a better user experience.</p>
+</li>
+<li>
+<p>We can better understand which articles will be judged as similar articles.</p>
+</li>
+<li>
+<p>This is the most important point: we can better lay out content pages. For true white-hat SEO, when organizing a site, the layout of the site&rsquo;s sections on the page is particularly important. Experienced SEO practitioners can effectively use page authority inheritance to improve long-tail rankings, which is very important for portal sites or B2C sites with large numbers of content pages. Of course, in long-tail rankings, understanding and laying out page authority transmission is only the foundation. In future articles, I will elaborate on my views regarding section hierarchy settings and authority transfer.</p>
+</li>
+<li>
+<p>Understand the general principle of internal link authority inheritance.</p>
+</li>
+</ol>
+<p>Source: Submitted by Mr.Zhao, <a href="http://www.seozhao.com/379.html" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/baidusearch.html" rel="tag">BaiduSearch</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3276.html"><span>← Newer</span>Google services experiencing anomalies in China</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3278.html"><span>Older →</span>Reflections on the History and Current State of App Stores</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7391.html">Baidu 2023 Annual Search Rankings Released</a><span>→</span></li>
+    <li><a href="../archives/6284.html">Baidu Releases 2020 Annual Search Rankings</a><span>→</span></li>
+    <li><a href="../archives/5924.html">Baidu&#39;s 2019 Annual Search Rankings Released</a><span>→</span></li>
+    <li><a href="../archives/5459.html">Baidu Search Engine Optimization Guide</a><span>→</span></li>
+    <li><a href="../archives/5453.html">Baidu Mobile Search Optimization Guide</a><span>→</span></li>
+    <li><a href="../archives/4083.html">Baidu Releases 2014 Annual Search Rankings</a><span>→</span></li>
+    <li><a href="../archives/3808.html">Baidu Launches &#34;Torrent Search&#34;</a><span>→</span></li>
+    <li><a href="../archives/3703.html">Baidu Releases 2013 Annual Search Rankings</a><span>→</span></li>
+    <li><a href="../archives/3693.html">On Baidu Search&#39;s Problems and Direction, from a New Female Colleague</a><span>→</span></li>
+    <li><a href="../archives/3675.html">A Great Upheaval in China&#39;s Search Engine Landscape</a><span>→</span></li>
+    <li><a href="../archives/3569.html">Baidu and 360 launch &#34;full compensation&#34; plans for search</a><span>→</span></li>
+    <li><a href="../archives/3402.html">Baidu optimizes customer service phone number search.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

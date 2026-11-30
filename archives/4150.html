@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="According to foreign media reports, the Russian cybersecurity company Kaspersky Lab stated that it has discovered a variety of sophisticatedly designed spyware …">
+  <meta name="author" content="William Long">
+  <title>Speculation and Conjecture on U.S. Hard Drive Eavesdropping Software | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4150.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Speculation and Conjecture on U.S. Hard Drive Eavesdropping Software | Moonlight Blog">
+  <meta property="og:description" content="According to foreign media reports, the Russian cybersecurity company Kaspersky Lab stated that it has discovered a variety of sophisticatedly designed spyware …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4150.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Speculation and Conjecture on U.S. Hard Drive Eavesdropping Software</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>Speculation and Conjecture on U.S. Hard Drive Eavesdropping Software</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-02-20">February 20, 2015</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>According to foreign media <a href="https://www.williamlong.info/archives/4149.html" target="_blank" rel="noopener noreferrer">reports</a>
+, the Russian cybersecurity company Kaspersky Lab stated that it has discovered a variety of sophisticatedly designed spyware in computer hard drives produced by companies such as Toshiba, Western Digital, Seagate, and IBM. This software can eavesdrop on most computers around the world, and Kaspersky indirectly implied that this software was designed by the U.S. intelligence agency NSA. So how does this eavesdropping program hidden in hard drives work? Here I will offer some speculation and conjecture.</p>
+<p><strong>Where the spyware is located</strong></p>
+<p>The boot process of an ordinary personal computer starting from the hard drive is as follows: after power-on, the BIOS first performs the power-on self-test (POST——Power On Self Test) at memory address 0fff:0000, then reads the first sector of the hard drive——the master boot record (head 0, track 0, sector 1, that is, the Master Boot Sector, 512 bytes)——into memory address 0000:7c00, after which it jumps to 0000:7c00 to execute the program in the master boot record (MBR). The MBR searches the primary partition table for the partition marked as active, then reads the first sector of the active partition into memory address 0000:7c00 and checks whether 0000:7dfe equals 0xaa55. If it does not equal, it displays “Missing Operating System”</p>
+<p>, if everything is normal, it jumps to 0000:7c00 to continue executing the boot program for the specific system, after which control of the computer is handed over to the operating system.From this system boot process, it can be seen that if spyware is to be preinstalled and executed on a hard drive, it would likely modify the master boot record (MBR) program and add relevant functionality into it.</p>
+<p><img src="https://static.williamlong.org/upload/4150_1.jpg" alt="Speculation on U.S. Hard Drive Eavesdropping Software" loading="lazy">
+</p>
+<p><strong>What the spyware is</strong></p>
+<p>Based on my speculation, this kind of program may actually be similar to the boot sector viruses that appeared very early on, which were also among the earliest viruses. Such viruses were very harmful to old DOS and Windows 9x systems, but had little impact on Windows NT systems, because after an NT system loads, it restricts the operations of the earlier boot program, and the earlier viruses will no longer be activated. Even the oldest Windows XP is based on the NT kernel.</p>
+<p><strong>What the spyware can do</strong></p>
+<p>Since most current operating systems (including Windows XP) restrict MBR programs, programs in the MBR will be unable to spread under the Windows system. It can be inferred that rewriting the MBR program can at most cause the Windows system to fail to start and load, but cannot achieve control of Windows and network transmission. And when the user reinstalls the operating system, the MBR data will be rewritten, thereby removing the modified MBR program.</p>
+<p>And before Windows loads, what can the MBR program do? Since the network driver is not loaded, the program obviously cannot connect to the network; since the file system is not loaded, the program cannot read or write files either—it can only read and write the physical sectors of the hard drive. Once a read/write error damages the Windows system, the user will reinstall, thereby rewriting the MBR and wiping out the program.</p>
+<p><strong>How to remove the spyware</strong></p>
+<p>Based on this speculation, if this spyware is based on the master boot record (MBR), then simply rewriting the MBR will suffice. Previously, under DOS or Windows 9x, you could rewrite it with fdisk /mbr; on current Windows systems, you can use some disk partitioning tools to rewrite the MBR. After rewriting, the system boot will no longer load any additional programs.</p>
+<p>Since a hard drive is only a storage device without computing or processing capability, this kind of MBR-modifying program is actually not that frightening. In fact, I think that if I were the NSA, I would consider hiding the spy program inside the CPU (central processing unit), which would be more feasible and practical, because the CPU not only has computing capability but also storage; placing a hidden instruction inside it and waiting for the right moment to trigger it would be more reliable.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/news.html" rel="tag">News</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4149.html"><span>← Newer</span>Kaspersky Says Hard Drives in Many Countries Contain Spyware</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4151.html"><span>Older →</span>Snowden Reveals US and UK Theft of Billions of Global SIM Card Records</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7002.html">The U.S. FCC bans five Chinese companies, including Huawei and ZTE, from selling equipment in the United States.</a><span>→</span></li>
+    <li><a href="../archives/6954.html">The United States imposes new export control restrictions on chips.</a><span>→</span></li>
+    <li><a href="../archives/6922.html">The United States plans to introduce new regulations to restrict China&#39;s chip development.</a><span>→</span></li>
+    <li><a href="../archives/6911.html">AMD and Nvidia to cut off high-performance GPU chip supplies to China</a><span>→</span></li>
+    <li><a href="../archives/6888.html">US President Signs the CHIPS and Science Act of 2022</a><span>→</span></li>
+    <li><a href="../archives/6796.html">Finland and Sweden will apply to join NATO.</a><span>→</span></li>
+    <li><a href="../archives/6727.html">The UN General Assembly adopts a resolution condemning Russia&#39;s aggression against Ukraine.</a><span>→</span></li>
+    <li><a href="../archives/6720.html">My Views on Russia&#39;s Invasion of Ukraine</a><span>→</span></li>
+    <li><a href="../archives/6711.html">Citing &#34;security threats,&#34; India bans another 54 Chinese apps.</a><span>→</span></li>
+    <li><a href="../archives/6311.html">Trump Banned Across All Platforms, Facing Social Death</a><span>→</span></li>
+    <li><a href="../archives/6248.html">Biden Wins the U.S. Election to Become the New U.S. President</a><span>→</span></li>
+    <li><a href="../archives/6211.html">Trump diagnosed with COVID-19</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

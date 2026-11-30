@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In recent days, while designing the help center and participating in reviews, I encountered some questions: What exactly is the help center for? What should the …">
+  <meta name="author" content="William Long">
+  <title>Design Philosophy for E-commerce Website Help Centers | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3529.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Design Philosophy for E-commerce Website Help Centers | Moonlight Blog">
+  <meta property="og:description" content="In recent days, while designing the help center and participating in reviews, I encountered some questions: What exactly is the help center for? What should the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3529.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Design Philosophy for E-commerce Website Help Centers</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Design Philosophy for E-commerce Website Help Centers</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-07-10">July 10, 2013</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In recent days, while designing the help center and participating in reviews, I encountered some questions: What exactly is the help center for? What should the help center help users with? If the help center gets a lot of traffic, should it be fully utilized? Should the help center add a UGC module? This blog post records my thinking and design process for the help center, hoping it will be helpful to everyone. If you have different opinions, feel free to point them out and discuss.</p>
+<h5 id="what-exactly-is-the-help-center-for">#What exactly is the help center for?</h5>
+<blockquote>
+<p>Based on the current design of help centers on major websites, the help center is an important part of a website, but in the UE and UI design process it is weakened in every case without exception. So what exactly is the help center for? I personally think the help center is designed for users to solve specific problems when they encounter them, and it does not need to be as comprehensive as a product user manual, for fear that some function of the website is not explained thoroughly enough. Currently, help centers fall into two major content types: 1. functional navigation; 2. usage introductions.</p>
+</blockquote>
+<h5 id="how-should-the-help-center-help-users">#How should the help center help users?</h5>
+<blockquote>
+<p>Based on current usage habits, help centers are mostly suitable for beginner Internet users who do not know much about online shopping, especially on e-commerce websites, or when the entire purchase process of the website is rather special and requires separate explanation. As for my own current usage habits, I have never actively entered the help centers of major websites. So how can we better help beginner Internet users?</p>
+</blockquote>
+<h5 id="1-functional-navigation">1. Functional Navigation</h5>
+<p><a href="https://static.williamlong.org/upload/3529_1b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3529_1.jpg" alt="Design Ideas for the Help Center of an E-commerce Website" loading="lazy">
+</a>
+</p>
+<blockquote>
+<p>When users want to perform an operation at a certain step in the shopping process but do not know where that function is located, the help center homepage serves as an excellent navigational aid. As shown in the JD help center homepage above, JD, as a fairly representative B2C website, divides the functional navigation of its help center according to the three basic modules of e-commerce: pre-sale, in-sale, and after-sale. Based on what users care about most, JD reorders these three modules: the first column is after-sale, the second column is in-sale, and the third column is pre-sale;</p>
+</blockquote>
+<h5 id="2-usage-instructions">2. Usage Instructions</h5>
+<p>Usage instructions are further divided into two types: ① operational process type, ② text description type.</p>
+<p><strong>① Operational Process Category</strong><br>
+ </p>
+<p><a href="https://static.williamlong.org/upload/3529_2b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3529_2.jpg" alt="Design Ideas for E-commerce Website Help Centers" loading="lazy">
+</a>
+</p>
+<p><img src="https://static.williamlong.org/upload/3529_3.jpg" alt="Design Ideas for E-commerce Website Help Centers" loading="lazy">
+</p>
+<p>It mainly explains the entire website purchase process, from registration to final purchase completion and returns/exchanges, etc. As shown in the figure above, the homepage of JD.com&rsquo;s help center sorts the website operation instructions in the order of pre-sale, in-sale, and after-sale, and for each moduleIntroduce the block functions; once clicked, JD.com&rsquo;s introduction is very intuitive, using operation diagrams for direct display without redundant text explanations—clear and intuitive, making it easy for novice users who need to use the help center to understand.</p>
+<p><strong>② Text description type</strong><br>
+ </p>
+<p><img src="https://static.williamlong.org/upload/3529_4.jpg" alt="Design ideas for the help center of an e-commerce website" loading="lazy">
+</p>
+<p> </p>
+<p><img src="https://static.williamlong.org/upload/3529_5.jpg" alt="Design Ideas for E-commerce Website Help Centers" loading="lazy">
+</p>
+<blockquote>
+<p>As shown in the figure above, the first design idea is that a feature like Alipay requires specific explanation and cannot be summed up in a few words, yet it is very important that users know what this feature or module is for—such as the introduction to Alipay Yu&rsquo;ebao&rsquo;s returns and JD&rsquo;s 211 limited-time delivery shown in the figure above.</p>
+</blockquote>
+<h5 id="once-the-help-centers-traffic-grows-should-it-be-fully-utilized">#Once the help center&rsquo;s traffic grows, should it be fully utilized?</h5>
+<blockquote>
+<p>In my current view, if the help center accounts for a significant share of a website&rsquo;s traffic, that is a failure on the part of the website&rsquo;s product manager. Under the current dominant philosophy of product design, if a product cannot be easily picked up and used right away by users without them having to dig through the help center and manuals, then I consider that product a failed design. Take Xcar as an example: when users register, a more intelligent approach could be used. Making users personally send an SMS to register is completely redundant and increases the difficulty of registration—this feature is more terrifying than having no feature at all, and it is accompanied by a large amount of explanatory text. (Image from @Xun Shaohua&rsquo;s Moments)<br>
+ </p>
+<p><img src="https://static.williamlong.org/upload/3529_6.jpg" alt="Design Ideas for E-commerce Website Help Centers" loading="lazy">
+</p>
+<p>#Should the help center add a UGC module?</p>
+</blockquote>
+<blockquote>
+<p>Many people believe that if the help center generates traffic, that traffic should be fully utilized. They suggest adding a Q&amp;A module to the help center so that users can create content and enrich the Q&amp;A section, which would both reduce the workload of staff entering content and allow the content to be indexed by search engines to increase traffic. My view is that, based on the previous point, equating large traffic with being right is wrong. On an e-commerce website, having users create content is even more absurd. The UGC content we should focus on is how to guide users to leave product reviews [after purchase], rather than, when they encounter a problem, failing to help them solve it as quickly as possible and instead having them ask questions in a non-real-time way. Often by the time the problem is solved, the user no longer has the urge to buy. Furthermore, perhaps insurance e-commerce is different from other products.</p>
+</blockquote>
+<p>Finally, I am still exploring e-commerce. From previously building social networking sites, I know how much cost and effort user-generated content requires from a website, but for e-commerce, especially insurance e-commerce, I think any product design that does not aim to facilitate orders and improve conversion is hooliganism. The above are just a few small personal opinions; I haven&rsquo;t posted this kind of article in a long time, so feel free to criticize and discuss.</p>
+<p>Source: Submission, Author: Bi Yang, <a href="http://laob.me/b2c-help-desgin/" target="_blank" rel="noopener noreferrer">Original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/ecommerce.html" rel="tag">Ecommerce</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3528.html"><span>← Newer</span>New Thoughts on the Cheap iPhone</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3530.html"><span>Older →</span>Google Shuts Down Location Sharing Service Google Latitude</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4712.html">E-commerce agency operations: product is king too</a><span>→</span></li>
+    <li><a href="../archives/3540.html">Five Details That Affect Conversion Rates</a><span>→</span></li>
+    <li><a href="../archives/3268.html">Some Thoughts on the Purchase Flow of E-commerce Websites</a><span>→</span></li>
+    <li><a href="../archives/3243.html">How to Optimize an E-commerce Website</a><span>→</span></li>
+    <li><a href="../archives/2752.html">Traffic Analysis of Second-Tier E-commerce Websites</a><span>→</span></li>
+    <li><a href="../archives/2296.html">Looking at Domestic Websites&#39; Spirit of Innovation Through Group Buying</a><span>→</span></li>
+    <li><a href="../archives/2168.html">E-commerce Website User Analysis</a><span>→</span></li>
+    <li><a href="../archives/2111.html">E-commerce Basics: Website Building Solutions and Resources for Small and Medium-sized Enterprises</a><span>→</span></li>
+    <li><a href="../archives/7408.html">Starting March 1, couriers may not leave packages at delivery stations without authorization; violators face fines of up to 30,000 yuan.</a><span>→</span></li>
+    <li><a href="../archives/7307.html">Qunar Responds to &#34;Big Data Price Discrimination&#34; Allegations</a><span>→</span></li>
+    <li><a href="../archives/7301.html">Comparison of Walmart, Meituan Xiaoxiang, and Hema Fresh</a><span>→</span></li>
+    <li><a href="../archives/7152.html">Online Grocery Shopping App Review</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

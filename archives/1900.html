@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yesterday was Baidu&rsquo;s Technology Innovation Conference, and naturally Baidu wanted to roll out all its new products at once, so everyone would know that …">
+  <meta name="author" content="William Long">
+  <title>A Side-by-Side Review of Baidu, Google and Bing Map Services | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1900.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Side-by-Side Review of Baidu, Google and Bing Map Services | Moonlight Blog">
+  <meta property="og:description" content="Yesterday was Baidu&rsquo;s Technology Innovation Conference, and naturally Baidu wanted to roll out all its new products at once, so everyone would know that …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1900.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/map.html">map</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Side-by-Side Review of Baidu, Google and Bing Map Services</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/map.html">map</a></p>
+    <h1>A Side-by-Side Review of Baidu, Google and Bing Map Services</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-08-20">August 20, 2009</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Yesterday was Baidu&rsquo;s Technology Innovation Conference, and naturally Baidu wanted to roll out all its new products at once, so everyone would know that innovation isn&rsquo;t Google&rsquo;s monopoly alone. Yesterday Li Yinan (CTO) announced that Baidu had officially launched its self-developed new map engine; previously Baidu Maps used map data provided by Mapbar, and now it seems Baidu felt that other people&rsquo;s children are hard to raise, and its own maps must stand independent.</p>
+<p>Baidu Maps is one of the map services I use often; speed and simplicity are the reasons I chose it. Taking advantage of this launch of Baidu&rsquo;s new maps, I also brought in the map services of the other two search engines (Bing Maps and Google Maps) for a simple comparison.</p>
+<p>Among the three map services, Bing carries a Beta label, Baidu is in test version, and Google Maps is already an official release. They all use fonts similar to YaHei to improve users&rsquo; browsing comfort, and all map information is based on the author&rsquo;s location in downtown Chengdu.</p>
+<p>Bing Maps&rsquo; legend labeling is the most praiseworthy: it marks Chengdu&rsquo;s three ring roads in dark yellow, and uses red font for important overpasses, making them easy for users to identify; Bing Maps&rsquo; information is fairly moderate, showing an appropriate information density at different zoom levels, with simple color schemes and clear icons.</p>
+<p>Baidu Maps marks Chengdu&rsquo;s Third Ring Road in different colors, while the Second Ring Road and First Ring Road are emphasized only with enhanced borders, and some overpasses use blue font, but it doesn&rsquo;t feel clear enough;The amount of map information presented to users by default feels too sparse (Chengdu comes across as somewhat like a remote backwater), and this impression persists even after trying more zoom levels.</p>
+<p>Google Maps only marks the Third Ring Road in dark yellow, the overall color scheme is fairly light, and icon-style labels are not used much; the amount of text information Google Maps presents by default is probably the highest of the three, and after trying different zoom levels I found that its information leans more toward scenic spots, residential communities, and hotels, but the information still feels a bit cluttered and readability is relatively low.</p>
+<p>In addition, both Bing and Google place the information prompt bar on the left, while Baidu places it on the left as well; personally I prefer Baidu&rsquo;s placement, because most users keep their mouse pointer on the right side most of the time.</p>
+<p>Below is a brief functional test; the test content: find a hotel named Jiulong, and find the bus route and driving route from the North Railway Station to Jiulong.</p>
+<p>Bing: searching for “Jiulong” returned no relevant information and prompted other areas within Sichuan Province; searching for “Jiulong Hotel” successfully found the hotel location (Bing Maps can send search results to a mobile phone by SMS for free, supporting China Mobile and China Unicom at ten messages per day);Clicking here will prompt you to choose a driving route or a public transit route. The driving route is very detailed with user-friendly prompts, and in the upper right corner you can quickly view the return route and the corresponding public transit transfer routes. The transit routes are easy to find—you can take Bus 57 to get nearby, and other optional routes are also provided for reference.</p>
+<p>Baidu: Searching for &ldquo;Kowloon&rdquo; returned no relevant information; instead it suggested many &ldquo;Kowloon Village&rdquo; entries. Searching for &ldquo;Kowloon Hotel&rdquo; successfully located the hotel. Clicking the suggested hotel name brings up a floating box on the map (a feature that references Google Maps), where you can enter the corresponding location to view driving or transit routes. Similarly, Baidu&rsquo;s driving directions also provide quick links at the top for return trips and public transit.</p>
+<p>Google: Searching for &ldquo;Kowloon&rdquo; returned a large number of relevant suggestions, and the third result successfully led us to the hotel we were looking for. It is worth noting that Google Maps, combined with its Local Business Center, also allows you to view corresponding business reviews. In addition, Google Maps does not explicitly distinguish between transit and driving during the search process—it displays driving routes by default—and you can likewise quickly view transit transfer options via the links at the top. What is highly commendable is that Google provides walking directions, which neither of the other two offer. Although walking is not practical for long-distance travel, it is quite useful when accompanying your girlfriend on a shopping trip.</p>
+<p>The review ends here. There may be differences due to regions, so you can also test it yourself against my test report, and share any new views with me promptly.</p>
+<p>Source: reader submission, <a href="http://www.xjp.cc/2009/08/19/map-service/" target="_blank" rel="noopener noreferrer">原文链接</a>
+.</p>
+<p>Appendix: <strong>另一篇“百度、谷歌、必应地图服务测评”</strong></p>
+<p>Anonymous user submission</p>
+<p>At the &ldquo;Baidu Technology Innovation Conference,&rdquo; Baidu released its new version of map service. This service learned from Google&rsquo;s and Bing&rsquo;s map services, and polished the original MAPbar map data to make the interface more attractive.</p>
+<p>Among these three maps, Bing uses its own Microsoft YaHei font, while both Google and Baidu use the Droid Sans Fallback font from Google&rsquo;s Android operating system. Personally, I feel that although Microsoft YaHei is very pleasing when reading articles, it does not look as good on a map.</p>
+<p>In terms of interface, at larger zoom levels Baidu uses light gray for roads at smaller levels, which makes users disinclined to look at those roads and treat them as decoration, reducing the amount of information. Google uses yellow on a gray background, which looks pleasing. Bing also uses yellow on a gray background, but the labeled font is YaHei, which makes it tiring to read. Google wins.</p>
+<p>In terms of locations, when searching for a certain area on Baidu, an explanation of that place from Baidu Baike appears; while on Google, for some place names, you can click to view the Wikipedia explanation, along with detailed information, reviews, photos, videos, related web pages, and more. Bing has nothing. Google wins.</p>
+<p>In searching for administrative regions (such as &ldquo;Chaoyang District, Beijing&rdquo;), Baidu displays the boundaries of the administrative region when searching, while Google and Bing show only a point. Baidu wins.</p>
+<p>In driving directions search, the routes obtained by all three are almost identical, but Google supports dragging the route. Google wins.</p>
+<p>In public transit search, all three support multiple route options. Tie.</p>
+<p>For real-time traffic, you can view the congestion conditions at a location to choose the fastest way to travel; all support this feature, but Baidu and Google support querying historical information to predict the future. Baidu and Google tie.</p>
+<p>For satellite imagery, although Bing has the capability, it dares not use it on maps of China (similarly, Bing search blocks Chinese Wikipedia entries), Baidu has not purchased any, and Google has satellite images purchased from DigitalGlobe, GeoEye, and France&rsquo;s Spot Image, and also supports displaying place names on satellite imagery. Google wins by a large margin.</p>
+<p>In terms of openness, Baidu Maps only supports embedding maps in its own Q&amp;A products, while Google and Microsoft Bing support API development, and Google also supports quick-embed webpage code. Google wins.</p>
+<p>For terrain maps, it seems only Google supports them. Google wins.</p>
+<p>In terms of appearance observation, Baidu supports everything from Mars to Earth. Baidu wins.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/baidugoogle.html" rel="tag">BaiduGoogle</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1899.html"><span>← Newer</span>Google releases Street View maps for Taiwan, Portugal, and Switzerland.</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1901.html"><span>Older →</span>Methods to Solve China Telecom ADSL Shared Internet Access Restrictions</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5798.html">Global Top 100 Traffic Websites List Released: Google First, Baidu Fourth</a><span>→</span></li>
+    <li><a href="../archives/5424.html">Is Google&#39;s or Baidu&#39;s search quality really higher or lower?</a><span>→</span></li>
+    <li><a href="../archives/5423.html">Baidu&#39;s Robin Li responds to rumors of &#34;Google&#39;s return to China&#34;: We&#39;ll win again</a><span>→</span></li>
+    <li><a href="../archives/4511.html">Li Yanhong: Baidu&#39;s success has no inevitable connection with Google&#39;s exit</a><span>→</span></li>
+    <li><a href="../archives/4154.html">Li Yanhong Discusses the Differences Between Baidu and Google</a><span>→</span></li>
+    <li><a href="../archives/3758.html">Looking at Google and Baidu Search Suggestions Through the Dongguan Anti-Pornography Campaign</a><span>→</span></li>
+    <li><a href="../archives/3443.html">Google and Baidu Launch Ya&#39;an Earthquake Missing Persons Websites</a><span>→</span></li>
+    <li><a href="../archives/2624.html">Baidu and Google: The LAN Defeats the Internet</a><span>→</span></li>
+    <li><a href="../archives/2595.html">Comparison of Baidu Wenku with Google and Apple</a><span>→</span></li>
+    <li><a href="../archives/2177.html">Google Faces Pressure from Baidu</a><span>→</span></li>
+    <li><a href="../archives/2055.html">Google and Baidu&#39;s competition is not just about China</a><span>→</span></li>
+    <li><a href="../archives/1576.html">Is it Baidu or Google whose fairness is being questioned?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpenAPI (Open Application Programming Interface) is a common application under the SaaS (Software as a Service) model. Website service providers encapsulate …">
+  <meta name="author" content="William Long">
+  <title>Twitter and the Open API | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1762.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Twitter and the Open API | Moonlight Blog">
+  <meta property="og:description" content="OpenAPI (Open Application Programming Interface) is a common application under the SaaS (Software as a Service) model. Website service providers encapsulate …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1762.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Twitter and the Open API</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Twitter and the Open API</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-04-12">April 12, 2009</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>OpenAPI (Open Application Programming Interface) is a common application under the SaaS (Software as a Service) model. Website service providers encapsulate their website services into a series of APIs (Application Programming Interfaces) and open them up for use by third-party developers. This practice is called opening up a website&rsquo;s API, and the APIs that are opened up are called OpenAPI (Open API).</p>
+<p>After a website provides Open Platform APIs, it can attract third-party developers to build commercial applications on the platform. The platform provider can gain more traffic and market share, and third-party developers can easily and quickly start a business without huge hardware and technology investment, thereby achieving a win-win result. OpenAPI is the path for the development and sharing of large platforms, allowing developers to create a valuable application with less cost and more chances of success. Today, as the foundation for the development of internet online services, OpenAPI has become an inevitable choice for more and more internet companies developing services.</p>
+<p><strong>Twitter的开放之路</strong></p>
+<p>The typical successful examples of OpenAPI are the Google Maps API and Twitter. Google Maps has the support of a large company like Google, so its success is naturally not surprising, but Twitter&rsquo;s success is very telling.In fact, if Twitter were merely a web-based microblog, Jaiku could have easily defeated it, and Twitter would never have achieved today&rsquo;s success.</p>
+<p>Twitter&rsquo;s vitality lies in its open API; Twitter&rsquo;s success is inseparable from its open API. Twitter&rsquo;s open API can stimulate individuals&rsquo; creative enthusiasm and has attracted a large number of third-party applications. These third-party applications in turn expand Twitter&rsquo;s original functions, making Twitter easier to use, thereby greatly enriching the utility and fun of the Twitter platform itself. Now, more than half of Twitter&rsquo;s traffic comes from third-party APIs.</p>
+<p>As the number of OpenAPIs released by Twitter continues to increase, some problems have also begun to surface during operations. The huge volume of access to the OpenAPI has caused various performance problems for Twitter, greatly reducing Twitter&rsquo;s stability. In order to support a large number of external APIs, Twitter goes down frequently—something that almost all Twitter users have probably encountered. Even so, Twitter has not given up its support for the OpenAPI. Because opening APIs is the trend of history and an inevitable tendency: those who follow it prosper, and those who resist it perish. The reason Twitter defeated numerous various microblog websites is that its open API played an indispensable role.</p>
+<p><strong>不怕屏蔽的Twitter</strong></p>
+<p>An open platform itself is inherently unafraid of being blocked. In my article &ldquo;<a href="https://www.williamlong.info/archives/1753.html" target="_blank" rel="noopener noreferrer">中国类Twitter微博客网站分析</a>
+,&rdquo; I pointed out that the lack of a Chinese interface was the key reason Twitter never reached the masses in China. If Twitter supported Chinese, its user base in Asia would certainly have grown rapidly—and many readers responded that this would have greatly increased the odds of Twitter being blocked.</p>
+<p>Many people fear Twitter being blocked, but in reality, Twitter is the least afraid of being blocked, because Twitter is the most open and supports a large number of third-party applications. Even if we cannot access Twitter, we can still publish information to it through <a href="https://www.williamlong.info/archives/1816.html" target="_blank" rel="noopener noreferrer">各式各样的方法</a>
+. For example, syncing via Friendfeed, publishing via ping.fm and HelloTXT, or syncing via Jiwai or Digu—in short, all roads lead to Rome, and users can adopt a great many methods or channels to continue using Twitter&rsquo;s services.</p>
+<p><strong>开放API——成也萧何，败也萧何</strong></p>
+<p>Some domestic Twitter imitators initially tried to open their APIs as well, but everything good that comes to China gets distorted. To develop Tencent Taotao, Tencent once blocked Fanfou&rsquo;s QQ robot. Although Fanfou suffered from this kind of treatment, once it became the leading domestic microblogging service, it did the same thing: in the distant past it blocked Jiwai&rsquo;s IPs, preventing Jiwai users from syncing information to Fanfou; more recently, a few days ago Fanfou blocked Digu&rsquo;s IPs, preventing Digu users from syncing information to Fanfou.</p>
+<p>Fanfou&rsquo;s thinking is probably this: after all the trouble of building up so many users, a new competitor suddenly pops up nearby and, through its OpenAPI, offers more features than Fanfou itself. So to prevent users from leaving, it must block the competitor&rsquo;s API calls; otherwise, if all the users run off with someone else, wouldn&rsquo;t it end up &ldquo;losing the lady and the troops into the bargain&rdquo;?</p>
+<p>KESO once <a href="http://blog.donews.com/keso/archive/2005/04/25/349656.aspx" target="_blank" rel="noopener noreferrer">说过</a>
+ that a website cannot retain users by restricting them from leaving; the more open it is, the more reassured users feel. For a service provider to spend its effort on locking users in rather than improving its service is a rather second-rate practice. Laozi said, &ldquo;Great wisdom appears foolish; great skill appears clumsy.&rdquo; What looks silly and stupid may in fact be the smartest approach. Both approaches aim to retain users, but they represent utterly different levels of sophistication, and the results are certainly different as well. The more self-confident you are, the more confidence users will have in you.</p>
+<p>The principle is simple, yet the closed mindset remains the dominant ideology among domestic websites, fearful that their users will run off to competitors. In reality, every user has their own mind and thoughts; treat users well, and they will naturally treat you well in return. Services are dead, but users are alive. Using restrictive measures to prevent users from leaving will ultimately break the hearts of loyal users.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/twitter.html" rel="tag">Twitter</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1761.html"><span>← Newer</span>Google Image Search Gets a Redesign</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1763.html"><span>Older →</span>Microsoft to Automatically Update IE8 Browser</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7546.html">One setting to block pornographic spam and scam comments on Twitter</a><span>→</span></li>
+    <li><a href="../archives/6039.html">Twitter Policy Rules: What Information Cannot Be Posted</a><span>→</span></li>
+    <li><a href="../archives/3148.html">Twitter: The Bully with a Big Store</a><span>→</span></li>
+    <li><a href="../archives/3101.html">An Exploration of the Functional Differences Between Twitter and Sina Weibo</a><span>→</span></li>
+    <li><a href="../archives/2996.html">Why doesn&#39;t Twitter adopt a real-name system?</a><span>→</span></li>
+    <li><a href="../archives/2905.html">Technology and business will gently change the status quo.</a><span>→</span></li>
+    <li><a href="../archives/2844.html">Also on Twitter and Sina Weibo</a><span>→</span></li>
+    <li><a href="../archives/2698.html">Review of Common Twitter Clients for Symbian S60</a><span>→</span></li>
+    <li><a href="../archives/2547.html">Viewing the Development Trends of Domestic Microblog Applications from Twitter&#39;s Application Layout</a><span>→</span></li>
+    <li><a href="../archives/2542.html">How to follow the right people on Twitter</a><span>→</span></li>
+    <li><a href="../archives/2297.html">Twitter Is Not a Google Killer</a><span>→</span></li>
+    <li><a href="../archives/2277.html">Twitter Is the Google Killer</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

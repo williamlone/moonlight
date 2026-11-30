@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I first came across AI programming (Vibe Coding) last year. I had never written a Chrome extension before, and the first time I used AI to write one, it was …">
+  <meta name="author" content="William Long">
+  <title>AI Programming from Scratch: Environment Setup to Development and Debugging | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/7544.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="AI Programming from Scratch: Environment Setup to Development and Debugging | Moonlight Blog">
+  <meta property="og:description" content="I first came across AI programming (Vibe Coding) last year. I had never written a Chrome extension before, and the first time I used AI to write one, it was …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/7544.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">AI Programming from Scratch: Environment Setup to Development and Debugging</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>AI Programming from Scratch: Environment Setup to Development and Debugging</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2026-05-01">May 1, 2026</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I first came across AI programming (Vibe Coding) last year. I had never written a Chrome extension before, and the first time I used AI to write one, it was done in ten minutes. The function was to convert all browser bookmarks into a URL navigation site for display with a single click. It was generated with AI on the web side, and the extension ran and displayed correctly. I feel that with AI, the barrier to programming has dropped dramatically—even a fool can be a programmer now.</p>
+<p>Later, while maintaining a very old VB6 program, I encountered an issue where the MSCOMCTL.OCX control failed to load. I looked at the code and found it used a ProgressBar control, so I used AI to rewrite a class that simulates a ProgressBar using a PictureBox. The source code barely needed any modification and it was done—programming efficiency was extremely high.</p>
+<p>After some research, I found that AI programming (Vibe Coding) is a very interesting thing. It lets people do unexpected work, and it&rsquo;s especially beneficial for programmers. In the past, there was the situation of programmers losing their jobs at 35. After mastering AI programming, older programmers can also develop a large number of programs efficiently in a short time, and young programmers may not necessarily have any advantage. Programming is no longer manual labor—AI can help write most of the program. Therefore, regardless of whether it&rsquo;s a programmer&rsquo;s profession or not, everyone should learn more about AI programming knowledge and build something.</p>
+<p>Below, based on my personal experience, I will introduce the entire process of Vibe Coding from zero, from environment configuration to specific development, debugging, and release.</p>
+<p><strong>1. Environment Setup</strong></p>
+<p>For the client editor, just choose VS Code and its wrapped variants, such as Trae, Antigravity, Cursor, and so on. Once you have a clear understanding of VS Code&rsquo;s interface, configuration, and features, most other AI editors will pose no problem. The official download address for Visual Studio Code is: <a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">https://code.visualstudio.com</a>
+ . After downloading and installing, the language is English. In the sidebar &ldquo;Extensions,&rdquo; search for Chinese and install the first extension, which will change the interface to Simplified Chinese.</p>
+<p>For code management, choose Git, an open-source distributed version control system. Download address: <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">https://git-scm.com</a>
+</p>
+<p>After installation, configure:</p>
+<p>git config &ndash;global user.name &ldquo;Your Name&rdquo;</p>
+<p>git config &ndash;global user.email &ldquo;Your Email&rdquo;</p>
+<p>For code hosting, GitHub is used. Here&rsquo;s how to sync all GitHub projects to your local machine with one click:</p>
+<p>Install GitHub CLI (run in PowerShell): winget install GitHub.cli</p>
+<p>Log in to GitHub (run in CMD): gh auth login</p>
+<p>Batch sync all projects to the current local directory: for /f &ldquo;tokens=1&rdquo; %a in (&lsquo;gh repo list &ndash;limit 1000&rsquo;) do gh repo clone %a</p>
+<p>Accessing GitHub from mainland China has roughly a 50% chance of failing, so a proxy needs to be set up.</p>
+<p>Here the local proxy server is assumed to be: socks5://127.0.0.1:10808. You can change the port number to the one you use.</p>
+<p>To set up Git to access Github through a proxy:</p>
+<p>Open the terminal and run the following commands:</p>
+<p>git config &ndash;global http.https://github.com.proxy socks5://127.0.0.1:10808</p>
+<p>git config &ndash;global https.https://github.com.proxy socks5://127.0.0.1:10808</p>
+<p>Another method is to edit the configuration file, which is usually located in the system&rsquo;s user home directory:</p>
+<p>C:\Users\your-username.gitconfig</p>
+<p>You can open it with any text editor (such as Notepad, VS Code) and copy and paste the following content directly to the end of the file.</p>
+<p>[http &ldquo;https://github.com&rdquo;]</p>
+<p>    proxy = socks5://127.0.0.1:10808</p>
+<p>[https &ldquo;https://github.com&rdquo;]</p>
+<p>    proxy = socks5://127.0.0.1:10808</p>
+<p>Verify whether the configuration is successful:</p>
+<p>git config &ndash;global &ndash;list</p>
+<p>For the programming language, choose Python. The mainstream language for AI programming today is Python. This language is very similar to VB6; its syntax structure is almost highly consistent, and the vast majority of logic is exactly the same as VB6, just written slightly differently. It is like the DOS version of GW-BASIC used in the past, both are close to natural language and understandable at a glance. Python is like a cross-platform, enhanced version of VB6 with a huge number of libraries. I also tried converting old VB6 programs into Python and found it completely feasible.</p>
+<p>There are many choices for AI models. Foreign ones include Claude Code, OpenAI Codex, Microsoft Copilot, Google Gemini, and so on; domestic ones include Doubao, GLM, Deepseek, Kimi, Qwen, and so on. Foreign AI models must be accessed through a proxy.</p>
+<p>The method to configure VS Code to use a proxy server is:</p>
+<p>First install a proxy server software locally, open VS Code, open &ldquo;Settings&rdquo;, search for proxy, and in Http: Proxy: fill in the proxy server address, for example the following example: &ldquo;http.proxy&rdquo;: &ldquo;socks5://127.0.0.1:10808&rdquo;, the foreign AI models in VS Code can now be accessed.</p>
+<p>VS Code&rsquo;s default AI model is Github Copilot, whose free quota resets monthly. I used up 20% in a single day, which feels insufficient for program development. For OpenAI Codex, search for Codex in the extensions to install it; its free quota resets weekly, and I used 27% in one day, but it recovers daily, making it fairly flexible to use. Claude Code is also installed by searching for Claude in the extensions; it grants some quota one-time, after which you need to top up. Claude Code is not very friendly to Chinese users and frequently bans accounts.</p>
+<p>Although Google Antigravity is also a VS Code wrapper, I don&rsquo;t know what modifications were made, but it requires TUN proxy mode to log in and use, which is very inconvenient. I found a tool, config.json, that hijacks version.dll to redirect network traffic to a proxy server, so it can run without enabling TUN mode. I used it to write a simplified version of uptimerobot, and the code was generated and ran successfully in one go, then submitted to github actions so it can run on a schedule. The quality feels pretty good.</p>
+<p>The domestic version of Trae uses the Doubao-seed-code model by default, and I can&rsquo;t seem to find a &ldquo;usage/quota&rdquo; entry, so I can&rsquo;t see usage; it&rsquo;s said to be unlimited.</p>
+<p>Trae can switch models and also supports custom model integration. Currently, the more popular one is deepseek-v4-pro, but it requires topping up on the DeepSeek website before use.
+I tried using Trae + deepseek-v4-pro to modify a World of Warcraft battlefield alert addon I used before: SimpleBattlefieldAlert. This addon stopped working after World of Warcraft 12.0. I used Trae to call DeepSeek-V4-Pro to modify and debug it three times, generating code three times, but it still could not send messages in the battlefield. A total of 0.55 yuan of DeepSeek tokens was consumed.</p>
+<p>Although ByteDance&rsquo;s Trae is free to use, its default Doubao-seed-code model is really not worth praising. I used it to convert a VB6 program to a Python program, and the generated code was full of errors and completely unable to run. After debugging for an hour, there were still a large number of errors left. When I switched to OpenAI&rsquo;s Codex for the same conversion work, using the same prompt, Codex converted, generated, and ran the code successfully in one go, with not a single error.</p>
+<p>In addition to ByteDance&rsquo;s Trae, similar domestic AI programming tools include Alibaba&rsquo;s Tongyi Lingma, Baidu&rsquo;s Wenxin Kuaima, Tencent&rsquo;s CodeBuddy, Ant&rsquo;s CodeFuse, and so on.</p>
+<p>Overall, I feel that both Codex and Antigravity are quite good. Copilot&rsquo;s quota is too low, and the quality of the generated code is also average. Trae&rsquo;s quota is large, but the quality of the generated code is average.</p>
+<p><strong>2. Development and Debugging</strong></p>
+<p>Once the environment is configured, we can start development work and build our first Vibe Coding project.</p>
+<p>First, create a directory and open it with VS Code, then send the requirement prompt to the AI. The prompt should be written in detail. Many people think that AI writes poor code because the model is too weak, but most of the time it&rsquo;s actually the prompt that&rsquo;s bad. Beginners can follow the &ldquo;goal + details + requirements&rdquo; description template:</p>
+<p>Template example: &ldquo;Use Python to implement a personal information query tool. Features: 1. Store 3 pieces of personal information (name, age, occupation); 2. Enter a name to query the corresponding age and occupation; 3. If the name cannot be found, display &lsquo;No such information&rsquo;; Requirements: concise code, with comments, directly runnable, no complex dependencies.&rdquo;</p>
+<p>When asking AI to generate code, be sure to have the AI add comments and explanations—for example, require the AI to add &ldquo;code with detailed comments explaining the core logic&rdquo; and &ldquo;explain the purpose of each variable&rdquo;—so that it&rsquo;s easier to understand and debug later. To make it convenient to submit to Github, you can also ask the AI to generate code documentation, such as &ldquo;generate a README.md describing how to use this project, its functional modules, and the runtime environment,&rdquo; which makes future maintenance and sharing easier.</p>
+<p>Debugging method: Copy the error message from the terminal, paste it to the AI, and enter the prompt: &ldquo;This code produces the following error when running. Please find the cause and fix it. The modified code should run directly: [paste error message]&rdquo;. The AI will automatically locate the error and correct it, so you don&rsquo;t need to manually troubleshoot syntax details.</p>
+<p>When providing feedback, keep only the &ldquo;error message + expected requirement&rdquo; and do not add irrelevant content, so the AI doesn&rsquo;t lose focus.</p>
+<p><strong>3. Commit and publish</strong></p>
+<p>Once debugging and running are fine, click &ldquo;Source Control&rdquo; in the VS Code sidebar, click &ldquo;Initialize Repository&rdquo;, write a comment, and you can commit to GitHub. Every commit to GitHub requires a comment. If the code contains private information such as passwords, keys, or databases, you can ask the AI not to commit private information, and use a .gitignore file to keep sensitive information from being committed to GitHub.</p>
+<p>To make it convenient for users to use the Python program we developed without installing Python, you can use PyInstaller to package the Python program into an EXE file.</p>
+<p>The method is simple:</p>
+<p>Install PyInstaller</p>
+<p>pip install pyinstaller</p>
+<p>Then navigate to the directory containing the Python script you want to package and run</p>
+<p>pyinstaller my_script.py</p>
+<p>The packaged EXE file will be saved to the dist folder.</p>
+<p>Common packaging options include:</p>
+<p>-F Generate a single standalone executable file</p>
+<p>-w Hide the command-line window when running the packaged program</p>
+<p>-i Set an icon for the executable, in .ico format</p>
+<p>Example</p>
+<p>pyinstaller -F -w -i icon.ico my_script.py</p>
+<p><strong>Conclusion</strong></p>
+<p>The soul of Vibe Coding lies in the &ldquo;Vibe&rdquo; rather than the &ldquo;Coding&rdquo;——you are responsible for describing ideas and feelings, while AI handles the implementation details. Only through collaboration between the two can projects be completed efficiently. People who truly know how to use Vibe Coding are not those who &ldquo;let AI write everything automatically from start to finish,&rdquo; but rather those where humans handle the architecture and AI handles the manual labor. What will be eliminated in the future is not programmers, but programmers who don&rsquo;t know how to collaborate with AI.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/ai.html" rel="tag">Ai</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/7543.html"><span>← Newer</span>Mother Was Scammed by Health Supplements</a>
+  <a class="post-nav-link post-nav-right" href="../archives/7545.html"><span>Older →</span>Tutorial: Play PC Games on Your TV</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5619.html">AI-generated simulated faces</a><span>→</span></li>
+    <li><a href="../archives/7555.html">University Professor Uses an Ingenious Trick to Catch AI Cheating: 32 Out of 35 Students Caught</a><span>→</span></li>
+    <li><a href="../archives/7553.html">Doubao and Qwen announce the discontinuation of their agent features.</a><span>→</span></li>
+    <li><a href="../archives/7538.html">The National Internet Emergency Center issues a risk advisory on the security application of OpenClaw.</a><span>→</span></li>
+    <li><a href="../archives/7537.html">Tencent QQ Opens Official OpenClaw Integration</a><span>→</span></li>
+    <li><a href="../archives/7536.html">Mac Computer OpenClaw Installation Tutorial</a><span>→</span></li>
+    <li><a href="../archives/7534.html">Life advice from AI</a><span>→</span></li>
+    <li><a href="../archives/7513.html">The Measures for the Labeling of AI-Generated Synthetic Content officially take effect.</a><span>→</span></li>
+    <li><a href="../archives/7512.html">Use AI to Analyze Your Financial Information</a><span>→</span></li>
+    <li><a href="../archives/7510.html">OpenAI releases its most powerful model GPT-5, free and open to all users</a><span>→</span></li>
+    <li><a href="../archives/7509.html">Use AI to Deconstruct Your Diary</a><span>→</span></li>
+    <li><a href="../archives/7508.html">Use AI to analyze your gaming preferences.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

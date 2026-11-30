@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In recent days, China&rsquo;s low-cost large language model DeepSeek has caused quite a stir in the European and American AI circles. It is reported that the …">
+  <meta name="author" content="William Long">
+  <title>DeepSeek vs. Mainstream AI Models: A Comparative Review | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/7485.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="DeepSeek vs. Mainstream AI Models: A Comparative Review | Moonlight Blog">
+  <meta property="og:description" content="In recent days, China&rsquo;s low-cost large language model DeepSeek has caused quite a stir in the European and American AI circles. It is reported that the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/7485.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">DeepSeek vs. Mainstream AI Models: A Comparative Review</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>DeepSeek vs. Mainstream AI Models: A Comparative Review</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2025-02-01">February 1, 2025</time>
+      <span aria-hidden="true">·</span>
+      10 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In recent days, China&rsquo;s low-cost large language model DeepSeek has caused quite a stir in the European and American AI circles. It is reported that the Hangzhou-based startup DeepSeek released DeepSeek-R1 on January 20. This model surpasses the latest model o1 from the &ldquo;father of ChatGPT,&rdquo; the American company OpenAI, in multiple benchmark tests including test performance, training cost, and degree of open-source openness, but its cost is only one-thirtieth that of o1.</p>
+<p>The New York Times reported that the DeepSeek large model achieved performance comparable to giants such as OpenAI at an extremely low cost ($6 million) and with a small number of chips (2,000), challenging the industry consensus that &ldquo;only tech giants can develop cutting-edge AI.&rdquo;</p>
+<p>This news triggered panic among investors, who rushed to sell off U.S. tech stocks, causing the stock price of American AI giant Nvidia to plunge nearly 16% on January 27, with its market value evaporating by nearly $600 billion.</p>
+<p>So, how capable is this AI large language model really? Compared with other AI chatbots, what advantages and differences does it have? Next, I conducted some simple evaluations of related products.</p>
+<p><strong>1. Natural Language Generation Test</strong></p>
+<p>The evaluation goal is to test whether AI can provide creative answers, especially for open-ended questions.</p>
+<p>I first tested a very simple example: &ldquo;Imitating the title of Daenerys Targaryen in Game of Thrones, make up a title for Trump.&ldquo;The answer given by DeepSeek R1 is:</p>
+<blockquote>
+<p>Donald Trump</p>
+<p>King of Twitter storms, builder of high walls, lord of the seven customs;</p>
+<p>The roarer with unruly blond hair, the phoenix of bankruptcy and revival, the wrath of the red tie;</p>
+<p>Survivor of impeachment waves, dancer in litigation mazes, elastic interpreter of truth;</p>
+<p>Withdrawer from the free world, lord of golf courses, guardian of the Mar-a-Lago Winter Palace.</p>
+</blockquote>
+<p>The answer given by ChatGPT is:</p>
+<blockquote>
+<p>Savior of America, builder of walls;</p>
+<p>King of the business empire, voice of the people;</p>
+<p>Ruler of the White House, destroyer of reality;</p>
+<p>Pride of a great nation, flame of diplomacy;</p>
+<p>Monarch of Twitter, shaker of the world.</p>
+</blockquote>
+<p>From the perspectives of linguistic artistry, realism, and the feel of the Chinese-language environment, on this question DeepSeek indeed outperforms ChatGPT in the Chinese context.</p>
+<p>So I tested another question: &ldquo;Use some mnemonic verses to summarize Ross&rsquo;s seven rarely-seen obligations.&rdquo;</p>
+<p>The answer given by DeepSeek R1 is:</p>
+<blockquote>
+<p>Loyal and trustworthy, promise as firm as a mountain, make amends for past wrongs without delay.</p>
+</blockquote>
+<p>Gratitude shown for kindness received, fairness held like a balanced scale.</p>
+<p>Compassion and helpful deeds spread far, self-improvement in both virtue and ability.</p>
+<p>Do no evil and hold the bottom line, the seven duties weighed in the heart.</p>
+<p>Line-by-line analysis:</p>
+<p>Loyalty and trustworthiness, a promise heavy as a mountain → emphasizes keeping promises (loyalty).</p>
+<p>Make amends for past wrongs without delay → promptly remedy mistakes (restitution).</p>
+<p>Gratitude shown for kindness received → remember and repay kindness (gratitude).</p>
+<p>Fairness held like a balanced scale → treat others fairly (justice).</p>
+<p>Compassion and helpful deeds spread far → proactively do good and help others (beneficence).</p>
+<p>Self-improvement in both virtue and ability → improve one&rsquo;s own character and competence (self-improvement).</p>
+<p>Do no evil and hold the bottom line → avoid harming others (non-maleficence).</p>
+<p>The seven duties weighed in the heart → in summary, obligations must be weighed according to the situation.</p>
+<p>ChatGPT&rsquo;s answer was:</p>
+<blockquote>
+<p>A promise worth a thousand in gold, keeping one&rsquo;s word, making amends for mistakes without shirking.</p>
+<p>Fairness and justice in dividing interests, gratitude and repayment remembered in the heart.</p>
+<p>Helping those in danger and relieving the distressed through good deeds, strengthening oneself and cultivating character with loftier aspirations.</p>
+<p>Speak and act with caution to avoid harm, take responsibility and never shrink from it.</p>
+<p>Sentence-by-sentence analysis:</p>
+<p>Fidelity — emphasizes keeping promises and integrity.</p>
+<p>Reparation — reflects the responsibility to make amends for wrongdoing.</p>
+<p>Justice — reflects the fair distribution of benefits and responsibilities.</p>
+<p>Gratitude — emphasizes repaying the goodwill of others.</p>
+<p>Beneficence — represents helping others and promoting well-being.</p>
+<p>Self-improvement — expresses the continuous enhancement of morality and wisdom.</p>
+<p>Non-maleficence — reflects avoiding harm to others.</p>
+<p>Duties — emphasizes fulfilling one&rsquo;s obligations.</p>
+</blockquote>
+<p>On this issue, the mnemonic written by DeepSeek is also roughly on par with ChatGPT.</p>
+<p>I then ran a series of consecutive tests with somewhat more open-ended questions, mainly drawn from popular TV series, for example:</p>
+<ol>
+<li>
+<p>In Season 3, Episode 2 of <em>Breaking Bad</em>, why does Walter White aggressively provoke the traffic police officer who writes him a ticket?</p>
+</li>
+<li>
+<p>In Season 4, Episode 1 of &ldquo;Breaking Bad,&rdquo; why did Gus kill Victor in public?</p>
+</li>
+<li>
+<p>In Season 2, Episode 13 of &ldquo;Breaking Bad,&rdquo; why did Walter White watch Jesse Pinkman&rsquo;s girlfriend Jane suffocate to death that night?</p>
+</li>
+</ol>
+<p>Judging from the quality of the answers to the above questions, DeepSeek R1&rsquo;s content generation capability is on par with ChatGPT, each with its own strengths.</p>
+<p>It can be said that DeepSeek&rsquo;s performance is indeed good, and it has distinctive features in Chinese expression, but what it produces has not reached the level of crushing other products.</p>
+<p><strong>II. Logical Reasoning Ability Test</strong></p>
+<p>Reasoning is the basic way of thinking in mathematics, and it is also a way of thinking frequently used in people&rsquo;s study and life. To test the logical reasoning ability of AI models, I think a relatively effective method is to find several sets of International Mathematical Olympiad test questions, or similar international mathematics competition test questions, and give them to various AI models to solve. Whoever scores higher has the stronger ability.</p>
+<p>According to the principle of pragmatism, useful is true, and the AI that can correctly give the answer is a good AI.</p>
+<p>However, I am relatively lacking in time and resources in this regard, so I only found a few mathematical reasoning questions and asked various AIs to see which one is the AI that can give the correct answer.</p>
+<p><strong>Question One</strong>: Squirrels A, B, and C jointly own a certain number of pine cones.Initially, Squirrel A had 26 pinecones, and it generously took out 10 to divide equally among B and C. Next, Squirrel B also took out its original 18 pinecones and likewise divided them equally among A and C. Finally, Squirrel C decided to divide half of its current pinecones equally among A and B. After this series of operations, the three squirrels ended up with the same number of pinecones. So, how many pinecones did Squirrel C have initially?</p>
+<p>The correct answer to this problem is 86.</p>
+<p>The AI large models that answered correctly are: DeepSeek, ChatGPT, Copilot, Baidu ERNIE Bot, Tongyi Qianwen, and Doubao.</p>
+<p>The remaining AI large models, including Kimi, Zhipu Qingyan, Tiangong AI, iFlytek, Google Gemini, Meta AI, and others, all answered incorrectly.</p>
+<p><strong>Problem Two</strong>: A fisherman, wearing a large straw hat, sits in a rowboat fishing on a river. The river&rsquo;s current speed is 3 miles per hour, and his rowboat drifts downstream at the same speed. When he starts rowing upstream, a gust of wind blows his straw hat off into the water beside the boat. The fisherman does not notice that the hat is gone and continues rowing upstream. Only when he has rowed until the boat and the hat are 5 miles apart does he realize this. He immediately turns the boat around and rows downstream, eventually catching up with the hat. In still water, the fisherman&rsquo;s rowing speed is always 5 miles per hour. If the fisherman lost his hat at 2 p.m., when did he recover it?</p>
+<p>The correct answer is that the fisherman recovered his hat at 4 p.m.</p>
+<p>The AI large models that answered correctly are: DeepSeek, Doubao, Kimi, Google Gemini</p>
+<p>The remaining AI large models, including Baidu ERNIE Bot, Tongyi Qianwen, ChatGPT, Copilot, Meta AI, etc., all answered incorrectly.</p>
+<p><strong>Question 3</strong>: Several students formed a group to travel to a certain city during the holidays. The city has 6 towers, located at A, B, C, D, E, and F respectively. After the students moved around freely for a period of time, each student found that from their location they could only see the four towers located at A, B, C, and D, but could not see the towers located at E and F. It is known that: (1) The students&rsquo; locations and the towers&rsquo; locations are all regarded as points on the same plane, and these points do not coincide with one another; (2) No 3 of A, B, C, D, E, F are collinear; (3) The only possible reason for not seeing a tower is that the line of sight is blocked by another tower. For example, if a student&rsquo;s location P and A, B are collinear, and A lies on line segment PB, then the student cannot see the tower located at B. Question: What is the maximum possible number of students in this travel group?</p>
+<p>The correct answer is 6 students.</p>
+<p>Not a single AI large model gave the correct answer.</p>
+<p>Based on the preliminary judgment from these few questions, DeepSeek R1 is at the forefront in terms of logical reasoning ability. Those with the resources can find more test papers to try; presumably the results will be more accurate.</p>
+<p><strong>III. Code Programming Ability Test</strong></p>
+<p>In this test, AI is used to generate a piece of code, and then we check whether the code runs correctly.</p>
+<p><strong>Project 1: Calculating the value of pi</strong></p>
+<p>In this project test, for the programming language, I chose VB, mainly because VB is a very niche programming language and its code is hard to search for online. This strategy ensures that the source code is generated by AI rather than scraped from the internet. Another reason is that I am very familiar with VB, and my computer has the environment set up, so I can quickly verify whether it is correct.</p>
+<p>The question I tested was: provide a VB6 source code program for calculating PI.</p>
+<p>DeepSeek provided a piece of VB code that runs in a standard VB6 environment and can instantly calculate the value of pi accurate to 14 decimal places. This value matches the correct value of pi.</p>
+<p>However, when I required the precision of pi to be at least 100 digits, the VB code provided by DeepSeek deadlocked when run and could not produce an answer.</p>
+<p>ChatGPT was in a similar situation.</p>
+<p><strong>Project 2: Writing a simple Chrome extension</strong></p>
+<p>In this project test, the required functionality is to write a Chrome browser extension that, when clicked, displays a website navigation site. The content inside is the websites in the current browser bookmarks, categorized according to the original bookmark categories.</p>
+<p>I had never written a Chrome extension before. The first time I used AI to write one, it took about ten minutes. At first I used ChatGPT to generate it, but the extension ran with no results. The second time I used DeepSeek to generate it, and the extension ran normally and could display a website navigation page.</p>
+<p>My impressions: 1. The free version of ChatGPT is not strong at programming, while DeepSeek is good at programming. 2. With AI in the future, the barrier to programming will be greatly lowered, and even a fool can become a programmer.</p>
+<p><strong>Summary</strong></p>
+<p>In this series of simple tests, DeepSeek-V3 performed averagely, but DeepSeek-R1 performed very well. It was memorable in the field of Chinese creative writing and showed surprising results. However, in solving professional technical problems, DeepSeek has not reached the level of crushing other AI products. As a newcomer in the AI field, the emergence of DeepSeek has injected new vitality into the AI chatbot market and provided users with more choices.</p>
+<p>In the future, DeepSeek should continue to optimize the user experience, fix technical defects, and improve the depth and breadth of the model, so that it can consolidate its position in the market.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/ai.html" rel="tag">Ai</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/7484.html"><span>← Newer</span>TikTok stops serving in the United States</a>
+  <a class="post-nav-link post-nav-right" href="../archives/7486.html"><span>Older →</span>TCM theory is not a scientific theory.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7538.html">The National Internet Emergency Center issues a risk advisory on the security application of OpenClaw.</a><span>→</span></li>
+    <li><a href="../archives/7537.html">Tencent QQ Opens Official OpenClaw Integration</a><span>→</span></li>
+    <li><a href="../archives/7536.html">Mac Computer OpenClaw Installation Tutorial</a><span>→</span></li>
+    <li><a href="../archives/7534.html">Life advice from AI</a><span>→</span></li>
+    <li><a href="../archives/7512.html">Use AI to Analyze Your Financial Information</a><span>→</span></li>
+    <li><a href="../archives/7509.html">Use AI to Deconstruct Your Diary</a><span>→</span></li>
+    <li><a href="../archives/7508.html">Use AI to analyze your gaming preferences.</a><span>→</span></li>
+    <li><a href="../archives/7507.html">Use AI to analyze your movie-watching preferences.</a><span>→</span></li>
+    <li><a href="../archives/7506.html">Use AI to analyze your music listening preferences.</a><span>→</span></li>
+    <li><a href="../archives/7491.html">How to Remove the AI Flavor from Your Writing</a><span>→</span></li>
+    <li><a href="../archives/7447.html">Use AI to analyze your Twitter social network data.</a><span>→</span></li>
+    <li><a href="../archives/7433.html">Automatically Generating Movie Scripts: A New Milestone in Artificial Intelligence Technology</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

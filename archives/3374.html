@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="As everyone knows, Walmart is the world&rsquo;s largest retailer; but what is less well known is that Walmart has a lab: WalmartLabs, which has made many …">
+  <meta name="author" content="William Long">
+  <title>An Overview of Walmart Labs&#39; Open Source Projects | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3374.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="An Overview of Walmart Labs&#39; Open Source Projects | Moonlight Blog">
+  <meta property="og:description" content="As everyone knows, Walmart is the world&rsquo;s largest retailer; but what is less well known is that Walmart has a lab: WalmartLabs, which has made many …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3374.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">An Overview of Walmart Labs&#39; Open Source Projects</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>An Overview of Walmart Labs&#39; Open Source Projects</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-02-16">February 16, 2013</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>As everyone knows, Walmart is the world&rsquo;s largest retailer; but what is less well known is that Walmart has a lab: <a href="http://walmartlabs.com/" target="_blank" rel="noopener noreferrer">WalmartLabs</a>
+, which has made many contributions to open-source projects and has a <a href="https://github.com/walmartlabs" target="_blank" rel="noopener noreferrer">homepage</a>
+ on GitHub. Most of these projects are related to Node.js and JavaScript.</p>
+<p>On WalmartLabs&rsquo; <a href="http://www.walmartlabs.com/about/" target="_blank" rel="noopener noreferrer">&ldquo;About Us&rdquo;</a>
+ page, it introduces itself as follows:</p>
+<blockquote>
+<p>WalmartLabs fuses retail, social and mobile technologies in innovative ways to redefine what &ldquo;commerce&rdquo; means for the world&rsquo;s largest retailer. We are a group of the industry&rsquo;s brightest technologists and business talent. We are thrilled by the boundless opportunities that next-generation &ldquo;commerce&rdquo; will bring to billions of people around the world, and we are committed to helping them save money and live better.</p>
+</blockquote>
+<p>WalmartLabs has two leaders. One is Jeremy King, senior vice president of Walmart and chief technology officer of global e-commerce. He worked at eBay for seven years as vice president of engineering and software development, and led the team in selecting and implementing the next-generation application platform—&ldquo;V3&rdquo;—and also led the trading and fraud engineering teams.He also led the establishment of R&amp;D centers in China and India, and was a core member of the PayPal integration team. The other is Gibu Thomas, Senior Vice President of Mobile and Digital.</p>
+<p>On its GitHub homepage, Walmart Labs shows a total of 41 projects and 11 members. Below is a brief introduction to the most active projects:</p>
+<p><a href="http://walmartlabs.github.com/thorax/stable/" target="_blank" rel="noopener noreferrer">thorax</a>
+: A Backbone-based application framework that provides a file system structure, on-demand module loading, model and collection view binding, inherited views and DOM events, data loading helpers, form serialization and validation, and other features. It uses <a href="http://documentcloud.github.com/backbone/" target="_blank" rel="noopener noreferrer">Backbone</a>
+, <a href="http://documentcloud.github.com/underscore/" target="_blank" rel="noopener noreferrer">Underscore</a>
+, <a href="https://github.com/madrobby/zepto" target="_blank" rel="noopener noreferrer">Zepto</a>
+, <a href="http://www.handlebarsjs.com/" target="_blank" rel="noopener noreferrer">Handlebars</a>
+, <a href="http://learnboost.github.com/stylus/" target="_blank" rel="noopener noreferrer">Stylus</a>
+, and <a href="http://walmartlabs.github.com/lumbar" target="_blank" rel="noopener noreferrer">Lumbar</a>
+.</p>
+<p><a href="http://walmartlabs.github.com/hapi/" target="_blank" rel="noopener noreferrer">hapi</a>
+: A Node.js-based framework that provides RESTful API services. hapi is configuration-centric, offering features such as authentication requirements, input validation, data caching, and preloading, and allows the use of simple JSON configuration objects.Developers using hapi can focus their main efforts on writing reusable business logic rather than spending time on miscellaneous other matters. </p>
+<p><a href="https://github.com/walmartlabs/joi" target="_blank" rel="noopener noreferrer">joi</a>
+: An object schema validation system. Validates JavaScript objects based on rich, descriptive schemas.</p>
+<p><a href="https://github.com/walmartlabs/hoek" target="_blank" rel="noopener noreferrer">hoek</a>
+: A node utility tool.</p>
+<p><a href="https://github.com/walmartlabs/hoek" target="_blank" rel="noopener noreferrer">lout</a>
+: A text generator for hapi servers, providing easy-to-read documentation for each endpoint configured via routes. It also allows full customization of the output.</p>
+<p><a href="https://github.com/walmartlabs/helmet" target="_blank" rel="noopener noreferrer">helmet</a>
+: An interactive debugging console for hapi.</p>
+<p><a href="https://github.com/walmartlabs/faketoe" target="_blank" rel="noopener noreferrer">FakeToe</a>
+: An XML-to-JSON converter.</p>
+<p><a href="https://github.com/walmartlabs/log" target="_blank" rel="noopener noreferrer">log</a>
+: A process monitoring tool for hapi.</p>
+<p><a href="https://github.com/walmartlabs/flod" target="_blank" rel="noopener noreferrer">Flod</a>
+: A systematic toolset for benchmarking and comparing Node.js web server frameworks, allowing developers to compare different versions of their own frameworks as well as those of others.</p>
+<p><a href="https://github.com/walmartlabs/catbox" target="_blank" rel="noopener noreferrer">catbox</a>
+: A multi-strategy object caching service.</p>
+<p>All of the above tools fall under the <a href="https://github.com/walmartlabs/blammo#-3" target="_blank" rel="noopener noreferrer">Blammo</a>
+ project.</p>
+<p><a href="https://github.com/walmartlabs/mupd8" target="_blank" rel="noopener noreferrer">MUPD8</a>
+: A MapReduce-style framework that implements the MapUpdate framework for processing fast or streaming data.</p>
+<p><a href="http://walmartlabs.github.com/lumbar/" target="_blank" rel="noopener noreferrer">Lumbar</a>
+: A JS build tool that uses a common codebase along with a list of platforms to produce modular, platform-specific applications. Think of it as a conditional compiler targeting platforms. However, instead of using variables in the source code, it achieves this by associating files with platforms. It uses a JSON file, lumbar.json, to describe the project&rsquo;s metadata.Lumbar can be used with Backbone, allowing routes, models, views, and other application code to be grouped and packaged into separate JavaScript and CSS files, which can be lazily loaded when the corresponding route is encountered.</p>
+<p><a href="https://github.com/walmartlabs/lumbar-tester" target="_blank" rel="noopener noreferrer">Lumbar-tester</a>
+: A unit testing plugin for Lumbar.</p>
+<p>In the retail sector, Walmart is increasingly feeling the threat posed by Amazon. In a FastCompany article titled &ldquo;<a href="http://www.fastcompany.com/3002948/walmarts-evolution-big-box-giant-e-commerce-innovator" target="_blank" rel="noopener noreferrer">Walmart: From Big-Box Giant to E-Commerce Innovator</a>
+,&rdquo; the changes Walmart has made in the face of this threat are documented, and the establishment of Walmart Labs is one of them.</p>
+<p> Source: InfoQ submission, author: Zheng Ke, <a href="http://www.infoq.com/cn/news/2013/01/walmart-lab-opensource-projects" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3373.html"><span>← Newer</span>Preventing Web Application Vulnerabilities</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3375.html"><span>Older →</span>Lottery O2O: Sina Weibo&#39;s Original Innovation</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

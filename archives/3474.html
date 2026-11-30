@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Many webmasters complain that Baidu&rsquo;s algorithm is capricious, with rankings fluctuating up and down, and few people carefully study and analyze the …">
+  <meta name="author" content="William Long">
+  <title>How to Analyze Chinese Word Segmentation and Baidu Rankings Through Baidu Cache | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3474.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How to Analyze Chinese Word Segmentation and Baidu Rankings Through Baidu Cache | Moonlight Blog">
+  <meta property="og:description" content="Many webmasters complain that Baidu&rsquo;s algorithm is capricious, with rankings fluctuating up and down, and few people carefully study and analyze the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3474.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to Analyze Chinese Word Segmentation and Baidu Rankings Through Baidu Cache</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/seo.html">seo</a></p>
+    <h1>How to Analyze Chinese Word Segmentation and Baidu Rankings Through Baidu Cache</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-05-18">May 18, 2013</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Many webmasters complain that Baidu&rsquo;s algorithm is capricious, with rankings fluctuating up and down, and few people carefully study and analyze the meaning behind Baidu rankings. The author will first offer a modest contribution by discussing the connection between Chinese word segmentation and Baidu rankings through Baidu snapshots. As I am not a search engine professional, these are merely personal observations drawn from snapshot phenomena and may not be accurate; they are only meant to serve as a starting point for webmasters to seriously observe and analyze.</p>
+<p>I think it is necessary to first explain the concept of <a href="https://www.williamlong.info/archives/333.html" target="_blank" rel="noopener noreferrer">Chinese word segmentation</a>
+. Encyclopedia definition: Chinese Word Segmentation refers to splitting a sequence of Chinese characters into individual words one by one. Segmentation is the process of recombining a continuous sequence of characters into a word sequence according to certain norms.</p>
+<p>The reason <a href="https://www.williamlong.info/archives/1839.html" target="_blank" rel="noopener noreferrer">Chinese word segmentation</a>
+ exists is the particularity of Chinese grammar. For search engines, the most important aspect of Chinese word segmentation lies in relevance ranking; the quality of Chinese word segmentation often directly affects the web page ranking of search results, especially the impact of Baidu&rsquo;s Chinese word segmentation on search rankings. According to encyclopedia explanations, existing Chinese word segmentation algorithms fall into three categories: segmentation methods based on string matching, segmentation methods based on understanding, and segmentation methods based on statistics.</p>
+<p>Of course, Baidu&rsquo;s search result ranking is not simply Chinese word segmentation, nor is it merely a single type of Chinese word segmentation; it is often the combined application of three word segmentation algorithms.</p>
+<p>The Baidu snapshot is a marvelous thing that can solve or help understand many things about websites and Baidu. Besides quickly viewing a page that cannot be opened or opens especially slowly, it can also be used to check how a webpage is indexed by Baidu, and to identify some fake reciprocal link pages. Of course, it can also be used to understand some aspects of Baidu&rsquo;s Chinese word segmentation. Let us look at the Baidu snapshot pages of the search results for some keywords.</p>
+<ol>
+<li>Short keywords</li>
+</ol>
+<p>Taking the search for “Baidu snapshot” as an example, on the surface, the string matches for “Baidu snapshot” in the search results include both exact matches and inexact matches, and it seems that sites with high weight rank on the first page.</p>
+<p>Opening the first Baidu snapshot page, you can see that the four characters “Baidu snapshot” are highlighted in yellow, and the snapshot page contains the forward maximum matching of the keyword “Baidu snapshot”.</p>
+<p>Opening the second Baidu snapshot page, you can see that the four characters “Baidu snapshot” are likewise highlighted in yellow, and the snapshot page contains “Baidu snapshot”Forward maximum matching of keywords.</p>
+<ol start="2">
+<li>Long-tail keywords</li>
+</ol>
+<p>Taking &ldquo;小说阅读网&rdquo; as an example, below is the display of the homepage search results</p>
+<p>Open the first Baidu snapshot page, and you can see that the keyword &ldquo;小说阅读网&rdquo; is highlighted in yellow, and the page keywords follow forward maximum matching. The others are mostly the same.</p>
+<p>However, not all are exact matches. Open the third Baidu snapshot page, and the five characters &ldquo;小说阅读网&rdquo; are highlighted separately in yellow, blue, and cyan, split into three words: &ldquo;小说&rdquo;, &ldquo;阅读&rdquo;, and &ldquo;网&rdquo;. The snapshot page also does not exactly match these five characters.</p>
+<p>Search for other terms, and most of the Baidu snapshot pages in the homepage search results are much the same. I will not show them one by one here; you can observe more in your daily browsing.</p>
+<p>We may be able to discern two situations:</p>
+<ol>
+<li>
+<p>Websites ranking on Baidu&rsquo;s homepage share one thing in common: their pages basically follow forward maximum matching for the searched keywords. That is, most pages of websites ranking on the homepage follow forward maximum matching for the searched keywords.</p>
+</li>
+<li>
+<p>Regarding Chinese word segmentation, by searching with long-tail keywords, one can see how Baidu splits keywords or long-tail terms.</p>
+</li>
+</ol>
+<p>What is the significance of the colors in Baidu snapshots?</p>
+<p>In addition, there is an exploratory question: what do the colors in the keyword segmentation of Baidu snapshots represent? There are generally four main colors: yellow, blue, cyan, and red.</p>
+<p>The author&rsquo;s analysis: yellow represents the main keyword of the searched term, that is, the focus of a phrase or keyword group, and is the main subject of the user&rsquo;s search; red represents the content of the searched keyword and is the focus of the subject the user wants to search for; blue explains the subject and serves as auxiliary clarification; cyan is generally an auxiliary word that is optional.</p>
+<p>Of course, this is a speculative analysis by the author, and everyone is welcome to discuss any inaccuracies.</p>
+<p>Source: Submitted by Beipiao Shusheng</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/seo.html" rel="tag">Seo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3473.html"><span>← Newer</span>Google&#43; Information Flow Redesign</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3475.html"><span>Older →</span>Android-based Website Server</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4953.html">Your content is too lowbrow.</a><span>→</span></li>
+    <li><a href="../archives/4902.html">Open Directory Project DMOZ Permanently Shut Down</a><span>→</span></li>
+    <li><a href="../archives/4791.html">As a website operator, do you know how to use these SEO search techniques?</a><span>→</span></li>
+    <li><a href="../archives/4431.html">Search Engine Optimization Guide Tutorial</a><span>→</span></li>
+    <li><a href="../archives/4420.html">How can startups use SEO to build a Baidu Brand Zone?</a><span>→</span></li>
+    <li><a href="../archives/4366.html">Resolving duplicate content indexing with the Canonical tag</a><span>→</span></li>
+    <li><a href="../archives/4354.html">SEO Will Forever Accompany Search and Is Not in Decline</a><span>→</span></li>
+    <li><a href="../archives/4284.html">The Bible of Google Ranking Optimization</a><span>→</span></li>
+    <li><a href="../archives/3553.html">2012 Global SEO Industry Survey Report</a><span>→</span></li>
+    <li><a href="../archives/3526.html">A Brief Discussion on the Core Algorithms of Search Engines</a><span>→</span></li>
+    <li><a href="../archives/3525.html">Baidu Green Radish Algorithm 2.0 Update</a><span>→</span></li>
+    <li><a href="../archives/3517.html">The Impact of Clicks on Search Engine Rankings</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

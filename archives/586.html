@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today I made two plugin patches for Z-Blog 1.6.
+The new Z-Blog 1.6 version adds a number of features, among which the anti-spam trackback function and the …">
+  <meta name="author" content="William Long">
+  <title>Z-Blog 1.6 Static Patch and Other Plugin Downloads | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/586.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Z-Blog 1.6 Static Patch and Other Plugin Downloads | Moonlight Blog">
+  <meta property="og:description" content="Today I made two plugin patches for Z-Blog 1.6.
+The new Z-Blog 1.6 version adds a number of features, among which the anti-spam trackback function and the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/586.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Z-Blog 1.6 Static Patch and Other Plugin Downloads</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Z-Blog 1.6 Static Patch and Other Plugin Downloads</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-08-06">August 6, 2006</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today I made two plugin patches for Z-Blog 1.6.</p>
+<p>The new Z-Blog 1.6 version adds a number of features, among which the anti-spam trackback function and the category RSS output function are quite good. Unfortunately, however, this version&rsquo;s directory structure has changed considerably, so several Z-Blog plugins I released earlier need to be modified and released again. I took a preliminary look, and the amount of work involved really is not small. It seems upgrading my own system to 1.6 won&rsquo;t be easy either, so I&rsquo;ll have to take it slowly. I therefore simply added Z-Blog 1.6&rsquo;s new features to my current 1.5 version, and my blog now supports category RSS too. Still, to make it more convenient for others to upgrade, I&rsquo;m providing several Z-Blog 1.6 plugins here for reference.</p>
+<p><strong>Z-Blog 1.6 Staticization Patch Plugin</strong>－<a href="../download/zblog-patch60802.zip">Click to download</a>
+</p>
+<p>This version&rsquo;s staticization patch supports custom category directory names: in “Category Management”, edit the directory attribute “Alias” and change it to an English directory name. Please be sure to modify this setting before running the staticization patch, otherwise the static directory cannot be generated. The staticization patch plugin requires modifying three files in the original version:c_system_event.asp 、c_system_lib.asp 、c_system_base.asp.</p>
+<p>Using and installing this patch is very simple; ordinary users can install the staticization patch with the following 3 steps:</p>
+<ol>
+<li>
+<p>Download the original Z-Blog 1.6 Build 60802.</p>
+</li>
+<li>
+<p>Download <a href="../download/zblog-patch60802.zip">Moonlight Blog Staticization Patch 1.6</a>
+. Overwrite the three ASP files from the patch into the original version&rsquo;s FUNCTION directory, and put the catbuild directory into the PLUGIN directory.</p>
+</li>
+<li>
+<p>Confirm that the directory attribute “Alias” in “Category Management” has already been set to an English directory name.</p>
+</li>
+<li>
+<p>Rebuild the files again, then go to “Plugin Management” and click “Generate Static Category Directory Files”.</p>
+</li>
+</ol>
+<p>At this point, Z-BLOG&rsquo;s directory files will have been staticized. The static pages for category directories are placed in the POST directory, while the static page for the homepage is placed at the root and named index.html.</p>
+<p>Manual modifications</p>
+<p>If your ZBLOG is a version you have modified yourself, you can make the staticization changes manually using the steps below. The procedure is relatively complicated and is not recommended.</p>
+<p>Modifications to the c_system_event.asp file:</p>
+<p>Change line 785 to:</p>
+<p>strArchives=strArchives &amp; &ldquo;<li>&lt;a href=&rdquo;&quot;&quot;&amp; ZC_BLOG_HOST &amp; ZC_STATIC_DIRECTORY &amp; &ldquo;/&rdquo; &amp; Year(dtmYM(i)) &amp; &ldquo;_&rdquo; &amp; Right(&ldquo;00&rdquo;&amp;Month(dtmYM(i)),2) &amp;  &ldquo;.&rdquo; &amp; ZC_STATIC_TYPE &amp; &ldquo;&rdquo;&quot;&gt;&quot; &amp; Year(dtmYM(i)) &amp; &quot; &quot; &amp; ZVA_Month(Month(dtmYM(i))) &amp; &quot; (&quot; &amp; objRS(0) &amp; &ldquo;)&rdquo; +&quot;</a></li>&quot;</p>
+<p>Modifications to the c_system_base.asp file:</p>
+<p>Change lines 522-525 to:</p>
+<p>s=ZC_STATIC_DIRECTORY &amp; &ldquo;/&rdquo; &amp;y&amp;&quot;_&quot;&amp;Right(&ldquo;00&rdquo;&amp;(m-1),2) &amp; &ldquo;.&rdquo; &amp; ZC_STATIC_TYPE</p>
+<p>t=ZC_STATIC_DIRECTORY &amp; &ldquo;/&rdquo; &amp;y&amp;&quot;_&quot;&amp;Right(&ldquo;00&rdquo;&amp;(m+1),2) &amp; &ldquo;.&rdquo; &amp; ZC_STATIC_TYPE</p>
+<p>If m=1 Then s=ZC_STATIC_DIRECTORY &amp; &ldquo;/&rdquo; &amp;(y-1)&amp;&quot;_12&quot; &amp; &ldquo;.&rdquo; &amp; ZC_STATIC_TYPE</p>
+<p>If m=12 Then t=ZC_STATIC_DIRECTORY &amp; &ldquo;/&rdquo; &amp;(y+1)&amp;&quot;_01&quot; &amp; &ldquo;.&rdquo; &amp; ZC_STATIC_TYPE</p>
+<p>Change line 528 to:</p>
+<p>strCalendar=strCalendar &amp; &ldquo;&lt;p class=&ldquo;&ldquo;y&rdquo;&quot;&gt;&lt;a href=&rdquo;&rdquo;&quot;&amp;ZC_BLOG_HOST &amp;s&amp;&quot;&quot;&quot;&gt;&lt;&lt;</a>  &lt;a href=&quot;&quot;&quot;&amp; ZC_BLOG_HOST &amp;ZC_STATIC_DIRECTORY &amp; &ldquo;/&quot;&amp;y&amp;&rdquo;_&quot;&amp;right(&ldquo;00&rdquo;&amp;m,2)&amp; &ldquo;.&rdquo; &amp; ZC_STATIC_TYPE&amp;&quot;&quot;&quot;&gt;&quot;&amp;y&amp;&quot;·&quot;&amp;m&amp;&quot;</a>  &lt;a href=&quot;&quot;&quot;&amp;ZC_BLOG_HOST &amp;t&amp;&quot;&quot;&quot;&gt;&gt;&gt;</a></p>&quot;</p>
+<p>Modifications to the c_system_lib.asp file:</p>
+<p>Change line 33 to:</p>
+<p>Url = ZC_BLOG_HOST &amp; ZC_STATIC_DIRECTORY &amp; &ldquo;/&rdquo; &amp; Alias &amp; &ldquo;.&rdquo; &amp; ZC_STATIC_TYPE</p>
+<p>Change line 1579 to:</p>
+<p>s=ZC_BLOG_HOST &amp; &ldquo;catalog.asp?&rdquo;&amp; t &amp;&ldquo;page=1&rdquo;</p>
+<p>Change line 1598 to:</p>
+<p>s=ZC_BLOG_HOST &amp; &ldquo;catalog.asp?&rdquo;&amp; t &amp;&ldquo;page=&rdquo;&amp; i</p>
+<p>Change line 1609 to:</p>
+<p>s=ZC_BLOG_HOST &amp; &ldquo;catalog.asp?&rdquo;&amp; t &amp;&ldquo;page=&rdquo;&amp; intAllPage</p>
+<p><strong>Z-Blog 1.6 All-Comments RSS Output Plugin</strong>－<a href="../download/sydication.zip">Click to download</a>
+</p>
+<p>Installation method: Simply overwrite the original file with sydication.asp.</p>
+<p>The RSS output address for all comments is: sydication.asp?cmt=0</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/zblog.html" rel="tag">Zblog</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/585.html"><span>← Newer</span>Nine Annoying Facts About Google</a>
+  <a class="post-nav-link post-nav-right" href="../archives/587.html"><span>Older →</span>Thoughts on Feed Publishing Methods</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5828.html">Modification of the Z-Blog Internal Link Keyword Replacement Plugin</a><span>→</span></li>
+    <li><a href="../archives/5504.html">Tutorial for Upgrading Z-Blog ASP 1.8 to 2.3</a><span>→</span></li>
+    <li><a href="../archives/3116.html">Z-Blog Category and Tag Site-wide Staticization Solution</a><span>→</span></li>
+    <li><a href="../archives/2114.html">Modification of Z-Blog&#39;s Custom-Time Comment Closing Feature</a><span>→</span></li>
+    <li><a href="../archives/2062.html">Z-Blog Performance Optimization and Comment IP Display</a><span>→</span></li>
+    <li><a href="../archives/1885.html">Z-Blog File Copy Plugin</a><span>→</span></li>
+    <li><a href="../archives/1850.html">A New Method for Determining Spam Comments in Z-Blog</a><span>→</span></li>
+    <li><a href="../archives/1694.html">Z-Blog Akismet Plugin Update and Upgrade</a><span>→</span></li>
+    <li><a href="../archives/1691.html">ASP-based Z-Blog Akismet Plugin</a><span>→</span></li>
+    <li><a href="../archives/1622.html">Modification of the Z-Blog email-sending plugin</a><span>→</span></li>
+    <li><a href="../archives/1522.html">Z-Blog Article Ranking Plugin</a><span>→</span></li>
+    <li><a href="../archives/1505.html">Z-Blog Article Voting and Rating Plugin</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

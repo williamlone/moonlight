@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today&rsquo;s web applications can contain dangerous security flaws. The global deployment of these applications makes them vulnerable to attacks that discover …">
+  <meta name="author" content="William Long">
+  <title>Preventing Web Application Vulnerabilities | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3373.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Preventing Web Application Vulnerabilities | Moonlight Blog">
+  <meta property="og:description" content="Today&rsquo;s web applications can contain dangerous security flaws. The global deployment of these applications makes them vulnerable to attacks that discover …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3373.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Preventing Web Application Vulnerabilities</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Preventing Web Application Vulnerabilities</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-02-10">February 10, 2013</time>
+      <span aria-hidden="true">·</span>
+      20 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today&rsquo;s web applications can contain dangerous security flaws. The global deployment of these applications makes them vulnerable to attacks that discover and maliciously probe various security vulnerabilities.</p>
+<p>Two major risks in the Web environment are: injection——that is, SQL <em>injection</em>, which allows hackers to alter queries sent to the database——and <em>cross-site scripting (XSS)</em>, which are also the most dangerous (<a href="http://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project" target="_blank" rel="noopener noreferrer">Category:OWASP_Top_Ten_Project</a>
+). Injection attacks exploit applications with flawed code to insert and execute hacker-specified commands, thereby gaining access to critical data and resources. XSS vulnerabilities arise when an application sends user-supplied data to the browser without validation or encoding.</p>
+<p>Although a 2009 OWASP (Open Web Application Security Project) report indicated that investment in security was increasing (<a href="http://www.owasp.org/index.php/Category:OWASP_Security_Spending_Benchmarks" target="_blank" rel="noopener noreferrer">Category:OWASP_Security_Spending_Benchmarks</a>
+), NTA Monitor&rsquo;s 2010 Web Application Security Report showed that Web security had actually declined compared with the previous year.In fact, vulnerabilities in Web applications cause a lot of problems for companies and organizations. According to the latest <a href="http://www.nta-monitor.com/" target="_blank" rel="noopener noreferrer">Web site security</a>
+ data report from WhiteHat Security, 63% of the assessed websites have vulnerabilities, with an average of six unresolved flaws each. (<a href="http://www.whitehatsec.com/home/resource/stats.html" target="_blank" rel="noopener noreferrer">WhiteHat Website Security Statistics Report</a>
+). These vulnerabilities create and sustain an underground economy based on attacking and stealing data and resources.</p>
+<p>Web applications need <em>defense-in-depth measures</em> to avoid and reduce security vulnerabilities. 1 This approach assumes that all security precautions may fail, so security relies on multiple layers of mechanisms so that they can cover the failure of other layers. To reduce the likelihood of a successful attack, software engineering teams must make the necessary efforts to introduce appropriate security safeguards. To achieve this, various techniques and tools must be used to ensure that security covers all stages of the software product development life cycle.</p>
+<h3 id="security-in-the-software-development-life-cycle">Security in the software development life cycle</h3>
+<p>Although the software development life cycle can be divided in many different ways, as shown in Figure 1, it usually includes the following stages: initialization, specification and design, implementation (coding), testing, deployment, and decommissioning. Application developers can continuously iterate through these stages.2</p>
+<p>Although developers should care about code security throughout the entire product lifecycle,3they should pay special attention to three key phases:1</p>
+<ul>
+<li><em>Implementation</em>. During coding, software developers must use best practices within the specific application domain to avoid critical vulnerabilities. Examples of such practices include input and output validation, identifying malicious characters, and using parameterized commands.4 Although these techniques are effective at avoiding most security vulnerabilities, developers often do not use them or use them incorrectly due to a lack of security-related knowledge. The sidebar “Why Don&rsquo;t Developers Use Secure Coding Practices?” discusses this issue in more detail.</li>
+<li><em>Testing</em>. Many techniques can be used during the testing phase, including penetration testing (currently the most popular technique), static analysis, dynamic analysis, and runtime anomaly detection.4 The problem is that developers typically focus on testing required functionality and neglect security aspects. In addition, existing automated tools either have poor coverage in vulnerability detection or produce too many false positives.</li>
+<li><em>Deployment.</em>  In the runtime environment, there are different attack detection mechanisms. These mechanisms can run at different levels and use different detection methods. Their obstacle to use lies in performance overhead and inaccurate results that can disrupt the normal behavior of the system.</li>
+</ul>
+<p><img src="https://static.williamlong.org/upload/3373_1.jpg" alt="预防Web应用程序的漏洞" loading="lazy">
+</p>
+<h3 id="developing-secure-code">Developing Secure Code</h3>
+<p>To write secure code without vulnerabilities, 4  developers of critical business applications based on Web infrastructure must follow coding practices that include defense-in-depth measures, which assume that all security preventive measures will fail. It is particularly important to rely on multiple layers of security mechanisms during the implementation phase; using a single preventive or protective measure to avoid security vulnerabilities is not enough.</p>
+<p>Web applications are characterized by the need for three different lines of security defense: input validation, hotspot protection, and output validation.</p>
+<h4 id="input-validation">Input Validation</h4>
+<p>Most security vulnerabilities arise because the target application does not properly validate input data. 1 Therefore, the application must consider all malicious input until it can be proven legitimate, and this must cover all data in untrusted environments.</p>
+<p>Input validation is the first line of defense. Broadly speaking, it narrows the range of input the application allows, acting directly on the data provided by users. This type of defense relies on input parameters falling within a legitimate range, or halting execution if the user provides a value outside that range. In web applications, this first requires normalizing the input, converting it to a baseline character set and encoding. Next, the application must apply a filtering policy to the normalized input, rejecting values that fall outside the legitimate range. This approach can avoid many problems in web applications; input validation is performed using positive pattern matching or positive validation. In this case, developers establish rules to identify acceptable input rather than identifying what input is unacceptable. Although developers cannot predict every type of attack, they should be able to specify every type of legitimate input.</p>
+<p>The key problem is that input validation is often applied inadequately, because the data domain of input parameters permits malicious data independently of whether validation is performed. For example, in SQL injection vulnerabilities, most SQL statements use quotation marks as string delimiters, which means hackers can use them to carry out SQL injection attacks.4However, in some cases, string input fields must allow quote values, so the application cannot exclude all values containing quotes.</p>
+<h4 id="hotspot-protection">Hotspot Protection</h4>
+<p>To address the limitations of input validation, it is necessary to adopt a second line of defense</p>
+<p>Any type of attack targets a<em>hotspot</em>, which refers to code in the application that may contain a certain type of vulnerability. Compared with general input validation, which modifies input within the application or across the entire Web application context, the second line of defense focuses on protecting important hotspots, such as protecting the lines of code that actually use input field values.</p>
+<p>A specific example is SQL injection attacks, most of which use single or double quotes. Some programming languages provide transcoding mechanisms for these characters so that they can be used in SQL statements, but only to delimit values within a statement.4However, these techniques have two problems. First, more advanced injection techniques, such as combining quotes with escape characters, can bypass these mechanisms. Second, introducing escape characters increases the length of the string, which may lead to data truncation if the resulting string length exceeds the database limit.</p>
+<p>Using parameterized commands correctly is the most effective way to prevent injection attacks.1In this case, the developer defines the structure of the command and uses placeholders to represent the variable values of the command.Later, when the application associates the corresponding values with the command, the command interpreter will use them correctly without involving the structure of the command.</p>
+<p>The most famous use of this technique is database prepared statements, also known as parameterized queries. 4 When an application creates a prepared statement, the statement is sent to the database side. The application uses placeholders to represent the variable parts of the query, and placeholders are usually question marks or labels. Subsequently, each time the query is executed, the application must bind values to the corresponding variable parts. Regardless of what the data content is, the application will always use this expression as a value and not as SQL code. Therefore, it is impossible to modify the structure of the query.</p>
+<p>To ensure correct use of data, many languages allow type binding. However, prepared statements themselves cannot fix insecure statements——developers must use them correctly. For example, using prepared statements like traditional statements——that is, using string concatenation to bind SQL queries——instead of using placeholders for the variable parts of the query will lead to similar vulnerabilities.</p>
+<h4 id="output-validation">Output Validation</h4>
+<p>Validating the output of a process before sending it can prevent users from receiving information they should not see, such as details of internal application exceptions, which can help launch other attacks.In another example of output validation, the protection system searches for key information in the application&rsquo;s output, such as credit card numbers, and replaces it with asterisks before sending it to the front end. Encoding information is an output validation method that can avoid XSS vulnerabilities. 4 If the data sent to the browser is to be displayed on a Web page, it should be HTML-encoded or percent-encoded, depending on its position on the page. In this way, the malicious characters used by XSS are no longer destructive, and encoding preserves the original meaning of the data.</p>
+<h3 id="detecting-vulnerabilities">Detecting Vulnerabilities</h3>
+<p>Identifying security problems requires not only testing the functionality of the application but also looking for hidden dangerous flaws in the code that may be exploited by hackers. 5The two main ways to detect vulnerabilities are white-box analysis and black-box testing.</p>
+<h4 id="white-box-analysis">White-Box Analysis</h4>
+<p>White-box analysis requires examining the code without executing it. Developers can do this in one of two ways: manually during code inspection or review, or automatically with the help of automated analysis tools.</p>
+<p>Code inspection refers to programmers&rsquo; peers systematically checking delivered code to find coding errors. 6Security review is the most effective way to reduce vulnerabilities in applications;When developing software for critical systems, this is an important process. However, this type of review is usually very time-consuming, expensive, and requires in-depth knowledge of Web security.</p>
+<p>Code review is a somewhat less costly alternative, 6 and it is a simplified version of code review suitable for analyzing code that is not as important as the aforementioned. Inspections are also performed manually, but they do not require formal review meetings. Several experts conduct inspections separately, and then a moderator filters and merges the results. Although this is an effective approach, the cost of code inspection is still quite high.</p>
+<p>To reduce the cost of white-box analysis, developers sometimes rely on automated tools, such as static code analyzers. Static code analysis tools examine software code, either in source code format or binary format, and attempt to identify common coding-level defects. 4  The analysis performed using existing tools varies in complexity, and this variation is reflected in whether they consider individual statements and commands or dependencies between lines of code. In addition to features such as model checking and data flow analysis, these tools also automatically focus on possible coding errors. Its main problem is that detailed analysis is very difficult, and because of the complexity of source code and the lack of a dynamic (runtime) perspective, many security defects are very hard to find.</p>
+<p>Although static code analysis tools are important, they can sometimes reduce developer productivity, mainly because of false positives, which lead to useless extra work. 7 To avoid this, in addition to having enough time to learn how to use these tools, developers need strategies to ensure they are used correctly. For example, it is necessary to specify rules to classify and select the warning messages that developers should handle. At the same time, developers should also configure the analysis tools to report only those warnings relevant to the current development context. Developers who have not received training in how to use static analysis will ultimately underestimate its real benefits and usually fail to take advantage of all its features.</p>
+<h4 id="black-box-testing">Black-Box Testing</h4>
+<p>Black-box testing refers to analyzing the execution of a program from an external perspective. In short, it compares the output of the software&rsquo;s execution with the expected results. 5  For software verification and validation, testing may be the most commonly used technique.</p>
+<p>For black-box testing, there are multiple levels, from unit testing to integration testing and then to system testing. The testing approach can be formal (based on models and well-defined test specifications) or less formal (known as “smoke testing,” a rough form of testing aimed at quickly exposing simple defects).</p>
+<p>Robustness is a special form of black-box testing, whose goal is to observe how the system behaves under erroneous input conditions. Penetration testing is a special type of robustness testing that analyzes code execution when encountering malicious input and looks for potential vulnerabilities. In this approach, testers use fuzzing techniques, which involve submitting unexpected or illegal data items to a Web application via HTTP requests and checking its response. 4Testers do not need to understand implementation details——they test the application&rsquo;s input from the user&rsquo;s perspective. For each vulnerability type, there may be hundreds or even thousands of tests.</p>
+<p>Penetration testing tools automatically search for vulnerabilities, which avoids the repetitive and tedious work of manually constructing hundreds or even thousands of tests for each type of vulnerability. Common automated security testing tools for Web applications are generally called Web application or Web security scanners. These scanners can easily test applications to discover vulnerabilities. For the target application, they have some predefined test cases, so users only need to configure the scanner and let it test the application. Once the scanner finishes testing, it reports the detected vulnerabilities. Most scanners are commercial products, although there are also free application scanners, but compared with commercial versions, they lack most features and are therefore of limited use.</p>
+<h4 id="limitations-of-vulnerability-detection">Limitations of Vulnerability Detection</h4>
+<p>Penetration testing and static code analysis can be either manual or automated. Because manual testing or inspection requires specialized security resources and is time-consuming, automated tools are a common choice for Web application developers. When considering the limitations of vulnerability detection tools, it is important to recognize that security testing is very difficult. Indeed, measuring the security of an application is quite challenging: although finding some vulnerabilities may be easy, guaranteeing that an application has no vulnerabilities is difficult.1</p>
+<p>Penetration testing and static code analysis tools both have inherent limitations. Penetration testing relies on effective code execution, but in practice, vulnerability identification only examines the output of the Web application. Therefore, the lack of visibility into the application&rsquo;s internal behavior limits the effectiveness of penetration testing.</p>
+<p>On the other hand, exhaustive source code analysis can be difficult. Code complexity and the lack of dynamic (runtime) observation may prevent the discovery of many security flaws. Of course, penetration testing does not require viewing the source code, but static code analysis does.</p>
+<p>Using the wrong detection tool will result in a deployed application containing undetected vulnerabilities. Figure 2 compares the performance of well-known and widely used penetration testing and static analysis tools in detecting SQL injection vulnerabilities in Web services.The results show that static code analysis tools——including FindBugs, Fortify 360, and IntelliJ IDEA (anonymized as SA1 to SA3 in the figure)——generally have higher coverage than penetration testing tools, including HP WebInspect, IBM Rational AppScan, Acunetix Web Vulnerability Scanner, and a prototype tool developed by the University of Coimbra (anonymized as VS1 to VS4 in the figure). A problem common to both approaches is false positives, but this is more pronounced in static analysis. An important finding is that different tools using the same approach often report different vulnerabilities for the same code.</p>
+<p><img src="https://static.williamlong.org/upload/3373_2.jpg" alt="预防Web应用程序的漏洞" loading="lazy">
+</p>
+<p>According to the research results, it is necessary to emphasize that the limitations of the tools make it necessary to improve the effectiveness of vulnerability detection, for example, this can be achieved through the combined use of multiple approaches. In addition, developers need to define a mechanism to evaluate and compare different tools so that they can choose the tools best suited to various development scenarios.</p>
+<h3></h3>
+<p>To prevent attacks on Web applications, software engineers must implement attack detection mechanisms, commonly known as intrusion detection systems (IDS) or Web application firewalls (WAF). Different tools can operate at the application or network level, or even on application resources such as databases, and they can use different approaches such as anomaly detection or signature matching to detect attacks.</p>
+<h4 id="methods-for-detecting-attacks">Methods for Detecting Attacks</h4>
+<p>Detecting attacks requires distinguishing differences from learned behavior. The approaches used by attack detection tools are based on either anomaly detection or signatures.8</p>
+<p>Anomaly detection usually requires a training phase. The training phase presents the system with non-malicious requests, and the tool observes its behavior at a given architectural level and learns normal operations. These tools take into account the details of each Web application, but if the correct behavior of the application changes or the learning is incomplete, they will produce many false warnings.</p>
+<p>In contrast, signature-based tools look for a predefined set of rule patterns or signatures that indicate attacks. Because these signatures are usually application-independent, the success of the tool is independent of the application&rsquo;s runtime profile or any training process.</p>
+<p>Tools that operate at the network level typically monitor and analyze network traffic to ensure attacks are detected before they reach the web application. Attack detection tools that work at the application level analyze requests sent to the application and attempt to exploit specific relationships between server-side programs and parameters in requests. Tools that work at the resource layer protect the resources associated with each type of vulnerability. These tools sit below the application layer and close to the protected resources. A common example is an IDS that monitors access to a database server to detect SQL injection.</p>
+<p>Tools use various strategies to collect application requests and information about possible attacks. Some tools use sniffing strategies to monitor and analyze data transmitted over the network in order to observe HTTP traffic, but encryption, encoding, and encapsulation may limit their effectiveness. At the same time, the network may carry a large amount of data unrelated to the protected application. Other tools analyze logs generated by the application or even logs generated by the server hosting the application. Although this strategy does not directly delay requests to the application, it is limited by the information available in the logs.</p>
+<p>Yet another strategy is to introduce a proxy between the source of requests and the protected application or resource. This can easily block attacks because it provides useful information about the target application or resource; however, it introduces undesirable latency that can affect the normal behavior of the application.</p>
+<h4></h4>
+<p>Because the details of each web application affect the performance of attack detection tools, and the architectural level at which the tools operate also has an impact, their actual effectiveness is usually unknown.10Most tools have relatively low detection coverage (in many scenarios, below 20%), and they also produce many false positives (up to 50% of the alerts generated). In addition, some tools perform well in specific scenarios but provide poor results in others.</p>
+<p>Database-level tools generally perform somewhat better than application-level tools,10but they produce false positives for requests that would not successfully attack the database. Anomaly-based detection tools perform better for simple applications, while signature-based tools perform better for complex applications. In simple applications, tools can learn and better characterize behavior, so detecting deviations from patterns is more accurate. In practice, the success of anomaly detection depends on the training phase. If training is incomplete or the application&rsquo;s normal operating configuration changes after training, the effectiveness of attack detection tools decreases.</p>
+<p>Developers using these tools sometimes lack training to create appropriate configurations. This reduces tool effectiveness, highlighting the importance of evaluating and comparing different tools and configurations.</p>
+<h3 id="new-trends-and-directions">New trends and directions</h3>
+<p>Achieving better results and improving effectiveness requires new techniques to overcome the limitations of vulnerability detection tools. But overcoming these limitations is not easy, because it requires changing traditional approaches into disruptive methods. The key lies in releasing some constraints and combining different approaches to overcome the limitations of any single method.</p>
+<p><a href="http://www.acunetix.com/websitesecurity/rightwvs.htm" target="_blank" rel="noopener noreferrer">Acunetix AcuSensor</a>
+is an example of a commercial technology that combines black-box scanning with feedback from test execution. The feedback comes from sensors implanted in the target application&rsquo;s code. Acunetix claims that this technology can find more vulnerabilities, pinpoint their location in the code precisely, and produce fewer false positives.</p>
+<p>A recently proposed technique attempts to achieve similar results with less intrusiveness; it jointly uses attack signatures and interface monitoring to overcome the limitations of penetration testing for injection attack vulnerabilities.11This is a black-box testing technique, because it only monitors the interfaces between the application and vulnerability-related resources (such as database interfaces).</p>
+<p>The Analysis and Monitoring for Neutralizing SQL-Injection Attacks (Amnesia) tool combines static analysis and runtime monitoring to detect SQL injection attacks. 12 It performs static analysis on the source code of a web application to build a model of the legitimate queries generated by the application. At runtime, it monitors dynamically generated queries and checks whether they conform to the statically generated model. The tool considers queries that violate the model as attacks and blocks them from accessing the database.</p>
+<p>To address new threats to web application security, the development process must also evolve. For example, the Microsoft Security Development Lifecycle refines the company&rsquo;s development process and specifically targets the resolution of security issues, such as clarifying security training for development teams. 13 According to Microsoft, adoption of this process has reduced security flaws in software. Although this is only one example, it demonstrates that enforcing security processes for software development is important in this industry.</p>
+<p>Throughout the development and deployment lifecycle of a software product, developers must consider security. They must use secure coding best practices, perform adequate security testing, and use security detection systems to protect applications at runtime.In this task, developers need some help to acquire the necessary skills and tools that can improve productivity.</p>
+<p>Researchers should propose innovative tools that can be conveniently used during the development process and meet the requirements of effectiveness and production efficiency at deployment time. Central to this evolution are security testing tools, which are crucial for examining and validating applications to check for security vulnerabilities. However, new assumptions must be explored. One foreseeable possibility is to develop compilers that not only enforce best coding practices but also automatically fix existing security vulnerabilities.</p>
+<h3 id="references">References</h3>
+<ol>
+<li>M. Howard and D.E. Leblanc, <em>Writing Secure Code</em>, Microsoft Press, 2002.</li>
+<li>C. Ghezzi, M. Jazayeri, and D. Mandrioli, <em>Fundamentals of Software Engineering</em>, Prentice Hall, 2002.</li>
+<li>G. McGraw, <em>Software Security: Building Security In</em>, Addison-Wesley, 2006.</li>
+<li>D. Stuttard and M. Pinto, <em>The Web Application Hacker’s Handbook: Discovering and Exploiting Security Flaws</em>, John Wiley &amp;Sons, 2007.</li>
+<li>B. Arkin, S. Stender, and G. McGraw, &ldquo;<em>Software Penetration Testing</em>,&rdquo; <em>IEEE Security &amp; Privacy</em>, Jan.-Feb. 2005, pp. 84-87.</li>
+<li>D.P. Freedman and G.M. Weinberg, <em>Handbook of Walkthroughs, Inspections, and Technical Reviews: Evaluating Programs, Projects, and Products</em>, Dorset House, 2000.</li>
+<li>N. Ayewah and W. Pugh, &ldquo;A Report on a Survey and Study of Static Analysis Users,&ldquo;Proc. <em>Workshop Defects in Large Software Systems</em> (DEFECTS 08), ACM, 2008, pp. 1-5.</li>
+<li>N. Antunes and M. Vieira, &ldquo;Comparing the Effectiveness of Penetration Testing and Static Code Analysis on the Detection of SQL Injection Vulnerabilities in Web Services,&rdquo; <em>Proc. 15th IEEE Pacific Rim Int’l Symp. Dependable Computing</em> (PRDC 09), IEEE CS, 2009, pp. 301-306.</li>
+<li>E. Biermann, E. Cloete, and L.M. Venter, &ldquo;A Comparison of Intrusion Detection Systems,&rdquo; <em>Computers &amp;Security</em>, Dec. 2001, pp. 676-683.</li>
+<li>I.A. Elia, J. Fonseca, and M. Vieira, &ldquo;Comparing SQL Injection Detection Tools Using Attack Injection: An Experimental Study,&rdquo; <em>Proc. 21st IEEE Int’l Symp. Software Reliability Eng</em>. (ISSRE 10), IEEE CS, 2010, pp. 289-298.</li>
+<li>N. Antunes and M. Vieira, &ldquo;Enhancing Penetration Testing with Attack Signatures and Interface Monitoring for the Detection of Injection Vulnerabilities in Web Services,&rdquo; <em>Proc. IEEE Int’l Conf. Services Computing</em> (SCC 11), IEEE CS, 2011, pp. 104-111.</li>
+<li>W.G.J. Halfond and A. Orso, &ldquo;Preventing SQL Injection Attacks Using AMNESIA,&rdquo; <em>Proc. 28th Int’l Conf. Software Eng</em>. (ICSE 06), IEEE CS, 2006, p. 798.</li>
+<li>M. Howard and S. Lipner, <em>The Security Development Lifecycle</em>, Microsoft Press, 2006.</li>
+</ol>
+<h3 id="about-the-authors">About the Authors</h3>
+<p><strong>Nuno Antunes</strong>is a PhD student in the Department of Informatics Science and Technology at the University of Coimbra, Portugal, where he received his MSc in informatics engineering. His research interests include methodologies and tools for developing secure Web applications and services. Antunes is a member of the IEEE Computer Society.He can be contacted at <a href="mailto:nmsa@dei.uc.pt">nmsa@dei.uc.pt</a>
+.</p>
+<p><strong>Marco Vieira</strong> is an assistant professor in the Department of Informatics Engineering at the University of Coimbra, Portugal. His research interests include dependability and security benchmarking, experimental dependability evaluation, fault injection, software development processes, and software quality assurance. Vieira received a PhD in computer engineering from the University of Coimbra. He is a member of the IEEE Computer Society and the ACM.</p>
+<p><em><a href="http://www.computer.org/portal/web/computingnow/computer" target="_blank" rel="noopener noreferrer">Computer</a>
+ is the flagship publication of the IEEE Computer Society, publishing many peer-reviewed and widely acclaimed articles. These articles are mostly written by experts and represent leading research in computer technology hardware and software and the latest applications. It provides more technical content than commercial magazines and more practical ideas than research academic journals.<a href="http://www.computer.org/portal/web/computingnow/computer" target="_blank" rel="noopener noreferrer">Computer</a>
+  delivers useful information that can be applied to everyday work environments.</em></p>
+<p>View the original English article: <a href="http://www.infoq.com/articles/defending-against-web-application-vulnerabilities" target="_blank" rel="noopener noreferrer">Defending against Web Application Vulnerabilities</a>
+</p>
+<p>This article was first published in <a href="http://www.computer.org/portal/web/computingnow/computer" target="_blank" rel="noopener noreferrer">Computer</a>
+ magazine and is now presented to you through a collaboration between InfoQ and the IEEE Computer Society.<a href="http://www.infoq.com/cn/articles/defending-against-web-application-vulnerabilities" target="_blank" rel="noopener noreferrer">Translation address</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3372.html"><span>← Newer</span>50 JavaScript Libraries for Displaying Charts</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3374.html"><span>Older →</span>An Overview of Walmart Labs&#39; Open Source Projects</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6775.html">DMARC Protocol Setup Guide</a><span>→</span></li>
+    <li><a href="../archives/6610.html">Using Cloudflare to Defend Against DDoS for Free</a><span>→</span></li>
+    <li><a href="../archives/5339.html">Defense Methods Against DDoS Attacks on Websites</a><span>→</span></li>
+    <li><a href="../archives/4339.html">Methods for Servers to Prevent DDoS Attacks</a><span>→</span></li>
+    <li><a href="../archives/3864.html">Using Chroot to Solve PHP Runtime Security Issues</a><span>→</span></li>
+    <li><a href="../archives/3813.html">Principles and Prevention of DNS Attacks</a><span>→</span></li>
+    <li><a href="../archives/3797.html">Review of Firewall Software for Personal Website Servers</a><span>→</span></li>
+    <li><a href="../archives/1657.html">Cisco Enterprise Network Security Configuration</a><span>→</span></li>
+    <li><a href="../archives/1179.html">Kingsoft ARP Firewall</a><span>→</span></li>
+    <li><a href="../archives/1159.html">CnBeta Temporarily Blocked by Google</a><span>→</span></li>
+    <li><a href="../archives/1090.html">Qihoo Launches a Free ARP Firewall</a><span>→</span></li>
+    <li><a href="../archives/1056.html">On &#34;Chinese Hackers Attacking Foreign Government Websites&#34;</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

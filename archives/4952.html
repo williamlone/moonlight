@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today I would like to share with you some issues related to on-site optimization. Of course, before discussing these issues, we must first trace back to …">
+  <meta name="author" content="William Long">
+  <title>Why are aggregation pages or internal search pages penalized by Baidu? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4952.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Why are aggregation pages or internal search pages penalized by Baidu? | Moonlight Blog">
+  <meta property="og:description" content="Today I would like to share with you some issues related to on-site optimization. Of course, before discussing these issues, we must first trace back to …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4952.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Why are aggregation pages or internal search pages penalized by Baidu?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Why are aggregation pages or internal search pages penalized by Baidu?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2017-04-23">April 23, 2017</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today I would like to share with you some issues related to on-site optimization. Of course, before discussing these issues, we must first trace back to September 6, 2013, when Baidu&rsquo;s LEE published an announcement targeting &ldquo;aggregation&rdquo;-type web pages titled &ldquo;Irrelevant Static Search Result Pages Will Be Severely Handled.&rdquo; The specific content of the announcement is as follows:</p>
+<p>The Baidu Web Search Anti-Spam Team recently discovered that some websites traverse popular keywords to generate large numbers of on-site search result pages in order to obtain search engine traffic. Among these, there is a large amount of irrelevant content that seriously damages the search engine user experience and encroaches on the revenue of high-quality websites in the corresponding fields. We will severely handle such websites, and we hope webmasters with this problem will promptly rectify and adjust.</p>
+<p>After LEE published the announcement, according to a certain SEO expert who had some brief exchanges with Baidu&rsquo;s LEE, during these exchanges, LEE stated that what was being targeted this time were all obviously junk pages. The on-site search pages of some vertical or industry websites are actually of good quality and are not within the scope of the crackdown.</p>
+<p>The phenomenon of using lexicon TAG aggregation pages or on-site search pages to seize search traffic has existed for a long time. Baidu officials have also stated on more than one occasion in different settings that this is obvious cheating behavior and that they will crack down on it.</p>
+<p>But the existence of aggregation pages and on-site search pages themselves is not a problem; they also arose in response to user demand. So why have the aggregation pages or on-site search pages produced by so many websites today fallen into the category of being targeted by Baidu search?</p>
+<p>Let us discuss the specific reasons from the following points:<strong>1. The issue of keyword standardization itself</strong></p>
+<p>Some websites do not distinguish between types of keywords and directly import them all into the site, using a uniform template to generate pages. For example, some websites rigidly import terms such as &ldquo;coffee machine,&rdquo; &ldquo;coffee machine pictures,&rdquo; and &ldquo;coffee machine brands&rdquo; into the site to generate a uniform search page, but the search page contains only content titles and publication times. It is merely a simple search and does not present users with content related to &ldquo;coffee machine pictures&rdquo; or &ldquo;coffee machine brands.&rdquo;</p>
+<p>When the volume of such miscellaneous terms on a website reaches a certain level, from a macro perspective, the entire type of pages are junk pages. They exist only to swindle search traffic and do not provide corresponding content for search users, seriously degrading the quality of search results. This behavior has a relatively large impact and will inevitably be subject to targeted, severe crackdowns by search engines.</p>
+<p><strong>2. The issue of relevance between keywords and the website</strong></p>
+<p>Some websites do not analyze the relevance between keywords and the website and dare to import any term into the site. For example, a mobile phone website may import keywords related to real estate or travel, while a travel website may import keywords related to beauty, automobiles, or industry. Some legitimate content websites have even imported completely irrelevant keywords such as &ldquo;Thai transsexuals&rdquo; and &ldquo;Vietnamese bride trafficking.&rdquo;</p>
+<p>The website&rsquo;s own positioning has nothing to do with these keywords, and it is even less likely to have relevant content within the site. No matter what method is used to create the pages, the quality will not be good, and pages of this kind are bound to be rejected and severely penalized by search engines.</p>
+<p><strong>III. The Imbalance Between the Number of Keywords and the Amount of Website Content</strong></p>
+<p>For some websites, the types of keywords collected and processed and the relevance of the keywords to the website content are both fairly good, but they fail to check in advance whether the amount of website content is sufficient to support these keywords. For example, some websites have only 60,000 content pages.</p>
+<p>Yet they have imported 1.2 million keywords. Even if the keyword quality is excellent and the keywords are highly relevant to the website&rsquo;s theme, it is impossible to integrate 1.2 million pages out of 60,000 pieces of content. In that case, if these pages are not empty pages (where no content can be found), then from a macro perspective there will certainly be a large number of duplicate pages, which will cause all pages of this type to be junk pages as well, and it is only natural that they are penalized by search engines.</p>
+<p><strong>IV. Quality Issues with In-Site Search</strong></p>
+<p>Some websites may have solved all the above problems and, before releasing the keywords, taken a step to confirm that relevant content can be found using those keywords. However, the quality of the website&rsquo;s in-site search is too poor, causing the content of all aggregated TAG tags or in-site search pages to be highly irrelevant to the keywords themselves. This is not a peculiar problem; most websites have it. &ldquo;Search&rdquo; is a very difficult undertaking. Baidu has been doing search for so many years, and its search results are still frequently criticized by everyone, let alone the &ldquo;search&rdquo; done by other non-specialist search companies.</p>
+<p>However, if you want to use &ldquo;search&rdquo; to accomplish something, you must ensure at least a minimum level of search quality—don&rsquo;t have a situation where searching for &ldquo;accounting training&rdquo; returns a bunch of results like &ldquo;snack training,&rdquo; &ldquo;English training,&rdquo; &ldquo;Yangzi SEO training,&rdquo; and the like.</p>
+<p>For most websites, if they don&rsquo;t have a relatively strong technical team of their own, nor strong third-party search technology support, the quality of their internal search results won&rsquo;t be very high. Consequently, the quality of TAG pages and internal search pages built on low-quality internal search technology is nothing to write home about. The related types of pages produced from this can thus be classified into the category of junk pages, and internal search pages or TAG pages like these fall within the scope of targets that search engines crack down on.</p>
+<p><strong>V. Closing Remarks</strong></p>
+<p>In summary: the causes of common junk aggregation pages and internal search pages basically come down to one of the above four factors. Now that everyone understands these factors, if SEOers still want to use aggregation or internal search to accomplish something, they must operate under the premise of ensuring the above situations are avoided; otherwise they may be dealt with by search engines, and in severe cases the entire website may even be penalized. Please tread carefully and cherish what you have.</p>
+<p>Source: Submission, by Yangzi, original link.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/seo.html" rel="tag">Seo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4951.html"><span>← Newer</span>Yu&#39;ebao&#39;s Assets Exceed One Trillion Yuan</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4953.html"><span>Older →</span>Your content is too lowbrow.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5509.html">Use the &#34;Google Mobile-Friendly Test&#34; tool to optimize your mobile website</a><span>→</span></li>
+    <li><a href="../archives/4970.html">Talking About MSO in the Internet Environment: Media Search Optimization</a><span>→</span></li>
+    <li><a href="../archives/4915.html">The true essence of &#34;originality&#34; is actually content增益.</a><span>→</span></li>
+    <li><a href="../archives/4890.html">As search engine algorithms keep evolving, where should gray industries go from here?</a><span>→</span></li>
+    <li><a href="../archives/4876.html">15 Best Techniques for External Link Building</a><span>→</span></li>
+    <li><a href="../archives/4822.html">SEO Title Writing Techniques: This Is How Good Titles Are Thought Up</a><span>→</span></li>
+    <li><a href="../archives/4821.html">Master emotional thinking and easily write high-quality original SEO articles</a><span>→</span></li>
+    <li><a href="../archives/4772.html">Three Basic Approaches to Content Optimization</a><span>→</span></li>
+    <li><a href="../archives/4741.html">What are the future development trends of SEO?</a><span>→</span></li>
+    <li><a href="../archives/4702.html">An SEO who doesn&#39;t understand product is not a competent operations specialist.</a><span>→</span></li>
+    <li><a href="../archives/4575.html">Case Study: Basic SEO Optimization Recommendations for Corporate Websites</a><span>→</span></li>
+    <li><a href="../archives/4485.html">Five-Step Competitive Analysis: How to Analyze Competitor Websites</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

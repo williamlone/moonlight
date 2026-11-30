@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I thought of writing this article for two reasons: on one hand, I finally finished reading Xiang Liang&rsquo;s &ldquo;Recommender Systems in Practice&rdquo; …">
+  <meta name="author" content="William Long">
+  <title>My Understanding of Big Data Personalized Recommendations | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4415.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="My Understanding of Big Data Personalized Recommendations | Moonlight Blog">
+  <meta property="og:description" content="I thought of writing this article for two reasons: on one hand, I finally finished reading Xiang Liang&rsquo;s &ldquo;Recommender Systems in Practice&rdquo; …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4415.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">My Understanding of Big Data Personalized Recommendations</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>My Understanding of Big Data Personalized Recommendations</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-11-10">November 10, 2015</time>
+      <span aria-hidden="true">·</span>
+      28 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I thought of writing this article for two reasons: on one hand, I finally finished reading Xiang Liang&rsquo;s &ldquo;Recommender Systems in Practice&rdquo; yesterday; on the other hand, the recommendation system project I&rsquo;m responsible for has already entered a stage of multi-version iteration, and judging from the recent A/B test results, the newly submitted algorithm model has indeed made some progress, and by now all traffic has been switched over to the new algorithm.</p>
+<p>So, combining some reflections from reading the book with some thoughts from actual practice, there&rsquo;s always something I want to express and share—I can&rsquo;t hold it in! Haha!</p>
+<p>But before talking about personalized recommendation, let me digress on two things.</p>
+<p>First, on the topic of reading books. In my article &ldquo;These Years, These Data Mining Algorithms, These Reflections,&rdquo; I once said that reading is one of the best ways to improve oneself. I mentioned that I had set myself a goal of finishing one book a month—embarrassingly, so far I&rsquo;ve only barely managed to complete the task. Still, when it comes to the view on reading, I personally stick to my own opinion.</p>
+<p>First, how to carve out time for reading: one is the fragmented time on the subway commute to and from work, two is before going to bed, and three is when I&rsquo;m tired from typing code and hauling bricks. What I want to say is, if you want to improve yourself, you must find time to read. Remember, this time isn&rsquo;t squeezed out for others—it&rsquo;s squeezed out so that your future salary can go up by a notch or two!</p>
+<p>Second, on the method of reading. Previously, I only tried to understand the author&rsquo;s intent when reading, and then absorb whatever knowledge I could absorb from it. Now, I like to hold a pen while reading, scribbling and drawing as I go.</p>
+<p>I try to understand what the author is saying, then combine it with my own understanding, write down my own feelings, or even refute the author&rsquo;s viewpoint based on my own knowledge, and afterward go verify it.</p>
+<p>For areas I am not familiar with, I will write down some reflections after reading.Then, for certain chapters, if I feel their value is not worth delving into carefully, I will quickly skip them—after all, time is quite valuable.</p>
+<p>So, in recent times, whenever I have read a book, some chapters are either covered with scribbles and markings, or are brand-new pages. In summary, when reading, one should not read rigidly; one needs a certain level of efficiency and method, find what suits oneself, and then benefit from it!</p>
+<p>OK, I have digressed quite a bit—back to the point.</p>
+<p>I. Some thoughts inspired by this book</p>
+<p>First, let me give an overall evaluation of this book (《推荐系统实践》).</p>
+<p>My personal positioning of this book is: it is not a reference book on recommender systems, so it does not introduce some algorithms of recommender systems in detail; more of its ink is devoted to describing some measurement points and ways of thinking in designing personalized recommendation systems (this I consider more important, for reasons I will elaborate on later—I even personally think some experimental references in the book can be read or skipped).</p>
+<p>So, I feel the title of this book is slightly unreasonable~~</p>
+<p>Alright, let us not fuss over its title; let me talk about some things in the book that I personally think are worth sharing. These are all reflections after reading the book, combined with some practical operations.</p>
+<p>Moreover, you will find that the content of this chapter is absolutely not a repetition of the book&rsquo;s content. For those who operate excavators—especially recommender system excavators—trust me, my views will be useful!</p>
+<p>(1) First, let&rsquo;s talk about the evaluation of recommendation systems.</p>
+<p>Let me first list the evaluation metrics the author enumerates: user satisfaction, prediction accuracy, coverage, diversity, novelty, serendipity, trust, real-time performance, robustness, and business objectives. The author then says that when designing a recommendation system, one should consider these metrics as much as possible—especially ensuring that the recommendation results satisfy diversity and novelty, and it would be even better if they can deliver serendipity.</p>
+<p>On this point, my personal view is actually a bit different. I believe a single metric is enough to evaluate recommendation results, and that is business value. A recommendation system that can enhance business value and bring more benefits to the business is a good recommendation system.</p>
+<p>As for the diversity and novelty of recommendations—if diversified recommendation results can boost value conversion, then we should appropriately increase the weight of diversity when designing the recommendation system. Likewise, if novel items can boost value conversion, then we should increase the weight of novelty. This is what it means to return to the essence of recommendation systems!</p>
+<p>On this point, this is also how it is done in my own practical work. We first set the goals we need to achieve, such as conversion rate or revenue conversion, and the sole basis for adjusting our algorithm is: has the conversion rate improved? If yes, then our algorithm improvement is effective; if not, then this improvement is a failed one.</p>
+<p>As for the book evaluating coverage, diversity, and several other metrics in every experiment, in my view, this is actually unnecessary.</p>
+<p>In practical terms, because you cannot guarantee that improving your recommendation coverage will necessarily improve the conversion rate—in other words, if mining the long tail can improve the conversion rate, then we should appropriately increase coverage and support diversity as much as possible.However, actual business scenarios are very complex, and such guarantees are not absolute; they need to depend on the actual situation—put plainly, that means actual operation.</p>
+<p>Now that actual operation has been mentioned, let us talk about things related to evaluation methods.</p>
+<p>The book lists three methods: offline experiments, user surveys, and online experiments.</p>
+<p>First, let me talk about offline experiments. I personally think that in recommender systems, using existing user behavior traces (that is, data such as whether a recommendation was clicked afterward) to predict the performance of a recommender system is not very reliable; it can only serve as a reference.</p>
+<p>Because, for example, in a scenario like recommendation, it is not a model like classification, where there is an absolute value—right is right and wrong is wrong. It is only an improvement in the degree of prediction.</p>
+<p>Second, the user survey method has some reference value, but the premise is that the survey volume must be sufficient. If the amount collected is not enough, its significance is limited. Therefore, this is a project that consumes enormous costs, and in actual operation it is not advisable.</p>
+<p>So, I personally think the focus should be on online experiments, and strictly speaking, AB testing. To put it plainly, we split the data flow: part of the data goes through recommendation algorithm A, and part goes through recommendation algorithm B. Then we collect the user behavior caused by the recommendation results of algorithms A and B, and compare the results according to the core value—the result is clear at a glance.</p>
+<p>But in this way, some people may object: the online system is a very serious matter; how can an algorithm experiment with unknown effects be conducted online?</p>
+<p>Regarding this question, first, before an algorithm goes online, a certain evaluation of the new algorithm is certainly necessary—for example, offline experiments. Although we cannot rely on them absolutely, using them as a reference is entirely acceptable.</p>
+<p>Other tasks such as statistical research are also indispensable. When the data volume is large, they can reflect certain problems, and the design of algorithms always has a basis—these are the basis. In other words, if these preliminary tasks can be guaranteed, then even if your new algorithm is not better than existing algorithms, it will not suffer a significant decline.</p>
+<p>If such a situation occurs, it only means that your preliminary work was too poorly done and your algorithm design plan was haphazard.</p>
+<p>Second, the AB testing mechanism we designed must be able to adjust traffic allocation; if not, then the designer should go stand in the corner. In AB test traffic splitting, we can fully control the traffic to the new algorithm, achieving a level where effects can be observed while ensuring that mistakes remain within a controllable range.</p>
+<p>(2) Cold start, this is a very serious issue</p>
+<p>Regarding the cold start of recommendation systems, the author devoted an entire chapter to this issue. But, at the end of the book, another viewpoint is raised: ignore the cold start problem of recommendation systems, because as long as your recommendation system is designed well enough, there is no need to worry about data issues.</p>
+<p>But in my opinion, cold start is a major problem, especially for those new to this field—it is an unavoidable issue. If there is a good mechanism to solve cold start, then our recommendation system will have a good beginning.</p>
+<p>For example, the most classic collaborative recommendation algorithm in recommendation systems relies on user behavior data at its core. In the early stages of a recommendation system, user behavior is scarce, so this is an urgent problem we need to solve.</p>
+<p>So, how do we accumulate user behavior data?</p>
+<p>Also, please note that, given accumulated user behavior data, we need to ensure the effectiveness of recommendations as much as possible—that is, make users more likely to click on your recommendations. For the company, you create value as much as possible; for your own business, you can also collect more data as quickly as possible!</p>
+<p>Here&rsquo;s a simple example. I want to build an app similar to Toutiao that delivers personalized pushes of various news headlines. In a word, how do we do it?</p>
+<p>This is the coldest of cold starts, because the entire system is new, the articles are new, and the users are new. There is no user data, no viewing history, and no upvote/downvote behavior. It is impossible to reflect user preferences—we don&rsquo;t even know whether an article is a hot topic.</p>
+<p>At this point, what should we do? As the book says, use the user&rsquo;s registration information and combine it with product information to make recommendations. This basic approach is sound. Here, the &ldquo;products&rdquo; are actually the various news headlines.</p>
+<p>However, this method has major limitations. On the one hand, the information available at registration is limited, and much of it is often fraudulent, so we cannot rely on it excessively.</p>
+<p>At this point, what should we do? Please set aside personalized recommendations for users; we only need to grasp the general trend. So how do we grasp the general trend? Leverage external forces!</p>
+<p>As just mentioned, it&rsquo;s similar to Toutiao. Toutiao has certainly done similar work—for example, when you are not logged in, it still provides a recommendation list. And it is certain that this recommendation list is backed by data and is not pushed randomly. That means this batch of recommended items is relatively easy for the general public to accept—in other words, it can boost click-through rates.</p>
+<p>So how do we use it? We replicate a recommendation list. Of course, this doesn&rsquo;t mean you should just take someone else&rsquo;s articles and put them up directly—if you did that, they&rsquo;d sue you.</p>
+<p>We can calculate similarity to generate, for each recommendation on Toutiao, the most similar article from our own article library and push it up. Without relying on any of our own data, a recommendation list emerges.</p>
+<p>As for efficiency concerns, recommendation lists like news headlines don&rsquo;t change in real time, so the computational cost is entirely bearable.</p>
+<p>As for how to calculate similarity, that&rsquo;s a separate domain—here I&rsquo;m merely offering an approach.</p>
+<p>Speaking of approaches, through this example, what I want to convey is roughly this: when dealing with cold-start problems, our approach is to leverage the existing results of similar products and use them as a basis.</p>
+<p>It&rsquo;s a bit of a rascal&rsquo;s move, but it solves the problem—so rascal it is~~</p>
+<p>Once the first-hand behavioral traces are collected, everything afterward becomes much easier—just do whatever needs to be done~~</p>
+<p>(3) The relationship between contextual information and rule-based scoring models</p>
+<p>The book mentions that contextual information mainly covers two aspects: temporal context and spatial context.</p>
+<p>In my view, that&rsquo;s far from enough. Any third-party factor that might influence the result can be taken into account. By third-party factors, I personally mean: factors that have no explicit connection to user personalization. For example, the time and location mentioned earlier, or season, weather, and so on.</p>
+<p>Speaking of these, one cannot help but mention the rule-based scoring model.</p>
+<p>Speaking of the rule-based scoring model, let me explain it briefly. A &ldquo;rule&rdquo; is simply a set of operating standards we define ourselves; &ldquo;scoring&rdquo; means that whenever a certain action occurs, we add points to it. In the end, we see who has the most points and choose that one. In more professional terms, this is a rule weight model—well, it&rsquo;s really just weight calculation.</p>
+<p>Pretty simple, right? But don&rsquo;t overlook its importance. I have never personally believed that a recommendation system is represented by algorithms like collaborative filtering.</p>
+<p>A recommendation system is a massive undertaking. Algorithms represented by collaborative filtering are merely one factor within it; it must necessarily integrate all sorts of things. The weight model is a very simple, very primitive, yet very effective approach.</p>
+<p>How to define the impact of different external factors on recommendation results—that is, how to assign the appropriate weight ratio to each different external factor—requires data statistics!</p>
+<p>Especially against the current backdrop of big data, this statistics-based rule weight model is proving increasingly effective. Large-scale data statistics can reflect data trends—there is no doubt about that!</p>
+<p>Alright, I admit this is also the direct reason why I added the word &ldquo;big&rdquo; to &ldquo;data&rdquo; in the title.</p>
+<p>Moreover, in actual practice, the results of many recommendation systems are presented through rule weight models; and when there are multiple recommendation methods, the rule weight model is used to integrate the results of those methods to achieve optimal results.</p>
+<p>So, when you have not the slightest idea for your recommendation system algorithm, why not try the rule weight model approach? Use the weight model to refine your recommendation results—you&rsquo;ll be pleasantly surprised!</p>
+<p>(4) The ubiquitous long tail and the Matthew effect</p>
+<p>I probably don&rsquo;t need to explain the term &ldquo;long-tail distribution,&rdquo; or &ldquo;long-tail effect,&rdquo; in much detail. In fact, it is a very common phenomenon in real life.</p>
+<p>The direct result of the long-tail distribution is the Matthew effect—put simply, the strong get stronger and the weak get weaker.</p>
+<p>That is, for example, the more behavioral data a hot item accumulates, the greater its chance of being recommended; the more often it is displayed, the greater its chance of being recommended again, and then… it falls into an endless loop. Is there any need for other items to exist at all?!</p>
+<p>Therefore, in addition to accuracy, another metric the author consistently emphasizes in the experimental results is coverage, or diversity (which is also why I kept skipping his description of the experiments—I felt it had little reference value).</p>
+<p>As for whether we need to mine the long tail, my view remains consistent with what I mentioned earlier: if mining the long tail helps enhance our commercial value, then we should find ways to increase coverage—in other words, reduce the weight of hot items; if mining the long tail does not help us improve value conversion, then why should we do it?</p>
+<p>An extreme example: suppose the items I recommend every day are a fixed few and never change, but the value they create is higher than the value produced by any other awesome recommendation system—then it is a good recommendation!</p>
+<p>This brings us back to my earlier point: the only criterion for judging whether a recommendation system is good or bad is whether it can improve value conversion!</p>
+<p>So, should I mine the long tail or not—everyone is doing it? Anyone still asking this question must be hopelessly rigid.</p>
+<p>Whether to tap the long tail depends on the business scenario, and then thorough AB testing should be conducted to decide whether to increase coverage and diversity, and by how much. The sole criterion for all of this is: can it bring me more money?If it can bring me more money, then let the long tail be the long tail, and let the Matthew effect be the Matthew effect—what does it matter?</p>
+<p>II. My Miserable Recommendation System Practice Experience</p>
+<p>Before writing this, I carefully reflected on whether the recommendation system I planned and implemented really counted as a recommendation system. After thinking it over, I felt it probably still did, except that it was not a typical recommendation system. However, the way of thinking throughout the implementation process can still be worth learning from.</p>
+<p>Moreover, it is foreseeable that actual engineering work is never like a textbook—it is always the product of specific scenarios and specific conditions. In other words, there is no universal recommendation system; even if there is one, it certainly would not work well!</p>
+<p>I think that some of the thinking and some of the ways of handling problems throughout the process still have some reference value for everyone in future implementation of similar projects.</p>
+<p>So, I still decided to write it down~~</p>
+<p>(1) The business scenario was like this</p>
+<p>I still remember it was March or February back then, when Company A, where I worked, launched an online education channel. After a while, B, who was in charge of operating online education, suddenly had an idea: the blog channel has so much traffic—couldn&rsquo;t we casually channel a huge amount of traffic over? And so, the task landed in the data department where I worked.</p>
+<p>It should be noted that Company A mainly ran an IT technical forum community and blogs, and the online education customers were also programmers, so there was no business conflict, and this traffic-channeling idea was also correct.</p>
+<p>Back to the point.</p>
+<p>When I first saw it, I thought, isn&rsquo;t this a recommendation system! Then, looking more carefully, I wondered, is this really a recommendation system? Well, I admit, that&rsquo;s a bit of a tongue-twister.</p>
+<p>Let&rsquo;s first review what a proper recommendation system looks like. Let&rsquo;s use a chestnut—oops, I mean, let&rsquo;s give an example: We&rsquo;re watching videos on a video website, and below it recommends a bunch of videos to you, possibly based on your preferences, or possibly based on the website&rsquo;s user data. Anyway, that&rsquo;s a proper recommendation system; you&rsquo;re shopping on Taobao, and while browsing items, a bunch of things are listed below—that&rsquo;s a proper recommendation system; and so on and so forth.</p>
+<p>Now back to our scenario: I&rsquo;m browsing a piece of IT technical blog post, and below it you recommend a bunch of online education videos to me. What kind of nonsense is this!</p>
+<p>Compare and see—do you notice the difference between the above scenarios and ours? Yes, the things they recommend are all of one category, while our things are completely two different sets: one is IT technical blog posts, the other is IT online training videos—they have different attributes.</p>
+<p>If B, who operates online education, says, &ldquo;blogchong sir, I want to do video recommendations in our online education channel—put together a set for us.&rdquo;</p>
+<p>Then I would very happily follow industry standards, quickly put together a recommendation system, then methodically tune the algorithms, optimize the results, and from then on live a happy life!</p>
+<p>But the fact is right in front of us—what we need to face is exactly this kind of business scenario. I thought about it carefully: this is a recommendation system, just not a very proper one.</p>
+<p>Then designing the solution, organizing the team, driving the project forward—this task fell on my shoulders. Is this heaven&rsquo;s arrangement, a test for me?In fact, it was an arrangement the organization made for me, a test for me. Instantly, tears streamed down my face~~</p>
+<p>Alright then, let&rsquo;s do it!</p>
+<p>(2) JUST DO IT</p>
+<p>Before that, although I had dabbled in the field of data mining, when it came to recommendations, I was still at the level of basic theoretical understanding, and there wasn&rsquo;t much else in the current department to reference.</p>
+<p>I began to investigate this business scenario, and then tragically discovered that the industry basically had no similar business scenario. Yes, who could have thought of associating X things with Y things? But that&rsquo;s the fact.</p>
+<p>Then I started analyzing what connection there actually was between blogs and videos. I went through the attribute lists of both one by one, and found that they actually did have things in common, for example: they were mainly IT-oriented, they both had Chinese titles, both had tags, both had descriptions, that is, detailed Chinese descriptions.</p>
+<p>Yes, we couldn&rsquo;t reference the industry, and we couldn&rsquo;t reference user behavior (a rather cold start), so the only connection between the two was the topic.</p>
+<p>Setting aside user behavior, recommending content on the same or similar topics would not be wrong; this is one of the conventional approaches of recommendation systems.</p>
+<p>So following this line of thought, I began to design. At first, my thinking on many aspects was immature, so the mapping was relatively simple: directly use blog tags to find videos.</p>
+<p>The plan began to be implemented. Considering the growth of video content later on, I used blog post tags to aggregate videos through search engines, and thus the recommendation list was born.</p>
+<p>Product manager C said, recommending only through blog posts won&rsquo;t work; we need to consider those hot videos.All right, let&rsquo;s add that then. So, I added a portion of the top N most-viewed videos to the recommendation list.</p>
+<p>Mr. C then said, recommending blog posts and the hottest videos alone won&rsquo;t cut it—we need to consider the users. So, Mr. D, who excels at batch data processing, and I ran through the blog-browsing behavior of all active users in the company over the past month. Basically, we looked at which blog posts users had viewed and written, ranked all blog post tags with different weights based on reading and writing, and selected the top N as the user&rsquo;s core skills. Moreover, we set it up as a scheduled task in the scheduling center to periodically update the skills field in the user profile.</p>
+<p>All right, now we had user tags too, and the rest of the process was no different from blog posts.</p>
+<p>The next issue to consider was how to allocate the lists obtained from these three methods, since there are only so many recommendation slots—we had to divide them up somehow.</p>
+<p>Then Mr. C said, let&rsquo;s just go with our gut. So we went with our gut and assigned them a weight.</p>
+<p>I only blame myself for being too young back then, too easily fooled, and knowing nothing~~</p>
+<p>All right, regardless, our first version of the recommendation system officially went live (no offline evaluation possible), and then I had Mr. G from the BI team embed some tracking into the web pages to collect results.</p>
+<p>The BI report came out, and the results were barely satisfactory—which was obvious.</p>
+<p>(3) The work must go on</p>
+<p>I worked with Miss E from the data analysis team to trace the behavioral history logs and discovered that, in fact, many blog posts and many users had no tags at all. This meant we were pushing Hot data to everyone. In other words, a lot of it was completely irrelevant.</p>
+<p>So I set about solving this problem. No tags? Then I&rsquo;ll create tags.When making recommendations, I segment the blog post Title, remove stop words, and fill the segmented words into temporary tags for video aggregation, and I slightly adjusted the weights of the three methods based on intuition.</p>
+<p>The results got a tiny bit better again.</p>
+<p>Mr. F learned about this and said, if you want to obtain a relatively objective blog post topic, why not extract it from the entire blog post? That makes sense!</p>
+<p>Mr. D and I began researching topic extraction, and eventually ran the 800G of relatively new blog posts through it again, filling a new topic-word description field for it in the data center. Mom no longer has to worry about my tags!</p>
+<p>And so, our results got a tiny bit better again.</p>
+<p>After some more time passed, Sister G from the data analysis team discovered through analysis that in fact many video courses are not very strongly related to our blog posts. I said that&rsquo;s not right—although among the tag words we extracted there are some irrelevant words, most of the corresponding skills are still fairly reliable.</p>
+<p>Then I went through the process of aggregating video courses through tag words again, and indeed there were cases where the courses did not match very well.</p>
+<p>The reason is that although topic-word extraction in most cases does extract the corresponding skill words, it is difficult to rank the weights very accurately, and our search engine matching favors results that match more words, giving them higher weight.</p>
+<p>So I think the topic words should be divided into primary and secondary. To give a simple example, suppose there are three topic words: hadoop, application, development. Then I can fully consider that hadoop is actually the most important word, and the other two are secondary.</p>
+<p>For example, I want to match Hadoop video courses, and currently it happens that titles like &ldquo;XX Application Development Video Tutorial&rdquo; rank first. Of course, if it could exactly match &ldquo;Hadoop Application Development Tutorial,&rdquo; that would be even better.</p>
+<p>G妹 and I began to sort out the technical points of online video education, and compiled the words we thought could reflect technical characteristics into a core word dictionary of several hundred words.</p>
+<p>Therefore, in the aggregation logic, I would prioritize hits on core words, and only then consider secondary words. This way, our results seemed to improve a little.</p>
+<p>Afterward, we made some small modifications, but found that the magnitude of improvement in the results became smaller and smaller.</p>
+<p>If we continued down this path, I estimated that our results would just stay like this.</p>
+<p>The milestone leap came from an in-depth discussion I had with F君.</p>
+<p>(4) A Milestone Leap</p>
+<p>During the discussion, we deeply reflected on whether the path we were taking was correct. Assuming the topic words were extracted correctly enough, had we fully considered the contribution of all words to video matching?</p>
+<p>Then, regarding hits on video attributes, we were also considering: is the contribution of hit position to matching degree the same?</p>
+<p>Apart from some Chinese descriptions related to the Chinese content of the video, could there not be some other attributes that could bring a bit of contribution to our recommendation suggestions?</p>
+<p>So, on one hand, I asked D君 to continue optimizing the accuracy of topic extraction; on the other hand, I thought about a new design plan, thinking on the basis of overturning the original plan.</p>
+<p>If the conventional collaborative recommendation path does not work, then we would take the rule-weight model.</p>
+<p>Having muddled through in this direction for so long, I always need to learn a lesson or two.So I listed some attributes that might contribute to the model, and preliminarily designed a rule-weight model with two nested layers. Through several group meetings, I added and removed some attributes and slightly revised the model.</p>
+<p>One thing that needs explaining is that I added quite a few attributes that have nothing to do with the blog posts in the videos. Our aim is that these attributes more or less have an influence.</p>
+<p>So I set about quantifying the same statistical attributes of the videos, such as the infinitely growing value of publish time, and binary attributes such as whether a fee is charged, quantifying them between 0 and 1.</p>
+<p>With quantification in place, our Sister E can analyze the data to see which indicators are positively correlated with click-through rate and which are uncorrelated. We further eliminated some uncorrelated statistical attributes.</p>
+<p>At the initial stage, we had no data to refer to for weight design, so after careful consideration, I designed a seemingly reasonable weight ratio for the two-layer nested rule model.</p>
+<p>Then, in the initial data screening stage, we used each topic word to extract the video N values, and then, among the N*M initially screened videos, scored the N*M videos according to the rule model (this sacrifices some performance, but this approach provided a reference for the department&rsquo;s internal search optimization project). Then we just truncate according to the required number.</p>
+<p>One thing that needs explaining is that in our scenario, the proportion of logged-in users to visitors is 1/60, so our focus has never been on users; I won&rsquo;t say more about this.</p>
+<p>Another leap-forward progress is that I designed an AB split-testing mechanism.Looking back now, I break out in a cold sweat—so many versions before, and we just barreled straight ahead. And that was a live production system! The main reason nothing went wrong is that we had done enough thinking in the new version.</p>
+<p>All right, now with the AB traffic-splitting mechanism in place, while ensuring the system wouldn&rsquo;t be seriously affected, and within an acceptable range where the conversion rate might drop, I allocated one quarter of the traffic to the new model. Don&rsquo;t underestimate that quarter of the traffic—that&rsquo;s millions of visits.</p>
+<p>We didn&rsquo;t have to wait long. Because I had G prepare the tracking points in advance, we saw the results the very next day. I won&rsquo;t go into the specific numbers. We decisively switched all traffic to the new model.</p>
+<p>After that, our focus was on how to effectively optimize the weight ratios. On this point, I discussed and analyzed it with E, and in the end E&rsquo;s agile thinking convinced me.</p>
+<p>E said, we&rsquo;re predicting weight values under the premise of data tendencies—isn&rsquo;t that just logistic regression? What&rsquo;s the difference between that and calculating the parameters of logistic regression? Oh no, there is a difference: the difference is that what we need are positive parameters.</p>
+<p>All right, I won&rsquo;t say more about what came after—otherwise this would turn into a novel.</p>
+<p>Later we did some other thinking. For example, we believed technology should be tiered—adding a technical proficiency level of high, medium, and low. If a blog post reflects a beginner level of technical proficiency, shouldn&rsquo;t we appropriately recommend intermediate-level technical videos to that person?</p>
+<p>And for another example, technologies are interrelated. If someone reads a blog post about Hadoop, shouldn&rsquo;t we appropriately recommend Spark video courses to them? How do we extract that kind of relationship?</p>
+<p>I won&rsquo;t dwell on the technologies involved and all the other details—if I keep going, I&rsquo;ll be writing until two in the morning.</p>
+<p>(5) Let me offer a symbolic summary</p>
+<p>It&rsquo;s not really a summary—the whole process feels more like I&rsquo;ve been keeping a running log. But regardless, I think some of the points are still meaningful.</p>
+<p>First, for fields we&rsquo;re unfamiliar with, we need to act decisively. Some things you only understand after taking a few knocks—after all, what&rsquo;s in the books is just what&rsquo;s in the books. Understand what I mean?</p>
+<p>Second, when improving new algorithms—or any other improvements, or other projects—we need to think carefully, then make a plan, then implement it. This is also the direct reason why, before the AB testing mechanism came out, we &ldquo;bravely&rdquo; went live countless times, overwriting the online version, yet nothing went wrong and performance didn&rsquo;t drop.</p>
+<p>As for the design of the recommendation system, what I want to say is that we need to solve the principal contradiction. For this project practice of ours, that means all our efforts are directed at increasing the conversion rate of traffic from the blog channel to the online education channel.</p>
+<p>As for trying to tap the long tail—we tried it; presenting recommendation diversity—we also tried it. But that&rsquo;s not our goal. We will only hold our ground where the conversion rate is most suitable, rather than blindly increasing diversity. As I said: a recommendation system that brings you more money is a good recommendation system—who cares about the rest!</p>
+<p>Another piece of advice about recommendation systems: we shouldn&rsquo;t be bound to any particular form. We need to genuinely consider the business scenario and propose the design solution that suits us best.</p>
+<p>Many solutions exist—if you can&rsquo;t imagine them, that doesn&rsquo;t mean they can&rsquo;t be done. As for how things turn out, you&rsquo;ll know once you give it a try.As the driver and organizer of a project, we need to shoulder more responsibility—for example, making sure people from all sides step into their proper roles and coordinating progress across the board in a timely manner. This is very important.</p>
+<p>The power of a team is formidable. One important manifestation: you may draft the initial plan yourself, but through group discussion you&rsquo;ll discover how mighty the wisdom of the crowd is—even a plan you consider perfect still has room for improvement.</p>
+<p>Discuss and communicate with others as much as possible; everyone has their own strengths, and we need to learn humbly. &ldquo;Stones from other hills may serve to polish the jade of this one&rdquo;—that saying is always right!</p>
+<p>III. A digression: where have all my buddies gone?</p>
+<p>On reflection, nearly a year has passed in the blink of an eye. The recommendation system project has been on hold for quite a while, as I&rsquo;ve been busy with other projects.</p>
+<p>Time really flies. It&rsquo;s been a long time since F left Company A. Thinking back, F is a person of rich knowledge, and every discussion with him was highly rewarding. He is also a partner in my heart—half mentor, half friend.</p>
+<p>D left shortly after F, and I heard they both went to the data cloud department of a certain video platform. D is a down-to-earth, hardworking person, so getting along with him was also very pleasant.</p>
+<p>Not long ago, E also left the company. E&rsquo;s agile thinking still leaves a deep impression on me to this day—when I&rsquo;m lost in confusion, she often comes up with many sudden, helpful ideas.</p>
+<p>I feel quite sad and deeply nostalgic about their departures.</p>
+<p>I wish them more happiness and more money at their new companies.</p>
+<p>At this point, I also wish all the animals in the zoo well—whether you&rsquo;re a code monkey, a design lion, or a product dog—I hope you&rsquo;re all doing well, and cherish every partner who has fought alongside you. Remember to keep in touch, chat about tech now and then, and occasionally go play San Guo Sha together at Olympic Forest Park, haha~~</p>
+<p>Alright, at this point, this very long article of mine (probably close to ten thousand words) should come to an end. I&rsquo;m sleepy =_=, it&rsquo;s already one o&rsquo;clock, time to wash up and go to bed.</p>
+<p>Overall, this article continues my usual style—just like the piece &ldquo;These Years, These Excavator Algorithms, These Reflections&rdquo;—a bit of technical talk, a bit of storytelling.</p>
+<p>Here, I wish everyone—technical or not—a satisfying read~~</p>
+<p>Source: Submission, Author: BlogChong, Author&rsquo;s public WeChat account: BlogChong (ID: blogchong), <a href="http://www.blogchong.com/post/127.html" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4414.html"><span>← Newer</span>Tencent releases miniStation, announces entry into the console market</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4416.html"><span>Older →</span>In 2015, Alibaba&#39;s Singles&#39; Day final single-day transaction volume reached 91.2 billion.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4384.html">7 Tips for Making Websites Compatible with iPad</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In interpersonal relationships, a good first impression is very important. People are willing to seek trust and honesty in one another, and expect to recreate …">
+  <meta name="author" content="William Long">
+  <title>How to Build a High-Performance Mobile User Experience | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2970.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How to Build a High-Performance Mobile User Experience | Moonlight Blog">
+  <meta property="og:description" content="In interpersonal relationships, a good first impression is very important. People are willing to seek trust and honesty in one another, and expect to recreate …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2970.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to Build a High-Performance Mobile User Experience</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>How to Build a High-Performance Mobile User Experience</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-01-20">January 20, 2012</time>
+      <span aria-hidden="true">·</span>
+      16 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In interpersonal relationships, a good first impression is very important. People are willing to seek trust and honesty in one another, and expect to recreate and strengthen these good feelings in the experiences that follow. The same principle applies to mobile applications or internet products. In building a good brand reputation and a lasting relationship of trust with end users, &ldquo;design&rdquo; plays an extremely important role.</p>
+<p>In users&rsquo; expectations, mobile applications should be accurate, friendly, and efficient. However, the inherent limitations of mobile devices do bring many challenges to product design. To create a trustworthy mobile app user experience, the product&rsquo;s performance is an extremely important key factor.</p>
+<p> In this article, we will discuss the relationship between mobile app design and performance, and learn about seven related design principles. These principles have been gradually summarized by our team through various real-world mobile app projects; we hope they can also help everyone plan design solutions more reasonably from a performance perspective while implementing product requirements.</p>
+<p><img src="https://static.williamlong.org/upload/2970_10.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<h3 id="mobile-app-performance">Mobile App Performance</h3>
+<p>People need to use mobile apps to accomplish certain goal-oriented needs in a given scenario, such as improving efficiency, comfort, or simply having some fun. &ldquo;Effectiveness&quot;Speed and stability are core factors for mobile apps; they must be fast and stable enough to effectively deliver functionality and value across a wide variety of unpredictable usage scenarios.</p>
+<p>In reality, however, we often find that for many mobile apps, the design and development cycle begins with a strong demand for visual appearance: “ It has to look great! ” Admittedly, an excellent visual style can attract users through a great first impression, but for an app to win users&rsquo; lasting favor, no aspect of its quality and performance can be compromised, especially performance. A product that looks good but performs poorly only damages its own reputation; users will quickly notice its slow running speed, and may even conclude that the app is simply unusable because of unbearable loading times or frequent crashes—a tremendous blow to both usability and brand perception. In users&rsquo; expectations, an app must first and foremost be responsive; otherwise, the most direct consequences are poor reviews in the App Store and a pitifully low install rate.</p>
+<p>The image below compares the interfaces of two apps, Twitter and Cookmate; setting aside factors related to user base, even with dazzling visual effects, Cookmate&rsquo;s user ratings and reviews cannot surpass those of the plain and simple Twitter client.</p>
+<p><img src="https://static.williamlong.org/upload/2970_1.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<h3 id="performance-and-brand-differentiation">Performance and Brand Differentiation</h3>
+<p>Every aspect of a product affects brand perception.Usually, users&rsquo; demands are simple: they just want to find the most suitable tool to help them effectively improve certain aspects of their lives. To make your product stand out in a crowded market, build a brand, and truly attract users, your app must be better than competitors in some respect, or have features that other apps do not offer. As an important element of mobile user experience, excellent performance will directly help your app surpass similar products at the brand level. Furthermore, if you can overcome certain technical challenges and make the relevant features run smoothly and stably, this will definitely become a unique selling point of your product that is hard to replicate.</p>
+<p>A good example of this is the Flickr iPhone app. Flickr once stated on its main site that their app had two major goals: on one hand, to help users showcase their photos, and on the other, to provide a completely new way to organize photos and videos. Their app indeed did both very well, effectively enhancing brand credibility.</p>
+<p><img src="https://static.williamlong.org/upload/2970_2.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<p>Therefore, when planning your app product, it is necessary to first analyze the market and ask yourself two questions:</p>
+<ul>
+<li>How is our app different from those of our competitors?</li>
+<li>In what areas can we do better than our competitors?</li>
+</ul>
+<p>Having clarified these directional issues, focus your attention on product design and development.</p>
+<h3 id="performance-and-design">Performance and Design</h3>
+<p>No matter what kind of product you are building, the right methods and approaches are crucial—this is precisely the original intent behind establishing design and engineering guidelines. The design of a car affects its aerodynamic performance; for a bridge, beyond having a beautiful appearance, its ability to withstand wind and traffic loads is also a core factor that must be considered during the design process. The same principle applies to mobile app design. The choice of design approach affects every aspect of an app, including content presentation, interactivity, visual appearance, and most importantly—performance.</p>
+<p>We can observe that many product teams delegate responsibility for performance to the technical developers; the most direct consequence of this traditional mindset is that many potential performance-related issues only surface at the end of the design process and the beginning of the development phase. In reality, technical development roles should be appropriately involved in the project from the early stages of product ideation, maintaining technical feasibility reviews of design proposals.</p>
+<p>The following elements related to user interface performance, along with the seven design principles to be introduced in the latter half of this article, will help everyone gradually realize that the performance of mobile applications is by no means a concern only for technical personnel—it is also quite closely related to design.</p>
+<h3 id="performance-elements-in-mobile-application-user-interfaces">Performance Elements in Mobile Application User Interfaces</h3>
+<p>Users&rsquo; perception of mobile application performance comes from multiple aspects, including startup speed, interface loading time, smoothness of animation effects, response time to interactions, error conditions, and so on. The diagram below shows these elements: an application (including visual images, interaction methods, content, functionality, code algorithms, etc.) running under certain hardware conditions (CPU, screen size, etc.) on a mobile device with a certain system platform (iOS or Android). For many applications, they also need to connect to the server backend through the network (LTE, 3G, 2G). The two red areas at the top of the diagram represent the parts of a mobile application product most susceptible to design and development decisions. The two gray areas at the bottom are constraining factors that need to be considered during the product design process.</p>
+<p><img src="https://static.williamlong.org/upload/2970_3.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<p>Decisions about each factor shown in the diagram will affect the performance of the final product.Any form of combination, enhancement (such as advanced visual effects), or limitation (such as poor network connectivity) will increase product complexity, degrade performance, and undermine the user experience. For example, if an app must connect to a backend server to fetch additional resource files over a slow network in order to enhance visual effects—that is a combination of conditions that is bound to degrade product performance.</p>
+<h3 id="seven-design-guidelines">Seven Design Guidelines</h3>
+<p>Over the past few years, the mobile landscape has seen many changes. New UI design styles have emerged, device screen sizes and processor performance specifications have gradually converged toward those of desktop devices, and input methods have undergone revolutionary changes.</p>
+<p>In this context, designers need to keep striving to experiment with more cutting-edge, distinctive, and high-performance design solutions. When we speak of the relationship between design and performance, we do not mean simply reducing image sizes; decisions made at different stages and levels of the design process all affect product performance and efficiency. Below, let us explore some design guidelines that can effectively help us build high-performance mobile user experiences in practice.</p>
+<h4 id="1-define-the-brand-identity-of-the-user-interface">1. Define the brand identity of the user interface</h4>
+<p>Every place in a mobile app where users can interact—whether a single interactive element or a functional module as a whole—should help enhance the product&rsquo;s brand recognition, user loyalty, and satisfaction;Designers should be able to identify the most critical ones among them, such as signature features, visual style, copywriting, typography, or animation effects. Our team has worked on many different products. Although from an overall perspective they each have their own brand style, most of these design solutions are derived and developed from the same set of foundational UI elements. We can combine foundational UI elements into interface modules, and componentized, reusable core interface modules can further constitute the entire user interface.</p>
+<p>Therefore, by defining the style of these UI elements, we can gradually create unique qualities for the overall interface that reflect the brand style. In the concept phase, try to identify the UI elements that play a key role in the following aspects:</p>
+<ul>
+<li>Features that help enhance the product&rsquo;s differentiated competitiveness (such as the photo inspection feature in Path).</li>
+<li>Core product features (such as the checkout function in online shopping apps).</li>
+<li>Pattern-based design language. The Metro UI of Windows Phone 7 is a typical example: patterns in typography, layout, and interaction with a strong style constitute its unique design genes.</li>
+</ul>
+<p><img src="https://static.williamlong.org/upload/2970_4.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<p>These core elements that reflect brand characteristics must themselves be highly responsive.They will be constantly seen and used by users, and will be reused across different functional interfaces of the product; their performance will directly determine the overall performance of an application. Focusing design and development attention on these key elements will yield twice the result with half the effort.</p>
+<h4 id="2-determine-product-priorities">2. Determine product priorities</h4>
+<p>The understanding of the term &ldquo;efficacy&rdquo; can be elevated to the level of the entire product development cycle and the market. Often, companies want to quickly launch a new product, or develop a product series (for example, multiple similar products based on one platform, or a single product for different platforms), or, due to time and resource constraints, must choose one product from several to complete first. In such cases, design and optimization efforts must be concentrated on the most important products. A priority matrix can effectively help us sort things out.</p>
+<p><img src="https://static.williamlong.org/upload/2970_5.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<p>The decision factors shown in the figure above include system platform, current user volume, expected user volume, and competitor situation; of course, we can also weigh things from other angles more suitable for our own projects. If the product audience is mostly Android users, and your competitors are also keeping a close eye on them, then rather than spreading energy across various platforms, it is better to concentrate resources on building a concise and efficient Android application and bring it to market as soon as possible.</p>
+<h4 id="3-recognize-user-needs">3. Recognize user needs</h4>
+<p>Many projects our team has been through faced similar problems right at kickoff: feature requirement lists were too long, the focus was unclear, and it was hard to get everything done before the project deadline… Clients or stakeholders usually imagine product features in wildly imaginative ways, yet often overlook users&rsquo; real needs.</p>
+<p>For example, whether you are in a small town, on Oxford Street, or on the Internet, the essential purpose of shopping is to find suitable products and buy them. A good user experience can bring more pleasure to the shopping process, but it must never undermine the core goal of the activity. Users hope to use shopping apps to quickly find a certain product and complete the purchase smoothly; they may even ignore the extra features intended to enhance experience and fun.</p>
+<p>The figure below shows two design options for the product details page of a shopping app. The prototype on the left includes some &ldquo;advanced&rdquo; shopping features, such as gift giving, related products, and user reviews; while the prototype on the right is much simplified: the gift-giving feature is removed; only the product&rsquo;s overall rating is displayed, and if users need it, they can click a link to view all reviews; the freed-up space is used to display the full product description, so users can browse it completely without further clicks.</p>
+<p><img src="https://static.williamlong.org/upload/2970_6.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<p>/&gt;</p>
+<p> </p>
+<p>Obviously, the approach on the right allows the team to focus design and development attention on core functionality; from a product perspective, this is also the solution that best meets users&rsquo; direct needs and delivers the greatest performance benefit. Those &ldquo;icing on the cake&rdquo; content and features, even if they truly need to exist, should only make their appearance after we have fully optimized and rationally designed the core functionality of the product, and they must not affect the usability or performance of the core functionality.</p>
+<h4 id="4-optimize-user-interface-flows-and-elements">4. Optimize user interface flows and elements</h4>
+<p>Users dislike waiting. Among Google&rsquo;s ten intrinsic principles of user experience, the time factor ranks second, right after &ldquo;user needs.&rdquo; Optimizing every interface flow and its constituent elements in an application can reduce loading and response times to varying degrees.</p>
+<p><strong>A.增强可感知性</strong></p>
+<p>In many cases, designers and developers truly cannot control product performance: network speeds may be slow, the system background may be running multiple tasks, a feature may require substantial system resources to support computation, and so on. Regardless, when delays occur, we should at least let users perceive that the application is still running. Even in unpredictable bad situations, a reasonable design approach can serve as effective communication.</p>
+<p>The first step is to identify which functional flows are likely to cause delays, such as those that need to fetch background data or perform heavy computations. Next, add the necessary status feedback indicators to these key flows, such as loading animations or small text hints.</p>
+<p>The following figure illustrates a fairly typical content search flow:</p>
+<p><img src="https://static.williamlong.org/upload/2970_7.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<p>In this flow, the user goes through four steps:</p>
+<ol>
+<li>Tap the search button.</li>
+<li>See the loading animation indicator.</li>
+<li>See the text content in the search results; at this point the images are still loading.</li>
+<li>See all the text and image content.</li>
+</ol>
+<p>Obviously, compared with waiting from the first screen and then abruptly jumping straight to the fourth screen, splitting the flow into several brief steps with status feedback provides a much better user experience. Even if the same amount of time is spent in between, the step-by-step design can make the app&rsquo;s performance feel smoother and more efficient.</p>
+<p>Another typical scenario is when the app is just launching. First displaying an image that fits the app&rsquo;s style and layout reduces the user&rsquo;s perception of loading time; and the effect is even better when used together with a loading animation prompt.</p>
+<p><strong>B.优化UI元素</strong></p>
+<p>Any UI element can affect the overall performance of the product, and optimization work in every little detail can help drive performance improvements. You can focus on the following aspects:</p>
+<ul>
+<li><strong>元素的类型</strong>: Different types of UI elements have different degrees of impact on product performance; optimization work can be carried out according to a certain priority, for example, you can concentrate resources on handling media files such as audio, video, and maps first.</li>
+<li><strong>元素的规格特性</strong>: Take image files as an example—resolution or color depth affects rendering time. In Android, any drawable resource (jpg, png) is decoded into bitmap format. Therefore, every image that has been optimized in terms of resolution or color depth can save a few KB.</li>
+<li><strong>元素的输出方式</strong>: Different approaches can be taken for specific situations. For example, for an app that needs a full image as the background, if the main content area has its own non-translucent background style, then there is no need to output the entire large background image.</li>
+</ul>
+<h4 id="5-define-weight-rules-for-interface-elements">5. Define weight rules for interface elements</h4>
+<p>The process of meticulously crafting a design solution is like exploring a land full of obstacles; we must constantly weigh and balance factors such as functionality, appearance, usability, and performance. For some system platforms, designers have to make more compromises. However, regardless of the system&rsquo;s limitations, the product must maintain its own brand identity.</p>
+<p>We can use certain methods to determine the importance relationships among UI elements. Some elements contribute greatly to brand effect, and reasonably removing relatively secondary elements is also an effective way to improve product performance. From this perspective, our team classified UI elements as follows:</p>
+<ul>
+<li><strong>必不可少的</strong>: the core UI elements that best reflect brand characteristics, such as the title bar containing the logo and product name.</li>
+<li><strong>具有可替代性的</strong>: In relatively high-end design solutions, such elements can be replaced by output methods with relatively low performance load. For example, remove the semi-transparent effect of the title bar.</li>
+<li><strong>非必要的</strong>: Such elements are usually used to enhance the user experience and can be simplified or removed when necessary. For example, reduce the number of search result items from 25 to 10.</li>
+</ul>
+<p><img src="https://static.williamlong.org/upload/2970_8.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<h4 id="6-use-information-panels">6. Use information panels</h4>
+<p>Information communication between teams is essential for building a successful product. In many of the projects we have experienced, relevant personnel from design, development, marketing, and other departments had very different understandings of the same product. Functional requirements and resource constraints from different functional perspectives all affect the final product&rsquo;s performance, so maintaining smooth information communication is very important.</p>
+<p>The information panel is a solution used to enhance communication between teams. It can help us measure and monitor the product&rsquo;s current status and set goals for the next stage; its clear presentation makes it easier for teams to exchange information in a timely manner about the product status, functional expectations, and design and development priorities.</p>
+<p>We usually identify the following factors in the information panel:</p>
+<ul>
+<li><strong>核心功能需求</strong>: List the core functions that users will experience when using the product.</li>
+<li><strong>基准评分</strong>: List the performance data of key competitors&rsquo; similar products in these core functions.</li>
+<li><strong>当前完成度</strong>: List the performance data of your own product in these core functions at the current stage.</li>
+<li><strong>目标</strong>: List the target expectations for your own product in these core functions.</li>
+<li><strong>进展状态</strong>: Indicate whether the current status of the product has reached the target expectations.</li>
+</ul>
+<p><img src="https://static.williamlong.org/upload/2970_9.jpg" alt="怎样打造高性能的移动用户体验" loading="lazy">
+</p>
+<p>There are many similar methods and tools, including the Android SDK itself, or TraceView, etc.</p>
+<h4 id="7-ui-engineering-techniques">7. UI engineering techniques</h4>
+<p>It is also not an easy task to implement an excellent design solution through the corresponding technical methods.Beyond faithfully reproducing the design mockups, making the code deliver high-performance results at the same time usually requires expert-level technical skills. This is especially true for mobile application products, where the people involved need to have extensive front-end and back-end development experience, along with a deep understanding of visual and interaction design.</p>
+<p>The output and implementation methods of layout, images, and animations all involve performance-related issues; when choosing an implementation approach, it is best to consider some specific aspects, for example:</p>
+<ul>
+<li><strong>智能化的内容加载</strong>: methods such as lazy loading can be used where appropriate, first loading the content of the currently visible area and triggering the loading of other content through the user&rsquo;s browsing behavior. This approach can very effectively improve interface performance and make the experience smoother.</li>
+<li><strong>背景图形的加载</strong>: the way backgrounds are implemented also has a critical impact on interface performance; generally, background graphics can be implemented through methods such as a single large image, repeated tiling of small images, or pure style code. For different types of interfaces, the most appropriate implementation method needs to be adopted.</li>
+</ul>
+<p>In some projects, the responsibilities of departments such as design and development for a product are separated; in such cases, the final product&rsquo;s user interface will inevitably lack consistency in appearance, performance, and other aspects.Because every team has its own goals, execution strength often cannot be concentrated where close coordination is required, such as user interface performance optimization. One solution to this situation is to merge front-end development roles into the design team, which can make development work involving interface restoration and front-end performance more aligned with the user experience design approach.</p>
+<h3 id="summary">Summary</h3>
+<p>Through this article, we can understand that design work at every level affects product performance to varying degrees. Therefore, performance-related factors must always be taken into account in the design process. Otherwise, potential performance problems will increasingly surface in subsequent related processes.</p>
+<p>We have successfully applied these seven design principles in the design process of many products and effectively improved their performance experience, making them look and work great!</p>
+<p>Original English text: <a href="http://www.smashingmagazine.com/2011/07/18/seven-guidelines-for-designing-high-performance-mobile-user-experiences/" target="_blank" rel="noopener noreferrer">Seven Guidelines For Designing High-Performance Mobile User Experiences</a>
+</p>
+<p>Chinese translation: Compiled by Leiphone, <a href="http://beforweb.com/node/39" target="_blank" rel="noopener noreferrer">Beforweb</a>
+,<a href="http://www.leiphone.com/nice-mobile-ux.html" target="_blank" rel="noopener noreferrer">原文链接</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2969.html"><span>← Newer</span>Looking at SEO Through the English Wikipedia Shutdown</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2971.html"><span>Older →</span>Less Is More in Internet Life</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

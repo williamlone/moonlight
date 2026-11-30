@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generally, the page a user enters through a keyword is exactly the content they want. For some pages that search engines index but that are not highly relevant …">
+  <meta name="author" content="William Long">
+  <title>Obtaining keywords from search engines | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2134.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Obtaining keywords from search engines | Moonlight Blog">
+  <meta property="og:description" content="Generally, the page a user enters through a keyword is exactly the content they want. For some pages that search engines index but that are not highly relevant …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2134.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Obtaining keywords from search engines</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Obtaining keywords from search engines</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-04-02">April 2, 2010</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Generally, the page a user enters through a keyword is exactly the content they want. For some pages that search engines index but that are not highly relevant to the keyword (such as list pages), we need to guide users based on the keyword they searched, thereby improving their experience and also increasing the page&rsquo;s PV.</p>
+<p>The principle of this article is to obtain the referrer page, analyze the structure of the referrer URL, and extract the keyword—these are all fairly simple things. The focus of this article is how to distinguish several common URL encoding methods and then decode them accordingly. Because the application is implemented in ASP, any code-related examples in this article were debugged under ASP. The ideas are the same in other languages, and the implementation is relatively simpler.</p>
+<p>Extracting keywords for each search engine</p>
+<p>Today&rsquo;s major search engines all use GET requests, that is, they carry a string of parameters after the URL. For example: I search for “秋寒博客”</p>
+<p>Google: <a href="http://www.google.cn/search?sourceid=navclient&amp;hl=zh-CN&amp;ie=UTF-8&amp;rlz=1T4GGLL" target="_blank" rel="noopener noreferrer">http://www.google.cn/search?sourceid=navclient&hl=zh-CN&ie=UTF-8&rlz=1T4GGLL</a>
+_zh-CN___CN352&amp;q=%e7%a7%8b%e5%af%92%e5%8d%9a%e5%ae%a2</p>
+<p>Baidu: <a href="http://www.baidu.com/s?wd=%C7%EF%BA%AE%B2%A9%BF%CD" target="_blank" rel="noopener noreferrer">http://www.baidu.com/s?wd=%C7%EF%BA%AE%B2%A9%BF%CD</a>
+</p>
+<p>Bing: <a href="http://cn.bing.com/search?q=%E7%A7%8B%E5%AF%92%E5%8D%9A%E5%AE%A2&amp;form=QBLH&amp;filt=all" target="_blank" rel="noopener noreferrer">http://cn.bing.com/search?q=%E7%A7%8B%E5%AF%92%E5%8D%9A%E5%AE%A2&form=QBLH&filt=all</a>
+</p>
+<p>In Google&rsquo;s q=%e7%a7%8b%e5%af%92%e5%8d%9a%e5%ae%a2, Baidu&rsquo;s wd=%C7%EF%BA%AE%B2%A9%BF%CD, and Bing&rsquo;s q=%E7%A7%8B%E5%AF%92%E5%8D%9A%E5%AE%A2, the underlined part is the keyword. Other search engines are roughly the same; from the URL you can tell which field holds the keyword, and then you can extract the keyword with a regular expression.</p>
+<p>The regular expression for extracting keywords from mainstream search engines is as follows:</p>
+<p>(?:yahoo.+?[?|&amp;]p=|openfind.+?query=|google.+?q=|lycos.+?query=|onseek.+?keyword=|search.tom.+?word=|search.qq.com.+?word=|zhongsou.com.+?word=|search.msn.com.+?q=|yisou.com.+?p=|sina.+?word=|sina.+?query=|sina.+?_searchkey=|sohu.+?word=|sohu.+?key_word=|sohu.+?query=|163.+?q=|baidu.+?wd=|baidu.+?kw=|baidu.+?word=|3721.com.+?p=|Alltheweb.+?q=|soso.+?w=|115.+?q=|youdao.+?q=|sogou.+?query=|bing.+?q=|114.+?kw=)([^&amp;]*)</p>
+<p>The above regular expression is one I modified based on regexes found online, to make it support searches from soso, 115, youdao, sogou, bing (Bing), and 114 (or 118114). Thanks to the author for providing it. Because there are too many reposts online and the original source is not indicated, I am unable to identify the original author either.</p>
+<p>Identifying the Encoding Type</p>
+<p>GB2312 and UTF-8</p>
+<p>From the example above, we can see that even when searching for the same &ldquo;“秋寒博客”&rdquo;, different search engines produce different strings after URL encoding. Under Google and Bing it is &ldquo;“%e7%a7%8b%e5%af%92%e5%8d%9a%e5%ae%a2”&rdquo;, while under Baidu it is &ldquo;“”. I believe friends who understand web page encoding should know what is going on here: after different page encodings (charset) encode the same characters, the resulting encodings are also different. UTF-8 produces UTF-8 encoding by default, and UTF-8 is also the default decoding. GB2312 and others are the same. Google and Bing use UTF-8 encoding, while Baidu uses GB2312 encoding, which causes the same keyword to produce different strings under different search engines.</p>
+<p>Both UTF-8 and GB2312 decoding can be implemented, but if you do not know what the target encoding is, you do not know how to decode it. For example, with the two strings above, at first glance you cannot tell what encoding method was used. Of course, the first reaction is to determine the encoding method through searching, and this method is indeed feasible and effective. But look at the regular expression above: if this method is used, then one if would have to be followed by many ors. The method generally used online is also like this, and I think this is not the best method. The information we have is: 1. The %xx%xx format is all URL encoding (UTF-8 or GB2312); 2. In GB2312, a Chinese character requires two groups of %xx to form one Chinese character, while in UTF-8, three groups of %xx are required to form one Chinese character; 3. If UTF-8 decoding is used to decode GB2312 encoding, garbled text will appear.</p>
+<p>From length and encoding range alone, we simply cannot identify the encoding method; we can only determine it through other methods.Based on the above three points, we can make a hypothesis: what would happen if we used UTF-8 decoding to decode GB2312 encoding? Because UTF-8 consists of three groups of %xx, while GB2312 consists of two groups of %XX, if we use UTF-8 decoding to decode GB2312 and it can be decoded successfully, then the length of the decoded characters will definitely become shorter. For example: the GB2312 URL-encoded “秋寒博客” (%C7%EF%BA%AE%B2%A9%BF%CD), when decoded with UTF-8, if it can be decoded successfully, the decoded character length would be two and a half Chinese characters. If it cannot be decoded successfully, then needless to say, it is GB2312 encoding.</p>
+<p>OK, at this point we have a preliminary understanding of how to identify the encoding type of a URL. The steps are as follows:</p>
+<ol>
+<li>
+<p>Obtain the keyword encoding string;</p>
+</li>
+<li>
+<p>Obtain the number of groups (x) in the encoding string, for example: “%C7%EF%BA%AE%B2%A9%BF%CD is 8 groups;</p>
+</li>
+<li>
+<p>Use UTF-8 decoding to decode the obtained encoding string;</p>
+</li>
+<li>
+<p>If decoding fails (i.e., the program errors), skip to step 8;</p>
+</li>
+<li>
+<p>If decoding succeeds, obtain the length (y) of the decoded string, and compare it with the total number of groups in the encoding string divided by 3;</p>
+</li>
+<li>
+<p>If x!=y, jump to step 8;</p>
+</li>
+<li>
+<p>If x=y, the resulting string is the keyword;</p>
+</li>
+<li>
+<p>Decode using GB2312, and the resulting string is the keyword;</p>
+</li>
+</ol>
+<p>In the above steps, there are several points to note:</p>
+<ol>
+<li>
+<p>In step 1, non-Chinese URL escapes and English must be removed;</p>
+</li>
+<li>
+<p>The encoded strings in steps 2, 3, and 5 are the strings mentioned above;</p>
+</li>
+<li>
+<p>The decoding in steps 7 and 8 must be performed on the original string;</p>
+</li>
+</ol>
+<p>UNICODE</p>
+<p>During testing, it was found that when Sogou jumps from a web page to images, it changes the URL encoding method to UNICODE. The UNICODE method is relatively easy to distinguish; simply determine whether it is in the form \uxxxx or %uxxxx. This is relatively simple, so I will only share the decoding function in ASP.</p>
+<p>The following code comes from the CSDN forum:</p>
+<p>Method 1:</p>
+<p>response.Write vbsUnEscape(&quot;\u5c0f\u867e\u7c73&rdquo;)</p>
+<p>Function vbsUnEscape(str)&lsquo;decrypt</p>
+<p>dim i,s,c</p>
+<p>s=&quot;&quot;</p>
+<p>For i=1 to Len(str)</p>
+<p>c=Mid(str,i,1)</p>
+<p>If Mid(str,i,2)=&quot;\u&quot; and i&lt;=Len(str)-5 Then</p>
+<p>If IsNumeric(&quot;&amp;H&quot; &amp; Mid(str,i+2,4)) Then</p>
+<p>s = s &amp; CHRW(CInt(&quot;&amp;H&quot; &amp;Mid(str,i+2,4)))</p>
+<p>i = i+5</p>
+<p>Else</p>
+<p>s = s &amp; c</p>
+<p>End If</p>
+<p>ElseIf c=&quot;%&quot; and i&lt;=Len(str)-2 Then</p>
+<p>If IsNumeric(&quot;&amp;H&quot; &amp; Mid(str,i+1,2)) Then</p>
+<p>s = s &amp; CHRW(CInt(&quot;&amp;H&quot; &amp; Mid(str,i+1,2)))</p>
+<p>i = i+2</p>
+<p>Else</p>
+<p>s = s &amp; c</p>
+<p>End If</p>
+<p>Else</p>
+<p>s = s &amp;</p>
+<p>End If</p>
+<p>Next</p>
+<p>vbsUnEscape = s</p>
+<p>End Function</p>
+<p>Method 2:</p>
+<p>s = &ldquo;\u5c0f\u867e\u7c73&rdquo;</p>
+<p>s = Replace(s, &ldquo;\u&rdquo;, &ldquo;%u&rdquo;)</p>
+<p>Response.Write Unescape(s)</p>
+<p>I have not found any function or method in C# that can recognize URL-encoded formats either. I wonder whether there are better approaches in PHP and JAVA? Everyone is welcome to discuss.</p>
+<p>Source: Submitted by reader Shen Li, <a href="http://shen.li/blog/post/asp/Obtained_from_the_search_engine_keywords.html" target="_blank" rel="noopener noreferrer">原文地址</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2133.html"><span>← Newer</span>Google launches animal language translation</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2135.html"><span>Older →</span>What can we do with an overseas web host?</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

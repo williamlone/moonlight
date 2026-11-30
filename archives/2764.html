@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Introduction: This article is tailor-made for campus network users. The method described here, once successful, achieves the following: you only need to log in …">
+  <meta name="author" content="William Long">
+  <title>Intranet Users Can Easily Traverse the External Network | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2764.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Intranet Users Can Easily Traverse the External Network | Moonlight Blog">
+  <meta property="og:description" content="Introduction: This article is tailor-made for campus network users. The method described here, once successful, achieves the following: you only need to log in …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2764.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Intranet Users Can Easily Traverse the External Network</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Intranet Users Can Easily Traverse the External Network</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2011-08-07">August 7, 2011</time>
+      <span aria-hidden="true">·</span>
+      18 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Introduction: This article is tailor-made for campus network users. The method described here, once successful, achieves the following: you only need to log in to the intranet, and then through the IPv6 network and a personal GAE proxy service, you can access the external internet. This solution can save you all your internet fees. Of course, telecom operators are not too happy to see such an outcome, but I know this is the internet access solution that the vast number of students—who complain bitterly about the monopolistic practices of the telecom industry yet feel powerless—have been dreaming of. I stand on the side of the masses.</p>
+<p>That said, while the telecom giants rake in profits every quarter, it wouldn&rsquo;t be excessive for them to concede a little profit for the sake of the motherland&rsquo;s education, would it? You should know that most students have no income, and the various network services currently offered to us are of uneven quality, with disappointing service—and there&rsquo;s only this one provider, no alternative.</p>
+<p>So, every magical workaround technique corresponds to a lousy existing service.</p>
+<p>If we had choices, if all the current services were reasonable, legitimate, and normal, no one would be bored enough to go through all this trouble.</p>
+<p>Enough idle talk—let&rsquo;s begin the formal technical discussion:)</p>
+<p><img src="https://static.williamlong.org/upload/2764_1.jpg" alt="内网用户轻松穿越外网" loading="lazy">
+</p>
+<p>First, here&rsquo;s an overview of the steps—this is the entire configuration process you will complete under the guidance of this article:</p>
+<ol>
+<li>
+<p>Enable IPv6 service</p>
+</li>
+<li>
+<p>Apply for a Google account</p>
+</li>
+<li>
+<p>Create a personal GAE application</p>
+</li>
+<li>
+<p>Configure the GAppProxy/WallProxy proxy</p>
+</li>
+<li>
+<p>Modify the local hosts file</p>
+</li>
+<li>
+<p>Set the browser proxy address</p>
+</li>
+<li>
+<p>Start the proxy and get online!</p>
+</li>
+</ol>
+<p>Below is the detailed procedure. Follow it step by step and you will surely succeed. Good luck!</p>
+<p><strong>一、IPv6篇</strong></p>
+<p>1.1 Preparations:</p>
+<ol>
+<li>Disable the third-party firewall on the local connection</li>
+</ol>
+<p>Of course, you can also add your school&rsquo;s tunnel address to the firewall whitelist, but since different firewall software has different settings, one wrong setting will make IPv6 completely unusable, so we will not discuss this further here.</p>
+<p>Steps to disable the firewall: Right-click Local Area Connection → Properties, find the option bearing the name of your firewall software under &ldquo;Use the following items when connecting&rdquo;, uncheck the box in front of it, and click OK.</p>
+<ol start="2">
+<li>Enable the IPv6 helper service</li>
+</ol>
+<p>From the Start menu, click Run, type &ldquo;services.msc&rdquo; (without the quotes), open the Services window, find &ldquo;IPv6 helper service&rdquo;, double-click to open it, change the Startup type to &ldquo;Automatic&rdquo;, then click the &ldquo;Start&rdquo; button and click OK.</p>
+<p>In addition, if you use 360 Security Guard or similar so-called domestic security software, since they will presumptuously &ldquo;optimize&rdquo; this required service away, you need to pay special attention to restoring the disabled service; otherwise, IPv6 will not work.</p>
+<ol start="3">
+<li>In some cases where installation is unsuccessful, typing &ldquo;esentutl /p %windir%\security\Database\secedit.sdb&rdquo; (without the quotation marks) in &ldquo;Run&rdquo; can also solve the problem.</li>
+</ol>
+<p>1.2 Installing IPv6</p>
+<p>(Only for WinXP/2003; Vista and Win7 include IPv6 and do not need installation.)</p>
+<p>Click Start, click Run, type &ldquo;cmd&rdquo;, and press Enter to open the Command Prompt window; then type &ldquo;IPv6 install&rdquo; and press Enter. Done.</p>
+<p>1.3 Configuring IPv6</p>
+<p>Since campus networks are usually not pure IPv6 environments, a &ldquo;tunnel&rdquo; is needed.(A vivid metaphor indeed—those interested can look up the technical details themselves.) Take the IPv6 tunnel setup at the University of Electronic Science and Technology of China as an example (address: 202.115.255.242)</p>
+<p>Configuration steps:</p>
+<p>Click Start, Run, type &ldquo;cmd&rdquo;, press Enter to open the Command Prompt window, type &ldquo;netsh&rdquo;, press Enter, then enter the following:</p>
+<p>netsh&gt;int</p>
+<p>netsh interface&gt;IPv6</p>
+<p>netsh interface IPv6&gt;isatap</p>
+<p>netsh interface IPv6 isatap&gt;set router 202.115.255.242</p>
+<p>(Note: Users outside the campus network can actually also use tunnel applications for IPv6 services, for example by setting the tunnel address of Shanghai Jiao Tong University: isatap.sjtu.edu.cn, but the speed will not be very ideal—watching IPTV will usually be quite laggy.So for public network users, you might as well refer directly to the GAE section below for proxying—Google, after all, covers both IPv4 and IPv6.</p>
+<p>Once completed, you can open <a href="http://www.6rank.edu.cn/" target="_blank" rel="noopener noreferrer">http://www.6rank.edu.cn/</a>
+网站进行验证，看能否登录，若可，则表示你的IPv6大功告成。（也可通过在命令行中输入“ipconfig”查看本机IP地址中有无形如“2001：******”的地址段，这个地址就是你的IPv6地址，若有，即表示配置成功）</p>
+<p>1.4 Changing the HOSTS file</p>
+<p>Editing hosts is the most rudimentary way to bypass the Great Firewall, but in an IPv6 environment its effect is surprisingly good~</p>
+<p>Open the hosts file under the path &ldquo;C:\WINDOWS\system32\drivers\etc&quot; (you can open it with Notepad);</p>
+<p>At the end, add a directory of numerous IPv6 website addresses led by Google (portal—the latest collection of Google IPv6 hosts addresses: <a href="https://docs.google.com/View" target="_blank" rel="noopener noreferrer">https://docs.google.com/View</a>
+？id=dfkdmxnt_61d9ck9ffq，你会发现Google的IPv6地址数量很可观，多多益善啊！都复制进hosts里吧，这些可都是捷径啊~）</p>
+<p>Save and exit.</p>
+<p>Now open Google again in your browser and see—can you get on? It won&rsquo;t even redirect to Google HK, and you can actually view web snapshots too! Happy? Not so fast—try entering youtube.com, and oh my god, U2B, absent for so many years, is back!Pretty awesome, huh? Hehe~</p>
+<p>Alright, let&rsquo;s take a break and crack open a beer to toast the mighty IPv6~</p>
+<p>Next, it&rsquo;s time for the second protagonist——GAE——to take the stage. With Google&rsquo;s engine powering it, IPv6 is like a tiger with wings!</p>
+<p><strong>二、GAE篇——暨GAppProxy代理详解</strong></p>
+<p>The IPv6 technique introduced earlier can only achieve the goal of accessing part of the external network, but the online world is vast, with countless websites out there——how could a tiny hosts file possibly hold them all?</p>
+<p>Moreover, the so-called hosts-based wall-crossing is quite unreliable.</p>
+<p>The Jingdezhen LAN always throws up all sorts of unexpected problems. As the saying goes, &ldquo;the devil is always one foot taller than the Tao&rdquo;——trying to scale the GFW&rsquo;s high wall with a foolproof method is simply impossible~</p>
+<p>Didn&rsquo;t Old Luo say it? Bad guys are always more diligent. (Am I a bad guy?)</p>
+<p>Actually, the GAppProxy proxy method under the GAE application that I&rsquo;m about to introduce isn&rsquo;t complicated either. Just follow the steps and you&rsquo;ll have it working in no time~</p>
+<p>Here we go!</p>
+<p>2.1 Preparation</p>
+<p>There is only one thing to prepare: you need a Google account, that is, a Gmail account.</p>
+<p>What? You only use Qmail? Uh, you really don&rsquo;t care about your email security. Switch as soon as possible~ I won&rsquo;t go into the reasons…… In short, for this kind of &ldquo;serious Internet service&rdquo; (my own definition, referring to services that are very important to you, such as email, domain names, accounts, etc.), it&rsquo;s best to stay as far away as possible from Chinese IT companies. With these services hosted by them, you just don&rsquo;t feel at ease using them.</p>
+<p>Of course, this isn&rsquo;t their fault.</p>
+<p>Besides, you&rsquo;ve already sorted out IPv6 and added a bunch of Google hosts. If you don&rsquo;t get a Google account to enjoy it all, wouldn&rsquo;t that be a terrible waste?</p>
+<p>Alright, hurry up and apply for one~ (Portal: <a href="https://www.google.com/accounts/" target="_blank" rel="noopener noreferrer">https://www.google.com/accounts/</a>
+）</p>
+<p>2.2 Creating GAE</p>
+<p>Without exaggeration, GAE (Google App Engine) is an epoch-making product from Google. Its power and convenience far exceed your imagination……Hold on, hold on.</p>
+<p>Below are the detailed step-by-step illustrations:</p>
+<ol>
+<li>
+<p>Open &ldquo;<a href="http://appengine.google.com/%22" target="_blank" rel="noopener noreferrer">http://appengine.google.com/"</a>
+，输入你的Google账户、密码，登录；</p>
+</li>
+<li>
+<p>Click “Create an Application”;</p>
+</li>
+</ol>
+<p>For the Country field, select “Other”;</p>
+<p>For the phone number, enter “+86 your mobile number” (note that each mobile number can only be registered once);</p>
+<ol start="3">
+<li>
+<p>After a moment, Google will send a verification SMS to your phone. Enter the verification code and confirm;</p>
+</li>
+<li>
+<p>Fill in your Application Identifier. This will be the permanent address you rely on to access the external network from now on, so think of a good name (only lowercase letters, numbers, and hyphens “-” are allowed, and the length must be at least 6 characters. Here I use uestcproxy, which is self-explanatory); then enter the Application Title and confirm;</p>
+</li>
+</ol>
+<p>Note: “Authentication Options (Advanced)&rdquo;, it is best to choose the default option, namely &ldquo;Open to all Google Accounts user&rdquo;. The third option (Open to all users with an OpenID Provider) seems very useful, but it is still in the experimental stage, so it is not recommended.</p>
+<ol start="5">
+<li>The GAE application has been created successfully!</li>
+</ol>
+<p>Later, when using it, you can enter the &ldquo;Dashboard&rdquo; to view usage information such as traffic.</p>
+<p>Note: Each Google account can apply for ten GAE applications, and each GAE application has 1G of traffic per day (my daily traffic usually does not exceed 100MB), which is enough.</p>
+<p>2.3 Configure the server side</p>
+<p>The previous step only applied for an application on Google for you, but it has not yet been activated. You now need a small upload tool to activate that GAE proxy service on Google&rsquo;s servers and make it your exclusive proxy server!</p>
+<p>Below, I will first introduce the method of using the GAppProxy proxy, and in the next article I will introduce the WallProxy proxy solution.</p>
+<p>GAppProxy can be downloaded from the project&rsquo;s dedicated download page; the version here is the latest (portal: <a href="http://code.google.com/p/GAppProxy/downloads/list" target="_blank" rel="noopener noreferrer">http://code.google.com/p/GAppProxy/downloads/list</a>
+）。</p>
+<p>The specific steps are as follows:</p>
+<ol>
+<li>
+<p>Click &ldquo;GAppProxy server source code + Windows automatic deployment tool&rdquo; to enter the download page and download it (download address: <a href="http://GAppProxy.googlecode.com/files/uploader-2.0.0-win.zip" target="_blank" rel="noopener noreferrer">http://GAppProxy.googlecode.com/files/uploader-2.0.0-win.zip</a>
+）；</p>
+</li>
+<li>
+<p>Extract the compressed package, click uploader.exe, enter your Application Identifier after AppID, and press Enter;</p>
+</li>
+<li>
+<p>Enter your Gmail;</p>
+</li>
+<li>
+<p>Enter your password (note: when entering the password, nothing will be displayed on the screen; that&rsquo;s fine, just press Enter after typing);</p>
+</li>
+<li>
+<p>Wait a moment for the configuration to complete. When &ldquo;ready to start serving&rdquo; appears, you&rsquo;re done!Open <a href="http://uestcproxy.appspot.com/fetch.py" target="_blank" rel="noopener noreferrer">http://uestcproxy.appspot.com/fetch.py</a>
+, and you will see that your GAppProxy server side is already working:</p>
+</li>
+</ol>
+<p>2.4 Configure the GAppProxy local proxy</p>
+<p>Now you already have a place of your own in Google&rsquo;s servers. Next, you need to open a channel between your computer and the Google server, and then you can use Google as a springboard to roam the vast online world outside!</p>
+<p>This channel is opened by the local proxy.</p>
+<p>Everything is ready except the proxy ^ ^</p>
+<p>The specific steps are as follows:</p>
+<ol>
+<li>
+<p>Open the GAppProxy download page and download the Windows client of GAppProxy (download address: <a href="http://GAppProxy.googlecode.com/files/localproxy-2.0.0-win.zip" target="_blank" rel="noopener noreferrer">http://GAppProxy.googlecode.com/files/localproxy-2.0.0-win.zip</a>
+）；</p>
+</li>
+<li>
+<p>Extract the archive and open the proxy.conf file with Notepad;</p>
+</li>
+</ol>
+<p>Add fetch_server = <a href="http://xxxxxx.appspot.com/fetch.py" target="_blank" rel="noopener noreferrer">http://xxxxxx.appspot.com/fetch.py</a>
+，这里的xxxxxx即为前面你申请的Application Identifer at the end of the last line (note that there is no &ldquo;“#”&rdquo; at the beginning of the line), then save and exit;</p>
+<ol start="3">
+<li>Click proxy.exe to start the proxy!</li>
+</ol>
+<p>If you are already logged into the public network at this point, the following screen will appear: after Direct Fetch it will say Yes, indicating that you have established a direct connection to the Google server.</p>
+<p>Now set the following proxy in your browser: “127.0.0.1:8000”, and you can easily get over the wall and browse freely~ And now take a look at your IP geolocation (portal: <a href="http://www.geoiptool.com/" target="_blank" rel="noopener noreferrer">http://www.geoiptool.com/</a>
+），居然是美国加州山景城的IP，神奇吧~</p>
+<p>Of course, our ultimate goal is to browse freely even without logging into the public network. As a quasi-Geek, this half-free state is unacceptable.</p>
+<p>Next, in the final section, we proudly present the killer weapon for direct access from the intranet to the public network. So buck up, everyone~</p>
+<p>2.5 Configuring the HOSTS address mapping for APPSPOT</p>
+<p>Before you begin truly free browsing, you still need to do one last thing: add the current Google IPv6 resolved address to hosts.</p>
+<p>The specific steps are as follows:</p>
+<ol>
+<li>
+<p>Dial in to the campus network; go to the Start menu, click Run, type &ldquo;cmd&rdquo; to open a command-line window;</p>
+</li>
+<li>
+<p>Type &ldquo;ping IPv6.google.com&rdquo; and press Enter to get Google&rsquo;s latest IPv6 resolved address, and write it down;</p>
+</li>
+<li>
+<p>Open the hosts file with Notepad (located at C:\Windows\System32\drivers\etc), and add two lines at the end:</p>
+</li>
+</ol>
+<p>2404:6800:8007::63 uestcproxy.appspot.com</p>
+<p>2404:6800:8007::63 <a href="https://www.appspot.com" target="_blank" rel="noopener noreferrer">www.appspot.com</a>
+</p>
+<p>Here &ldquo;2404:6800:8007::63&rdquo; is Google&rsquo;s IPv6 resolved address (obtained by ping on the afternoon of 2010-10-31), and &ldquo;uestcproxy.appspot.com&rdquo; is the GAE address I applied for.</p>
+<p>Note: Adding the hosts address mapping for appspot and Google is very important—this is a key step for achieving the bypass!</p>
+<ol start="4">
+<li>Click proxy.exe to start the proxy!</li>
+</ol>
+<p>At this point, Direct Fetch shows No—don&rsquo;t worry, this is because you are currently in an intranet environment, but you can still connect to Google&rsquo;s servers through the IPv6 network.</p>
+<ol start="5">
+<li>Now, open Internet Options and set the browser proxy address.</li>
+</ol>
+<p>Then open your browser, enter any external website address, and press Enter!</p>
+<p>Haha, how about that—did it open smoothly? Now look at the proxy program window; rows of data are streaming past, indicating that your network adapter is communicating well with Google&rsquo;s servers.</p>
+<p>Now try entering the address of a website outside the wall—does it open smoothly too?</p>
+<p>Congratulation!</p>
+<p>At this point, relying on IPv6 + GAppProxy technology, the task of traversing from the internal network to the external network is successfully accomplished!</p>
+<p>Enjoy it: )</p>
+<p><strong>三、GAE番外篇——比GAppProxy更强大的WALLPROXY代理</strong></p>
+<p>The method introduced in the third post is based on the GAppProxy proxy service and is a complete solution. However, GAppProxy has a very inconvenient aspect: its support for https is very poor. For example, the encrypted account pages of Facebook and Twitter cannot be displayed properly. Also, for many SSL connections, a certificate invalid warning pops up every time the browser is opened. Since I often use Google&rsquo;s SSL search in daily use, I have to deal with that warning page every time I open a new page, and after using it for a while it becomes unpleasant.</p>
+<p>Regarding this issue, the Groups of the GAppProxy project have also discussed it for a long time, but the solutions are either too cumbersome or incomplete. After all, this is only a non-commercial project, and the developers maintain it out of interest and hobby, so you cannot ask for too much.</p>
+<p>Later, on Twitter, I偶然 saw a netizen mention another GAE-based proxy service——WallProxy is said to support https well, and can even import a root certificate to solve the SSL problem once and for all.</p>
+<p>My eyes lit up at once, and I hurried to search for pages related to WallProxy. Soon I found &ldquo;Using Google App Engine + WallProxy to watch YouTube and play Twitese&rdquo; on the Budiao Blog (portal: <a href="http://www.budiao.biz/google-app-engineWallProxy.html" target="_blank" rel="noopener noreferrer">http://www.budiao.biz/google-app-engineWallProxy.html</a>
+），然后按照博主的方案一路操作下来，挂上代理一试——加密网站可以正常访问了~然后又试了下WallProxy独有的多app共存实现负载均衡技术，感觉也很不错，这下我申请的多个GAE-app地址都能派上用场，也不用担心每天1G的流量限制了。</p>
+<p>Although the previous article has already provided a complete guide to traversing the external network from an internal network, given WallProxy&rsquo;s improvements to encrypted services and its flexible configuration, I still decided to add a GAE side story and highly recommend WallProxy to everyone.</p>
+<p>However, let me explain first that WallProxy&rsquo;s setup steps are rather cumbersome compared with GAppProxy, and you also need to preinstall the Python environment. If you really cannot be bothered to put in the effort and do not have high requirements for SSL applications, then using the GAppProxy proxy is sufficient.</p>
+<p>Alright, that concludes the background introduction to WallProxy. Now follow me as we get this rare and invaluable Internet tool under control~</p>
+<p>3.1 Have at least one GAE application address (same method as 2.1~2.2)</p>
+<p>3.2 Install Python</p>
+<p>Version 2.5 or above and below 3.0 is required. It is recommended to download the archive provided by the blogger Budiao (portal: <a href="http://dl.dbank.com/c003f1c64w" target="_blank" rel="noopener noreferrer">http://dl.dbank.com/c003f1c64w</a>
+），这个压缩包已经包含了下文将要用到的所有工具，挺方便。</p>
+<p>3.3 Install the GAE SDK</p>
+<p>The SDK can be downloaded from the official GAE page (portal: <a href="http://code.google.com/intl/zh-CN/appengine/downloads.html" target="_blank" rel="noopener noreferrer">http://code.google.com/intl/zh-CN/appengine/downloads.html</a>
+）或者用3.2节给出的压缩包。</p>
+<p>This SDK package is not mandatory, but since the SDK is very convenient for managing upload services—far more intuitive than the command line—installing it is recommended. Moreover, if you use other GAE services in the future (such as building your own blog or hosting your own Twitter API), you will find it useful as well.</p>
+<p>If you really don&rsquo;t want to install anything on your computer, you can use a third-party upload tool SDUpload (portal: <a href="http://code.google.com/p/sdapp/downloads/detail" target="_blank" rel="noopener noreferrer">http://code.google.com/p/sdapp/downloads/detail</a>
+？name=SDUpload%200.1.rar&amp;can=2&amp;q=），不过对不熟悉命令行操作的人来说用起来稍显不便，这里不再赘述。</p>
+<p>The following still uses SDK operations as an example.</p>
+<p>3.4 Setting up the SDK</p>
+<ol>
+<li>
+<p>After installing the SDK, launch the &ldquo;Google App Engine Launcher&rdquo; program (the icon is a turbine engine), and open Edit-Preference;</p>
+</li>
+<li>
+<p>In the Python field, select your Python installation path;</p>
+</li>
+<li>
+<p>In the App Engine SDK field, select your SDK installation path;</p>
+</li>
+<li>
+<p>In the Editor field, you can choose an editor you&rsquo;re comfortable with, or leave it blank (the default is WordPad);OK.</p>
+</li>
+</ol>
+<p>3.5 Configuring the Upload File</p>
+<ol>
+<li>
+<p>Go to the WallProxy download page and download the WallProxy toolkit (V0.3.7_for_windows download link: <a href="http://code.google.com/p/wallproxy/downloads/detail" target="_blank" rel="noopener noreferrer">http://code.google.com/p/wallproxy/downloads/detail</a>
+？name=wallproxy-win.7z&amp;can=2&amp;q=），或者使用3.2节给出的压缩包；</p>
+</li>
+<li>
+<p>After extracting, you get three folders: gae_server, php_server, local;</p>
+</li>
+<li>
+<p>Launch Google App Engine Launcher;</p>
+</li>
+<li>
+<p>Open File-Existing Application, specify in Application Path the drive location of the gae_server folder among the three folders, and click “Add”;</p>
+</li>
+<li>
+<p>You will now see a new row added in the SDK window; select it, then click the “Edit” button to start editing the app file;</p>
+</li>
+<li>
+<p>Replace the “your-gae-id” after application:Replace it with the GAE-app name you created yourself, i.e., the Application Identifier, and save;</p>
+</li>
+<li>
+<p>Return to the SDK panel, and you will find that the name field has been updated to the Application Identifier you just replaced;</p>
+</li>
+</ol>
+<p>Click “Deploy”, then enter your Gmail account and password in the window that opens;</p>
+<p>Click “OK” to start uploading;</p>
+<ol start="8">
+<li>Once the upload is successful, you can close the SDK program.</li>
+</ol>
+<p>3.6 Add HOSTS address mappings for the IPv6 addresses of APPSPOT and GOOGLE (same as Section 2.5).</p>
+<p>3.7 Configure the local proxy</p>
+<ol>
+<li>
+<p>Open local in the three folders and click WallProxy.exe;</p>
+</li>
+<li>
+<p>Click the “Settings” button;</p>
+</li>
+</ol>
+<p>In the window that opens, change the &rsquo; in the line immediately following GAE_PROXYReplace the address after url&rsquo; with your own GAE application address, in the format &lsquo;<a href="http://XXXXXX.appspot.com/fetch.php%27" target="_blank" rel="noopener noreferrer">http://XXXXXX.appspot.com/fetch.php'</a>
+（注意是php），确定退出；</p>
+<ol start="3">
+<li>
+<p>Click the “Start” button. If everything has been done correctly, the proxy will begin working;</p>
+</li>
+<li>
+<p>Set the browser proxy address to: 127.0.0.1:8086 (note that it is 8086; for GAppProxy it is 8000).</p>
+</li>
+</ol>
+<p>Now try opening any website~ Unless something unexpected happens, you should already be able to surf the Web freely!</p>
+<p>3.8 WallProxy Extended Applications</p>
+<ol>
+<li>
+<p>To set up multiple GAE-apps, simply add multiple lines of GAE-app URLs in the local proxy settings (of course, the prerequisite is that these GAE-apps have been activated and successfully configured. The way to check whether the configuration is successful is: open this URL in a browser. If the page automatically redirects to a Twitter page called “Hexie She”, that means it succeeded - -III)</p>
+</li>
+<li>
+<p>Import the CA root certificate</p>
+</li>
+</ol>
+<p>This is a distinctive feature of WallProxy, and also the main reason I favor it;</p>
+<p>After running WallProxy.exe for the first time, a cert folder will be generated under the local folder; open it and you will see a CA certificate file;</p>
+<p>After opening it, click “Install Certificate”, then follow the prompts to install it into the “Trusted Root Certification Authorities”;</p>
+<p>After installation is complete, when you open any SSL or other encrypted connection again, the invalid certificate problem encountered when using GAppProxy will no longer appear.</p>
+<p>Finally, I can set the default search engine to Google with SSL~</p>
+<p>3.9 Using WALLPROXY and GAppProxy Together</p>
+<p>Although WallProxy is already excellent enough, I am still unwilling to let it completely replace GAppProxy. GAppProxy&rsquo;s simple and easy-to-use characteristics are quite appealing; on the other hand, after all, they do this entirely as volunteer work, and coupled with numerous “uncontrollable” factors (you know what I mean), no one can say for sure that some proxy won&rsquo;t go down at some time on some day—and then what should be done?</p>
+<p>Why not let two proxy services coexist~</p>
+<p>Is that possible?</p>
+<p>Yes, it is~ Even if you only have one GAE-app on hand, you can run two proxies at the same time!</p>
+<p>Take the GAE-app named uestcproxy that I applied for earlier as an example; now there is alreadyhttp://uestcproxy.appspot.com/fetch.py配置为我的GAppProxy代理服务器，如果我再用SDK的把uestcproxy配置为WallProxy的代理服务器的话，很显然GAppProxy就不能用了。</p>
+<p>The solution is that each GAE-app service can actually have multiple versions, and different versions correspond to different addresses. Then let the GAppProxy and WallProxy clients proxy different addresses, and there will be no conflict.</p>
+<p>The specific steps are as follows:</p>
+<ol>
+<li>In Section 3.5, note that the second line of the app file content contains “version”, which is the version number and defaults to 1;</li>
+</ol>
+<p>Now change it to 2. Then save and upload.</p>
+<ol start="2">
+<li>At this point, GAE will assign you two different addresses, namely:</li>
+</ol>
+<p><a href="http://1.latest.uestcproxy.appspot.com" target="_blank" rel="noopener noreferrer">http://1.latest.uestcproxy.appspot.com</a>
+</p>
+<p><a href="http://2.latest.uestcproxy.appspot.com" target="_blank" rel="noopener noreferrer">http://2.latest.uestcproxy.appspot.com</a>
+</p>
+<p>correspond to two different versions.</p>
+<p>If you enterhttp://uestcproxy.appspot.com/fetch.php，回车后将显示错误；</p>
+<p>And if you switch tohttp://2.latest.uestcproxy.appspot.com/fetch.php，就可以顺利跳转到那个Twitter页面了~</p>
+<ol start="3">
+<li>
+<p>Now, change the url in WallProxy&rsquo;s settings page tohttp://2.latest.uestcproxy.appspot.com/fetch.php，就可以顺利使用WallProxy代理上网了~</p>
+</li>
+<li>
+<p>For the GAppProxy side, no changes are needed.</p>
+</li>
+</ol>
+<p>This is because, althoughhttp://1.latest.uestcproxy.appspot.com为版本1的地址，但它同时也是默认版本，而默认地址的格式是不变的。</p>
+<p>Now, the two proxies coexist and share!You can use one proxy to watch YouTube and another to access Twitter—how delightful!</p>
+<p><strong>后记</strong></p>
+<p>I wrote this article because one day while wandering around the school BBS, I came to the IPv6 section and saw a large number of astonishing articles about IPv6 applications. The most exciting of these was accessing almost all Google services by modifying the hosts file. For me, a heavy Google user, IPv6 was simply a gospel.</p>
+<p>Later, something very unpleasant happened that made me thoroughly disappointed with China Telecom&rsquo;s service. I thought, the internet fees we pay are not cheap, yet we get such poor service. The reason is none other than its unshakable monopoly position—how infuriating this is.</p>
+<p>As someone studying science and engineering, I can only look for countermeasures technically.</p>
+<p>Coincidentally, I saw an article in Google Reader introducing GAE, which mentioned building a personal GAE application and then using GAppProxy to browse the internet through a proxy.</p>
+<p>Before this, I had already used no fewer than five proxy tools, but either I was uneasy about their security or the results were less than satisfactory.</p>
+<p>Something with Google lineage shouldn&rsquo;t disappoint, right?</p>
+<p>With a try-something-new mindset (I always have to give any Google-related service a try), I set up a GAE application with my own Gmail account, then downloaded the GAppProxy toolkit. After a few simple configuration steps, I opened my browser and gave it a try—OMG, it was really fast! Except for a few SSL URLs that opened abnormally, everything else was simply perfect. I never imagined that watching YouTube in Jingdezhen would have such a blazing buffer speed.</p>
+<p>After enjoying it for a while, my internet bill ran low again.</p>
+<p>On the way to buy a new recharge card, I suddenly realized that my hosts file contained a large number of Google IPv6 addresses, which allowed me to access Google directly from the intranet. So why couldn&rsquo;t I use this as a channel, with Google as a springboard, to access the public internet directly from the intranet?</p>
+<p>Once the idea was there, everything else was easy.</p>
+<p>Within a single day, I had all the configuration work done and successfully logged into my own Blog.</p>
+<p>Thanks to the education network for being the first to roll out IPv6 service, thanks to the GFW for its technical sluggishness that has kept IPv6 a pure land to this day, thanks to Google for consistently providing top-notch Internet services, and thanks to those enthusiastic people who wrote such powerful proxy programs.</p>
+<p>The most practical benefit of using this kind of proxy service built on the GAE platform to get online is: zero Internet expenses——isn&rsquo;t there any classmate who wants to buy me a drink?</p>
+<p>But what gratifies me most is not saving on Internet fees, but that I completed a breakthrough of existing constraints under completely reasonable and legal circumstances.</p>
+<p>Within this lifeless giant LAN, I found a sliver of freedom for myself through a rather mild and unassuming approach——that is the greatest reward.</p>
+<p>Source: Reader and Non-submission, <a href="https://docs.google.com/document/d/1wJuPnPFhw7BOU6JwkozchB71vjbw9KwwcgIOYj6kl7k/edit?hl=zh_CN&amp;pli=1" target="_blank" rel="noopener noreferrer">原文链接</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/proxy.html" rel="tag">Proxy</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2763.html"><span>← Newer</span>The Chronicle of the WebKit Browser Engine</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2765.html"><span>Older →</span>How Google Sets Goals and Measures Success</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4121.html">Tutorial on Installing Internet Access Software on a Server</a><span>→</span></li>
+    <li><a href="../archives/3882.html">Security Risks of GoAgent</a><span>→</span></li>
+    <li><a href="../archives/2696.html">An Incomplete Guide to Using I2P</a><span>→</span></li>
+    <li><a href="../archives/2283.html">Proxy Servers in the Battle of Network Access</a><span>→</span></li>
+    <li><a href="../archives/2232.html">The Battle of Network Access: Attack and Defense</a><span>→</span></li>
+    <li><a href="../archives/2210.html">A Brief Review of the Security of Using HTTP Proxy Servers</a><span>→</span></li>
+    <li><a href="../archives/2057.html">How to Use a Proxy Server to Access the Internet</a><span>→</span></li>
+    <li><a href="../archives/2024.html">SocksCap Proxy Usage Tutorial</a><span>→</span></li>
+    <li><a href="../archives/1952.html">SSH encrypted tunnel configuration</a><span>→</span></li>
+    <li><a href="../archives/1697.html">Open-source proxy software GAppProxy</a><span>→</span></li>
+    <li><a href="../archives/760.html">FireFox Proxy Server Extensions</a><span>→</span></li>
+    <li><a href="../archives/739.html">How to Configure and Use a Free Proxy Server</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I previously wrote an article titled Using OpenDNS to Solve DNS Domain Hijacking. After further testing and use, I found that OpenDNS cannot solve all domain …">
+  <meta name="author" content="William Long">
+  <title>OpenDNS Cannot Resolve DNS Domain Name Resolution Errors | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1113.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="OpenDNS Cannot Resolve DNS Domain Name Resolution Errors | Moonlight Blog">
+  <meta property="og:description" content="I previously wrote an article titled Using OpenDNS to Solve DNS Domain Hijacking. After further testing and use, I found that OpenDNS cannot solve all domain …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1113.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">OpenDNS Cannot Resolve DNS Domain Name Resolution Errors</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>OpenDNS Cannot Resolve DNS Domain Name Resolution Errors</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-10-28">October 28, 2007</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I previously wrote an article titled <a href="https://www.williamlong.info/archives/1101.html" target="_blank" rel="noopener noreferrer">Using OpenDNS to Solve DNS Domain Hijacking</a>
+. After further testing and use, I found that OpenDNS cannot solve all domain name resolution errors for foreign websites. When a target domain is subject to both DNS (Domain Name System) hijacking and keyword filtering, OpenDNS resolution results are polluted midway; only remote domain name resolution can completely solve DNS hijacking.</p>
+<p>My test method was: use OpenDNS on the domestic network, then log in to one of my servers abroad, and run an nslookup command on a certain special website at the same time. (The nslookup command queries a machine&rsquo;s IP address and its corresponding domain name. It usually requires a domain name server to provide domain name service. If the user has already set up a domain name server, this command can be used to view the domain names corresponding to the IP addresses of different hosts.)</p>
+<p>The result I got after running nslookup domestically is shown below:</p>
+<p><img src="https://static.williamlong.org/upload/1113_1.jpg" alt="Domestic DNS resolution" loading="lazy">
+</p>
+<p>And the result after running nslookup on the foreign server is shown below:</p>
+<p><img src="https://static.williamlong.org/upload/1113_2.jpg" alt="Foreign DNS resolution" loading="lazy">
+</p>
+<p>From the two images above we can see that when a target domain is subject to both DNS hijacking and keyword filtering, the same domain address resolves to different IP addresses domestically and abroad. Therefore, we can conclude that even when using foreign OpenDNS domestically, certain “specific” domains still cannot be resolved to the correct IP address; DNS resolution results remain under the control of China Telecom.</p>
+<p>However, we can manually edit the local hosts file, or use remote DNS resolution, to fix this kind of incorrect domain name resolution. Why use remote resolution? That brings us to DNS pollution technology.</p>
+<p>DNS pollution is a method that prevents ordinary users from communicating with their intended target host by giving them a false target IP; it is a DNS cache poisoning attack. It works like this: DNS queries on UDP port 53 are inspected; as soon as a request matching a keyword is detected, the attacker immediately impersonates the target domain&rsquo;s name server (NS, Name Server) and returns a false result to the requester. Because ordinary DNS queries have no authentication mechanism, and because DNS queries are usually based on UDP, a connectionless and unreliable protocol, the requester can only accept the first correctly formatted result to arrive and discards later ones. For Internet users who don&rsquo;t understand the details, this means: when the system&rsquo;s default ISP-provided NS queries an authoritative server abroad, it is hijacked and its cache is poisoned, so by default querying the ISP&rsquo;s server yields a false IP; meanwhile, users who query an overseas NS directly (such as OpenDNS) may also be hijacked, and without protective mechanisms they still cannot obtain the correct IP.</p>
+<p>In Firefox, setting up remote DNS resolution is simple: just change about:config to network.proxy.socks_remote_dns=true. For IE or other users, you need to install a piece of software called SocksCap and select Resolve all names remot.</p>
+<p>Update: OpenDNS later released a local client tool for encrypting DNS communications, so <a href="https://www.williamlong.info/archives/3890.html" target="_blank" rel="noopener noreferrer">using DNSCrypt can solve the DNS pollution problem</a>
+.</p>
+
+  </div>
+
+  
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1112.html"><span>← Newer</span>Major Algorithm Update for Google Pinyin Input Method</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1114.html"><span>Older →</span>Six Steps to Turn Google BlogSpot into a Diary</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7567.html">Reflections on the Killing of Hui Jian: When Criminals Pose as Police to Detain People, How Should Self-Media Practitioners Protect Themselves?</a><span>→</span></li>
+    <li><a href="../archives/7551.html">Han Hong helps promote Feng Xiaogang&#39;s new film &#34;Catching Spies&#34; with a &#34;quick appearance,&#34; sparking controversy.</a><span>→</span></li>
+    <li><a href="../archives/7546.html">One setting to block pornographic spam and scam comments on Twitter</a><span>→</span></li>
+    <li><a href="../archives/7511.html">An intern HR at a Tencent subsidiary was fired after angrily lashing out at a job applicant.</a><span>→</span></li>
+    <li><a href="../archives/7504.html">A Shortcut to Utopia: Let AI Govern &#34;Failed States&#34;</a><span>→</span></li>
+    <li><a href="../archives/7503.html">Apple AI&#39;s &#34;Wrong Path&#34;: Why Did It Fall Behind in the Era of Large Models?</a><span>→</span></li>
+    <li><a href="../archives/7438.html">Why I Don&#39;t Like Huawei as a Company</a><span>→</span></li>
+    <li><a href="../archives/7430.html">Chinese internet content is gradually disappearing.</a><span>→</span></li>
+    <li><a href="../archives/7417.html">Hu Xijin comments on the &#34;Rhododendrons Fall&#34; incident</a><span>→</span></li>
+    <li><a href="../archives/7411.html">Hu Xijin on writer Mo Yan being sued: This is a farce.</a><span>→</span></li>
+    <li><a href="../archives/7401.html">A shopping mall in Nanjing was accused of displaying Japanese elements, and the &#34;patriotic marketing accounts&#34; backfired.</a><span>→</span></li>
+    <li><a href="../archives/7365.html">I look at Pinduoduo&#39;s market cap surpassing Alibaba&#39;s.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

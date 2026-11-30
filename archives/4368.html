@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cisco routers are used in considerable numbers in China and often serve as core components connecting enterprise networks. But a new type of Cisco router …">
+  <meta name="author" content="William Long">
+  <title>Analysis and Protection of a New Cisco Router Backdoor | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4368.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Analysis and Protection of a New Cisco Router Backdoor | Moonlight Blog">
+  <meta property="og:description" content="Cisco routers are used in considerable numbers in China and often serve as core components connecting enterprise networks. But a new type of Cisco router …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4368.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Analysis and Protection of a New Cisco Router Backdoor</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Analysis and Protection of a New Cisco Router Backdoor</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-09-25">September 25, 2015</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Cisco routers are used in considerable numbers in China and often serve as core components connecting enterprise networks. But a new type of Cisco router backdoor that has recently emerged has seriously threatened enterprise security. This Cisco router &ldquo;SYNful Knock&rdquo; backdoor incident has triggered panic in the industry, with many parties beginning to draw up emergency response plans.</p>
+<p><strong>Scope of impact involves 4 countries and common models</strong></p>
+<p>Generally speaking, implanted backdoors in Cisco routers were previously often considered theoretically feasible or relatively difficult to implement, but recently the foreign security firm FireEye discovered that this kind of implantable backdoor targeting routers is quietly becoming prevalent, involving Cisco 1841/Cisco 2811/Cisco 3825 routers and other common models. At present, at least 14 similar implanted backdoors have been found spreading in 4 countries: Ukraine, the Philippines, Mexico and India.</p>
+<p>It should be noted that most companies use Cisco routers for their core network equipment. If an enterprise&rsquo;s core gateway device is compromised, it can not only control the enterprise network&rsquo;s entry and exit points, but also modify and spoof passing information, and this harm has been verified.</p>
+<p><strong>Replacing Cisco router firmware by logging in through weak passwords</strong></p>
+<p>This backdoor is implemented by modifying Cisco router firmware to implant malicious code, similar to a virus infecting normal files. Attackers need to upload or load this backdoor firmware onto the target router through other means. At present, it appears that the attackers did not exploit any 0day vulnerability to upload the firmware, but instead used the router&rsquo;s default password or weak password to log in to the router, and then uploaded the backdoor firmware to replace the original normal firmware.</p>
+<p>As long as the router administrator does not upgrade the firmware, the attacker can persistently gain long-term control over the router.The implanted backdoor is similar to a virus infecting normal files. The attacker needs to upload or load this backdoor onto the target router through various channels, and it also employs advanced technology that makes it very convenient to add new backdoor functions at any time. This approach is very similar to the zombie Trojans on everyone&rsquo;s computers, but it is still relatively rare in router backdoors. This backdoor was named &ldquo;SYNful Knock,&rdquo; possibly because there is a special marker in its network control function.</p>
+<p><img src="https://static.williamlong.org/upload/4368_1.jpg" alt="Router Backdoor" loading="lazy">
+</p>
+<p><strong>Transplanting Zombie Trojan Techniques onto Routers</strong></p>
+<p>This backdoor implants a universal backdoor password, which attackers can use to log into the router via telnet or console. It also employs dynamic module loading technology, making it very convenient to load new malicious function modules at any time. This is already a very common technique in Windows/Unix zombie Trojan networks, but it is still relatively rare in router backdoors. Each module can be updated, loaded, and deleted via the HTTP protocol.</p>
+<p>This backdoor was named &ldquo;SYNful Knock,&rdquo; possibly because the backdoor&rsquo;s network control (CnC) function is triggered by a special TCP SYN packet.</p>
+<p><strong>Technical Details of the Cisco Router Backdoor Implantation</strong></p>
+<p>(As no real sample has yet been obtained, the technical details in this section are all drawn from relevant FireEye technical reports and are for reference only.)</p>
+<p>This backdoor implants malicious functionality by tampering with a normal Cisco IOS image file. The main modifications include:</p>
+<p>Changing the attributes of all translation lookaside buffers (TLBs) to read-write (RW).</p>
+<p>In a normal IOS image file, some TLBs have read-only (RO) attributes, whereas this backdoor sets the attributes of all TLBs to read-write (RW). This is likely done to enable the loading of modules by hooking IOS functions. If the TLB attributes are not read-write (RW), then modifications to cached memory pages cannot be synchronized to the original memory pages in memory. The TLB attribute status can be checked with the “show platform” command. If all TLB attributes are found to be set to RW, that may mean the system has been implanted with a malicious backdoor.</p>
+<p>It is believed that the entry point of a function related to process scheduling was modified and pointed to a piece of malicious code. After this code completes the initialization of the malware, it then executes the original normal function. This function was chosen because it is called on every system restart, allowing the attacker to maintain control persistently.</p>
+<p>Some normal protocol handling functions are overwritten with malicious code.</p>
+<p>To prevent the image file size from changing, this backdoor directly replaces the code of some normal functions with malicious code.</p>
+<p>Rewrite the strings used by normal functions with the strings required by the malicious code.</p>
+<p>Likewise, to prevent size changes, the attacker also directly replaces some strings used in CnC communication with strings used by normal functions. As a result, when some normal IOS commands are executed, abnormal results such as the following may be returned.</p>
+<p>Backdoor password</p>
+<p>The attacker has implanted a universal password in the backdoor image, ensuring that the attacker can log in to the system at any time while bypassing normal password restrictions. This backdoor password can be entered at the console, via Telnet, or at enable (when elevating to administrator); once it matches, the attacker is granted administrative privileges, otherwise the normal password check process continues. At present, it appears that no backdoor password is set for SSH and HTTPS logins.</p>
+<p>Command and control (CnC)</p>
+<p>This backdoor also uses a modular approach to perform command and control, allowing malicious functions to be loaded into the router and executed at any time, which is relatively rare among router backdoors. This greatly enhances the extensibility of the malware. Once the router restarts, all loaded malicious modules disappear, and the attacker needs to re-upload the malicious modules.</p>
+<p>The attacker enables CnC control by sending some special TCP packets; even if the router administrator has set some filtering policies, the backdoor will still receive and process these packets.</p>
+<p>CnC command format</p>
+<p>The backdoor supports 5 control commands, including displaying module status, allocating memory for module loading, loading modules, activating modules, and unloading modules, with a maximum of 100 modules able to be loaded.</p>
+<p><strong>Protection Methods</strong></p>
+<p>Common protection methods used by foreign vendors</p>
+<p>Since there are vulnerabilities, patch them and upgrade! But in actual operating environments, implementation faces challenges:</p>
+<ol>
+<li>
+<p>Small customers with weak security requirements: particularly difficult</p>
+</li>
+<li>
+<p>Small customers with strong security requirements: feasible, but the remediation cycle is particularly long</p>
+</li>
+<li>
+<p>Large customers with weak security requirements: particularly difficult, because it involves downtime of the entire business chain</p>
+</li>
+<li>
+<p>Large customers with strong security requirements: feasible, but the remediation cycle is particularly long and involves a wide range of areas</p>
+</li>
+</ol>
+<p>Protection methods recommended by NSFOCUS</p>
+<p>NSFOCUS recommends using 1 baseline and 3 phases for implementation-level protection. 1 baseline: transform the risk surface into risk points; 3 phases: design and implementation, trial operation and acceptance, and long-term operations and maintenance. Each part involves many details during project implementation; only a brief explanation is provided below.</p>
+<p>Design and implementation</p>
+<ol>
+<li>
+<p>Count the number of Cisco devices within the system scope as well as the set of devices from other vendors that need to be included in unified policy management, to achieve risk identification</p>
+</li>
+<li>
+<p>Adopt zone isolation during design: strictly isolate the management domain from the production domain (VLAN technology and firewalls) to achieve risk control</p>
+</li>
+<li>
+<p>Implement unified management of the management domain through a bastion host, and set relevant password policies in the bastion host to achieve risk transfer</p>
+</li>
+</ol>
+<p>4.During design and selection, use a relatively new IOS firmware on the basis of stability and perform MD5 verification to mitigate risks</p>
+<p>5. Design network intrusion detection and prevention devices (NIDS/NIPS) to detect this matter, and monitor the corresponding abnormal network events daily to achieve risk monitoring</p>
+<p>a) Throughout the entire SYNful Knock incident process, there are three important stages: weak password guessing, backdoor outbound connection, and backdoor command control. NIPS can not only protect against each stage individually, but also establish a layered protection mechanism;</p>
+<p>b) First is weak passwords. The weak password rules in NIPS can generate alerts for Telnet weak password events, prompting administrators to pay attention to weak account password issues, and can also block brute-force guessing behavior;</p>
+<p>c) Second is the backdoor outbound connection. By detecting characteristics during the TCP session establishment process, it blocks the backdoor&rsquo;s communication connection;</p>
+<p>d) Finally, backdoor command control requires the use of CnC or TCP for command control. When detecting traffic, NIPS inspects control commands to achieve the effect of blocking control. Even if a backdoor is implanted, blocking command transmission prevents its command control</p>
+<p>6. Consider domestic devices in selection to achieve risk avoidance</p>
+<p>Trial operation and acceptance</p>
+<p>1. Conduct basic security assessment (vulnerability scanning, baseline verification, intranet penetration testing)</p>
+<p>2. Reorganize all user passwords;</p>
+<p>3. Test the usability of the intrusion detection daily report;</p>
+<p>And so on……</p>
+<p>Long-term operations</p>
+<p>1. Newly handed-over systems: perform maintenance periodically according to design and implementation specifications;</p>
+<p>2. Legacy systems:</p>
+<p>2.1 Rapid handling: Set up a TFTP server to force-backup all online IOS images, and perform MD5 verification of the backed-up IOS against the official downloaded IOS images;</p>
+<p>Handling for successful MD5 verification: refer to 2.2</p>
+<p>Handling for failed MD5 verification:</p>
+<p>In line with security principles, simply clearing the IOS is no longer safe; it is recommended to use replacement and swap out the problematic devices;</p>
+<p>Send the problematic devices back to the factory for inspection; of course, you may also consider turning them into honeypots;</p>
+<p>It is recommended to conduct a thorough inspection across the network area, otherwise it is very dangerous;</p>
+<p>2.2 Rectify the management domain according to the new system design standards.</p>
+<p>3. Analyze the daily intrusion detection reports (Trojan horses)</p>
+<p>Summary</p>
+<p>The main technical details of this article come from a technical report by FireEye; the general process is as follows</p>
+<p>1. Find Cisco devices that can be logged into (through brute force, social engineering, weak passwords, etc.); being able to get in is the prerequisite;</p>
+<p>2. Upload a Trojaned IOS; find an opportunity to reload the new IOS while cleaning up traces;</p>
+<p>3. Then harden the router to prevent others from taking away this “achievement”;</p>
+<p>4. begin implanting Trojans and other malicious programs, and then carry out attack actions, such as JS hijacking, etc.</p>
+<p>From the information disclosed in the report, the backdoor image implantation technology targeting Cisco routers has gradually moved from theory to practical application, and backdoor functions have expanded from simple universal passwords to modular remote loading of arbitrary malicious code. Because routers are located at the core ingress and egress points of the network, once an attacker can execute code in a router, it means the attacker can perform various operations on the network traffic passing through the router, not limited to the functions originally provided by the router, thereby causing greater harm.</p>
+<p>Source: NSFOCUS Technology contribution</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4367.html"><span>← Newer</span>Who will redeem Taobao&#39;s ecological disaster?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4369.html"><span>Older →</span>The XcodeGhost incident may become the most serious information security event of the year.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6998.html">A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</a><span>→</span></li>
+    <li><a href="../archives/6853.html">Hackers Peddle Massive Amounts of Chinese Citizen Data Online</a><span>→</span></li>
+    <li><a href="../archives/6021.html">Microsoft GitHub Suspected of Man-in-the-Middle Attack</a><span>→</span></li>
+    <li><a href="../archives/5413.html">Comparison of Two-Step Verification and SMS Verification Code Security</a><span>→</span></li>
+    <li><a href="../archives/4974.html">How to Prevent the New Ransomware &#34;EternalBlue&#34;</a><span>→</span></li>
+    <li><a href="../archives/4973.html">Experts advise against paying ransomware</a><span>→</span></li>
+    <li><a href="../archives/4946.html">Detection and Defense Methods for Botnets</a><span>→</span></li>
+    <li><a href="../archives/4923.html">What are the black-market industrial chains in China&#39;s Internet?</a><span>→</span></li>
+    <li><a href="../archives/4732.html">What to do with Alipay and WeChat after your phone is lost</a><span>→</span></li>
+    <li><a href="../archives/4577.html">The past and present of &#34;Dark Ghost&#34; (alias DCM)</a><span>→</span></li>
+    <li><a href="../archives/4576.html">A Case of SIM Swap Attack on WeChat Bank Cards</a><span>→</span></li>
+    <li><a href="../archives/4403.html">An In-Depth Analysis of Data Loss Prevention (DLP) Technology</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

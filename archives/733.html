@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A few days ago, another so-called “insult to China” incident targeting Google occurred: a post calling on netizens to “boycott Google&rsquo;s translation tool” …">
+  <meta name="author" content="William Long">
+  <title>A Technical Analysis of Google Translate&#39;s Machine Translation Errors | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/733.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Technical Analysis of Google Translate&#39;s Machine Translation Errors | Moonlight Blog">
+  <meta property="og:description" content="A few days ago, another so-called “insult to China” incident targeting Google occurred: a post calling on netizens to “boycott Google&rsquo;s translation tool” …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/733.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Technical Analysis of Google Translate&#39;s Machine Translation Errors</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/seo.html">seo</a></p>
+    <h1>A Technical Analysis of Google Translate&#39;s Machine Translation Errors</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-12-24">December 24, 2006</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>A few days ago, another so-called “insult to China” incident targeting Google occurred: a post calling on netizens to “boycott Google&rsquo;s translation tool” appeared on a well-known forum. The post accused Google&rsquo;s translation tool of bizarre “mix-ups” and even of being suspected of hurting Chinese people&rsquo;s feelings. As for Google&rsquo;s incorrect translations, the article listed some examples, such as “I thought this was shame” (I think this is a shame) being translated as “I think this is China&rsquo;s shame”, and so on.</p>
+<p><img src="https://static.williamlong.org/upload/733_1.jpg" alt="Errors appearing in Google Translate" loading="lazy">
+</p>
+<p>After the article was published, it attracted a lot of attention, many media outlets reprinted it, and afterwards the Google Translate service quickly corrected this technical error.</p>
+<p><img src="https://static.williamlong.org/upload/733_2.jpg" alt="Google Translate corrected the technical error" loading="lazy">
+</p>
+<p>Since I myself often use Google&rsquo;s translation tool, I&rsquo;ll draw on my understanding of the Google Translate tool to explain the possible internal causes of this kind of error.</p>
+<p>Translation in the past usually meant “dead translation” word by word. Because word meanings are variable, the same word can have completely different meanings in different contexts, so the old translation results could truly be described as “too pitiful to look at”: translation quality was generally very poor and basically of no reference value. You can try translating one or two English pieces at random with PowerWord or <a href="http://fanyi.cn.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Translation</a>
+. Baidu, because it “understands Chinese better”, has no full-text translation product, only a simple word-translation function.</p>
+<p>The Google Translate service is currently the most outstanding performer in the field of Chinese translation. The main reason is that Google Translate made an innovation this year that gave it AI-based word-sense recognition—that is, Google determines the relevance between words by searching how frequently different words appear together on the same webpage, and uses this artificial-intelligence method to perform genuine full-text translation.</p>
+<p>In Google&rsquo;s view, the meaning of a word or phrase is often obtained from other words used alongside it. Google has a natural advantage—a vast indexed database. By comparatively learning from massive multilingual data, it finds grammatical and textual correspondence patterns between different languages, achieving automatic machine-learning functionality.</p>
+<p>Although this intelligent-recognition translation of Google&rsquo;s has greatly improved translation quality, overall the standard still cannot reach a very high level, and a few technical errors are unavoidable—for example, the translation error that appeared this time.</p>
+<p>I suspect this error may have arisen as follows: in Google&rsquo;s automatic machine-learning process, what it mainly learns from is some Western literature and its translation results. Since Western evaluations of China are mostly negative, certain “bad words” frequently appear together with “China”. When the frequency gets high enough, Google, based on prior common sense, associates that “bad word” with “China” to a certain degree, and so this kind of intelligent inference appears, leading to the so-called “<a href="https://www.williamlong.info/archives/733.html" target="_blank" rel="noopener noreferrer">Google insult-to-China translation incident</a>
+”.</p>
+<p>Of course, this technical problem isn&rsquo;t hard to solve: just expand Google Translate&rsquo;s machine-learning corpus and analyze more material from different contexts (for example, also analyze information from People&rsquo;s Daily), so that deviations in inferring word meanings may be smaller and the results will be more “neutral”.</p>
+<p>Overall, Google&rsquo;s abandonment of traditional translation methods in favor of automatic machine analysis and statistical recognition is a major step forward and has greatly improved the quality of translated articles. What Google should do next is optimize the recognition and statistical algorithms and expand the automatic-learning corpus so that translation results become more accurate. What is puzzling, however, is that certain people with ulterior motives don&rsquo;t study technical and algorithmic problems, but specifically hunt for odd flaws and errors, and elevate this purely technical issue to a political level. Earlier there was the “<a href="https://www.williamlong.info/archives/593.html" target="_blank" rel="noopener noreferrer">Google search Nanjing Massacre incident</a>
+”, and now there&rsquo;s the “<a href="https://www.williamlong.info/archives/733.html" target="_blank" rel="noopener noreferrer">boycott Google Translate incident</a>
+”. Yes, wherever there&rsquo;s a stench, there are flies; flies can&rsquo;t stop chasing filth, just as dogs can&rsquo;t change their habit of eating dung. I would advise those people who specifically hunt for material of this kind to stop spreading seditious nonsense to mislead the public and grandstanding for attention. Doing so insults not only their own intelligence, but also the intelligence of the broad community of netizens. Today&rsquo;s society is fiercely competitive and requires us to keep learning new knowledge. Learning is not only about learning knowledge; more importantly, it is about learning the ability and skills to analyze problems. If you only rest on your laurels and build carts behind closed doors, spend all day dreaming up crooked schemes, and never try to improve your knowledge and skills, then sooner or later you will be weeded out by this society.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/google.html" rel="tag">Google</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/732.html"><span>← Newer</span>Experience in Preventing PayPal Account Freezes and Unfreezing Accounts</a>
+  <a class="post-nav-link post-nav-right" href="../archives/734.html"><span>Older →</span>The 100 Most Useful Website Addresses</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6644.html">Google releases its 2021 Year in Search rankings</a><span>→</span></li>
+    <li><a href="../archives/6279.html">Google Releases 2020 Year in Search Rankings</a><span>→</span></li>
+    <li><a href="../archives/6032.html">Google Doodle pays tribute to scientists battling the coronavirus</a><span>→</span></li>
+    <li><a href="../archives/5916.html">Google releases its 2019 Year in Search rankings</a><span>→</span></li>
+    <li><a href="../archives/4960.html">Global Advertising Revenue Ranking: Google First, Baidu Fourth</a><span>→</span></li>
+    <li><a href="../archives/3900.html">Google launches domain registration and hosting service Google Domains</a><span>→</span></li>
+    <li><a href="../archives/3827.html">Google&#39;s Updated Terms of Service Spark Privacy Controversy</a><span>→</span></li>
+    <li><a href="../archives/3650.html">Google Employees Expose the Bad Things That Happen at Work</a><span>→</span></li>
+    <li><a href="../archives/3626.html">Google Changes Policy to Display User Information in Ads</a><span>→</span></li>
+    <li><a href="../archives/3581.html">Rumor: Google Founder Caught in a Love Triangle with Company Employee</a><span>→</span></li>
+    <li><a href="../archives/3579.html">Google&#39;s Palestinian Website Hacked</a><span>→</span></li>
+    <li><a href="../archives/3319.html">Google&#39;s Ambition: Sow Everywhere, Bloom Everywhere</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today, smartphones have increasingly become synonymous with mobile phones. Besides the three-way split of iOS, Android, and Windows Phone, there are also the …">
+  <meta name="author" content="William Long">
+  <title>Can Mozilla&#39;s Boot to Gecko succeed? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3102.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Can Mozilla&#39;s Boot to Gecko succeed? | Moonlight Blog">
+  <meta property="og:description" content="Today, smartphones have increasingly become synonymous with mobile phones. Besides the three-way split of iOS, Android, and Windows Phone, there are also the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3102.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Can Mozilla&#39;s Boot to Gecko succeed?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>Can Mozilla&#39;s Boot to Gecko succeed?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-05-24">May 24, 2012</time>
+      <span aria-hidden="true">·</span>
+      11 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today, smartphones have increasingly become synonymous with mobile phones. Besides the three-way split of iOS, Android, and Windows Phone, there are also the aging-but-unwilling-to-grow-old BlackBerry and Symbian, and the stillborn webOS and MeeGo. The dazzling array of system platforms not only makes it difficult for users to choose, but also leaves developers exhausted from selecting and adapting to each platform until they vomit blood. And that&rsquo;s not all—recently, Mozilla, unwilling to accept the fact that it has no operating system of its own, has joined forces with Telefónica, Deutsche Telekom, Qualcomm, and others to try to use Boot to Gecko (B2G) to revolutionize iOS and Android.</p>
+<h3 id="what-is-boot-to-gecko">What is Boot to Gecko?</h3>
+<p>Literally, Gecko is the core of FireFox (as Webkit is to Chrome and Safari). Boot to Gecko means directly calling hardware through WebAPI in the browser to run the system, which can be compared to a mobile version of Google&rsquo;s Chrome OS (correspondingly, it would be called Boot to WebKit). Compared with the App application layer, middleware &amp; framework layer, and hardware layer of traditional mobile platform operating systems (iOS, Android, and Win Phone), B2G is a browser-based operating system that directly uses HTML to call hardware, replaces the operating system&rsquo;s functions with a browser, and realizes the networking of the operating system.</p>
+<p><img src="https://static.williamlong.org/upload/3102_1.jpg" alt="Boot to Gecko - “Mozilla 手机”" loading="lazy" title="Boot to Gecko - “Mozilla 手机”">
+</p>
+<h3 id="from-webos-to-boot-to-gecko">From webOS to Boot to Gecko</h3>
+<p>Mentioning this inevitably brings to mind Palm&rsquo;s webOS from back in the day—acquired by HP and then unceremoniously abandoned, a tragedy whose ultimate fate remains unknown to this day. So what are the differences between Palm webOS and Mozilla&rsquo;s Boot to Gecko?</p>
+<h4 id="1-different-kernels">1. Different kernels</h4>
+<p>This is probably the most obvious and simplest difference: Palm webOS was based on WebKit as its web rendering engine (browser kernel), while B2G of course uses Gecko.</p>
+<h4 id="2-whether-the-webapi-is-standard">2. Whether the WebAPI is standard</h4>
+<p>Regarding the APIs called by the browser, Palm webOS used custom APIs, which meant applications written for Palm webOS could only run on Palm webOS devices. B2G, on the other hand, works closely with the W3C to advance the standardization of WebAPI, so web applications written for B2G can run on any browser and handheld device, including Firefox for Mobile.</p>
+<h4 id="3-is-it-a-true-webos">3. Is it a true webOS?</h4>
+<p>Palm webOS was the first step from a traditional operating system toward a WebOS, so in many respects it never fully escaped the shadow of a traditional OS. Moreover, for game-type applications, Palm webOS did not implement them through the browser; instead, it released a separate SDK (PDK) and used C/C++ to compile them and call the system&rsquo;s native APIs. You could say these were Native Apps rather than the Web Apps of the WebOS standard. B2G, by contrast, is intended to become a fully HTML5 Web OS.</p>
+<h3 id="what-does-boot-to-gecko-mean">What does Boot to Gecko mean?</h3>
+<p>Going one step further than Palm webOS, the Web platform philosophy advocated by B2G will completely break free of the operating system&rsquo;s constraints. For developers, they need only develop using HTML5 standards, without wasting resources on repeatedly developing versions for each platform. For users, as long as they have a browser, they need not worry about compatibility issues between an application and a platform. Even better, by combining this with Mozilla&rsquo;s earlier Persona (Browser ID), users no longer have to repurchase the same application on a new platform just because they change phones. The improved B2G means it is a true mobile Web operating system.</p>
+<h3 id="advantages-of-boot-to-gecko">Advantages of Boot to Gecko</h3>
+<h4 id="1-easy-development">1. Easy development</h4>
+<p>For developers, developing Web Apps for webOS not only offers a simple development environment but also greatly reduces development difficulty. This is because all you need to know is HTML+JavaScript+CSS; webOS was originally designed to extend mobile device application development to the most commonly used and mature Web development technologies available today. Whichever phone can attract more developers will get more and better applications, and whichever phone can have more good applications will have broader market prospects. The number of developers using C/C++ is smaller than the number using Java, and the number of developers using Java is smaller than the number using HTML+CSS+JavaScript; after all, Web development has already developed and withstood the test of more than ten years.</p>
+<h4 id="2-cross-platform-and-cross-terminal">2. Cross-platform and cross-terminal</h4>
+<p>Adapting to platforms and terminals is definitely one of the biggest headaches for developers. Take the most popular iOS as an example: it still has to be divided into iPhone and iPad, and recently the iPad has to be further subdivided into those that support Retina DisPlay and those that do not, not to mention the dazzling array of Android phones and tablets.Plus the soon-to-be-three-way-split Windows Phone and Windows Table, and BlackBerry, Symbian and the like, whose market is still not small.</p>
+<p>Apps developed with webOS can free developers from the headaches above (considering that different browsers have different rendering mechanisms, deviation adjustments may still ultimately be needed, but that is far better than completely re-planning), and a single development effort can extend to all platforms and devices. The thorough separation of UI and logic—that is, using the browser&rsquo;s rendering module (engine) to handle the UI portion of the application—can relieve application developers of the burden of adapting to different models and different platforms, letting them focus their energy on implementing application logic. In addition, if the browser is responsible for UI rendering and event capture, development is not only simpler but the results are richer; for example, personalized skins can be provided simply by modifying the corresponding CSS.</p>
+<h4 id="3-lower-costs">3. Lower costs</h4>
+<p>Besides lower development costs, for hardware manufacturers, the open-source B2G, like Android, is free to license, which can also reduce cost pressure on hardware makers.</p>
+<h4 id="4-easy-updates-and-iteration">4. Easy updates and iteration</h4>
+<p>Updating and iterating applications on traditional mobile operating systems is a cumbersome matter; not only developers but even users have to download and install them again. Iterating and updating Web apps is much simpler and easier, and installation costs can also be saved.</p>
+<h3 id="disadvantages-of-boot-to-gecko">Disadvantages of Boot to Gecko</h3>
+<h4 id="1-weak-application-functionality">1. Weak application functionality</h4>
+<p>Because the functionality of applications (Web Apps) in WebOS is implemented by directly calling hardware through WebAPI, and there is currently no standard for the accompanying specifications, some device hardware access interface calls cannot be made, such as gyroscopes, NFC, etc. In addition, for WebOS, each application is like a website; although you can quickly navigate and switch via URL links, data communication between applications is difficult. Read/write support for accessing stored data, such as reading contacts, sending pictures, and adding attachments, will be very painful, and implementing message push is also relatively difficult, which will also make application functionality weaker.</p>
+<p>For the above inter-application communication and notifications, Google currently has a preliminary solution, but it is not yet mature.</p>
+<h4 id="2-poor-application-experience">2. Poor application experience</h4>
+<p>As we know, application development involves not only the underlying functionality but also UI implementation and workflow organization. Although developers using HTML+CSS+JavaScript can greatly reduce the difficulty of their work by having UI rendering handled by the browser engine (rendering engine) and business logic (functional implementation) handled by the JavaScript engine, using the browser engine as the cornerstone of GUI management also means products cannot be as cool, flashy, dynamic, and sexy as Native Apps. Examples include the most common black frosted-glass transparency effects on iPhone, Cover Flow, and Scrolling Lists. While this may be fine for simple reading-type applications such as FT, for applications that require a large amount of interaction with users, Web Apps currently find it very difficult to achieve the results of Native Apps. It can also be said that at this stage the performance of mobile device browsers cannot yet support Web Apps that rival the Native App experience.</p>
+<p>Of course, this is not an unsolvable problem. Palm webOS&rsquo;s former solution was to use NPAPI (similar to IE&rsquo;s ActiveX technology) to make Adobe&rsquo;s Flash Player compatible with its WebKit framework.<br>
+I believe that Mozilla&rsquo;s Gecko can also compensate for some of its shortcomings in experience through corresponding plug-in technology, but ultimately it still cannot achieve the effect of native applications. In the future, as HTML5 gradually becomes more powerful, it will catch up little by little, but for now this is all that can be done.</p>
+<h4 id="3-source-code-protection-issues">3. Source code protection issues</h4>
+<p>Anyone who has used Palm webOS knows that there is a directory under the ROM called /usr/palm/applications. What is inside it? Source code. As long as you enable developer mode, install the free Palm webOS SDK, and connect the data cable, you can see everything inside webOS. There are two types of applications: commercial and open source. The difference between the two exists only at the source code level, and both can be charged for. However, because the applications are written using HTML+JavaScript + CSS, without compilation, without encryption, and without even preliminary protection such as simple obfuscators, anyone can easily obtain the source code, whether it is commercial or open source. It is as simple as right-clicking to view the source code on a web page.</p>
+<p>Because an App in webOS is actually a fully functional website, once the application is installed, all the HTML, JavaScript, and CSS are like a naked lamb for you to view, modify, and ravage at will, and even the API Key and login information are visible. For developers who profit from paid apps, this is absolutely a nightmare.Therefore, in Palm webOS, the lack of applications is also evident—even Foursquare had to open-source its app there. This fatal flaw is a common problem for all web development, and B2G cannot avoid it for the time being, unless a perfect solution can be found between compilation and deployment, such as Google&rsquo;s Native Client, which uses LLVM compilation to deploy binary compiled code. In this regard, we still need to wait for a better solution from Mozilla.</p>
+<h4 id="4-profit-model">4. Profit model</h4>
+<p>Mozilla has announced that it will establish a Mozilla MarketPlace, and its collaboration with telecom operators also indicates that B2G may let operators handle payment and billing issues, including those involving OEMs. After all, as a non-profit organization, Mozilla&rsquo;s mission is to keep the Internet open and free, not to operate a commercial profit mechanism. Therefore, how to charge for an open-source system and how to solve payment issues are difficult problems facing B2G.</p>
+<h3 id="the-lessons-of-webos">The lessons of WebOS</h3>
+<p>Palm webOS, which had the same philosophy, was highly praised technically, but its commercial performance was an absolute failure, whether you admit it or not.After the launch of webOS, it failed to release a batch of heavyweight apps in the short term, failed to release multiple webOS devices on schedule, and at the time webOS was not open source as it is now and could not be licensed to hardware manufacturers like Android. It could neither attract users nor win over manufacturers, so HP, in the 16th month after acquiring Palm—also just one month after the TouchPad went on sale—announced it was abandoning webOS devices, and later decided to open-source webOS. According to the plan, webOS 1.0 will be released this September. A decent but unpopular Palm webOS is now in exactly such a state. Although the future remains uncertain, HP&rsquo;s calculation of using openness and open source to rekindle webOS&rsquo;s vitality will not ring very loud—after all, if even your own products are unloved and regarded with little interest, how can you win back the approval of the many developers and users whose hearts have gone cold? So it is destined to become merely a platform where fan communities enthusiastically tinker to their hearts&rsquo; content, far from becoming a mainstream mobile device platform system. And in the future what we will see is its innovations and advantages being slowly absorbed and digested by others bit by bit, while it ends up with the nice-sounding title of martyr.</p>
+<h3 id="will-mozillas-boot-to-gecko-succeed">Will Mozilla&rsquo;s Boot to Gecko succeed?</h3>
+<p>It is fair to say that Palm webOS has failed, so will the successor of webOS meet the same fate as Palm webOS?</p>
+<p><img src="https://static.williamlong.org/upload/3102_2.jpg" alt="Mozilla 的 Boot to Gecko 未来" loading="lazy" title="Mozilla 的 Boot to Gecko 未来">
+</p>
+<p>From the user&rsquo;s perspective, B2G&rsquo;s Web Apps still cannot match Native Apps in terms of experience. For Mozilla, which wants to rely entirely on Web technologies and develop all applications on the phone—from dialing to games—using HTML5, this is truly no easy task. For developers, B2G is a mixed bag, but B2G has an inherent advantage with hardware manufacturers.</p>
+<p>Overall, the essence of Mozilla&rsquo;s Boot to Gecko in networking the mobile operating system is betting on HTML5 (even Google&rsquo;s Chrome OS is betting on the future). It may be able to meet users&rsquo; modest needs in the feature phone and low-end smartphone markets and thus gain a certain market share, but the prospects on mid-to-high-end smartphones are not optimistic. After all, Web standards and network conditions have not yet reached the point where they can support it in fully unleashing its capabilities, and Boot to Gecko is still somewhat ahead of its time.</p>
+<p>Although the future trend is that mobile browsers will evolve into platforms that carry mobile Internet applications, at present Boot to Gecko is still more of a pathfinder. Of course, whether it will become a martyr like Palm webOS is uncertain, but B2G&rsquo;s advancement of standardization and open source has brought us one step closer to the networked mobile operating system of the future.</p>
+<p>Contribution: GeekPark  <a href="http://www.geekpark.net/read/view/158063" target="_blank" rel="noopener noreferrer">Original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/firefox.html" rel="tag">Firefox</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3101.html"><span>← Newer</span>An Exploration of the Functional Differences Between Twitter and Sina Weibo</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3103.html"><span>Older →</span>The Development History and Outlook of Windows</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7270.html">Firefox browser can import Chrome browser extensions</a><span>→</span></li>
+    <li><a href="../archives/2549.html">Firefox Android mobile version update</a><span>→</span></li>
+    <li><a href="../archives/2435.html">LastPass acquires Firefox bookmark synchronization tool Xmarks</a><span>→</span></li>
+    <li><a href="../archives/2344.html">Firefox bookmark synchronization tool Xmarks announces shutdown</a><span>→</span></li>
+    <li><a href="../archives/2270.html">Another Firefox Bookmark Synchronization Tool - Firefox Sync</a><span>→</span></li>
+    <li><a href="../archives/2217.html">Firefox extension backup and sync tool</a><span>→</span></li>
+    <li><a href="../archives/2211.html">Firefox bookmark synchronization tool Xmarks</a><span>→</span></li>
+    <li><a href="../archives/2073.html">Firefox Mobile Officially Released</a><span>→</span></li>
+    <li><a href="../archives/2070.html">Why I Use the Firefox Browser</a><span>→</span></li>
+    <li><a href="../archives/1859.html">How to Speed Up Firefox 3.5 Startup</a><span>→</span></li>
+    <li><a href="../archives/1847.html">Firefox 3.5 official version released</a><span>→</span></li>
+    <li><a href="../archives/1671.html">Mobile Firefox to Release Milestone Version Soon</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

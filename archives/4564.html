@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="You clearly open website A, yet inexplicably get redirected to website B; you clearly want to download software A, yet after downloading and installing it turns …">
+  <meta name="author" content="William Long">
+  <title>Unveiling the Mystery of &#34;Traffic Hijacking&#34; | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4564.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Unveiling the Mystery of &#34;Traffic Hijacking&#34; | Moonlight Blog">
+  <meta property="og:description" content="You clearly open website A, yet inexplicably get redirected to website B; you clearly want to download software A, yet after downloading and installing it turns …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4564.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Unveiling the Mystery of &#34;Traffic Hijacking&#34;</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>Unveiling the Mystery of &#34;Traffic Hijacking&#34;</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2016-04-04">April 4, 2016</time>
+      <span aria-hidden="true">·</span>
+      10 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>You clearly open website A, yet inexplicably get redirected to website B; you clearly want to download software A, yet after downloading and installing it turns out to be software B; you open an app and the pop-up ads drive you crazy and annoy you no end…… You think your computer or phone has been infected? Wrong! Perhaps you have really wronged a virus, because your Internet traffic has very likely been hijacked. In the Internet world, traffic hijacking is nothing new. So-called traffic hijacking refers to using certain technical means to control users&rsquo; online behavior, making you open web pages you do not want to open and see ads you do not want to see, all of which bring a steady stream of income to the hijackers.</p>
+<p>Although it has long existed, in an environment where “users are sheep,” traffic hijacking is always “inextinguishable despite wildfire.” Who exactly is hijacking traffic? What does the “demon hand” behind traffic hijacking actually look like? An <em>IT Times</em> reporter&rsquo;s investigation found that in the Internet world there is a massive gray industrial chain behind traffic hijacking; with DNS hijacking alone, at least tens of millions of IPs have their traffic maliciously hijacked every day.</p>
+<p><strong>Downloading Xiaomi Store but it “changes face” into UC Browser</strong></p>
+<p>Not long ago, an announcement published by WooYun, “Suspected Vulnerability in an APK Hijacking Promotion System Based on Carrier Traffic (Hijacking Data Statistics Reaching Millions per Day),” once again pushed “traffic hijacking” into the spotlight.</p>
+<p>The matter originated with WooYun white hat “Passerby A”</p>
+<p>A friend encountered an awkward situation when downloading apps from the Xiaomi Store: whether on mobile or PC, the downloaded file would always turn into UC Browser. &ldquo;Passerby A&rdquo; then conducted packet capture tests and, during the process, discovered a hidden management system.In the vulnerability information provided to reporters by WooYun, the process of how &ldquo;Passerby A&rdquo; discovered the black hand behind the traffic hijacking was broken down in detail: first, during packet capture testing, a UC Browser download link was found. When the user sent a request using the local carrier&rsquo;s broadband, the returned link had been tampered with.</p>
+<p>&ldquo;Passerby A&rdquo; followed the trail and uncovered an &ldquo;installation distribution platform,&rdquo; and found in the backend database that the amount of data hijacked from this system every day was enormous, with the highest reaching 1.51 million in a single day—and that was only the volume for a quasi-second-tier city.</p>
+<p>&ldquo;Simply put, the download address is a, then the download link becomes address b. At the end of address b there is an encrypted parameter; after decryption it is address a, but what is downloaded is still the content in address b,&rdquo; a security expert from WooYun explained to an IT Times reporter. This kind of hijacking behavior is currently very common, and the encrypted parameter at the end makes such hijacking even more confusing. &ldquo;From the hijacker&rsquo;s perspective, it is also to mark that the app downloaded by this user was hijacked from address a, so that it will be easy to calculate exactly how much volume was brought in by hijacking address a.&rdquo;</p>
+<p>&ldquo;Traffic hijacking broadly refers to online traffic being stolen, probed, and controlled. After receiving the user&rsquo;s traffic, it can also analyze and steal user privacy.The computer we use when accessing the Internet is the client, and the target we request to visit is the server. From the moment you send a request to the moment you see the webpage, the speed is very fast, but in between it must pass through network links and devices, and the points and devices along the link can all be tampered with by people to maliciously analyze and steal traffic,&rdquo; Lü Lisheng, a member of the domestic security team Keen Team, told the IT Times reporter.</p>
+<p>In Lü Lisheng&rsquo;s view, anyone who can access network links and devices can carry out traffic hijacking. There are two common hijacking methods: one is DNS hijacking, where after the user enters a domain name, it is redirected to an IP address designated by the hacker; the other is link hijacking, where the page is replaced or stuffed with many advertisements, or used by hackers for DDoS attacks.</p>
+<p><strong>Reporter&rsquo;s investigation</strong></p>
+<p>As many as tens of millions of users are hijacked every day</p>
+<p>Traffic prices: per thousand IPs</p>
+<p>Can sell for up to 70 yuan/day</p>
+<p>&ldquo;PC banner clicks 0.15 yuan, in-image clicks 0.12 yuan and 0.18 yuan, lower-right rich media 2.2 yuan per thousand impressions, couplet ads 2.1 yuan per thousand impressions, pop-ups 5.5 yuan per thousand impressions, mobile bottom floating ads 2.5 yuan per thousand impressions&rdquo;—in a &ldquo;DNS hijacking mobile traffic&rdquo; group of nearly a thousand people, messages about buying traffic at high prices kept refreshing every day, not stopping even late into the night.</p>
+<p>&ldquo;We&rsquo;re all here looking for channels, we buy any kind of traffic,&rdquo; Sun Ting (pseudonym), who had just sent out a round of traffic-buying messages, told the IT Times reporter. Most of the people shouting in the group were &ldquo;traffic buyers,&rdquo; but as for where the traffic comes from, Sun Ting kept her mouth shut.</p>
+<p>Traffic is worth no small sum.Traffic intermediaries or traffic buyers pay for the traffic delivered (in thousands of IPs) on a daily basis. The market rate for one thousand IPs is 35 to 70 yuan per day, with the price varying according to the quality and quantity of users. For example, if a hacker hijacks 50,000 IPs per day and collaborates for 90 days at a price of 35 yuan per thousand IPs, then the traffic buyer should pay the hacker 157,500 yuan (50000 /1000×90×35), averaging 50,000 yuan per month.</p>
+<p>In fact, those who sell traffic have far more than 50,000 IPs in hand.</p>
+<p>In these traffic-collection groups, teams offering hijacking technology can occasionally be seen “poking their heads around,” and now and then a message pops up: “We provide hijacking technology. Interested parties, chat privately.”</p>
+<p>After many twists and turns, the reporter finally got in touch with a company that provides traffic hijacking technical services. According to its customer service representative, they can help companies with traffic install a hijacking system: “Install the CentOS (Community Enterprise Operating System) on your server, set up the optical splitter port, and then just provide us with the server IP,” the staff member said. Their technicians would deploy the hijacking system and basically guarantee daily data feedback so you can see the revenue. “Even if the operator has source address verification, it can still be done—it&rsquo;s just a little more complicated.”</p>
+<p>To cooperate with them, you need at least more than 100,000 hijackable IPs in hand. The revenue obtained through traffic hijacking is split “thirty-seventy—we take thirty percent.”</p>
+<p><strong>Who is selling traffic?</strong></p>
+<p>Who is selling traffic? And who is buying it? How does this hijacked traffic flow? In the Internet world, a massive black-market industry chain looms indistinctly.</p>
+<p>According to Lü Lisheng, telecom operators, Internet companies, router manufacturers, and hackers could all be operators of traffic hijacking, with purposes no more than advertising revenue, commercial competition (inflating website click-through rates), and collecting user information.</p>
+<p>Traffic hijackers sell traffic in three ways: hijacking traffic directly to the buyer&rsquo;s website, known in the industry as &ldquo;direct placement cooperation&rdquo;; the second is hijacking traffic first to their own website domain, then redirecting to the buyer&rsquo;s website—for example, first hijacking 2345.com to qjjxw.com, then redirecting to 5w.com—known in the industry as &ldquo;redirect cooperation&rdquo;; the last is hijacking traffic to their own website domain and, instead of redirecting to the buyer&rsquo;s website, fully embedding the buyer&rsquo;s website content, from which the buyer can likewise benefit—known in the industry as &ldquo;frame cooperation.&rdquo;</p>
+<p>&ldquo;To maximize profits, hijackers are generally unwilling to engage in direct placement cooperation; they mainly favor redirect cooperation and frame cooperation. Once a higher bidder comes along, they can immediately divert the hijacked traffic elsewhere,&rdquo; the aforementioned security industry figure told the reporter.</p>
+<p>Traffic-collection intermediaries buy traffic from traffic hijackers, and traffic buyers purchase traffic from the traffic-collection intermediaries. &ldquo;Several major traffic intermediaries can command vast traffic of millions of IPs per day at will. The companies they run appear to have perfectly normal business on the surface, but behind the scenes they engage in traffic hijacking and spam advertising.&quot;” an industry insider familiar with the supply chain told an <em>IT Times</em> reporter.</p>
+<p><strong>Cracking down on traffic hijacking is no overnight task</strong></p>
+<p>On December 25, 2015, six internet companies—Toutiao, Meituan-Dianping, 360, Tencent, Weibo and Xiaomi Technology—jointly issued a “Joint Statement of Six Companies on Combating Illegal Acts Such as Traffic Hijacking,” calling on relevant operators to strictly crack down on traffic hijacking and to pay attention to the serious consequences that may result from internet companies being subjected to traffic hijacking.</p>
+<p>This open letter put telecom operators in an extremely passive position.</p>
+<p>“As service providers of the basic network, even if operators want to crack down on and prevent traffic hijacking, hackers can still hijack traffic through routers and other means and then sell it off,” an operator insider said.</p>
+<p>According to the reporter’s understanding, telecom operators have relevant preventive measures internally against illegal traffic hijacking, but hijacking systems can still infiltrate through various means. Take the common DNS server hijacking as an example: within telecom operators there are provincial-level DNS servers and municipal- and county-level DNS servers, and servers at different levels govern different-sized areas. Provincial-level DNS servers have high security levels and relatively standardized management, so malicious hijacking is less common. Malicious hijacking of user access occurs relatively more often on municipal- and county-level DNS servers.</p>
+<p>“In the internet world, traffic equals money. When some companies cannot obtain enough traffic through normal channels, buying traffic becomes the first choice,” another internet insider who declined to be named told the reporter.</p>
+<p>“The chain of interests is the soil in which the traffic hijacking black market survives.”</p>
+<p>Luo Hui, assistant to the president of 2345, told an IT Times reporter. In November 2015, the Pudong New Area People&rsquo;s Court in Shanghai ruled on the country&rsquo;s first criminal case of traffic hijacking, and two defendants were sentenced for selling hijacked traffic from the 2345 website. However, even today, traffic hijacking has not stopped. Luo Hui disclosed that the hijacking of overall traffic to the 2345 website navigation brings the company losses of three to four million yuan each month.Once their own interests were harmed, internet companies began to intensify their efforts to combat traffic hijacking. According to Luo Hui, 2345 has formed a comprehensive anti-hijacking system that includes a business anti-hijacking monitoring system, page anti-hijacking technology, and an anti-fraud system for its promotion platform, and has strengthened collaborative research through the construction of a technology alliance to provide strong technical support for cybersecurity.</p>
+<p>“Supervision of traffic hijacking is relatively difficult. Technically, regulators do not know how to supervise and prevent it, and supervision is also insufficient. There should be more communication with telecom operators to prevent some people from hijacking telecom DNS servers for personal gain,” the above-mentioned person said.</p>
+<p><strong>Do not reach out, for if you do, you will be caught</strong></p>
+<p>In the vast world of the internet, there is never a shortage of people hoping to strike gold quickly. Where there is demand, there are people who will help realize that demand. However, the law is not tolerant of traffic hijacking. Article 286 of the Criminal Law stipulates, “Whoever, in violation of state regulations, deletes, modifies, or adds to data and application programs stored, processed, or transmitted in a computer information system, if the consequences are serious, shall be sentenced to fixed-term imprisonment of not more than five years or criminal detention; if the consequences are especially serious, shall be sentenced to fixed-term imprisonment of not less than five years.” In the above traffic hijacking case, the two defendants were sentenced to three years in prison with a three-year reprieve.</p>
+<p>In the short term, driven by enormous profits, this &ldquo;hand of the devil&rdquo; will not disappear; it will continue to ravage the Internet and its users. But do not forget: the net of heaven is wide and vast—do not reach out, for if you do, you will surely be caught. (Xu Lianlian)</p>
+<p>Source: IT Times</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/telecom.html" rel="tag">Telecom</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4563.html"><span>← Newer</span>Forbes: Chinese Virtual Reality Headsets Have No Advantage Other Than Being Cheap</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4565.html"><span>Older →</span>Design Planning and Management of WeChat Official Accounts</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6599.html">The U.S. Federal Communications Commission revokes China Telecom&#39;s operating license.</a><span>→</span></li>
+    <li><a href="../archives/5938.html">China Telecom&#39;s Data on Over 200 Million Users Sold for One Cent Each</a><span>→</span></li>
+    <li><a href="../archives/5727.html">China officially issues 5G commercial licenses</a><span>→</span></li>
+    <li><a href="../archives/5410.html">Qualcomm will abandon its $44 billion acquisition of NXP</a><span>→</span></li>
+    <li><a href="../archives/5407.html">Qualcomm&#39;s Acquisition of NXP Has Reached Its Final Deadline</a><span>→</span></li>
+    <li><a href="../archives/5396.html">The U.S. Department of Commerce reached an agreement with ZTE Corporation to lift sanctions.</a><span>→</span></li>
+    <li><a href="../archives/5388.html">The U.S. Department of Commerce has temporarily partially lifted the ban on ZTE.</a><span>→</span></li>
+    <li><a href="../archives/5349.html">The U.S. Department of Commerce lifts the ban on ZTE; ZTE&#39;s business is about to resume.</a><span>→</span></li>
+    <li><a href="../archives/5337.html">Trump Suddenly Tweets: Major Turnaround in the ZTE Incident</a><span>→</span></li>
+    <li><a href="../archives/5321.html">Taiwan announces ban on chip sales to ZTE</a><span>→</span></li>
+    <li><a href="../archives/5317.html">ZTE internal employee publishes article explaining online criticism</a><span>→</span></li>
+    <li><a href="../archives/5316.html">The Impact, Lessons, and Recommendations of the ZTE Incident</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

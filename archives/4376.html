@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I have written some pure H5 apps. Although development is indeed fast and comfortable, compared with native apps, pure H5 apps still have many problems, mainly …">
+  <meta name="author" content="William Long">
+  <title>What is the gap between pure HTML5 apps and native apps? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4376.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="What is the gap between pure HTML5 apps and native apps? | Moonlight Blog">
+  <meta property="og:description" content="I have written some pure H5 apps. Although development is indeed fast and comfortable, compared with native apps, pure H5 apps still have many problems, mainly …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4376.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">What is the gap between pure HTML5 apps and native apps?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>What is the gap between pure HTML5 apps and native apps?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-10-03">October 3, 2015</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I have written some pure H5 apps. Although development is indeed fast and comfortable, compared with native apps, pure H5 apps still have many problems, mainly concentrated in the following aspects:</p>
+<p><strong>1. Animation</strong></p>
+<p>There are many kinds of animations, such as the slide-in and slide-out of sidebar menus, response animations of elements, transitions between page switches, and so on. Among the many implementation methods under H5, none can achieve pure native performance. Generally, there are several different choices for these: CSS3 animations, JavaScript animations, and native animations.</p>
+<p>CSS3 animations consume a great deal of performance. If CSS3 animation is used for a certain element, it may not be noticeable, but large-scale use or use of CSS3 animations for transitions will make the app experience on low-end phones very poor. The best choice is generally to call underlying animations through a framework, but no matter what, this is equivalent to wrapping another layer over the original code, and performance is still inevitably affected.</p>
+<p>For example, when loading a new page, if underlying animations are called, there are two issues to consider: one is the rendering of the resource page itself, and the other is the retrieval of remote data. Even if these animations can respond quickly, a large number of CSS pages will cause rendering lag, and there may be white screens or device lag during slide-in. To solve these performance problems, preloading or simulated animations must also be used. Even so, slide-in and slide-out animations still have many problems on low-end Android devices. If the method of obtaining and processing server-side data is inappropriate, the lag and white-screen phenomenon will be even more serious. See the data retrieval methods below for details.</p>
+<p><strong>2. Fetching server-side data</strong></p>
+<p>The first thing to accept is that the data fetching here is all done asynchronously on the resource pages, because only in this way can these resource pages complete preloading or rendering. However, when the asynchronously fetched data is filled into the page, DOM operations may be involved. As is well known, DOM operations are very performance-intensive. If the page is small, it is fine, but if the page is slightly larger and the data is slightly more complex, frequent DOM operations will cause noticeable white flashes. And the most important point is that if the data update speed is too slow after the page is loaded, the page template will also wait for a long time, which is unfriendly to the user experience. After all, you cannot have it wait to refresh like a browser every time it opens, right.</p>
+<p>If this problem is not solved, it is very difficult for H5APP to handle pages with large-scale data, and frequent switching among them is even harder. So surely some people will also think of using the MVVM approach. In fact, I have also written some H5APPs based on MVVM. Relatively speaking, their way of fetching and updating data is more agile and more scientific, but during the writing process, you also have to pay attention to many problems unique to H5. These problems will be discussed in the page switching section below.</p>
+<p><strong>3. Page switching</strong></p>
+<p>Above we have seen several good implementation methods, such as preloading and simulated animations, and even batch preloading, batch screenshot simulated animations, and so on. Although they look friendly and solve quite a few problems, in fact, if there are enough pages, they will trigger another problem——the page lifecycle.</p>
+<p>Imagine this: if the guide page or main page caches the resources of 5 subpages, then when jumping to the corresponding subpage, it will also cache the lower-level page resources of those subpages. Repeating this will certainly occupy a large amount of memory and degrade the app experience. So how do you know which pages are needed, how many pages to cache at most, and when to end the life cycle of which pages? In the many H5 app frameworks I have used, none has a perfect answer to these questions, so in apps with many pages and a lot of content, performance may be reduced due to these resource allocation issues.</p>
+<p>At this point, let us turn back and look at the data loading issue of MVVM. In fact, no matter which MVVM framework it is, anyone who has written with it knows that the most important issue in managing this new type of front-end code is memory. You must ensure that the code is written elegantly enough with no memory leak issues, and you must also consider whether their controllers/page resources are released when the page life cycle ends, and whether this has any impact on the global scope. When there are multiple requests, resources must also be allocated reasonably, and even cache resources passed down from parent pages should be reused, and so on. Smaller apps may not have these problems, but if you want to use pure H5 to develop a large app, this will likely waste a lot of your time——and the result will not satisfy you.</p>
+<p><strong>4. The difference between Android/iOS</strong></p>
+<p>Many people say that a pure H5 app can be written once and compiled into two different apps for Android/iOS, greatly reducing costs.Actually, this view itself is questionable. If you have written this kind of APP, you will understand what I am talking about. They are neither convenient nor free of many BUGs, and debugging is especially tedious. Take a very simple example: Android and iOS handle going back to the previous page in clearly different ways. How should the top bar on iOS be handled in full-screen mode? How should the page layout be handled when a smart bar appears on an Android device? How should different scenarios be distinguished when calling low-level hardware? And so on. You need to write judgment after judgment for different device models and systems, then debug separately under Android and iOS, and in the end you find that this is useless. You are exhausted but learn nothing—only a pile of experience that you do not know when will become outdated.</p>
+<p>Many people now do H5 hybrid APP development, but pure H5 is still very young, and many problems have not been well solved. These are the issues I consider most when doing these APPs. Of course, everyone does not need to worry. With the rollout of ES6 and the increasingly fast development of hardware, pure H5 APPs may still have a place. Finally, let me mention an H5 advantage that few people notice. When people talk at length about H5 APPs, they all mention rapid development, low cost, multiple platforms, and so on, but I think that compared with many APP development methods, it has one difference—mixed text-and-image layout. It is precisely these complex and varied CSS styles that consume performance, but they bring diversity in layout. The ability to handle pixel-level details down to every character width, line height, and style is exactly where H5 excels.</p>
+<p><img src="https://static.williamlong.org/upload/2582_1.jpg" alt="Mobile app observations" loading="lazy">
+</p>
+<p>Source: Contributed by Witt Blog, <a href="http://wittsay.cc/w3cnews/800" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/mobile.html" rel="tag">Mobile</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4375.html"><span>← Newer</span>Moonlight Blog&#39;s WeChat Official Account</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4377.html"><span>Older →</span>Three Common Encryption Methods Used in Enterprise SaaS</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7266.html">Mobile Phone Data Leakage Despite Cellular Data Being Turned Off</a><span>→</span></li>
+    <li><a href="../archives/7228.html">The EU will require all handheld devices to have replaceable batteries.</a><span>→</span></li>
+    <li><a href="../archives/5845.html">Samsung closes its last mobile phone factory in China</a><span>→</span></li>
+    <li><a href="../archives/5597.html">Fast Phone Battery Drain: All the Fault of Domestic Apps?</a><span>→</span></li>
+    <li><a href="../archives/5243.html">Iran Summons South Korean Ambassador to Protest Not Receiving Samsung Phones at Winter Olympics</a><span>→</span></li>
+    <li><a href="../archives/5172.html">India asks its military to delete Chinese mobile apps</a><span>→</span></li>
+    <li><a href="../archives/5079.html">Interpreting the 2017 US Mobile App Report</a><span>→</span></li>
+    <li><a href="../archives/4874.html">Samsung Note 7 Explosion Investigation Result: Caused by Battery Design Defects</a><span>→</span></li>
+    <li><a href="../archives/4830.html">MIIT: Preinstalled Software on Mobile Phones Must Be Uninstallable</a><span>→</span></li>
+    <li><a href="../archives/4812.html">Samsung Galaxy Note 7 explosion cause investigation results released: a design problem</a><span>→</span></li>
+    <li><a href="../archives/4789.html">What to Do Immediately After Losing Your Phone</a><span>→</span></li>
+    <li><a href="../archives/4786.html">A thief in Anhui stole a Samsung Note7, and the phone caught fire before he could sell it</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

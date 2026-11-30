@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PGP (Pretty Good Privacy)is a program for data encryption and digital signatures developed by Phil Zimmermann in 1991. Because of its widespread use, it later …">
+  <meta name="author" content="William Long">
+  <title>A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3439.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures | Moonlight Blog">
+  <meta property="og:description" content="PGP (Pretty Good Privacy)is a program for data encryption and digital signatures developed by Phil Zimmermann in 1991. Because of its widespread use, it later …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3439.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-04-17">April 17, 2013</time>
+      <span aria-hidden="true">·</span>
+      17 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p><a href="http://archboy.org/2013/04/18/gnupg-pgp-encrypt-decrypt-message-and-email-and-digital-signing-easy-tutorial/%ef%bc%88http://en.wikipedia.org/wiki/Pretty_Good_Privacy%ef%bc%89" target="_blank" rel="noopener noreferrer">PGP (Pretty Good Privacy)</a>
+ is a program for data encryption and digital signatures developed by Phil Zimmermann in 1991. Because of its widespread use, it later became an open standard called <a href="http://www.openpgp.org/" target="_blank" rel="noopener noreferrer">OpenPGP</a>
+, and <a href="http://www.gnupg.org/" target="_blank" rel="noopener noreferrer">GnuPG</a>
+ is an open-source, free program that implements this standard. This article will briefly introduce how to use GnuPG to manage keys, encrypt and decrypt files and emails, digitally sign files and emails, and other topics. It is a bit long, but the content is very simple, and you can follow along step by step. <a href="https://twitter.com/ivarptr" target="_blank" rel="noopener noreferrer">@ivarptr</a>
+</p>
+<h3 id="i-the-simple-principles-of-encryption-and-digital-signatures">I. The Simple Principles of Encryption and Digital Signatures</h3>
+<p>First, each person uses the program to generate a unique pair of keys on Earth, called the public key and the private key. The public key is used for encryption, and the private key is used for decryption. Information encrypted with the public key can only be decrypted by the matching private key.</p>
+<p>The encryption process is as follows: if Mr. A wants to send a message to Mr. B, Mr. B must first make his public key available. Mr. A must obtain Mr. B&rsquo;s public key, then encrypt the message and send it over. When Mr. B receives the (encrypted) message, he can decrypt it with his own private key to restore the original information.</p>
+<p>The process of digital signing is slightly different: the information is sent to the other party in an ordinary, unencrypted manner, but a chunk of characters (called a &ldquo;signature&rdquo;) is appended to each message. This signature is computed by the program based on the sender&rsquo;s private key and the content of the message, and the recipient can use the sender&rsquo;s public key to verify whether the information has been tampered with.</p>
+<h3 id="ii-obtaining-and-installing-gnupg">II. Obtaining and Installing GnuPG</h3>
+<p>GnuPG is a tool that combines key management, encryption and decryption, and digital signatures. For Linux systems, GnuPG can generally be found in the system&rsquo;s own software repositories. For example, on ArchLinux you can install it with the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ sudo pacman -S gnupg
+</span></span></code></pre></div><p>|</p>
+<p>For Windows systems, you can download the free and open-source package <a href="http://www.gpg4win.org/" target="_blank" rel="noopener noreferrer">GPG4Win</a>
+. It is recommended to download the full version, which includes both the GnuPG command-line tool and the graphical key management tool Kleopatra, as well as the GnuPG-supporting email client Claws Mail.</p>
+<h3 id="iii-generating-a-key-pair-and-publishing-the-public-key-online">III. Generating a Key Pair and Publishing the Public Key Online</h3>
+<p>The explanation below is based on the command line. If you prefer graphical tools, you are still advised to read through this chapter first, because the operations in graphical tools basically correspond one-to-one with the commands below, and explaining things via the command line is more convenient and easier to understand.</p>
+<h4 id="1-generate-a-key-pair">1. Generate a key pair</h4>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --gen-key
+</span></span></code></pre></div><p>|</p>
+<p>Using the above command will generate the only key pair on Earth (note: the currency symbol before the command line is a prompt and does not need to be typed). After running it, you will be asked a few questions. The first is to choose the key pair algorithm:</p>
+<p>Please select what kind of key you want:<br>
+(1) RSA and RSA (default)<br>
+(2) DSA and Elgamal<br>
+(3) DSA (sign only)<br>
+(4) RSA (sign only)<br>
+Your selection?</p>
+<p>The default choice of RSA is fine; enter 1 and press Enter.Then select the key length:</p>
+<p>RSA keys may be between 1024 and 4096 bits long.<br>
+What keysize do you want? (2048)</p>
+<p>The default is 2048 bits, so just press Enter. Then select the key&rsquo;s validity period:</p>
+<p>Please specify how long the key should be valid.<br>
+0 = key does not expire<br>
+<n> = key expires in n days<br>
+<n>w = key expires in n weeks<br>
+<n>m = key expires in n months<br>
+<n>y = key expires in n years<br>
+Key is valid for?(0)</p>
+<p>is valid forever by default. If you plan to change to a new key after a certain period, you can enter an expiration period here. For example, entering 30 means the validity period is 30 days. You can add a unit after the number, such as 30m for 30 months and 30y for 30 years. If you do not know what this step does, just press Enter. Then it asks whether you are sure. Decisively enter y and press Enter.</p>
+<p>Next, fill in some personal information:</p>
+<p>Real name: ivarptr<br>
+Email address: <a href="mailto:ivarptr@126.com">ivarptr@126.com</a>
+<br>
+Comment: ivarptr on Twitter</p>
+<p>On line 1, enter your name or the online nickname you usually like to use, such as mine, ivarptr.<br>
+On line 2, enter your email address, such as the <a href="mailto:ivarptr@126.com">ivarptr@126.com</a>
+ I entered above.<br>
+On line 3, enter a comment. The purpose of the comment is to further identify yourself. For example, if you enter “Xiaoming” on the name line, then to let your friends know more precisely which Xiaoming it is, you can enter “the Xiaoming next door to you.”</p>
+<p>These three lines of information are used to generate an identifier (uid) that identifies this key pair. In the command line below, you can then use the name or email address to specify this key pair.</p>
+<p>Although in theory this information can be entered arbitrarily and no one will stop you from doing so, when others obtain your public key they may not be able to tell who corresponds to whom, so try to use a name and email address that others can clearly distinguish. After entering the information, type o and press Enter to confirm.</p>
+<p>Because GnuPG keys (including both public and private keys) are stored on the local machine, if someone or a hacker enters your computer and steals your private key, there is a risk that your identity could be impersonated. So next you need to enter a passphrase to protect your private key. It is best to choose a somewhat complex passphrase.</p>
+<p>Next, wait for the program to generate the key pair. This process may take from a few seconds to a few minutes, and during this time you can go do other things.</p>
+<h4 id="2-view-local-key-information">2. View local key information</h4>
+<p>After completing the previous step, you can use the following command to view the public keys on your machine:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --list-keys
+</span></span></code></pre></div><p>|</p>
+<p>The output will be similar to the following:</p>
+<p>/home/ivarptr/.gnupg/pubring.gpg<br>
+——————————–<br>
+pub 2048R/72E75B05 2013-04-17 [expires: 2015-04-17]<br>
+uid ivarptr (ivarptr on Twitter) <a href="mailto:ivarptr@126.com">ivarptr@126.com</a>
+<br>
+sub 2048R/74F0F5F9 2013-04-17 [expires: 2015-04-17]</p>
+<p>From this we can see the public key portion of the key pair just generated, where:</p>
+<ul>
+<li>72E75B05 is the ID of this public key. Both this ID and the uid are used to identify the public key. Because the uid is arbitrarily entered by the user, duplicates may occur; therefore, in certain commands that require explicitly specifying a public key, the ID must be used instead of the uid to represent the public key.</li>
+<li>2013-04-17 is the time this public key was generated, and the content in the parentheses that follows is the validity period.</li>
+</ul>
+<p>In practice, because sending encrypted messages to your friends requires their public keys, there may be multiple friends&rsquo; public keys on this machine, but there is usually only one private key, namely your own private key. The following command can be used to view the private keys on this machine.</p>
+<p>$ gpg –list-secret-keys</p>
+<h4 id="3-export-the-public-key">3. Export the public key</h4>
+<p>To hand your public key to others, you need to export it to a file:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span><span style="color:#0550ae">$</span> gpg <span style="color:#0550ae">-</span>a <span style="color:#0550ae">--</span>output key<span style="color:#0550ae">.</span>public <span style="color:#0550ae">--</span><span style="color:#cf222e">export</span> UID
+</span></span></code></pre></div><p>|</p>
+<p>Note: Replace the UID in it with your name or email address.</p>
+<p>Among the parameters,</p>
+<ul>
+<li>-a means output in text file format. The default output is binary format; because binary format is not very convenient to display on the Internet (such as on forums or blogs), text format is recommended.</li>
+<li>&ndash;output specifies the name of the output file; you can change it to another name.</li>
+<li>&ndash;export indicates the operation to output the public key, and the UID that follows is the identifier of the public key you want to output.</li>
+</ul>
+<p>After running it, you will get a key.public file in the current folder. You can view its contents with a text editor or the cat command, roughly as follows:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ cat key.public
+</span></span></code></pre></div><p>|</p>
+<blockquote>
+<p>—–BEGIN PGP PUBLIC KEY BLOCK—–<br>
+Version: GnuPG v2.0.19 (GNU/Linux)</p>
+<p>…………<br>
+…………<br>
+—–END PGP PUBLIC KEY BLOCK—–</p>
+</blockquote>
+<p>After exporting the public key, you can send it to your friends in various ways, such as email or chat tools. A more convenient option is to publish the public key to a key server.</p>
+<h4 id="4-publish-the-public-key-to-a-key-server">4. Publish the public key to a key server</h4>
+<p>Key servers are used to store and distribute users&rsquo; public keys so that they can communicate with one another. These services are all free. GnuPG&rsquo;s default key server is keys.gnupg.net, and you can find more servers <a href="http://en.wikipedia.org/wiki/Key_server_%28cryptographic%29" target="_blank" rel="noopener noreferrer">here</a>
+. You can also open their websites in a browser and then copy and paste your public key there. Of course, the most direct way is via the command line:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --keyserver keys.gnupg.net --send-key ID
+</span></span></code></pre></div><p>|</p>
+<p>Note: You need to replace ID with the id of your public key.</p>
+<p>Among these parameters:</p>
+<ul>
+<li>–keyserver is used to specify the public key server. If you have no special requirements, this parameter can be omitted, though some versions of GnuPG may need it specified in order to work properly.</li>
+<li>–send-key is used to specify the id of the public key to be published.</li>
+</ul>
+<p>Alright, by now you have learned how to generate a key pair and publish a public key.</p>
+<h3 id="iv-importing-someone-elses-public-key-and-encrypting-a-file">IV. Importing someone else&rsquo;s public key and encrypting a file</h3>
+<p>Now let&rsquo;s do an experiment: try importing the author&rsquo;s public key, and then use that public key to encrypt a file. Through this experiment you will learn how to obtain someone else&rsquo;s public key and use it to encrypt information.</p>
+<h4 id="1-search-for-the-authors-public-key-on-a-public-key-server-and-import-it-to-your-local-machine">1. Search for the author&rsquo;s public key on a public key server and import it to your local machine</h4>
+<p>Use the following command to search for my public key:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span><span style="color:#0550ae">$</span> gpg <span style="color:#0550ae">--</span>keyserver keys<span style="color:#0550ae">.</span>gnupg<span style="color:#0550ae">.</span>net <span style="color:#0550ae">--</span>search<span style="color:#0550ae">-</span>key ivarptr
+</span></span></code></pre></div><p>|</p>
+<p>The &ndash;search-key parameter is used to specify the search keyword, which can be the name in the uid or part of the email address. The result is roughly as follows:</p>
+<p>gpg: searching for “ivarptr” from hkp server keys.gnupg.net<br>
+(1) ivarptr (ivarptr on Twitter) <a href="mailto:ivarptr@126.com">ivarptr@126.com</a>
+<br>
+2048 bit RSA key 72E75B05, created: 2013-04-17<br>
+Keys 1-1 of 1 for “ivarptr”. Enter number(s), N)ext, or Q)uit &gt;</p>
+<p>If there are duplicate names, multiple records will be listed here. You can enter n and press Enter to browse through all the search results. When you see an entry whose id and uid both match the one you are looking for, enter the number displayed in front of the search result to download the corresponding public key to your machine. In the search results above, for example, pressing the number 1 and Enter will import my public key to your machine. Enter q and press Enter to exit the search.</p>
+<p>Note: The service keys.gnupg.net is backed by a pool of servers, and synchronization of information among them takes some time. If you have just submitted your own public key, search results may not appear immediately; simply wait a while (about 1 hour) and it will be fine. If you use an ordinary public key server, such as pgp.mit.edu, this problem will not occur.</p>
+<p>If you know exactly the ID of the public key to import, you can also skip the search step and import it directly with the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --keyserver keys.gnupg.net --recv-key 72E75B05
+</span></span></code></pre></div><p>|</p>
+<p>Here, 72E75B05 is the ID of my public key; if you replace it with your friend&rsquo;s public key ID, it will import your friend&rsquo;s public key.</p>
+<p>There is another way to import a public key: if I send the public key file directly to you, you can also skip the public key server.Now suppose I have sent you my public key file key.public. You can import my public key by running the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --import key.public
+</span></span></code></pre></div><p>|</p>
+<h4 id="2-verify-the-public-key-fingerprint-and-sign-the-public-key">2. Verify the public key fingerprint and sign the public key</h4>
+<p>After importing the other party&rsquo;s public key to your machine, you can already use it to encrypt information or verify my digital signature. However, each time you perform an operation, you will be prompted that the public key is untrusted, because although you imported my public key, there is a possibility that an impostor&rsquo;s public key was imported. So you need to further verify with me that the public key is correct, and then sign it (sign key).</p>
+<p>Because public keys may be counterfeited, a fingerprint value is added to every public key. You can view the fingerprint value with the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --fingerprint
+</span></span></code></pre></div><p>|</p>
+<p>The listed result should include a set like the following:</p>
+<p>pub 2048R/72E75B05 2013-04-17 [expires: 2015-04-17]<br>
+Key fingerprint = 0D24 0A94 A86C 7B83 3F7C 200E 1CAF 0CB0 72E7 5B05<br>
+uid ivarptr (ivarptr on Twitter) <a href="mailto:ivarptr@126.com">ivarptr@126.com</a>
+<br>
+sub 2048R/74F0F5F9 2013-04-17 [expires: 2015-04-17]</p>
+<p>Among them, “0D24 0A94 A86C 7B83 3F7C 200E 1CAF 0CB0 72E7 5B05” is the fingerprint value of this public key. You should ask the other party by phone or via a chat tool and check whether the fingerprint values match. If they do, it means what you obtained is genuine.</p>
+<p>Note: Since it is impossible for me to publish my phone number <img src="http://archboy.org/wp-includes/images/smilies/icon_biggrin.gif" alt=":D" loading="lazy">
+, if you see that the fingerprint value of the public key you retrieved matches the one in this blog post, you can treat it as genuine. Of course, if it is a friend in real life, you must verify it in person.</p>
+<p>After confirming that the public key you obtained is genuine, use the following command to sign this public key (sign key):</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span><span style="color:#0550ae">$</span> gpg <span style="color:#0550ae">--</span><span style="color:#6639ba">sign</span><span style="color:#0550ae">-</span>key ivarptr
+</span></span></code></pre></div><p>|</p>
+<p>After running the above command, it prompts you to confirm the fingerprint value once more; enter y and press Enter to confirm.</p>
+<p>Tip: If you find that what you retrieved is a counterfeit, you can use the following command to delete it:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span><span style="color:#0550ae">$</span> gpg <span style="color:#0550ae">--</span>delete<span style="color:#0550ae">-</span>keys ivarptr
+</span></span></code></pre></div><p>|</p>
+<h4 id="3-encrypting-a-file">3. Encrypting a file</h4>
+<p>Use a text editor (such as Notepad, vim, or echo) to create a file named message.txt, write any line of text in it, and then encrypt it with the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span><span style="color:#0550ae">$</span> gpg <span style="color:#0550ae">-</span>a <span style="color:#0550ae">--</span>output message<span style="color:#0550ae">-</span>ciper<span style="color:#0550ae">.</span>txt <span style="color:#0550ae">-</span>r ivarptr<span style="color:#f6f8fa;background-color:#82071e">@</span><span style="color:#0550ae">126.</span>com <span style="color:#0550ae">-</span>e message<span style="color:#0550ae">.</span>txt
+</span></span></code></pre></div><p>|</p>
+<p>The parameters are:</p>
+<ul>
+<li>-a means output in text file format.</li>
+<li>–output specifies the output (i.e., encrypted) file name.</li>
+<li>-r specifies the uid of the recipient&rsquo;s public key, which can be a name or an email address.</li>
+<li>-e indicates that this operation is an encrypt operation.</li>
+</ul>
+<p>After execution, the file message-ciper.txt will be generated in the current folder; this is the encrypted file.</p>
+<p>Note: If you are encrypting a binary file, you can omit the -a parameter, which will make the resulting encrypted file smaller.</p>
+<blockquote>
+<p><em><strong>Mini exercise:</strong></em> Now you can email me the encrypted file, or copy its contents and paste them into the comments on my blog, and I will decrypt it and reply to you.If you would like me to reply in encrypted form as well, remember to also tell me your public key ID (and the keyserver address, if you are not using the default server).</p>
+</blockquote>
+<h4 id="4-decrypting-a-file">4. Decrypting a file</h4>
+<p>Now suppose I have received the encrypted file message-ciper.txt you sent me. Use the following command to decrypt it:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --output message-plain.txt -d message-ciper.txt
+</span></span></code></pre></div><p>|</p>
+<p>The parameters are:</p>
+<ul>
+<li>–output specifies the output (i.e., decrypted) file name.</li>
+<li>-d indicates that the operation to be performed this time is decryption (decrypt).</li>
+</ul>
+<p>GnuPG will automatically use my private key to decrypt the message, ultimately producing a text file, message-plain.txt, identical to the original content.</p>
+<p>At this point, you have learned how to use GnuPG to encrypt and decrypt files.</p>
+<p>Tip 1: Operations such as importing a public key, verifying the public key&rsquo;s fingerprint value, and signing the public key only need to be done once; afterward, you can repeatedly use that public key to encrypt messages and send them to the other party.<br>
+Tip 2: If you want to experience the entire encryption and decryption process yourself, you can encrypt a message with your own public key and then decrypt it with your own private key—simply change the recipient uid (<a href="mailto:ivarptr@126.com">ivarptr@126.com</a>
+) in the command in step 3 above to your own uid.</p>
+<h3 id="v-digitally-signing-a-file">V. Digitally Signing a File</h3>
+<p>Below I will sign a file, and you can try to verify this signature.</p>
+<h4 id="1-how-to-digitally-sign-a-file-a">1. How to digitally sign a file A</h4>
+<p>Now I have a text file message.txt, and I can digitally sign it with the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg -a -b message.txt
+</span></span></code></pre></div><p>|</p>
+<p>Among these parameters,</p>
+<ul>
+<li>-a indicates output in text file format.</li>
+<li>-b indicates signing by generating a separate signature file.</li>
+</ul>
+<p>After the command finishes executing, a file named message.txt.asc will be created in the current folder, and this file is the signature.Now I should send you the original message file message.txt together with the signature file message.txt.asc, and then you verify it using the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --verify message.txt.asc
+</span></span></code></pre></div><p>|</p>
+<p>Barring any surprises, you should see the following two lines:<br>
+gpg: Signature made Thu 18 Apr 2013 12:35:00 AM CST using RSA key ID 72E75B05<br>
+gpg: Good signature from “ivarptr (ivarptr on Twitter) <a href="mailto:ivarptr@126.com">ivarptr@126.com</a>
+”</p>
+<p>The most important part is the words “Good signature”, which indicate that verification has passed; otherwise it means verification has failed (that is, the content of the original message has been tampered with, or the original message was not sent by me).</p>
+<p>Tip: If you have multiple private keys, you need to add the parameter -u to specify the uid of the private key when signing.</p>
+<h4 id="2-how-to-digitally-sign-a-file--method-b">2. How to digitally sign a file — Method B</h4>
+<p>If you do not want to generate a separate signature file, you can also sign with the following command:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg -a --clearsign message.txt
+</span></span></code></pre></div><p>|</p>
+<p>The difference from Method A is that the parameter –clearsign is used instead of the parameter -b. The clearsign parameter means combining the signature and the original message together and generating a new file.</p>
+<p>After the command runs, it will likewise generate a file message.txt.asc with the following content:</p>
+<blockquote>
+<p>—–BEGIN PGP SIGNED MESSAGE—–<br>
+Hash: SHA1</p>
+<p>hello world, my key id is 72E75B05, finger is 0D24 0A94……5B05, check it<br>
+out.<br>
+—–BEGIN PGP SIGNATURE—–<br>
+Version: GnuPG v2.0.19 (GNU/Linux)</p>
+<p>iQEcBAEBAgAGBQJRbuXuAAoJEByvDLBy51sFaY8IAKKnXX2JGI51mzYSakqvhNnr<br>
+iV2JLvokMkvyDuJQGeNDMim5W7P0/df+G4oO45B9b0iFx6DSQwZGeBjEGCXvCURa<br>
+uU2fdEqjaSarlrs0d4R1ihol8rCxkZwBYBBPjcvDkVwoVJJYS0zc3OYzMvWhb8mk<br>
+Q72wQ0obX5LedUVrauG9OLkvq9aBKONr6Xlkldd133v3gb/Wzjf71CLYcRoJDpze<br>
+2XBSkrGS0UxRp3WixJJK8xyfDfI9VHBaXEndCkgQ+Mpfq9nV5XAm3MKcPjlENq4g<br>
+xGywHRpnwpW8N22VE6ZFEUFlXrh5C8hZfGaG/EcT21PeAbZYH8RcnYTbJ+s2nZ4=<br>
+=lhd6<br>
+—–END PGP SIGNATURE—–</p>
+</blockquote>
+<p>You can copy this text and save it to a file, such as abc.txt, then use the following command to verify it:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --verify abc.txt
+</span></span></code></pre></div><p>|</p>
+<p>Use the following command to extract the original information:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ gpg --output message-original.txt -d abc.txt
+</span></span></code></pre></div><p>|</p>
+<h3 id="vi-email-encryption-and-digital-signatures">VI. Email Encryption and Digital Signatures</h3>
+<p>If you only want to use GnuPG for email encryption and digital signatures, the above commands are entirely unnecessary, because key management tasks (such as generating key pairs, exporting and importing, key signing, etc.) can all be done with graphical tools, such as KDE&rsquo;s Kleopatra and Gnome&rsquo;s seahorse.As for the encryption, decryption, digital signing, and verification of email content, generally more sophisticated email client tools have GnuPG functionality built in, such as Evolution, KMail, and Mozilla Thunderbird. Google tells me that Outlook and Live Mail under Windows also support it, but I haven&rsquo;t tested that. If they don&rsquo;t work, then using Claws Mail, which comes with GPG4Win, will do. Below I&rsquo;ll use Evolution as an example to briefly explain how to set it up.</p>
+<p>Actually, the key setup involves only one step: associating your email account with the id/uid of your private key. In Evolution&rsquo;s account properties, go to the Security page and enter your private key id or uid in the OpenPGP Key Id field. As shown in the figure below:</p>
+<p><img src="https://static.williamlong.org/upload/3439_1.jpg" alt="evolution-pgp-setting" loading="lazy">
+</p>
+<p>[Figure 1]</p>
+<p>Then, when writing an email, click Options in the menu and check OpenPGP signing or encryption, and then send it.As shown below:</p>
+<p><img src="https://static.williamlong.org/upload/3439_2.jpg" alt="evolution-pgp-write" loading="lazy">
+<br>
+[Figure 2]</p>
+<p>When the other party receives the email, Evolution will automatically verify the signature or automatically decrypt the email content.</p>
+<blockquote>
+<p><strong>Mini exercise:</strong> Try using an email client to send me a signed or encrypted email.</p>
+</blockquote>
+<p>Tip 1: When signing or decrypting, a window may pop up asking you to enter a password. This password refers to the password set to protect the private key, that is, the password set when generating the key pair.</p>
+<p>Tip 2: When receiving a signed email with a NetEase mailbox, verification may fail. This is because NetEase mailbox adds the download address of the attachment at the end of the email, which is equivalent to changing the original content of the email, so signature verification failure is certain.</p>
+<h3 id="vii-more-ways-to-use-gnupg">VII. More Ways to Use GnuPG</h3>
+<p>Please try to read the official GnuPG documentation:</p>
+<ul>
+<li>Mini Howto Tutorial:<code>http://www.dewinter.com/gnupg_howto/english/GPGMiniHowto.html</code></li>
+<li>Mini Howto Tutorial (Chinese version): <code>http://www.gnupg.org/howtos/zh/index.html</code></li>
+<li>The GNU Privacy Handbook <code>http://www.gnupg.org/gph/en/manual.html</code></li>
+</ul>
+<p>There are also some commands not mentioned in this article but that may come in handy:</p>
+<ul>
+<li>Quick’n easy gpg cheatsheet <code>http://irtfweb.ifa.hawaii.edu/~lockhart/gpg/</code></li>
+</ul>
+<p>That&rsquo;s all for this article. If you have any questions, you can email <a href="https://twitter.com/ivarptr" target="_blank" rel="noopener noreferrer">@ivarptr</a>
+ or leave a comment below. Thank you!</p>
+<p>Source: Submission, <a href="http://archboy.org/2013/04/18/gnupg-pgp-encrypt-decrypt-message-and-email-and-digital-signing-easy-tutorial/" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/encryption.html" rel="tag">Encryption</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3438.html"><span>← Newer</span>UGC Community Product Series 2: How to Get Users to Create Content</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3440.html"><span>Older →</span>China Yahoo Mail to Cease Service</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3784.html">Methods for Self-Protecting the Copyright of Digital Resources Such as Articles and Photos</a><span>→</span></li>
+    <li><a href="../archives/3241.html">Continued: Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3229.html">Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3214.html">Current State and Development Trends of the Software Encryption Industry</a><span>→</span></li>
+    <li><a href="../archives/2944.html">The Security of the MD5 Algorithm</a><span>→</span></li>
+    <li><a href="../archives/2611.html">Dongles and Cloud Licensing</a><span>→</span></li>
+    <li><a href="../archives/2429.html">Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection</a><span>→</span></li>
+    <li><a href="../archives/1922.html">UCenter password algorithm rules and generation method</a><span>→</span></li>
+    <li><a href="../archives/1895.html">Discussion on the Security of Passwords After MD5 Encryption</a><span>→</span></li>
+    <li><a href="../archives/1882.html">Is your password still secure?</a><span>→</span></li>
+    <li><a href="../archives/1832.html">Methods for Using a USB Flash Drive for Software Encryption</a><span>→</span></li>
+    <li><a href="../archives/1544.html">Software Encryption and Registration Technology Based on Hardware Fingerprints</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

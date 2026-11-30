@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Every search engine needs to establish some standards for including and removing sites, in order to ensure that search results are just and fair and to provide …">
+  <meta name="author" content="William Long">
+  <title>A Discussion of Baidu&#39;s and Google&#39;s Rules for Removing Sites | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/674.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Discussion of Baidu&#39;s and Google&#39;s Rules for Removing Sites | Moonlight Blog">
+  <meta property="og:description" content="Every search engine needs to establish some standards for including and removing sites, in order to ensure that search results are just and fair and to provide …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/674.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Discussion of Baidu&#39;s and Google&#39;s Rules for Removing Sites</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>A Discussion of Baidu&#39;s and Google&#39;s Rules for Removing Sites</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-10-28">October 28, 2006</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Every search engine needs to establish some standards for including and removing sites, in order to ensure that search results are just and fair and to provide users with the best possible search experience. However, different search engines have somewhat different standards for including and removing sites.</p>
+<p>Regarding the question of inclusion, I once wrote an article comparing <a href="https://www.williamlong.info/archives/451.html" target="_blank" rel="noopener noreferrer">the differences between Baidu and Google in including websites</a>
+. Its main point was that Baidu includes more sites and does so quickly, and can include large numbers of even small sites, whereas Google includes sites more slowly, giving priority mainly to the pages of large websites.</p>
+<p>So, when it comes to removing websites, what differences are there between Baidu and Google? That is the main question this article explores.</p>
+<p>As for Baidu&rsquo;s and Google&rsquo;s rules for removing sites, I believe they consist mainly of two parts: automatic judgment by programs and manual judgment. Below we will introduce some of the main rules.</p>
+<p>Google&rsquo;s rules for removing websites are described in detail in the <a href="http://www.google.com/support/webmasters/" target="_blank" rel="noopener noreferrer">Webmaster Help Center</a>
+. Broadly speaking, they fall mainly into the following categories: website cheating (such as hidden text and repeated keyword stuffing), the use of illegal <a href="https://www.williamlong.info/archives/375.html" target="_blank" rel="noopener noreferrer">automatic page-redirection techniques</a>
+ (such as 302 redirects), the use of programs to automatically conduct Google queries, the use of subdomains or other domains to create large amounts of duplicate content, the use of doorway pages to deceive search engines, joining link farms, and so on. Google advises that websites be designed for users rather than for search engines. As for Chinese websites, Google generally deals with cheating sites by first lowering their rankings; directly deleting Chinese websites is relatively uncommon, and Google&rsquo;s manual intervention is probably aimed mainly at English-language websites. In addition, when doing SEO, do not use googlepages or blogspot for site optimization, since doing so will only get your site deleted by Google immediately.</p>
+<p>What is praiseworthy is that communication between Google and webmasters is fairly smooth. Google has established a dedicated “<a href="http://www.google.cn/webmasters/" target="_blank" rel="noopener noreferrer">Webmaster Center</a>
+”, where webmasters can log in to see how Google&rsquo;s spiders are crawling their sites, and can even set a “preferred domain” and configure the way URLs are displayed in Google&rsquo;s index.</p>
+<p>By contrast, <a href="http://www.baidu.com/search/guide.html" target="_blank" rel="noopener noreferrer">Baidu also has its own rules for including and deleting websites</a>
+. Some of these rules are the same as Google&rsquo;s, while others are rather vague and general. It is generally believed that Baidu&rsquo;s anti-cheating rules are mysterious and hard to fathom, partly because, to ensure the accuracy of deletions, Baidu manually carries out some site deletions.</p>
+<p>What kinds of websites will Baidu delete? It is generally thought that sites Google deems should be deleted will likewise be deleted by Baidu, and sites Google deems should not be deleted may also be deleted by Baidu. In short, Baidu&rsquo;s deletion criteria are somewhat stricter than Google&rsquo;s.</p>
+<p>Because of the human factor, some people wonder whether websites that criticize Baidu will be deleted by Baidu. Judging from a number of examples, at least based on the current situation, Baidu has no precedent for manually deleting a site merely because that site criticized Baidu.</p>
+<p>Another question is the cost of manual labor. It is impossible for humans to monitor all the vast amount of search content, and Baidu cannot possibly employ that many people, so how exactly is this manual intervention carried out? Based on a period of observation and analysis, I personally speculate that Baidu&rsquo;s manual intervention may take search traffic as its criterion, manually verifying the websites on the first page of results for popular keywords; if it finds that a first-page site is cheating and Baidu failed to judge it correctly, it will manually lower that site&rsquo;s ranking or delete it. Of course, it is also possible that Baidu has some automated programs handling this automatically.</p>
+<p>Baidu&rsquo;s penalties against websites may also not be permanent, especially for sites that are already fairly well known. If a site has many backlinks in Baidu and promptly removes the pages Baidu considers inappropriate, then Baidu may, after a period of time, re-include the penalized site, although the site&rsquo;s weight may be reduced.</p>
+<p>Whether the channels of communication between Baidu and webmasters are currently smooth is highly questionable; one might even say there is no channel of communication at all between the two. In this respect Baidu is far inferior to Google. For example, emails to the webmaster always receive automated replies, questions in the forums are never addressed, and there are no dedicated tools like Google&rsquo;s for analysis and handling, and so on. This is also one reason why Baidu has a poor reputation in many quarters.</p>
+<p>In fact, Baidu has also noticed the problems this brings. Beginners and ordinary netizens have negligible influence; if rogue websites modify their browsers, they will not resist, and after using them for a long time they may even become dependent on and fond of such rogue sites. IT professionals are different: they build websites, write blogs, and run forums, and they can influence large numbers of ordinary users. If Baidu relies on low-end users over the long term and thereby alienates large numbers of webmasters, its development prospects are also questionable.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/seo.html" rel="tag">Seo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/673.html"><span>← Newer</span>New Features on Google Personalized Homepage</a>
+  <a class="post-nav-link post-nav-right" href="../archives/675.html"><span>Older →</span>A Detailed Guide to Sharing and Publishing Placemarks in Google Earth</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5509.html">Use the &#34;Google Mobile-Friendly Test&#34; tool to optimize your mobile website</a><span>→</span></li>
+    <li><a href="../archives/4970.html">Talking About MSO in the Internet Environment: Media Search Optimization</a><span>→</span></li>
+    <li><a href="../archives/4952.html">Why are aggregation pages or internal search pages penalized by Baidu?</a><span>→</span></li>
+    <li><a href="../archives/4915.html">The true essence of &#34;originality&#34; is actually content增益.</a><span>→</span></li>
+    <li><a href="../archives/4890.html">As search engine algorithms keep evolving, where should gray industries go from here?</a><span>→</span></li>
+    <li><a href="../archives/4876.html">15 Best Techniques for External Link Building</a><span>→</span></li>
+    <li><a href="../archives/4822.html">SEO Title Writing Techniques: This Is How Good Titles Are Thought Up</a><span>→</span></li>
+    <li><a href="../archives/4821.html">Master emotional thinking and easily write high-quality original SEO articles</a><span>→</span></li>
+    <li><a href="../archives/4772.html">Three Basic Approaches to Content Optimization</a><span>→</span></li>
+    <li><a href="../archives/4741.html">What are the future development trends of SEO?</a><span>→</span></li>
+    <li><a href="../archives/4702.html">An SEO who doesn&#39;t understand product is not a competent operations specialist.</a><span>→</span></li>
+    <li><a href="../archives/4575.html">Case Study: Basic SEO Optimization Recommendations for Corporate Websites</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

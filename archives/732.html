@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="According to Wikipedia, PayPal is currently the world&rsquo;s largest online payment provider. PayPal&rsquo;s operations in many countries are regarded as …">
+  <meta name="author" content="William Long">
+  <title>Experience in Preventing PayPal Account Freezes and Unfreezing Accounts | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/732.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Experience in Preventing PayPal Account Freezes and Unfreezing Accounts | Moonlight Blog">
+  <meta property="og:description" content="According to Wikipedia, PayPal is currently the world&rsquo;s largest online payment provider. PayPal&rsquo;s operations in many countries are regarded as …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/732.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Experience in Preventing PayPal Account Freezes and Unfreezing Accounts</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Experience in Preventing PayPal Account Freezes and Unfreezing Accounts</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-12-23">December 23, 2006</time>
+      <span aria-hidden="true">·</span>
+      10 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>According to <a href="http://zh.wikipedia.org/wiki/PayPal" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+, PayPal is currently the world&rsquo;s largest online payment provider. PayPal&rsquo;s operations in many countries are regarded as <a href="https://www.williamlong.info/archives/722.html" target="_blank" rel="noopener noreferrer">money transfers</a>
+, and quite a few users have had their <a href="https://www.williamlong.info/archives/732.html" target="_blank" rel="noopener noreferrer">PayPal accounts frozen</a>
+ without knowing it, with the money in those accounts likewise withheld by PayPal. The usual situation is: PayPal notifies the customer by email that the account has been restricted for risk and security reasons and asks the customer to provide some materials (usually, but not limited to, proof of the customer&rsquo;s identity and proof of the account&rsquo;s registered address); after PayPal reviews the relevant information and judges whether the customer has violated PayPal&rsquo;s corporate rules or legal provisions, it will take measures such as lifting the restriction, terminating service to that customer, or other solutions. PayPal will ultimately return the frozen funds to the customer, unless a judicial authority determines that the customer is suspected of money laundering or other financial crimes.</p>
+<p>Below is an article from the EachNet Foreign Trade Forum. Its author has many years of foreign-trade experience and has gained some insights into the use of PayPal, so he wrote this to share PayPal anti-freeze strategies with everyone; the views in it have some reference value. In addition, this article also appends a Chinese translation of the official PayPal Rules on Closing and Freezing User Accounts, which carries a certain authority.</p>
+<p><strong>Under what circumstances will a PayPal account be frozen</strong></p>
+<ol>
+<li>
+<p>A large cash flow in a short period—for example, a new account that receives 1000 US dollars in one evening will be frozen by the next morning.</p>
+</li>
+<li>
+<p>Withdraw immediately after receiving money. This is the most taboo thing of all; think about it in ordinary terms—you take the money and want to run, so who else should they freeze if not you?</p>
+</li>
+<li>
+<p>Leaving not a single penny left when withdrawing. This is also unsafe: if a buyer complaint arises, there will inevitably be no money to Refund, so the account is also a candidate for freezing. Therefore I suggest that if you have 3000, withdraw 2500 and keep 500 as a reserve. Accounts frozen in this situation are generally asked to provide proof of inventory for the goods buyers purchased in the previous 1 month, so if you want to withdraw everything you can; withdrawing everything when the account has received no money for 1 month is relatively safe.</p>
+</li>
+<li>
+<p>Multiple complaints in a short period. A complained-about account is in open issue status. If your business involves fairly small single-transaction amounts, I&rsquo;d still suggest you just refund directly: a wise man doesn&rsquo;t insist on taking the loss right in front of him. After the refund the complaint is canceled, and the account status is no longer open issue. After all, a small loss is a small loss; keeping the account is what matters. As long as the green hills remain, there&rsquo;s no fear of running out of firewood. But if the single-transaction amount is larger, you&rsquo;ll have to weigh it yourself. If you run into a scammer or an unreasonable customer, don&rsquo;t be afraid; submit the relevant shipping evidence to PayPal and you&rsquo;ll still win the case.</p>
+</li>
+<li>
+<p>Transferring money for others, or transferring money between your own different accounts. Transferring money for others means other people&rsquo;s money flows into your account and is then withdrawn through your channel. This is extremely unsafe, and once a freeze happens it takes out a whole batch. Transferring between your own accounts is fine if it&rsquo;s between a Premier account and a personal account under the same name; if the names are different, and there&rsquo;s actually no transaction involved, the transfer is very dangerous and essentially the same as the former case. So never do such foolish things</p>
+</li>
+<li>
+<p>The issue of multiple accounts and linked accounts. Linked accounts are judged by PayPal&rsquo;s system, but when it comes to an actual freeze there is still human judgment. I know of 3 ways the system judges a link: 1.different accounts logged in from the same computer 2.different accounts logged in from the same IP 3.different accounts that have received money from the same ebay seller ID. Linked accounts can trace which accounts belong to one seller, which is why many people whose accounts were frozen go and open new accounts, and before those have been used much they get frozen again. So everyone should avoid this problem when logging in.</p>
+</li>
+<li>
+<p>Sensitive product names. If a large number of brand-related words appear in the product name of a PayPal payment—LV, Nike, Gucci, for example—and the item is also sold very cheaply, any discerning eye can tell at a glance that it&rsquo;s a fake. So it&rsquo;s best to avoid that</p>
+</li>
+</ol>
+<p><strong>How to avoid a freeze</strong></p>
+<ol>
+<li>
+<p>Immediately after completing verification, apply to raise the limit to 10000 US dollars/month. The verification isn&rsquo;t entirely for raising the 10000-dollar limit, but for preventing freezes when you withdraw money. Many new accounts get frozen the first time they withdraw; PayPal is also acting for fund safety, so once you&rsquo;ve submitted the relevant materials, PayPal won&rsquo;t arbitrarily freeze you when you withdraw. Method: fax 4 pages of materials. 1.Application: write what your account is, what materials you&rsquo;ve submitted, and that you need the limit raised to 10000. 2.The first page of your Bank of China savings passbook, showing your name, account number, and branch of deposit. 3.A bill that can prove your address (such as a credit-card bill, water/electricity/gas bills, etc.) 4.Passport or driver&rsquo;s license or ID card. Fax the 4 pages of materials to 001-402-537-5750</p>
+</li>
+<li>
+<p>After each completed transaction and shipment, enter the tracking number into PayPal. When your account receives payments frequently, if online tracking shows that buyers have signed for all your goods, it won&rsquo;t freeze you so easily.</p>
+</li>
+<li>
+<p>Try not to open a new account while your account is frozen. If PayPal freezes your account when it&rsquo;s very active and you have no choice but to open a new one for business reasons, I suggest you first send a fax to sort it out. If you end up opening a bunch of accounts under different people&rsquo;s names, they&rsquo;ll all be linked. The final result will be parting ways with PayPal.</p>
+</li>
+</ol>
+<p><strong>How to unfreeze</strong></p>
+<p>I originally thought unfreezing a PayPal account was impossible. When my account was first frozen, I was completely at a loss, because I didn&rsquo;t know accounts could be frozen, and I didn&rsquo;t know whether the frozen money could still be withdrawn. I desperately sent faxes, using Moneybookers&rsquo; fax at the time, but even after sending them I still couldn&rsquo;t get it unfrozen.</p>
+<p>But later I found that PayPal accounts can in fact be unfrozen—even those with 5 or more linked accounts. As long as you have patience and keep sending faxes, generally an account has a good chance of being unfrozen after 2 faxes. As long as you do what they tell you, they won&rsquo;t refuse to unfreeze you. Even thugs are somewhat reasonable.</p>
+<p><strong>Commonly required materials</strong></p>
+<p>A valid bill, used to prove your address. Generally you can use the address on a credit-card bill, or on water, electricity, gas, mobile-phone, or telephone bills; the name must be exactly the same as the registered one.</p>
+<p>Passport or driver&rsquo;s license, used to prove your identity.</p>
+<p>Sufficient proof of inventory, to show you have enough goods to ship; generally a contract or invoice filled in with the quantity of goods is enough. PayPal only requires the quantity of goods for payments received in the month before the freeze date.</p>
+<p>Supplier information (phone, address, email, fax)  It would be best to have a commercial invoice with this information on it, or a contract.</p>
+<p>When faxing, pay attention to image quality; it&rsquo;s best to scan directly in black and white, because color prints come out all black.</p>
+<p><strong>Chinese Translation of the PAYPAL Rules on Closing and Freezing User Accounts</strong></p>
+<p>Closure and freezing of accounts</p>
+<p>These rules were last revised on February 7, 2003.</p>
+<p>Normally, in addition to the rights listed in Section 7.2 of the User Agreement, if any PAYPAL account falls under any of the circumstances listed below, PAYPAL also has the right, at its own discretion, to freeze its functions of remittance and withdrawal.</p>
+<p>If your account is frozen and the dispute is limited to a single transaction, we will freeze only the amount related to that transaction.</p>
+<p>If your account has been frozen, PAYPAL will notify you by email and ask you to provide information and materials related to your account. We will promptly launch an investigation into the matter.</p>
+<p>If the investigation finds in your favor, we will restore your account. If the findings are against you, PAYPAL will return the money to the sender and unfreeze the balance in your account. To guard against withdrawal risk, PAYPAL will continue to freeze your account for 180 days, or will close your account and then notify you. It will also issue a check for all the funds in your account (minus the disputed amount) and mail it to the address you provided.</p>
+<p>If it is later proven that you are entitled to that disputed amount, PAYPAL will pay that money to you separately.</p>
+<p><strong>If any of the following circumstances occurs, your account will be frozen:</strong></p>
+<p>A credit card linked to your PAYPAL account is found to be unauthorized or abnormal (including but not limited to notification from the issuing bank, including your notifying your credit-card company that a transaction was unauthorized or that your account was compromised, and giving notice to avoid further misuse of your credit card)</p>
+<p>A bank account that is unauthorized or abnormal is found to be used with your PAYPAL account.</p>
+<p>The buyer&rsquo;s issuing bank makes a reversal, leading to a buyer complaint.</p>
+<p>A buyer who has repeatedly notified Paypal to make a chargeback.</p>
+<p>Receipt of complaints such as: non-delivery, failure to provide service, goods not as described, or serious problems with goods after arrival.</p>
+<p>Anyone who first requests a chargeback from the issuing bank without notifying Paypal.</p>
+<p>Receipt of remittances that may be illicit funds (Editor&rsquo;s note: generally long-distance transactions; this clause applies when personal transfers are blocked, so personal transfers are generally only suitable for real auctions and require a traceable waybill and invoice, and must not be frequent);</p>
+<p>Excessive disputes or withdrawals, or attempts to repeatedly take money by means of withdrawals from PAYPAL or by asking sellers for refunds;</p>
+<p>Refusing to cooperate when asked to provide identity-verification materials for the investigation;</p>
+<p>Joining or engaging in transactions that are found to involve cashing out or assisting cashing out (not including use of the PAYPAL debit card); (Editor&rsquo;s note: Note! Buying and selling Paypal balances often violates this clause)</p>
+<p>Sending spam at will or leaving links on websites without permission;</p>
+<p>Opening multiple personal accounts;</p>
+<p>The account is used for fraudulent activity or to assist fraud;</p>
+<p>Violating the User Code of Conduct;</p>
+<p>The name on the bank account linked to the PAYPAL account does not match the name on the PAYPAL account;</p>
+<p>Insufficient funds in the bank account when introducing an electronic money transfer, and an incorrect bank exchange number (routing number), or a wrong bank account number.</p>
+<p>Using a proxy server.</p>
+<p>Engaging in prohibited transactions and activities, including but not limited to: multi-level marketing, cheap gift clubs and other pyramid marketing schemes (Note: similar to what we call “pyramid selling”), as well as delaying delivery for more than 20 days from the transaction date when selling goods online, and other activities prohibited in Part II of these rules.</p>
+<p>Learning from the credit-card institution that there is a high credit risk.</p>
+<p>PAYPAL receives complaints regarding your merchandise transactions or (and) services.</p>
+<p>Logging in from a country outside PAYPAL&rsquo;s list of permitted countries.</p>
+<p>PAYPAL will investigate frozen accounts as thoroughly as possible and promptly make a final disposition.</p>
+<p>Author: Yitaotao2006, Source: EachNet Foreign Trade Forum</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/paypal.html" rel="tag">PayPal</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/731.html"><span>← Newer</span>Feedburner Launches a New Del.icio.us FeedFlare</a>
+  <a class="post-nav-link post-nav-right" href="../archives/733.html"><span>Older →</span>A Technical Analysis of Google Translate&#39;s Machine Translation Errors</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5258.html">PayPal changes its UnionPay payment channel</a><span>→</span></li>
+    <li><a href="../archives/1556.html">Methods to Counter PayPal Scams</a><span>→</span></li>
+    <li><a href="../archives/1492.html">Comparison of Common Online Payment Methods: PayPal, Credit Cards, and Checks</a><span>→</span></li>
+    <li><a href="../archives/1456.html">How to Change the Name on a PayPal Account</a><span>→</span></li>
+    <li><a href="../archives/1307.html">The Freezing and Unfreezing of a PayPal Account</a><span>→</span></li>
+    <li><a href="../archives/531.html">Withdrawing PayPal Funds Through China Merchants Bank Hong Kong&#39;s All-In-One Card</a><span>→</span></li>
+    <li><a href="../archives/6823.html">US PayPal to Launch Cryptocurrency Transfer Function</a><span>→</span></li>
+    <li><a href="../archives/6743.html">PayPal offers free services to users in Ukraine</a><span>→</span></li>
+    <li><a href="../archives/6594.html">PayPal plans to acquire Pinterest in a $45 billion stock deal.</a><span>→</span></li>
+    <li><a href="../archives/6411.html">PayPal supports buying and selling of Bitcoin and other digital currencies</a><span>→</span></li>
+    <li><a href="../archives/5849.html">PayPal withdraws from the virtual currency organization Libra Association</a><span>→</span></li>
+    <li><a href="../archives/5083.html">PayPal launches no-annual-fee cashback credit card</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

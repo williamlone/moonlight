@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LAMP (Linux-Apache-MySQL-PHP) website architecture is currently an internationally popular Web framework. This framework includes: the Linux operating system, …">
+  <meta name="author" content="William Long">
+  <title>Analysis of LAMP Website Architecture Solutions | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1908.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Analysis of LAMP Website Architecture Solutions | Moonlight Blog">
+  <meta property="og:description" content="LAMP (Linux-Apache-MySQL-PHP) website architecture is currently an internationally popular Web framework. This framework includes: the Linux operating system, …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1908.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Analysis of LAMP Website Architecture Solutions</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Analysis of LAMP Website Architecture Solutions</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-08-28">August 28, 2009</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>LAMP (Linux-Apache-MySQL-PHP) website architecture is currently an internationally popular Web framework. This framework includes: the Linux operating system, the Apache web server, the MySQL database, and the Perl, PHP, or Python programming languages. All of the component products are open-source software. It is a mature architectural framework internationally, and many popular commercial applications adopt this architecture. Compared with the Java/J2EE architecture, LAMP has characteristics such as abundant Web resources, lightweight design, and rapid development. Compared with Microsoft&rsquo;s .NET architecture, LAMP has the advantages of being general-purpose, cross-platform, high-performance, and low-cost. Therefore, whether in terms of performance, quality, or price, LAMP is the preferred platform for enterprises building websites.</p>
+<p>For website system architectures with high traffic and high concurrency, in addition to using high-performance servers, load balancing, CDN, and so on at the hardware level, the following aspects require special attention at the software architecture level: use of a high-performance operating system (OS), a high-performance web server (Web Server), a high-performance database (Databse), and an efficient programming language, among others. Below I will discuss these one by one from these points.</p>
+<p><strong>操作系统</strong></p>
+<p>There are many different distributions of the Linux operating system, such as Red Hat Enterprise Linux, SUSE Linux Enterprise, Debian, Ubuntu, CentOS, and so on. Each distribution has its own characteristics—for example, the stability of RHEL and the ease of use of Ubuntu. Based on considerations of stability and performance, choosing CentOS (Community ENTerprise Operating System) as the operating system is an ideal solution.</p>
+<p>CentOS (Community ENTerprise Operating System) is one of the Linux distributions and is a streamlined, free version of RHEL/Red Hat Enterprise Linux, sharing the same source code as RHEL. However, enterprise editions such as RHEL and SUSE LE all provide upgrade services that are paid upgrades and cannot be upgraded online for free. Therefore, for servers that require free, highly stable operation, CentOS can be used in place of Red Hat Enterprise Linux.</p>
+<p><img src="https://static.williamlong.org/upload/1908_1.jpg" alt="LAMP网站架构方案分析" loading="lazy">
+</p>
+<p>LAMP Website Architecture Diagram</p>
+<p><strong>Web服务器、缓存和PHP加速</strong></p>
+<p>Apache is the core Web Server of the LAMP architecture. Being open source, stable, and rich in modules are Apache&rsquo;s advantages. However, Apache&rsquo;s drawback is that it is somewhat bloated, with high memory and CPU overhead and a loss in performance, making it less efficient than some lightweight Web servers (such as nginx). Lightweight Web servers are far superior to Apache servers in their ability to respond to static files.</p>
+<p>Apache, as a Web Server, is the best choice for handling PHP. If traffic is very high, nginx can be used to handle non-PHP Web requests. nginx is a high-performance HTTP and reverse proxy server, known for its stability, rich feature set, sample configuration files, and low system resource consumption. Nginx does not support dynamic languages such as PHP and CGI, but it supports load balancing and fault tolerance, can be used in conjunction with Apache, and is the first choice for lightweight HTTP servers.</p>
+<p>There are also various options for Web server caching. Apache provides its own caching modules, and an additional Squid module can also be used for caching. Both methods can effectively improve Apache&rsquo;s access response capability.Squid Cache is a web caching server that supports efficient caching. It can serve as a front-end cache server for web servers, caching related requests to improve web server speed. By placing Squid in front of Apache to cache the dynamic content generated by the web server, the web application only needs to appropriately set the page expiration time. If traffic is enormous, consider using memcache as a distributed cache.</p>
+<p>For PHP acceleration, the eAccelerator is used. eAccelerator is a free and open-source PHP accelerator that optimizes and caches dynamic content, improving the caching performance of PHP scripts, so that PHP scripts in a compiled state have almost no overhead on the server. It also optimizes scripts to speed up their execution efficiency. It can increase the execution efficiency of PHP code by 1 to 10 times.</p>
+<p>The specific solutions include the following:</p>
+<ol>
+<li>squid + Apache + PHP + eAccelerator</li>
+</ol>
+<p>Use Apache to handle PHP loads and Squid for caching; requests for HTML or images can be returned directly to users by Squid. Many large websites adopt this architecture.</p>
+<ol start="2">
+<li>nginx/Apache + PHP (fastcgi) + eAccelerator</li>
+</ol>
+<p>Use nginx or Apache to handle PHP loads; PHP runs in fastcgi mode for higher efficiency.</p>
+<ol start="3">
+<li>nginx + Apache + PHP + eAccelerator</li>
+</ol>
+<p>This solution combines the advantages of nginx and Apache: Apache handles PHP loads, while nginx handles other Web requests and uses nginx&rsquo;s rewrite module, with Apache ports not exposed externally.</p>
+<p><strong>数据库</strong></p>
+<p>Among open-source databases, MySQL is the first choice in terms of performance, stability and functionality, and can handle data storage at the million level. In the early stage of a website, MySQL and the Web server can be placed together, but once traffic reaches a certain scale, the MySQL database should be separated from the Web Server and run on a standalone server, while maintaining a stable connection between the Web Server and the MySQL server.</p>
+<p>When database access reaches an even higher level, solutions such as database clusters like MySQL Cluster or sharding of databases and tables can be considered.</p>
+<p>Overall, the performance of a LAMP-architecture website is far superior to that of a site built on Windows IIS + ASP + Access (such as Moonlight Blog), and the volume of traffic it can handle is also very large. For the many personal websites in China that want to support heavy traffic, adopting the LAMP architecture is a good solution.</p>
+<p>In summary, a design based on the LAMP architecture offers low cost, flexible deployment, rapid development, and security and stability, making it an excellent combination for Web applications and environments.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/webmaster.html" rel="tag">Webmaster</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1907.html"><span>← Newer</span>Factors Affecting Search Engine Rankings: 2009 Edition</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1909.html"><span>Older →</span>Top 50 Chinese Websites of 2009</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7570.html">Old Tree Sprouts New Buds: A Nine-Year-Old Server&#39;s Renewal Story</a><span>→</span></li>
+    <li><a href="../archives/7569.html">Tinkering with the Blog: Converting Z-Blog to Static, Moving from Windows to Linux</a><span>→</span></li>
+    <li><a href="../archives/7568.html">Practical Guide to Server Migration for Individual Webmasters: From Windows to Linux, AI Handled It All for Me</a><span>→</span></li>
+    <li><a href="../archives/7562.html">Building a Free CMS Website with PagesCMS and GitHub</a><span>→</span></li>
+    <li><a href="../archives/7561.html">Building a Free Website System with VS Code and GitHub</a><span>→</span></li>
+    <li><a href="../archives/7559.html">Hugo Static Website Building Tutorial</a><span>→</span></li>
+    <li><a href="../archives/7558.html">Resolving the 308 automatic redirect issue on Cloudflare Pages</a><span>→</span></li>
+    <li><a href="../archives/7519.html">A Guide to Building a Personal Website with Cloudflare Pages</a><span>→</span></li>
+    <li><a href="../archives/7518.html">A Guide to Building a Personal Website with GitHub Pages</a><span>→</span></li>
+    <li><a href="../archives/7347.html">Abandoning Baidu Site Search</a><span>→</span></li>
+    <li><a href="../archives/7122.html">How to Create an Anonymous Whistleblowing Website</a><span>→</span></li>
+    <li><a href="../archives/7100.html">Preventing Your Website from Being Exploited by Black Hat SEO</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recently, the British newspaper The Guardian and the American newspaper The Washington Post reported that the U.S. National Security Agency, through the …">
+  <meta name="author" content="William Long">
+  <title>How does the PRISM system work? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3510.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How does the PRISM system work? | Moonlight Blog">
+  <meta property="og:description" content="Recently, the British newspaper The Guardian and the American newspaper The Washington Post reported that the U.S. National Security Agency, through the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3510.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How does the PRISM system work?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>How does the PRISM system work?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-06-21">June 21, 2013</time>
+      <span aria-hidden="true">·</span>
+      13 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Recently, the British newspaper The Guardian and the American newspaper The Washington Post reported that the U.S. National Security Agency, through the &ldquo;PRISM&rdquo; program, extensively collects and monitors information on Internet and telephone users, including emails, chat logs, videos, photos, stored data, file transfers, video conferences, login times, and social networking profiles. Nine major Internet companies are involved, including Microsoft, Yahoo, Google, Facebook, PalTalk, YouTube, Skype, AOL, and Apple.</p>
+<p>There are numerous reports on this matter, and various Internet companies have issued statements to deny it one after another. However, regarding the details of how the PRISM system actually operates, there is currently disclosure. Moonlight Blog will analyze and speculate, based on some of the reports published so far, on how the PRISM system actually operates.</p>
+<p><strong>Analysis of the Companies Involved</strong></p>
+<p>First, let us analyze the companies involved. Among them, Microsoft began cooperating with the government in September 2007, Yahoo in March 2008, Google in January 2009, Facebook in June 2009, PalTalk in December 2009, YouTube in September 2010, Skype in February 2011, AOL in March 2011, and Apple in October 2012.</p>
+<p>The Internet products of these companies are diverse. Among them, client operating systems include those of Microsoft and Apple; email includes Microsoft, Yahoo, and Google; social networking includes Facebook, Google, and YouTube; instant messaging includes Microsoft, Yahoo, Google, Facebook, PalTalk, Skype, and AOL; and the Internet access service ISP includes AOL.</p>
+<p>The services provided by these companies involve the most commonly used services of the majority of Internet users.<img src="https://static.williamlong.org/upload/3510_1.jpg" alt="How does the PRISM system work?" loading="lazy">
+</p>
+<p><strong>Cisco&rsquo;s Role</strong></p>
+<p>In addition to the nine companies mentioned above, the media has also pointed fingers at Cisco. Earlier reports indicated that Snowden disclosed that the U.S. National Security Agency monitors Chinese networks and computers through Cisco routers.</p>
+<p>In response to these allegations, Cisco denied them, stating that the &ldquo;PRISM&rdquo; project is not a Cisco project and that Cisco networks are not involved in this project. Furthermore, Cisco does not monitor the communications of ordinary citizens or government departments in China or anywhere else in the world.</p>
+<p>Although Cisco denies participating in the PRISM project, it has not denied the fact that Cisco products have network interception capabilities and that backdoors exist. In reality, whether it participates or not, Cisco has the ability and the conditions to monitor the Internet. Whether one has a gun is one thing; whether one participated in a killing is another. Cisco has denied that it committed murder, but it has not denied that it has a gun.</p>
+<p>Therefore, I believe that Cisco occupies an extremely important position in the &ldquo;PRISM&rdquo; project. The traffic data of all participating companies must pass through various routers before reaching users, and the routers and other equipment provided by Cisco have the capability to monitor and intercept this data. In this way, Microsoft, Google, and Apple indeed did not let the CIA &ldquo;directly&rdquo; access their data, but the CIA obtained their data through Cisco.</p>
+<p>Cisco products&rsquo; two functions—surveillance and backdoors—can be used respectively to collect network information and attack the networks of adversary nations. These two functions will be elaborated on separately below.</p>
+<p><strong>Backdoors for Hacker Network Attacks</strong></p>
+<p>In 1994, the U.S. Congress passed CALEA, the Communications Assistance for Law Enforcement Act. After the law was enacted, law enforcement agencies could, pursuant to court-issued surveillance warrants, directly access telecommunications networks and activate the surveillance functions in telecom operators&rsquo; switches. This means that U.S. law requires telecom operators to provide surveillance services, and Cisco products are naturally no exception.</p>
+<p>In fact, it has long been common industry knowledge that Cisco reserves a large number of backdoors in its own network products. However, proving that these backdoors are used for malicious surveillance remains very difficult. Likewise, Huawei and ZTE have consistently been unable to open up the U.S. market, mainly because of concerns over network security issues. Last year, after an 11-month investigation into Huawei and ZTE, the U.S. House Intelligence Committee issued a report stating that U.S. telecom operators should not cooperate with Huawei and ZTE because the two companies &ldquo;may pose a threat to U.S. national security.&rdquo;</p>
+<p>By contrast, the Chinese market seems to have no defenses at all against foreign enterprises like Cisco. Materials show that over the past decade or so, Cisco has participated in the construction of almost all of China&rsquo;s large-scale network projects, involving important sectors such as government, customs, postal services, finance, railways, civil aviation, healthcare, and the military and police. Cisco has also participated in the network infrastructure construction of telecom operators such as China Telecom and China Unicom. In China Telecom&rsquo;s 163 and China Unicom&rsquo;s 169 backbone networks, which carry more than 80% of China&rsquo;s Internet traffic, Cisco occupies more than 70% of the share and holds all the super-core nodes.Cisco is the largest manufacturer of routers and backbone network equipment in the United States and the world, occupying a leading position in the industry. It is therefore entirely possible that Cisco, under the U.S. government&rsquo;s counterterrorism requirements, could monitor various types of network activity on its equipment and submit the monitored data to the U.S. government.</p>
+<p>It is reported that the U.S. National Security Agency has a department called the &ldquo;Tailored Access Operations&rdquo; (TAO). For nearly the past 15 years, this department has been engaged in cyber attacks that intrude into computer and communications systems within China, thereby obtaining valuable intelligence about China. Coincidentally, according to President Fang&rsquo;s recollection, 15 years ago, that is, in 1998, was exactly the moment when a certain large-scale network project in China was established, and the core equipment used in this project was provided by the American company Cisco.</p>
+<p>This is also the reason why the United States is so afraid of Huawei and ZTE (Cisco&rsquo;s competitors) entering the American market.</p>
+<p><strong>How to conduct large-scale monitoring at the communications layer</strong></p>
+<p>We know that the users and the information published on the Internet are massive, and the data provided by different network companies are all different. The budget of the &ldquo;PRISM&rdquo; project is not very large. How can massive amounts of information on the Internet be monitored in a low-cost and simple way? Obviously, the method of various Internet companies opening backdoors for the U.S. government is not very suitable, because the data structures of each company are different, and finding information in these massive amounts of data is also difficult, making it hard to monitor with a unified method. This information also requires manual processing, and the labor cost required is too high.</p>
+<p>At the communication level, then, automated monitoring is the simplest and most effective monitoring method. As we know, there are only a few common network transmission protocols, such as HTTP, FTP, SMTP, POP3, Telnet, and so on. Most importantly, most of these network transmission protocols transmit data in plaintext, so monitors only need to deploy some network listening devices (such as Cisco&rsquo;s &ldquo;Intrusion Detection System&rdquo; and other products) at key router nodes to intercept all information transmitted in plaintext.</p>
+<p>For email or telephone communications, the intercepted communication data collected mainly includes the communication time, communication location, participants, and so on in plaintext. These data are stored and recorded in databases so that various analysis systems can perform more detailed data analysis. In the era of big data, scattered pieces of information may be pieced together to reveal important information.</p>
+<p>Of course, for transmission security, not all protocols transmit in plaintext. To ensure transmission security, many systems adopt SSL encryption strategies. SSL (Secure Socket Layer) is an industrial standard that is currently widely used. It provides data encryption services for upper-layer protocols at the lower layer and is transparent to users. User data is transmitted over the network in encrypted form, and even if the intermediate routes are eavesdropped on by hackers, the true content of the data cannot be decrypted. During HTTPS access, the web page generated by the website server is encrypted before being sent to the user&rsquo;s browser, and then decrypted by the browser and displayed to the user. In this way, the possibility of communication content being stolen during transmission is completely prevented.</p>
+<p>In the case of HTTPS encryption, it is not absolutely secure either; there are also some attack methods, for example, a man-in-the-middle attack can be carried out by issuing fake certificates, thereby cracking the content transmitted over HTTPS. See Moonlight Blog&rsquo;s &ldquo;<a href="https://www.williamlong.info/archives/2058.html" target="_blank" rel="noopener noreferrer">New Ideas for Cracking Google Gmail&rsquo;s HTTPS</a>
+&rdquo;.</p>
+<p><strong>How does PRISM work?</strong></p>
+<p>There has never been a clear statement about the specific working principle of PRISM. Based on the above analysis, I think the PRISM system most likely works like this: on the routers of the Internet backbone, equipment provided by Cisco silently monitors the traffic passing back and forth, including email, chat records, file transfers, social network data, and all other things transmitted in plaintext. Users&rsquo; search keywords on search engines such as Google, Yahoo, and Microsoft are also monitored. This information is massive. The PRISM system, as its name suggests, concentrates, filters, and records some &ldquo;special information&rdquo; from the massive amount of information. In this way, just as Google, Apple, and Microsoft have stated, Microsoft, Google, and Apple indeed did not let the CIA &ldquo;directly&rdquo; access their data, but the CIA indirectly obtained their data through Cisco&rsquo;s equipment.</p>
+<p>If the communications are encrypted, and the CIA considers the information important, then the U.S. Foreign Intelligence Surveillance Court (a special court established under the Foreign Intelligence Surveillance Act, responsible for overseeing and reviewing government intelligence surveillance activities) is contacted, and under the Foreign Intelligence Surveillance Act, secret requests are made to companies to provide data for specified accounts. Since 2010, Google has published a transparency report every six months, disclosing requests from national and local authorities for Google to provide relevant data.</p>
+<p>For example, if a user logs in from an Iranian IP address, uses Google to search for information, or sends a message via MSN that mentions words such as &ldquo;Hezbollah,&rdquo; &ldquo;Allah,&rdquo; or &ldquo;bomb,&rdquo; Cisco equipment will record the communications. If the information is in plaintext, the content of the communications can be analyzed directly; if the information is encrypted, requests are made to companies such as Google or Microsoft to provide the user&rsquo;s email information and data.</p>
+<p><strong>The volume of user privacy leaks</strong></p>
+<p>As can be seen from the &ldquo;<a href="http://www.google.com/transparencyreport/userdatarequests/US/" target="_blank" rel="noopener noreferrer">Transparency Report</a>
+&rdquo; provided by Google, the U.S. government made a total of 8,438 data requests to Google in the second half of last year, involving 14,791 accounts, and 88% of the requests were executed.</p>
+<p>Facebook released information on government requests for user data in the second half of 2012. Facebook received between 9,000 and 10,000 government requests for information in the second half of 2012, involving 18,000 to 19,000 users.</p>
+<p>Microsoft also issued a statement: in the second half of 2012, Microsoft received between 6,000 and 7,000 government requests for information, involving 32,000 users.</p>
+<p>Yahoo issued a statement saying that in the second half of 2012, Yahoo received between 12,000 and 13,000 government requests for information.</p>
+<p>Dropbox, which has been accused of &ldquo;preparing to join&rdquo; the PRISM program, also published a &ldquo;<a href="https://www.dropbox.com/transparency" target="_blank" rel="noopener noreferrer">transparency report</a>
+&rdquo; showing the amount of personal user information Dropbox provided to the U.S. government. According to the report, Dropbox received 87 government requests last year, involving 164 accounts, and 82% of the requests were fulfilled.</p>
+<p>Because the U.S. government requires that information requests related to national security not be disclosed, the above transparency reports only cover information requests related to U.S. court orders and do not include the amount of user data requested by the U.S. government in the name of national security.</p>
+<p><strong>Isn&rsquo;t this illegal?</strong></p>
+<p>Indeed, this kind of surveillance method is shocking, so the U.S. government has always avoided &ldquo;surveilling its own citizens.&rdquo;, because it violates the Fourth Amendment to the Constitution. They claim that all surveillance is directed at foreigners, although there may be deviations in technical implementation.</p>
+<p>In other words, foreigners&rsquo; privacy is not protected by U.S. law. While this interpretation can ease domestic public pressure in the United States, it also leaves people around the world dissatisfied. The services of these nine major companies—Google, Microsoft, Apple, and others—are global, and almost every internet user comes into contact with their services. Their “privacy policies” also explicitly state that they protect users&rsquo; privacy, but the exposure of the “PRISM system” makes these companies&rsquo; privacy policies appear feeble and powerless.</p>
+<p>When it comes to internet companies handing user data over to the government, I have zero tolerance for certain types of information: 1. Email (such as Gmail); 2. Online notes (such as Evernote); 3. Cloud storage (such as Dropbox). If the U.S. government asks for a user&rsquo;s Gmail messages and Google actually hands the user&rsquo;s email over, then how is that different from when Yahoo Mail handed over a Chinese user&rsquo;s email information, leading to that person&rsquo;s imprisonment? Back then, Yahoo was fiercely criticized by American public opinion over this matter, and Yahoo President Jerry Yang also apologized to the person&rsquo;s mother because of it. These large companies that provide internet services to netizens around the world should have a law to protect the personal communications privacy of people everywhere.</p>
+<p><strong>Comparison of the “PRISM program”</strong></p>
+<p>Actually, based on the above analysis, the “PRISM program”Actually, the technical implementation is not complicated, and other countries could carry out similar programs. Americans talk more and do less, while other countries do more and talk less. The reason the &ldquo;PRISM program&rdquo; has caused such a big reaction is that the United States is the country with the most advanced internet technology in the world, and its internet services have a huge number of users worldwide. Some services even monopolize the network markets of many countries. Once such services are exposed as having monitored personal information, these companies will undoubtedly suffer a major loss of reputation among users worldwide, while other companies that did not participate will benefit. For example, when other tech companies were rushing to distance themselves from the government, the PRISM program instead became the best advertisement for Twitter&rsquo;s privacy policy. If the U.S. government wanted to collect users&rsquo; personal data, Twitter would be an important target and data source that could not be ignored. It was revealed that the U.S. National Security Agency also contacted Twitter, but Twitter refused to join the PRISM program. Moreover, Twitter not only has a history of not cooperating with the government, but also often shows a resistant attitude. Twitter&rsquo;s refusal to submit to the U.S. government has won heartfelt praise from a vast number of users.</p>
+<p>In fact, when it comes to governments monitoring netizens&rsquo; information through internet companies, what the United States does is still at a preliminary stage. It is not very efficient, and it is relatively open, making it easy for people to seize on as a weakness. It is far inferior to other countries. If you do not believe it, you can post a piece of illegal information on a QQ group or Baidu Tieba or other websites, and usually within 24 hours you will be caught.</p>
+<p>If the United States wants to escape its current predicament, it should learn from other countries. The U.S. &ldquo;PRISM program&quot;main failures: 1. It is relatively open and transparent—even the number of times can be counted—making it easy for others to seize on as evidence. The correct approach is to leave no physical evidence and to carry out all control via telephone. 2. It requires contacting companies to obtain users&rsquo; private information, which is inefficient. The correct approach is to have companies open backdoors so user information can be queried directly. 3. Telephone tracking is not comprehensive. The correct approach is to wiretap the content of calls based on keywords or key figures. 4. To resist foreign aggression, one must first stabilize the home front. If one&rsquo;s own citizens are disobedient, yet one still goes off to surveil foreigners—first deal with one&rsquo;s own citizens before anything else.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/news.html" rel="tag">News</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3509.html"><span>← Newer</span>Structural Opportunities on the Internetbong</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3511.html"><span>Older →</span>WeChat&#39;s Public Platform Dream</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4787.html">Trump won, but his American counterparts in data lost.</a><span>→</span></li>
+    <li><a href="../archives/3901.html">Cyber War: The United States Sounds a Warning Bell for China</a><span>→</span></li>
+    <li><a href="../archives/3638.html">Prism is everywhere</a><span>→</span></li>
+    <li><a href="../archives/1695.html">Ranking of the Top Ten Blocked Websites in the United States</a><span>→</span></li>
+    <li><a href="../archives/7002.html">The U.S. FCC bans five Chinese companies, including Huawei and ZTE, from selling equipment in the United States.</a><span>→</span></li>
+    <li><a href="../archives/6954.html">The United States imposes new export control restrictions on chips.</a><span>→</span></li>
+    <li><a href="../archives/6922.html">The United States plans to introduce new regulations to restrict China&#39;s chip development.</a><span>→</span></li>
+    <li><a href="../archives/6911.html">AMD and Nvidia to cut off high-performance GPU chip supplies to China</a><span>→</span></li>
+    <li><a href="../archives/6888.html">US President Signs the CHIPS and Science Act of 2022</a><span>→</span></li>
+    <li><a href="../archives/6796.html">Finland and Sweden will apply to join NATO.</a><span>→</span></li>
+    <li><a href="../archives/6727.html">The UN General Assembly adopts a resolution condemning Russia&#39;s aggression against Ukraine.</a><span>→</span></li>
+    <li><a href="../archives/6720.html">My Views on Russia&#39;s Invasion of Ukraine</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

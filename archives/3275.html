@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This article is purely the product of an outsider&rsquo;s wild imagination. If there are any elementary mistakes, I respectfully ask experts to criticize and …">
+  <meta name="author" content="William Long">
+  <title>A Layman&#39;s Ramblings on Product Design | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3275.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Layman&#39;s Ramblings on Product Design | Moonlight Blog">
+  <meta property="og:description" content="This article is purely the product of an outsider&rsquo;s wild imagination. If there are any elementary mistakes, I respectfully ask experts to criticize and …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3275.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Layman&#39;s Ramblings on Product Design</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>A Layman&#39;s Ramblings on Product Design</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-11-09">November 9, 2012</time>
+      <span aria-hidden="true">·</span>
+      31 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This article is purely the product of an outsider&rsquo;s wild imagination. If there are any elementary mistakes, I respectfully ask experts to criticize and correct them; if the conclusions I arrive at with such apparent seriousness happen to coincide with the classic theories of design discipline, I would be greatly honored. The purpose of this article is to casually chat about the design of software products, especially Internet products, citing traditional products and even things considered too humble for refined company as examples in many places, which incidentally also proves that design is everywhere, and that software design and traditional design are thoroughly integrated in concept and method.</p>
+<h3 id="design-is-everywhere-design-determines-everything">Design Is Everywhere, Design Determines Everything</h3>
+<p>Design is everywhere; the human world is designed. If you observe carefully, you can discover excellent design and the wisdom contained within it at every moment and in every corner of life. Now look down at the little bumps on the F and J keys of your keyboard; the power button on a laptop (not protruding, but recessed or at least flat); the scroll wheel on a mouse (not designed as an up-page and down-page button); the multi-touch on an Apple laptop&rsquo;s trackpad; the zippers on clothes and bags (easy to open and close, with excellent sealing); and our country&rsquo;s unique anti-queue-jumping machine (which solves at one stroke the two major problems of cutting in from the exit and crowding at the window—simple and dependable).</p>
+<p><img src="https://static.williamlong.org/upload/3275_1.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Anti-Queue-Jumping Machine</p>
+<p>However, regrettably, bad design is also everywhere.For example, early wireless keyboard and mouse signal receivers were all several centimeters long. If used with a laptop, you had to plug and unplug them frequently, because they were too long and easy to bend when the laptop was put into a bag, so they had to be removed. Even more annoying, the mouse often had no storage compartment to hold the receiver, so the receiver was frequently lost.</p>
+<p><img src="https://static.williamlong.org/upload/3275_2.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Now, short and compact receivers have become standard.</p>
+<p><img src="https://static.williamlong.org/upload/3275_3.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Many administrative procedures in our country are also poorly designed. For example, the &ldquo;certificate-issuing&rdquo; practice with Chinese characteristics: suppose you are applying for some document and need to go to the social security department yourself to obtain a social security payment certificate, go to the tax department to obtain a tax payment certificate, and go to XX department to obtain a YY certificate&hellip; I cannot help but wonder: couldn&rsquo;t you just check in the system and know whether we have paid social security and whether we have paid taxes? Why must ordinary people run around from place to place, and why must data be pulled from the system, printed on paper, and stamped with a red seal before you are willing to stop?</p>
+<p>Design decides everything. First, let us discuss the initial design of a product, that is, the product idea. Just as advertising creativity is important to advertising and marketing campaigns, for products, product creativity is also decisive. If the product idea is bad, it is basically impossible to succeed. And this initial core idea is always very simple, highly differentiated, and clear enough to explain in one sentence.For example, simply put, Twitter is a 140-character blog, Baidu Tieba is a keyword-based community, and Changba is mobile karaoke. A keen insight into user needs can generate good product ideas, and with sufficient R&amp;D and promotional operations, success can be achieved——this refers to innovative products. As for those copied or me-too products, what they most need to succeed is often strong operations, channel, and promotion capabilities.</p>
+<p>Once the overall direction is set, it comes down to product design. The quality of product design largely determines whether a product can succeed; rarely can a bad product achieve long-term success through excellent technical implementation and market operations. Moreover, most products do not necessarily require industry-leading technology to be developed. Compared with products, technology can be quantified, and technical indicators have clear technical frameworks and software/hardware means for improvement. For example, if the page load speed is 1s, that is too slow, and we can very clearly optimize it to 100ms. Product design, however, is a soft capability; it is hard to say that one product&rsquo;s design is several times more reasonable than another&rsquo;s, or that this version&rsquo;s experience is several times better optimized than the previous one, because the impact of design often has a lag period and interference from other factors.</p>
+<p>Design is important, so suitable people need to be found, yet finding a true product designer is very difficult.</p>
+<h3 id="abilities-a-designer-should-possess">Abilities a Designer Should Possess</h3>
+<p>Product design is a very special and subtle line of work. As an excellent product designer, you need to possess the following abilities.</p>
+<p><strong>Meticulousness</strong></p>
+<p>Although words like &ldquo;meticulousness&rdquo; and &ldquo;details&rdquo; have been worn out from overuse, meticulousness is indeed the foremost ability required in product design. Moreover, few people truly understand the meaning and weight of &ldquo;the devil is in the details&rdquo; and &ldquo;details decide everything.&rdquo;</p>
+<p>Meticulousness is a trait that is very difficult to acquire after the fact—at least, it is very difficult to turn it into your subconscious way of thinking. It is closely tied to a person&rsquo;s character, lifestyle, work habits, and other factors.</p>
+<p>Paying attention to details is not a burden. Once it seeps into your bones, noticing details becomes a conditioned reflex. At any moment, because of this character trait, you will take in far more information than others. At the same time, as a gift from heaven to those who are meticulous, you will often derive spiritual pleasure from attending to details, because you can perceive much beauty and emotion that ordinary people overlook. Beyond that, your meticulousness also enables you to discern user needs, discover potential problems, and design nearly perfect products.</p>
+<p>Attention to detail benefits humanity. The tiny cost spent on details has its utility and value linearly amplified by the growth in the number of product users and frequency of use. For example, the radio buttons on many software and website interfaces cannot be selected by clicking the text next to the radio box icon, which is very inconvenient. Improving this requires only a tiny bit of code——the programmer saves a minute, while hundreds of millions of users are inconvenienced for hundreds of millions of minutes. This shows how great the value of design and technology can be!</p>
+<p>Details decide Google. I recall when Google entered China back then, the coined word “google” in its domain name shut out the vast majority of Chinese people, because for most people, spelling that word correctly at the time was almost impossible——this single detail alone was basically enough to determine that it could not succeed. Although it later became aware of the seriousness of the problem and launched the world&rsquo;s shortest domain name “g.cn” and the Chinese-style web directory site “265.com,” it was already too late.</p>
+<p><strong>Logical thinking ability</strong></p>
+<p>Since every product has operational steps and conditional branches, and the complete process logic that must be considered when designing a product is far more complex than what is presented on the product interface, if one wants to design a slightly complex product, the product designer will definitely run into problems if they do not carefully make tables, draw functional flowcharts, and state transition diagrams. This is why such awkward situations often occur: a bunch of people are in a meeting reviewing a product design document, and because the product flow has discontinuities, infinite loops, or poorly considered conditions, the product manager cannot continue speaking.</p>
+<p>In addition to mastering the ways of thinking and tools of system design, the details of product design often also require relatively good logical thinking ability. For example, suppose one now wants to design a thermos. If one cannot directly reason: “thermos→the water is very hot→it cannot be drunk directly→it needs to be poured out to drink→carrying an extra cup is inconvenient→design the thermos lid as both a lid and a cup,” then it is very difficult to succeed in one design attempt.</p>
+<p>Understanding data requires intelligence. After a product goes online, attention must be paid to various statistical indicators, such as installation volume, activation volume, PV, UV, step length, bounce rate, and so on. One must be able to spot problems from comparisons and changes in various data and then improve the product. All of this requires sufficient logical thinking ability.Most users will not directly tell you whether they are happy or unhappy with a product they use, but data can display their joys and frustrations in a normal distribution.</p>
+<p><strong>Innovation capability</strong></p>
+<p>This is likewise a high-frequency term. For product design, innovation can include coming up with new products as well as innovating in the details of existing products (that is, the famous micro-innovation). To a large extent, innovation is not actually inventing something that does not exist on Earth; rather, you discover that some need of users is not being met, that users have to expend great effort each time to accomplish something, and you design a corresponding product to let them use it. From another perspective, innovation capability can be seen as a by-product of “attention to detail.” Besides an individual needing to maintain curiosity and a spirit of exploration, innovation also follows patterns and has many well-established methods and tools, such as brainstorming, reverse thinking, and combination.</p>
+<p><strong>Iteration</strong></p>
+<p>Iteration, a technical term that emerged from mathematics and computer science, now exudes a strong down-to-earth flavor. For product design, iteration means correcting mistakes, constantly revising, and revising quickly. Rather than a quality that product design needs to possess, it is better described as a method that should be mastered.Internet products, due to the special nature of their technical form, have low update costs and no submission delays—this is truly a blessing for Internet designers and developers: once launched, if something isn&rsquo;t right, just fix it; when overwhelmed by multiple options, just use A/B testing.</p>
+<h3 id="the-hierarchy-of-designers">The Hierarchy of Designers</h3>
+<p>Based on their level of ability, product designers can be divided into four tiers.</p>
+<p><strong>Junior Designer</strong></p>
+<p>Such designers have just started designing products. They harbor the grand ideal of designing awesome products, but due to a lack of talent and experience, even the basic functions of their products are designed rather unreasonably. The user&rsquo;s subjective impression is &ldquo;not easy to use&rdquo; and &ldquo;I don&rsquo;t want to use it after one or two tries.&rdquo;</p>
+<p>The cotton slipper below can be considered the work of a junior designer.</p>
+<p><img src="https://static.williamlong.org/upload/3275_4.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>It looks finely crafted, and the Pleasant Goat pattern on the shoe appears noble and understated. But it has a fatal design flaw: it offers no waterproofing whatsoever, because the area around the sole is also covered with fleece. So when you wear them for a while in the bathroom or other places with wet floors, your feet get wet—water quickly seeps up from the sole.</p>
+<p>A good design should look like this:</p>
+<p><img src="https://static.williamlong.org/upload/3275_5.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Now compare the designs of the following two remote controls. The one on the left looks very high-end, but it is inconvenient to use: it places the most frequently used channel up/down and volume up/down buttons at the bottom of the remote, rather than in a position where they can be operated comfortably as soon as the user picks it up.</p>
+<p><img src="https://static.williamlong.org/upload/3275_6.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p><strong>Intermediate designers</strong></p>
+<p>Their products often have fairly good basic functionality, but they are not thoughtful enough. An important reason is that they only design functions without considering usage scenarios—that is, the tentacles of product design do not extend one step further. For example, it is as if they have designed building blocks of various shapes and functions, but have not directly assembled houses and cars for users.</p>
+<p>For example, for the need of “using a mobile phone as a flashlight,” an intermediate designer would design it like this: there is a “flashlight” app in the phone, the app has an obvious on/off button, and when launched, the flashlight should be in the on rather than off state.However, the user scenario is this: in the pitch-black night, he is desperate to illuminate the world before his eyes! According to this design, he has to first unlock the screen, find this app in the vast ocean of apps, and then open the app. That&rsquo;s way too much trouble—it&rsquo;s downright anti-human! Take a look at Xiaomi phone&rsquo;s thoughtful design: long-press the desktop key while the screen is locked to turn on the flashlight.</p>
+<p><strong>Senior Designer</strong></p>
+<p>Using something designed by a senior product designer, the intuitive feeling is:</p>
+<ul>
+<li>Very easy to get started with</li>
+<li>Fun to use</li>
+<li>Has stunning features</li>
+<li>Very thoughtful</li>
+<li>Glad to use it repeatedly</li>
+</ul>
+<p>This kind of product experience is very smooth, and it takes most usage scenarios into account.</p>
+<p>Here are a few more examples: </p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td> </td>
+					<td><strong>Basic functions</strong></td>
+					<td><strong>Usage scenarios</strong></td>
+					<td><strong>Design with scenarios in mind</strong></td>
+					<td><strong>Notes</strong></td>
+			</tr>
+			<tr>
+					<td>KTV song selection</td>
+					<td>You can select songs by singer, song title, etc., and delete songs that have already been selected.</td>
+					<td>Selecting several songs at once and singing them back-to-back leaves you exhausted and everyone else awkward</td>
+					<td>Add a “&ldquo;Shuffle&rdquo; button, shuffles the song order</td>
+					<td> </td>
+			</tr>
+			<tr>
+					<td>TV Channel Switching</td>
+					<td>You can tune to any channel by entering its number, and the information for the next program is displayed at the bottom of the screen</td>
+					<td>Most people have preferences for program types—for example, they only want to watch variety shows, TV dramas, or sports—so they have to switch channels one by one to find the program in the category they want to watch</td>
+					<td>Add an interface that categorizes programs by type, listing all channels currently broadcasting programs of that type; there could even be a program search box</td>
+					<td> </td>
+			</tr>
+			<tr>
+					<td>Phone alarm</td>
+					<td>Can set one-time and repeating alarms; can set the alarm to be valid on days from week X to week Y</td>
+					<td>Due to the existence of holidays and make-up workdays, the workday alarm that was set fails to ring when it should, and rings when it shouldn&rsquo;t</td>
+					<td>Obtain the national holiday schedule each year, and define an accurate and intelligent “workday”</td>
+					<td> </td>
+			</tr>
+			<tr>
+					<td>Map App</td>
+					<td>Can search for places and select transit, driving, or walking routes</td>
+					<td>When frequently driving or taking a taxi home/to the office, one needs to open the app, type in the name of home, search, set it as the destination, switch to the driving route, and tap &ldquo;Get Directions&rdquo;&hellip;</td>
+					<td>Let users preset frequently used places such as home and office; on the phone&rsquo;s home screen, pressing the &ldquo;Go Home&rdquo; icon automatically provides the driving/transit route from the current location to home</td>
+					<td> </td>
+			</tr>
+			<tr>
+					<td>Mobile app for listening to music</td>
+					<td>Can play, pause, select previous/next track, shuffle, etc.</td>
+					<td>When listening to music on your phone while on the go, if you come across a song you don&rsquo;t want to hear and need to skip it, you have to unlock the phone, tap next track, and lock the screen again—quite a hassle.</td>
+					<td>Like the iPod, you can switch songs with a flick of your phone</td>
+					<td>Switching songs is so convenient that users of knockoff phones with high-power external speakers will be unable to stand it whenever they play viral hits</td>
+			</tr>
+			<tr>
+					<td>Scanning QR codes with a phone</td>
+					<td>Launch the QR code scanning app on the phone and scan</td>
+					<td>Users need to install a QR code scanning app first; when needed, launch this app and tap the scan button</td>
+					<td>The phone camera has a built-in QR code scanning feature, so users do not need to download a separate app: when scanning is needed, just press the camera launch button</td>
+					<td>The complexity of the operation seriously hindered the rapid adoption of QR code applications</td>
+			</tr>
+			<tr>
+					<td>Thermal electric kettle</td>
+					<td>Conveniently add water, heat, keep warm, and dispense water</td>
+					<td>The user wants to drink boiled water, but boiling water cannot be drunk right away, and once again the user is impatient</td>
+					<td>Add several keep-warm settings, such as 60 degrees, 90 degrees, and “The &ldquo;re-boil&rdquo; button.</td>
+					<td>Water at 60 degrees is just right to drink—neither cold nor hot—so you can enjoy this little happiness at any time</td>
+			</tr>
+	</tbody>
+</table>
+<p>Advanced designers also create small features that surprise users. For example, on a Xiaomi phone, when you have just saved a new number and later want to call or text that person, it actually appears in the recent calls list and the recent message recipients list! Thoughtful little features like this bring surprises to users.</p>
+<p><strong>God-level designers</strong></p>
+<p>The product experience designed by god-level designers must be extremely smooth, and gods can also create new scenarios and ways of use. Several years ago, when everyone thought operating a computer meant typing line after line of commands, the people who invented the graphical user interface were god-level designers; when everyone thought mobile phones should use physical keyboard input just like computers, the iPhone—which abandoned the physical keyboard and was equipped with a large touchscreen—was a god-level design.</p>
+<p>Pull-down and scroll-based automatic pagination are also great designs. They break away from the old convention of clicking a &ldquo;Next Page&rdquo; button and are perfectly suited to greedy page-by-page browsing—all you need to do is keep turning the scroll wheel and sliding your finger.</p>
+<p>A brilliant designer can also solve N problems at once through clever yet simple design. The widely used registration strategy of &ldquo;using an email address as the username&rdquo; is also excellent design—it solves multiple problems in one stroke: duplicate account names, authenticity verification, a security email, and more.</p>
+<h3 id="product-interaction">Product Interaction</h3>
+<p>A product must hide its complex implementation behind an interactive interface. The internal circuits and code can be messy, but the interface must be proper and easy to use.</p>
+<p><strong>Physical shapes are easier to perceive than flat labels (text and icons)</strong>: most earphones only have &ldquo;L&rdquo; and &ldquo;R&rdquo; printed on the left and right, so people with OCD like me have to look carefully at left and right every time before putting them on. Good design means adding a raised bump at the &ldquo;L&rdquo; position, so that when you pick up the earphones you can tell left from right by touch alone.</p>
+<p><img src="https://static.williamlong.org/upload/3275_7.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Earbuds with a bump</p>
+<p><strong>In terms of expression, there are the following rules:</strong></p>
+<ul>
+<li>Color is easier to distinguish than text.</li>
+<li>Images are easier to understand than text.</li>
+<li>Lists are easier to understand than long paragraphs of description.</li>
+<li>Tables are suitable for showing “multi-dimensional comparisons of multiple objects.”</li>
+</ul>
+<p>The above rules also apply to any email or document you write.</p>
+<p>**Don&rsquo;t throw jargon and complicated operations at users.**You are designing software for users, not for designers and developers. For the same tasks of scanning for Trojans and cleaning up junk files, 360 calls it a “computer checkup,” gives it a score, and says “you have beaten what percentage of users nationwide”All of this makes what would otherwise be obscure and difficult technical operations easy to understand, and such packaging is bound to increase how often you use the product.</p>
+<p><strong>Let users get up to speed quickly</strong>, immediately understand what the product does, and start playing with it. If the product has rather complex settings, hide them first and handle things according to the majority of cases. Those advanced users who like to explore can fine-tune everything they want in the settings interface.</p>
+<p>Compare the interfaces of two train ticket booking websites: 12306 and a certain booking website:</p>
+<p><img src="https://static.williamlong.org/upload/3275_8.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>The famous 12306</p>
+<p><img src="https://static.williamlong.org/upload/3275_9.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>A certain booking website</p>
+<p>It is clear that 12306 is not only cluttered in layout and insufficiently attractive, but also leaves users who come to book tickets unsure of what to do first; by contrast, the interface of this “certain booking website” is very clean, and users can easily search for trains first and then book tickets, and besides that, there are clear process instructions below.</p>
+<p>Generally speaking, the homepage should have an obvious input box, button, or the like to guide users into the first step of the product flow. For slightly more complex flows, a flow diagram should also be added at the bottom of the page, and ideally clicking each step should let users learn the details.</p>
+<p>Here is another outrageous example. A Philips air purifier has a very bizarre design, which led many people to realize only after using it for several months that their daily “purification” had been in vain: because they had not opened the purifier before use and removed the plastic packaging from the four layers of filters inside, so it provided no filtering effect at all——the machine did not detect this problem while running, and kept pretending to purify the air.</p>
+<p><img src="https://static.williamlong.org/upload/3275_10.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>The bizarre Philips air purifier</p>
+<p>Look carefully: there is a small label on the power plug, and there is also a line of small text in the user manual indicating that the plastic packaging must be removed first, but you wrote it so small that it is too easy to overlook! Moreover, for a product like an air purifier, most people would certainly assume that it can start working once you plug it in and turn it on. Although carefully reading the user manual is a good habit, I believe most people do not have this habit, or at least would not read the manual first before starting to use the product. People usually read the manual because the product has a problem, or because they want to learn about advanced features.This is also a typical case where problems arise at every stage: unreasonable product design, sales channels failing to fulfill their duty to inform, and no after-sales follow-up.</p>
+<p><strong>Don&rsquo;t make me aim</strong>. Try to avoid making users perform common operations that require moving the mouse or moving a finger to aim at a button before they can click it.</p>
+<p>o   In the Chrome browser, when closing tabs, after you close one, the &ldquo;X&rdquo; button of the next tab is right under the mouse, making it convenient to close multiple tabs in succession. When you stop closing and move the mouse away, the tab width adapts and becomes larger. (The Chrome browser has many excellent designs that are worth careful study and appreciation.)</p>
+<p>o   Mobile apps should facilitate thumb operation, make full use of touch, swipe, and other interaction methods, and try to avoid situations where a user must click a button in a corner to complete an action. For a period of time I liked using Weico precisely because it allowed convenient swipe gestures to return from a Weibo detail page to the Weibo timeline, as well as viewing a large image and returning to Weibo with a light tap, as shown in the figure below.</p>
+<p><img src="https://static.williamlong.org/upload/3275_11.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>o   After years of innovation and research and development, Windows has finally made &ldquo;The &ldquo;Show Desktop&rdquo; button has been moved to the bottom-right corner! Now you can perform this commonly used &ldquo;Show Desktop&rdquo; action with your eyes closed.</p>
+<p><img src="https://static.williamlong.org/upload/3275_12.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>o   Browser mouse gestures: Hold down the right mouse button and draw an &ldquo;L&rdquo; on the page to close it—cool and convenient! Girls are left staring in amazement, right!? You no longer need to move the mouse to aim at the &ldquo;X&rdquo; button on the tab; drawing an &ldquo;L&rdquo; is even more convenient than &ldquo;Ctrl+W&rdquo;.</p>
+<p><img src="https://static.williamlong.org/upload/3275_13.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>A screenshot of a mouse gesture for closing the current page, along with common gestures</p>
+<p>Sogou Input Method comes with a mouse gesture tool that extends mouse gestures from the browser to any software interface. For example, drawing an L in a software window can close it—quite convenient indeed.</p>
+<p><strong>Maintain interaction consistency</strong>. To reduce the user&rsquo;s learning cost, the interactions of various related products from the same company, or of various terminals of the same product, should remain consistent.Apple has done an excellent job in this regard; a look at the images makes it clear:</p>
+<p><img src="https://static.williamlong.org/upload/3275_14.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>MAC</p>
+<p><img src="https://static.williamlong.org/upload/3275_15.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>iPhone and iPad</p>
+<p><img src="https://static.williamlong.org/upload/3275_16.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>iPod</p>
+<p>Comparing the interfaces of these devices, you can see that the app icons are on top, the Dock is at the bottom, and the icons are all identical—even the design of cascading menu items is consistent. Now think about it: can your PC site and your WAP/APP deliver as consistent a user experience as possible?</p>
+<p><strong>The beauty of simplicity</strong>. Apple devices&rsquo; minimalist design—for example, &ldquo;no slots or ridges on the exterior,&rdquo; &ldquo;battery and storage card sealed in,&rdquo; and &ldquo;a single universal port&rdquo;—makes the whole device clean and compact, and keeps dust from accumulating—don&rsquo;t laugh; just look at the phones in your hand, with all their grooves: how much dirt have they trapped?</p>
+<p><strong>The Cycle of Interaction Modes</strong>. The human world is always a cycle—for example, the fashion cycle of &ldquo;coarse cloth → synthetic fiber → coarse cloth&rdquo; and the food-fashion cycle of &ldquo;wild vegetables → coarse grains → refined grains → meat → coarse grains → wild vegetables.&rdquo; Human interaction with computing devices is also undergoing a cycle: &ldquo;touch (flicking an abacus is the earliest multi-touch, dear) → flipping buttons and switches on electronic devices → typing commands on a keyboard → graphical interfaces → mouse → touch/voice/light/distance/direction/gravity sensing, etc.&quot;—that is, from the most intuitive and natural interaction mode back to the most intuitive and natural interaction mode. It is worth pointing out that this cycle is not humanity deliberately taking a detour out of boredom, but rather that the more intuitive and natural an interaction mode is, the greater its difference from the internal implementation form of computing devices (level signals), so more advanced technology is needed to accurately recognize and convert it.</p>
+<h3 id="product-validation">Product Validation</h3>
+<p>After a product is released, it is necessary to validate whether the product design is reasonable. The usual method is to focus on macro-level statistical data, generally the product&rsquo;s various KPI metrics, such as installs/activations/active users, PV/UV, and so on.</p>
+<p><strong>Whoever uses it knows</strong>. Besides &ldquo;letting data speak,&rdquo; exercising your own subjective initiative is also important for testing product experience, and the method is extremely simple—just use it yourself a few more damn times! If, after the product requirements document is written, the software is coded, tested, and launched, the designers and developers themselves never use it again, such a product will certainly be hard to do well, let alone achieve excellence.</p>
+<p>For example: there are many dictionary software programs on PC, but after installing and using many of them, you find that they actually lack even basic functions: their screen word-capture function does not work in many commonly used software, such as being unable to capture words in the Chrome or Firefox browsers, which is unimaginable. Another design misconception in dictionary software is the belief that &ldquo;a dictionary is just Chinese-English translation,&rdquo; so many programs do not provide a Chinese dictionary by default. Yet users often see unfamiliar characters and do not know their pronunciation or meaning, and want to use the word-capture function to look them up, only to find that they can only look up the corresponding English word translation, so they have no choice but to search on Baidu.</p>
+<p>Some news apps allow users to switch to the previous/next news article by swiping left or right on the news detail page. This function seems thoughtful, but is actually unreasonable, because everyone&rsquo;s habit when reading news is to decide on the news list page whether to click into the detail page based on the news title, rather than switching directly within the opened detail page.</p>
+<p>The issues mentioned in the above examples are neither hidden beneath the surface nor obscure niche demands; product designers only need to use the product themselves once to discover them.</p>
+<p><strong>It is not just about using it more, but using it in various scenarios</strong>. Sitting in the office racking one&rsquo;s brains and arguing in the abstract will certainly make it hard to design a good experience. The earlier example of &ldquo;a mobile app should support shaking to switch songs&rdquo; is a case in point. If a product manager just sits in the office holding the app he designed and thinks, &ldquo;Look, my app can conveniently play, pause, and skip to the next song,&rdquo; he will fall under the illusion that &ldquo;my product is perfect.&rdquo; During this National Day holiday, many people traveled out of town. I saw that the well-known internet celebrity Fenng and Lao Yue said they discovered many opportunities in mobile internet during their travels—this is evidence. Our Party says we should go deep among the masses, so product designers should also respond to the call and experience products amid the dazzling variety of life. Various usage scenarios are not only the soil that nurtures new products but also the testing ground for continuous improvement of existing products.</p>
+<p>It is not enough for product design and R&amp;D personnel to use the product themselves; they also need to mobilize the broad base of users, giving them a platform and channel to offer opinions and suggestions about the product. This is like software testing: only with more people and more instances of use can various situations and branches be covered.</p>
+<p>There is also a &ldquo;one-step principle&rdquo; for testing product experience, meaning that if a commonly used operation requires multiple steps to complete, it must be improved. For example, when people see something on a web page that they need to search for, they generally have to first select the keyword, copy it, then paste it into the address bar and press Enter to search, or after selecting it, click the right-click menu to search (assuming the right-click menu can tell whether it is a search or opening a link). Such a commonly used operation cannot be conveniently completed in one step, so it can certainly be improved: for example, by adding a drag-and-drop function for selected content, that is, if the selected content is a link, dragging and dropping it directly opens the link; otherwise, dragging and dropping it uses the keyword to search.</p>
+<p>This &ldquo;one-step principle&rdquo; can be said to be the source of inventions and product ideas. The saying &ldquo;lazy people created the world&rdquo; means exactly this: creating tools for originally time-consuming and laborious repetitive work to replace humans in completing it——liberating the most intelligent creatures on this planet to do even more awesome things.</p>
+<h3 id="the-spirit-of-entertainment">The Spirit of Entertainment</h3>
+<p>In this society of mass entertainment and information explosion, it is not enough for a product to have only solid basic functions; it also needs to add entertainment factors close to users on top of product functions. This way of thinking is not only applicable to the field of marketing promotion that emphasizes &ldquo;attracting attention and entertaining users.&rdquo;</p>
+<p>The spirit of entertainment requires products to have interesting forms of interaction. For example, WeChat&rsquo;s Shake, Tencent Weibo&rsquo;s Blow, and Tencent Mobile Manager&rsquo;s Little Rocket and Chang&rsquo;e. Actually, for these functions, you could completely design them to be triggered by a silly button! But it is precisely this change in the form of interaction that makes the same thing much more interesting.</p>
+<p>The other aspect of the spirit of entertainment is reflected in every detail of the product, down to a single line of copy or a single image. For example, when updating the system on a Xiaomi phone, if it is already the latest version, Xiaomi will act cute:</p>
+<p><img src="https://static.williamlong.org/upload/3275_17.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Xiaomi acting cute</p>
+<p>Another example is the famous Mapbar Navigation&rsquo;s rant in the Apple App Store:</p>
+<p><img src="https://static.williamlong.org/upload/3275_18.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Mapbar&rsquo;s rant</p>
+<p>Writing the same sentence, once it includes elements of entertainment and cuteness, produces a world of difference in effect, making devices made of cold transistors or software piled up from 0s and 1s feel human, instantly closing the distance with users. Since acting cute doesn&rsquo;t take much effort, why not make it more interesting? In life and in making software and hardware, the most important thing is to be happy.</p>
+<p>In the era of App prosperity, you have to face a reality: Apps have also become consumables. Apart from those Apps bound to strong friend relationships (QQ, WeChat, Weibo, etc.) or rigid-demand tool Apps (search, music, video, games, etc.) that can last for a long time, many other innovative Apps should not expect to live as long as heaven and earth. For example, the once-popular Draw Something—are you still playing it? So App designers can change their thinking: since it cannot live a long life, then simply treat it as a consumable from the very beginning—from the start, or at least when it is just about to become popular, consider the issue of commercial revenue, such as ad placement or even App naming rights—dude, this is not shameful! During this short yet glorious life cycle of the App, it gives users entertainment, brings money to developers, and allows sponsors&rsquo; brand rights to be reflected, achieving a win-win, harmonious ending—why not do it? When it is no longer glamorous, turn sorrow into motivation, set out again, and devote yourself to the creativity of the next App.</p>
+<h3 id="forming-an-ecosystem">Forming an ecosystem</h3>
+<p>The ecosystem is the systemic guarantee for the reproduction and survival of the entire biological world. In the information world, it is also necessary to build an information ecosystem—from product layout and even the industrial chain at the macro level, to functional design inside products at the micro level. All of this is to let binary streams be generated, flow, processed, and received in appropriate ways.Of course, this ecosystem must take people into account, allowing people to fully interact with products and with one another——the latter is actually more important, for only this can trigger viral spread. Those once-popular SNS games such as “Parking Wars, Slave Trading, and Stealing Vegetables” all relied on human relationships——people playing against people is what made them sweep across the land of China.</p>
+<p><strong>cloud ecosystem</strong>. Right now, companies large and small are all building clouds, hoping that users will store their various data in the cloud by offering attractive conditions such as free service and large capacity, yet they often neglect the construction of the data ecosystem. If data is merely stored in the cloud without being displayed, then it not only has no value but also becomes a burden, adding extra server and bandwidth costs to the cloud.</p>
+<p>Now suppose you have a photo album product that lets users back up their photos to the cloud. The harsh reality is that, apart from a few big-name companies, ordinary products lack robust and extensive friend relationships, which traps them in a vicious cycle: after uploading, photos are not easily shared, and consequently users are unwilling to upload. Moreover, you cannot rashly add these precious user photo resources to other products, because they are private——users are backing up photos, not sharing them.</p>
+<p>As things stand now, the user&rsquo;s “need to back up their own photos to the cloud”Not particularly strong. If you insist that this demand is already in full swing, it is most likely because you have been blinded by the prosperity of others: users upload hundreds of millions of photos every day on mobile clients such as Weibo and QZone. That is indeed impressive, but you should know that these users do not want to “store” their photos in the cloud; they want to share them! Put plainly, they want to show off, seek praise, seek comfort, or invite scorn. Just think: if no one viewed or commented on the photos you uploaded, would you still upload them?</p>
+<p><strong>The data within the ecosystem must fully connect and flow</strong>, especially through product mechanisms rather than manual transfer. General encyclopedias usually have millions or tens of millions of entries, and these entries can absolutely be organized in the form of a knowledge tree, allowing learners to intuitively see the relationships among pieces of knowledge. It can be displayed in a way similar to Microsoft&rsquo;s Renlifang.</p>
+<p><img src="https://static.williamlong.org/upload/3275_19.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Wang Shi&rsquo;s Renlifang</p>
+<p>Now look at the data flow of several of Baidu&rsquo;s leading veteran products. Netizens frequently search for keyword A on Baidu, so a forum for A is created in Tieba for everyone to discuss and exchange ideas in. Users often ask a question related to A, so that question can be posted to Baidu Zhidao for asking, answering, and searching. If questions about certain celebrities or terms are asked repeatedly, then an entry is created and placed in Baidu Baike.And no matter whether it is Tieba, Zhidao or Baike, they in turn provide high-quality content for Baidu Search.</p>
+<p>The tiny tadpoles carrying massive amounts of genetic data swim forward vigorously, but they often encounter numerous obstacles. Sina Weibo&rsquo;s image-based long Weibo posts are one example of an obstacle to the flow of information. On Sina Weibo, since a single post is limited to 140 characters, many people have no choice but to turn their long essays into images and send them out, and this demand has also spawned multiple websites specializing in generating long Weibo images. Text turning into images may seem like a simple change, and although it does not affect people&rsquo;s reading, this change in form makes it almost impossible for information to be retrieved and processed by machines, which is like cutting off the tadpole&rsquo;s tail and severely reducing its vitality.</p>
+<p>After the basic product functions are designed, it is necessary to consider how to incorporate the user&rsquo;s friend relationships, and generally there are the following ways:</p>
+<p>o   Starting a revolution from nothing, building friend relationships from scratch</p>
+<p>o  Import existing friend relationships:</p>
+<ul>
+<li>User&rsquo;s mobile phone contacts</li>
+<li>Existing friend relationships from other products of the company</li>
+<li>Third-party friend relationships: Weibo/QQ, etc.</li>
+</ul>
+<p>Generally speaking, reinventing the wheel rarely succeeds. Due to the barriers of friend relationships, there is a very high threshold for entering the fields of SNS and IM products.</p>
+<p>After having users of a certain scale, one must know how to be grateful: cherish these user resources and use various methods to listen to their voices:</p>
+<p>o   Build channels into the product, such as buttons that make it convenient for users to submit opinions and suggestions. For example, the Xiaomi phone desktop has an icon; after clicking it, users can conveniently provide feedback on opinions and faults, and can also send system logs, screenshots, and the like.</p>
+<p><img src="https://static.williamlong.org/upload/3275_20.jpg" alt="一个门外汉的产品设计漫谈" loading="lazy">
+</p>
+<p>Xiaomi phones can conveniently provide feedback on problems</p>
+<p>o   Build a platform for communicating with users, such as Xiaomi&rsquo;s MIUI forum.Collect user opinions and suggestions in this forum, and release product information in a timely and targeted manner.</p>
+<p>o   Monitor other media, especially self-media platforms like Weibo.</p>
+<p><strong>Let active users participate in the product&rsquo;s development</strong>. For example, let users create skins for the product, or let users vote on the product&rsquo;s name or features to be developed.</p>
+<p>Once an ecosystem composed of the product, the manufacturer, and users is formed, a win-win result is achieved: the product becomes increasingly refined thanks to the wisdom of the crowd; and users become increasingly loyal to the product: when a person participates and puts effort into a product, it is easy for them to develop an emotional attachment to it.</p>
+<h3 id="concluding-remarks">Concluding remarks</h3>
+<p>Science and technology change with each passing day, and human society keeps progressing, yet this world is far from perfect. Human nature is greedy and selfish, so ever-shrinking morality alone is not enough to regulate the behavior of the masses. From laws and policies to rules and regulations, from machinery and equipment to daily necessities, from electronic products to websites and apps, everything needs to be designed—and designed correctly. Everyone is the designer of their own life and career; poor design leads to a mediocre life, and failing to iterate quickly deprives you of a precious opportunity to turn things around.</p>
+<p><strong>Please design with care and intelligence.</strong></p>
+<p>Source: Contributed by zhubaining, <a href="http://weibo.com/zhubaining" target="_blank" rel="noopener noreferrer">author&rsquo;s Weibo</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3274.html"><span>← Newer</span>Baidu officially launches Sitelink</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3276.html"><span>Older →</span>Google services experiencing anomalies in China</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

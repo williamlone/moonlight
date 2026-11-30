@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I have yet to see a more fundamental tool that spans any programming language than source code version control. It is the most basic tool we have used, the …">
+  <meta name="author" content="William Long">
+  <title>Ten Commandments of Good Source Control Management | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3435.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Ten Commandments of Good Source Control Management | Moonlight Blog">
+  <meta property="og:description" content="I have yet to see a more fundamental tool that spans any programming language than source code version control. It is the most basic tool we have used, the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3435.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Ten Commandments of Good Source Control Management</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Ten Commandments of Good Source Control Management</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-04-13">April 13, 2013</time>
+      <span aria-hidden="true">·</span>
+      13 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I have yet to see a more fundamental tool that spans any programming language than source code version control. It is the most basic tool we have used, the lifeline of many development teams. So why do we so often get it wrong? Why is it that some of the true core fundamentals of version control systems are often poorly understood?</p>
+<p>I have summarized 10 practices or “commandments” - these are usually where failures or misunderstandings begin, and they are independent of version control products and programming languages. I will pick some examples from Subversion and .NET, but they apply broadly to other technologies.</p>
+<ol>
+<li>If you are still using VSS, stop immediately</li>
+</ol>
+<p>To be fair, VSS was a great tool in 1995.  However, it has been overshadowed by tools like Subversion and even distributed ones such as Git and Mercurial. Microsoft explicitly declared it deprecated many years ago!</p>
+<p>Due to a series of major flaws, VSS was widely and almost universally despised, commonly known as Microsoft&rsquo;s source code destruction system.</p>
+<ol start="2">
+<li>If the source code is not under version control, it does not exist yet</li>
+</ol>
+<p>Repeat this mantra every day - “The only standard for progress is that working code is under source control.”Until your work shows up in source control—becomes an item in the source control repository—it doesn&rsquo;t exist at all.</p>
+<p>Of course, you&rsquo;ve already got the code done somewhere on your local machine, but to everyone else it isn&rsquo;t really done, right? They can&rsquo;t get your version, they can&rsquo;t merge their changes, you can&rsquo;t deploy it (unless you deploy it wrong), and once a hard drive failure happens you&rsquo;ll lose those files forever.</p>
+<p>You need to maintain the mindset that unless it&rsquo;s committed, it isn&rsquo;t done at all, and a whole pile of other good practices start to fall apart because things weren&rsquo;t committed. You should break tasks into smaller units so you can commit atomically. You should integrate frequently to keep yourself safe from local hardware failures.</p>
+<p>But more importantly (at least to your team lead), you prove that you actually did something. A burndown chart trending downward or a decomposed task list is great, but are they really accurate? Unless these are linked to working code in source control, they don&rsquo;t mean done.</p>
+<ol start="3">
+<li>Commit early, commit often, the sooner the better</li>
+</ol>
+<p>Continuing from the previous point, only in this way can you avoid &ldquo;ghost code&rdquo;—code that only you can see on your local machine—by committing to the VCS version control system as early and as frequently as possible.The above mentions committing early and often, but there are a few points that can make your way of working meaningful:</p>
+<ol>
+<li>
+<p>Each committed revision gives you a rollback point. If you completely mess things up, would you rather roll back an hour of changes or a week&rsquo;s worth?</p>
+</li>
+<li>
+<p>The risk of merge nightmares does not increase significantly. Merging is never fun. When you haven&rsquo;t committed code for several days, you suddenly discover that you already have 50 conflicts with other people&rsquo;s changes—you certainly won&rsquo;t be happy.</p>
+</li>
+<li>
+<p>It forces you to isolate features into discrete units of work. For example, say you have a 3-person-day feature to implement. Usually, people don&rsquo;t commit until the end of that period because they want to form a single logical unit as a whole. Of course, a task as large as this inevitably consists of small, discrete features, and frequent commits force you to identify these atomic small tasks and then complete and commit them to the VCS one by one.</p>
+</li>
+</ol>
+<p>When you work this way, your commit history forms a regular pattern, with multiple commits per day. Of course, this pattern doesn&rsquo;t always stay unchanged; sometimes we stop development and refactoring and enter a testing phase, or any other activity that interrupts the normal development cycle.</p>
+<p>However, when I see a distinct—or even entire—project with no commits for whole days or even many days during a normal development cycle, I get worried.I worry a lot because, as mentioned earlier, no measurable work has been completed, but I also worry because this usually means something has gone wrong. This means development is proceeding like a &ldquo;boiling ocean&rdquo; (for example, trying to do everything at once), or that nothing of any value is happening at all because everyone is blocked on a single issue. Either way it is wrong, and the source code control system is flashing a big red warning.</p>
+<ol start="4">
+<li>Before committing, be sure to check the changes you have made</li>
+</ol>
+<p>Committing code to the source code control system is easy—too easy! In any case, you have finally finished your changes and committed the files. &ldquo;There is a change somewhere in the project root—quick—commit it!&rdquo;</p>
+<p>One or two things may happen: first, people inadvertently upload a whole bunch of junk files to the repository. Look at a window like the one below, click &ldquo;Select All&rdquo; and OK—the repository should not be polluted by certain files such as the Debug folder and other junk.</p>
+<p>Second, people often commit files without checking what they have actually changed. For example, a one-off modification to a configuration or project definition file in local development makes it very easy for it to be inadvertently placed in the repository when it was not originally intended to be committed, and of course it is very likely to be picked up by other developers. Can you really remember what you changed in this configuration file?</p>
+<p>The solution is simple: you must review every change before committing. That sounds easy, but the &ldquo;ignore&rdquo; feature implemented by many version control systems greatly alleviates the &ldquo;accidentally committed file&rdquo; problem. You don&rsquo;t want to commit Thumbs.db files, so just ignore them—and every changed file you might not want to commit!</p>
+<p>You often want to know where a file was modified, and why the Web.config file was committed again. You can use the VCS&rsquo;s file diff feature.</p>
+<p>Ah, I just remembered, I want to reduce the maximum invalid password attempts from 5 down to 3. Oh, and I played with a fake login page, and I absolutely don&rsquo;t want that committed to the repository.</p>
+<ol start="5">
+<li>Remember to write a commit message log when committing,</li>
+</ol>
+<p>With a commit log message, I can understand your commit message and try to trace a bug through your code.</p>
+<p>The overall idea of a commit message is to explain why you are committing code; every time you change code, there must be a reason. Maybe something broke. Maybe the customer doesn&rsquo;t like the color scheme. Maybe you just need to adjust the build configuration. Whatever it is, there is a reason, and you need to leave it behind after you commit.</p>
+<p>Why write a log?Depending on the context, there are several different reasons. For example, using the &ldquo;blame&rdquo; feature, or other similar features, it exposes who changed what and with what intent. I don&rsquo;t remember what I changed in the Web.config of this project 18 months ago, or why I modified the application settings, but because I left good commit messages, all of this becomes very simple:</p>
+<p>Similarly, for changes over time, whether or not I want to see the entire history of a file, as shown in the figure below, I just want to see what the whole team completed yesterday. If there are descriptive comments in the records, it means there is no need to conduct a more careful study to understand what is going on.</p>
+<p>Finally, commit messages are absolutely invaluable when it comes to tracking down bugs. For example, wanting to know what broke the continuous integration environment. Of course, my example is obvious and easy to see, but the point is that without this information, it would be a tricky problem.</p>
+<p>Consider further that here are some anti-patterns for commit messages:</p>
+<ol>
+<li>
+<p>Something.</p>
+</li>
+<li>
+<p>It works!</p>
+</li>
+<li>
+<p>Fixed some damn bugs</p>
+</li>
+<li>
+<p>Fix</p>
+</li>
+<li>
+<p>Fixed a small bug&hellip;</p>
+</li>
+<li>
+<p>Update</p>
+</li>
+<li>
+<p>Typo</p>
+</li>
+<li>
+<p>Revision 1024!</p>
+</li>
+</ol>
+<p>I picked these from a question on Stack Overflow——what is the worst commit message you have ever written. They do not tell you what actually happened in the code; they are spam.</p>
+<p>One last thing about commit messages: the subsequent commit message from the same author should not be identical. The reason is simple: the reason you are committing is different from the previous version. Your code is in a different state from the previous version, and if your commit message is accurate and complete, it should logically not be the same. Furthermore, if it is the same (perhaps there is a legitimate edge case), the log becomes messy, and there is no way to tell the difference between the two commits.</p>
+<ol start="6">
+<li>You must commit changes yourself — you cannot delegate</li>
+</ol>
+<p>This sounds strange, because it has happened, and I have seen it more than once, most recently just last week.The situation here is that the source control repository is placed on the console machine. For various reasons, the team treats it as an isolated, perfectly pure code environment. To maintain this sacred state, code must undergo team review and (presumably) adjustment and improvement before it can be committed by the lead developer.</p>
+<p>This model seems quite reasonable. But with infrequent commits, a team of multiple developers having only one author, and if no one has committed for a long time, once someone leaves, it will inevitably cause conflicts and chaos—this is very dangerous.</p>
+<p>Two important things are wrong here: first, source control does not mean flawless, problem-free pristine code; second, it does not run throughout the entire development cycle. The source code repository is where the team integrates frequently, where errors can be rolled back, and the common foundation around which the team works. It does not have to be perfect throughout the process, but it must (attempt to) reach a releasable state during the application lifecycle.</p>
+<p>Additionally, from the developer&rsquo;s perspective, this model means there is no source control at all! This means no integration of code with peers, no rollback, no logs, nothing! You just sit there, write code locally, and wait to manually hand it to the boss at some arbitrary future point.</p>
+<ol start="7">
+<li>Database version control is not optional</li>
+</ol>
+<p>This is something everyone should know, but many times they simply don&rsquo;t do it because it&rsquo;s “hard.” The problem is that many (most?) applications without a database will not run. If you don&rsquo;t have a version control database, then ultimately you have an incomplete application.</p>
+<p>Most VCS systems work by simply versioning files on the file system. For example, typical application files such as HTML pages, images, CSS, project configuration files, and other files scattered as small units on the file system. The problem is that this is not how relational databases work. Instead, you are faced with these large data files and log files, which contain a whole bunch of different objects and data. When it comes to version control, it&rsquo;s quite messy.</p>
+<p>There are some tools available for database versioning, such as the excellent SQL source control tool from Red Gate. Last year I wrote this detailed article——Dance Your SQL Source Control World with Red Gate, so I won&rsquo;t go into further detail here. I just want to say that database version control is easy now!</p>
+<p>To be honest, if you don&rsquo;t have version control now, then you are carrying a lot of risk with your database in development. When making changes, there is no single source of truth, no rollback point, and no easy team collaboration.</p>
+<ol start="8">
+<li>Compilation output should not be added to source control</li>
+</ol>
+<p>Note: Any results automatically generated by building the project should not be committed to source control. For .NET people, this means almost everything in “files in the “bin” and “obj” folders, which are usually .dll and .pdb files.</p>
+<p>Why? Because if you do this, your colleagues will hate you. It means that every time they update changes from the repository, their own build output gets overwritten directly by yours. This will be a merge nightmare and may interrupt the next rebuild process. Then once they do the same, rebuild and resubmit, the whole damn problem is repeated in the opposite direction, and this time you are on the receiving end.</p>
+<p>Of course, another problem is that it simply wastes disk space on the version control machine, wastes bandwidth and adds extra latency, which is required every time to send it over the network, and wastes your time every time you inevitably deal with conflicts.</p>
+<p>So we are back to the “ignore” pattern mentioned earlier. As long as the “bin” and “obj” paths are set to be ignored, everything becomes very, very simple.</p>
+<p>In fact, I even wrote a pre-commit hook to enforce on the VCS server that such content will never be put into source control.</p>
+<p>9.No one cares about your personal user settings</p>
+<p>Honestly, I think it&rsquo;s quite common that people don&rsquo;t even know they&rsquo;ve committed their personal settings to source control. The problem here is that many tools generate configurations for managing one&rsquo;s own personal, local setup. These apply only to you, and others will usually have something different. If you put them into VCS, suddenly you&rsquo;re overriding each other&rsquo;s personal settings.</p>
+<p>For example, I enable code analysis in my user file, which is great for me—I like it, but others don&rsquo;t. Usually that&rsquo;s because they&rsquo;re on aging, dirt-cheap PCs, but I&rsquo;m not. The point is, I shouldn&rsquo;t force others to use my settings.</p>
+<p>Same with .suo files—there&rsquo;s no nice XML inside; the file records things in binary, such as Solution Explorer state, publish settings, and other things you don&rsquo;t want to force on others.</p>
+<ol start="10">
+<li>Dependencies also need to go into the source repository</li>
+</ol>
+<p>When an application needs external dependencies to build and run successfully, put them into source control. The problem is that people tend to use their own settings and local dependencies in their own little environment, get everything working, then commit everything to source control, wash their hands of it, and think it&rsquo;s cool. However, by the time anyone else without the same local dependencies available updates, everything fails catastrophically.</p>
+<p>I once worked on a project that assumed NUnit was installed on the machine, but at that time, that was not the case. Fortunately, the great NuGet liberated me, but things are not always that lucky. When you start discovering missing dependencies, it always takes some searching and fiddling. In some cases, they are not publicly available, and trying to track them down would be downright painful.</p>
+<p>I encountered this situation once: I checked out a project from the repository, tried to run it, and found that the missing component was located at the path &ldquo;C:\Program Files&hellip;&rdquo;. I spent several hours trying to track down who had last successfully run it, then assembled it, put it in a &ldquo;lib&rdquo; folder in the project, and committed it to VCS.</p>
+<p>Of course, if you work in any kind of continuous integration environment, your build server needs these libraries installed. Doug Rathbone recently wrote about third-party tools in source control.</p>
+<p>So do everyone a favor: from day 1, make sure everything the application needs to build and run is in VCS.</p>
+<p>Summarize</p>
+<p>To be honest, none of these things are difficult; they are all really basic: commit early and often, know what you are committing, know what should be in VCS, explain your commits, and make sure you commit them yourself; do not forget the database, and do not forget dependencies. But please forget VSS.</p>
+<p>Source: contributed by IT瘾,  <a href="http://itindex.net/blog/2013/03/07/1362616126595.html" target="_blank" rel="noopener noreferrer">Original text</a>
+ <a href="http://www.troyhunt.com/2011/05/10-commandments-of-good-source-control.html" target="_blank" rel="noopener noreferrer">English</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3434.html"><span>← Newer</span>Google launches Inactive Account Manager</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3436.html"><span>Older →</span>The Basic Workflow and Principles of How Search Engines Operate</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apple iOS 5system has added a new mechanism——automatically clearing cache files or temporary directory contents when the device&rsquo;s storage space is …">
+  <meta name="author" content="William Long">
+  <title>Apple iOS 5 Restricts App Local Storage Issue | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2865.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Apple iOS 5 Restricts App Local Storage Issue | Moonlight Blog">
+  <meta property="og:description" content="Apple iOS 5system has added a new mechanism——automatically clearing cache files or temporary directory contents when the device&rsquo;s storage space is …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2865.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Apple iOS 5 Restricts App Local Storage Issue</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Apple iOS 5 Restricts App Local Storage Issue</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2011-10-28">October 28, 2011</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Apple <a href="https://www.williamlong.info/archives/2859.html" target="_blank" rel="noopener noreferrer">iOS 5</a>
+ system has added a new mechanism——automatically clearing cache files or temporary directory contents when the device&rsquo;s storage space is insufficient. This means that if your device&rsquo;s capacity is nearing its limit, much of the offline content stored by apps, including articles, magazines, books, comics and other data, will all be wiped! If users need it, they will have to re-download this content.</p>
+<p>Regarding this “change” in Apple iOS 5, many developers have been troubled. After the new rules took effect, users will face many difficulties if they want to use offline data, and some developers have also reported that their apps fail to pass the review of Apple&rsquo;s app review team. Discussions about this update are very “heated.”, and of course it was quite messy, because it mixed together several issues. Simply summarized, they are:</p>
+<ol>
+<li>The semantic issue of cache and temporary folders</li>
+<li>Changes to Apple-related files</li>
+<li>App review rejection</li>
+<li>What exactly do iTunes and iCloud back up</li>
+<li>iOS 5 behavior changes</li>
+</ol>
+<p><img src="https://static.williamlong.org/upload/2865_1.jpg" alt="苹果iOS 5限制应用本地存储问题" loading="lazy">
+</p>
+<p><strong>下面我们来分开讨论以上5个问题：</strong></p>
+<h3 id="1-the-semantic-issue-of-cache-and-temporary-folders">1. The semantic issue of cache and temporary folders</h3>
+<p>Although the temporary folder used by Apple apps is not the same folder as /tmp under the root directory, developers should not assume there is any significant difference between them. They are both temporary folders, so their nature is the same. If you have an OS X, Unix, or Linux background, you should understand that Apple is under no obligation to guarantee users how long cache and temporary files can actually be kept.</p>
+<p>Even if you have never heard before that the contents of temporary folders and cache folders will be deleted by the system, that does not mean the situation will improve in the future, especially since Apple has already stated this in its documentation.</p>
+<h3 id="2-changes-to-apples-related-documentation">2. Changes to Apple&rsquo;s related documentation</h3>
+<p>By June 29, 2011 at the latest, before iOS was released, the portion of Apple&rsquo;s documentation (<a href="http://web.archive.org/web/20110629144332/http://developer.apple.com/library/ios/#/web/20110624121454/http://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/RuntimeEnvironment/RuntimeEnvironment.html" target="_blank" rel="noopener noreferrer">web.archive.org存档</a>
+, blocked) concerning &lt;Application_Home&gt;/Documents read as follows:</p>
+<p><code>*Use this directory to store user documents and application data files.*</code></p>
+<p><code>*使用这个文件夹来存储用户文件和应用数据文件。*</code></p>
+<p>This explanation is quite easy to understand, and it clearly explains why developers are unhappy with the changes to the file directory rules in iOS 5.</p>
+<p>Regarding &lt;Application_Home&gt;/Library/Caches, it reads as follows:</p>
+<p><code>*Use this directory to write any application-specific support files that you want to persist between launches of the application or during application updates. Your application is generally responsible for adding and removing these files. It should also be able to re-create these files as needed because iTunes removes them during a full restoration of the device.*</code></p>
+<p><code>*使用这个文件夹来写应用在运行期间和更新期间需要用到的任何文件。你的应用必须负责好添加和删除这些文件。而且这些文件应该是可以被重建的，因为 iTunes 会在还原设备备份的时候删除这些文件。*</code></p>
+<p>The wording in this explanation is, admittedly, rather vague. When I read it, my first impression was that Apple had implemented some fundamental changes in iOS 5 that contradict this clause. But looked at from another angle, through ”generally” and “able to re-create”These words make it quite clear that Apple is essentially warning developers about how the system will treat these files.</p>
+<p><a href="http://developer.apple.com/icloud/documentation/data-storage/" target="_blank" rel="noopener noreferrer">iCloud 数据存储准则</a>
+ (login required to view) explains it this way:</p>
+<p>`*To ensure that backups are as efficient as possible, be sure to store your app’s data according to the following guidelines:</p>
+<ol>
+<li>
+<p>Only documents and other data that is user-generated, or that cannot otherwise be recreated by your application, should be stored in the &lt;Application_Home&gt;/Documents directory and will be automatically backed up by iCloud.</p>
+</li>
+<li>
+<p>Data that can be downloaded again or regenerated should be stored in the &lt;Application_Home&gt;/Library/Caches directory. Examples of files you should put in the Caches directory include database cache files and downloadable content, such as that used by magazine, newspaper, and map applications.</p>
+</li>
+<li>
+<p>Data that is used only temporarily should be stored in the &lt;Application_Home&gt;/tmp directory. Although these files are not backed up to iCloud, remember to delete those files when you are done with them so that they do not continue to consume space on the user’s device.*``*译者：为了保证数据备份的可能性和有效性，请确保你的应用数据符合以下规则：</p>
+</li>
+</ol>
+<p>1.只有用户生成的文件、其他数据及其他程序不能重新创建的文件，应该保存在&lt;Application_Home&gt;/Documents 目录下面，并将通过iCloud自动备份。</p>
+<p>2.可以重新下载或者重新生成的数据应该保存在 &lt;Application_Home&gt;/Library/Caches 目录下面。举个例子，比如杂志、新闻、地图应用使用的数据库缓存文件和可下载内容应该保存到这个文件夹。</p>
+<p>3.只是临时使用的数据应该保存到 &lt;Application_Home&gt;/tmp 文件夹。尽管 iCloud 不会备份这些文件，但在应用在使用完这些数据之后要注意随时删除，避免占用用户设备的空间。*` If we temporarily forget the fact that the sole purpose of many news, magazine, and map apps is to display offline content, the above terms are still quite clear and meaningful.</p>
+<h3 id="3-app-review-rejections">3. App review rejections</h3>
+<p>Recently, developers have repeatedly reported that apps storing &ldquo;any/some/much&rdquo; data in the Documents folder have been rejected by Apple&rsquo;s app review team. But some developers have successfully explained to the app review team the principles behind how their apps store files, and demonstrated that their apps fully comply with the development rules.</p>
+<p>Now it seems that Apple&rsquo;s app review team is not entirely sure which data stored in which folders is user-generated and which data can be re-downloaded and regenerated.</p>
+<h3 id="4-what-exactly-do-itunes-and-icloud-back-up">4. What exactly do iTunes and iCloud back up?</h3>
+<p>All contents of the app folder are backed up, except:</p>
+<ul>
+<li>The app bundle itself (.app)</li>
+<li>&lt;Application_Home&gt;/tmp</li>
+<li>&lt;Application_Home&gt;/Library/Caches directory</li>
+</ul>
+<p>This is clearly stated in the iCloud data storage guidelines.</p>
+<p>Other files are also clearly specified, and the application support folder is also backed up by iTunes. In the discussion, some developers suggested that the application support folder should be safer (more persistent) than the cache folder. In my view, ever since iCloud storage was introduced, the Apple app review team will focus on cracking down on apps that need to store large amounts of application support files in the Documents folder.</p>
+<h3 id="5-behavioral-changes-in-ios-5">5. Behavioral changes in iOS 5</h3>
+<p>On iOS 5 devices, when the user receives a low-storage warning, if the app is not running at that time, the data in the app&rsquo;s &lt;Application_Home&gt;/Library/Caches folder will be cleared.</p>
+<p>This means that in iOS 5, apps will have no folder in which to store the following files:</p>
+<ul>
+<li>Files that are not backed up to iTunes/iCloud</li>
+<li>Files that are safe to delete</li>
+</ul>
+<p>Obviously, it is now impossible for iOS 5.0 to give developers a folder for storing files, but if enough developers tell Apple that they really need such a folder to store some data, I think improvements may appear in future versions.</p>
+<p>Advice for developers: hurry up and file a bug report with Apple<a href="http://developer.apple.com/bugreporter/" target="_blank" rel="noopener noreferrer">提交漏洞报告</a>
+!</p>
+<p>Original author: Our4.org, <a href="http://our4.org/252.html" target="_blank" rel="noopener noreferrer">原文链接</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/ios.html" rel="tag">IOS</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2864.html"><span>← Newer</span>JavaScript imitation of Taobao&#39;s smart floating</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2866.html"><span>Older →</span>Google Maps API is about to charge fees</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3152.html">Chinese iOS developers are leaving for overseas markets</a><span>→</span></li>
+    <li><a href="../archives/2867.html">An Unofficial Guide for Developers to Cope with iOS 5&#39;s Local Storage Restrictions</a><span>→</span></li>
+    <li><a href="../archives/7144.html">iOS 17 will support app sideloading</a><span>→</span></li>
+    <li><a href="../archives/6923.html">Apple releases official version of iOS 16</a><span>→</span></li>
+    <li><a href="../archives/6563.html">Apple releases official version of iOS 15</a><span>→</span></li>
+    <li><a href="../archives/6196.html">iOS 14 supports third-party apps as default email and browser apps</a><span>→</span></li>
+    <li><a href="../archives/6130.html">iOS 14 allows users to disable tracking of user information by all apps with a single tap.</a><span>→</span></li>
+    <li><a href="../archives/5841.html">iOS Exposes &#34;Epic-Level&#34; Security Vulnerability</a><span>→</span></li>
+    <li><a href="../archives/5832.html">Apple pushes out the official release of iOS 13 to users</a><span>→</span></li>
+    <li><a href="../archives/5465.html">My Experience with iOS 12</a><span>→</span></li>
+    <li><a href="../archives/5293.html">Apple pushes new iOS version with support for transit card feature</a><span>→</span></li>
+    <li><a href="../archives/5222.html">Cook: iOS performance limit toggle will be launched</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

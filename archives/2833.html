@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SNS development has now reached a bottleneck: the value of first-level connections has stabilized, while second-level and higher connections have almost no …">
+  <meta name="author" content="William Long">
+  <title>Reflections on the Development Direction of Domestic SNS | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2833.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Reflections on the Development Direction of Domestic SNS | Moonlight Blog">
+  <meta property="og:description" content="SNS development has now reached a bottleneck: the value of first-level connections has stabilized, while second-level and higher connections have almost no …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2833.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Reflections on the Development Direction of Domestic SNS</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Reflections on the Development Direction of Domestic SNS</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2011-10-04">October 4, 2011</time>
+      <span aria-hidden="true">·</span>
+      24 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>SNS development has now reached a bottleneck: the value of first-level connections has stabilized, while second-level and higher connections have almost no value. It is difficult to connect first- and second-level connections.</p>
+<p>The value of first-level connections can be divided into two parts. First, emotional value, such as seeing a friend&rsquo;s mood on QQ Zone and expressing care or sharing in the joy. Second, economic value, such as borrowing money or introducing a job.</p>
+<p>Second-level and higher connections have only economic value. In terms of emotional value, seeing a stranger&rsquo;s mood message is generally meaningless (QQ Drift Bottle will be a failed product, and the SNS social games on major websites that are still burning money will also be failed products). Economic value includes a friend introducing his friend (a second-level friend) to buy things at one&rsquo;s store, or a friend introducing you to work at his close friend&rsquo;s company. The demand for the economic value of second-level connections exists and can be realized.</p>
+<p>To realize the economic value of second-level connections requires strong driving force and maximum convenience. Otherwise, when people need help, they usually only consider people among their first-level connections.</p>
+<p>The following SNS development strategies are proposed based on the above views, namely:</p>
+<p>① Guide users to tap the economic value of second-level connections.</p>
+<p>② Maximize the convenience of realizing the economic value of second-level connections, so that when users need help, the connections they subconsciously think of include their vast second-level connections.</p>
+<p>Reflections on the Development Direction of Domestic SNS</p>
+<p>Preface: On the evening of September 21, 2011, I happened to see a piece of news in which Jack Ma said he wanted to make Taobao SNS-oriented. I felt that this was a breakthrough point for the domestic SNS world, so I collected and analyzed development materials and conditions of major domestic SNS websites and proposed the following strategic vision for the development direction of domestic SNS:</p>
+<p><strong>第一部分</strong></p>
+<p>First, let us clarify the essential value of strong-tie social networking and weak-tie social networking in SNS.</p>
+<p>For example, we go drink coffee with friends (emotional value), and it is almost impossible for us to casually go drink coffee with a friend&rsquo;s friend; we are not familiar, do not trust each other, and have nothing to talk about. However, I would be happy to buy things from a friend&rsquo;s friend who opens a shop on Taobao (economic value), and tell him that one of my friends is also your friend. In the end, shopping interactions may turn this into a strong tie.</p>
+<p>Another example is social games in SNS, such as the early popular &ldquo;stealing vegetables.&rdquo; When interacting with people in strong ties, such as one&rsquo;s own family and friends, the satisfaction users gain is the emotional value in strong-tie social networking. Going to steal strangers&rsquo; vegetables (which is not very interesting) falls within the scope of weak-tie social networking; it cannot generate much emotional value (only a little novelty) and cannot generate economic value. Therefore, after people stole for a while, once the satisfaction from strong-tie interaction weakened, the vegetable-stealing game quickly cooled down.</p>
+<p>Conclusion 1</p>
+<p>In SNS, the value of strong-tie social networking lies mainly in emotional value—the value of knowing how the other person feels and of caring, interactive emotional exchange. The value of weak-tie social networking lies mainly in economic value, which has stronger driving force.</p>
+<p>Conclusion 2</p>
+<p>Domestic SNS websites are designed with games as the social orientation. Even if the games are excellent, it is still difficult to connect first- and second-degree contacts and build a true social networking system.</p>
+<p><strong>第二部分</strong></p>
+<p>SNS has an ultimate direction of development. Take Tencent as an example:</p>
+<p>First, Pengyou.com can focus on the emotional value in strong-tie social networking among first-degree contacts. Users can see friends&rsquo; moods and the like there and can play games and interact, which is already enough for users of Pengyou.com, while the usage rate of second-degree contact functions on Pengyou.com is bound to be extremely low. For example, if a stranger invites you to play a certain game, even if he belongs to your second-degree contacts, most people will have no interest. If it is your brothers, sisters, or parents inviting you, you will certainly accept, even if the game is not very good. (This can surely be seen from Tencent&rsquo;s internal data.)</p>
+<p>Second, build another website focused on tapping the value of second-degree contacts.</p>
+<p>Second-degree connection network:</p>
+<p>Feature 1. On this website, as soon as users enter, what they see is not friends&rsquo; status updates or friends-of-friends&rsquo; moods, but what friends have bought or sold online, or what friends-of-friends have bought or sold online, so they can converse and learn how good that item is (the audience for this point covers almost all age groups, not just the younger users who favor the emotional value in strong-tie social networking; one obstacle to Taobao&rsquo;s SNS-ification is that weak social ties rarely exist among users, whereas Tencent Paipai + QQ captures it in one stroke.)</p>
+<p>Feature 2. On this website, users can see what idle second-hand items friends have and what idle second-hand items friends-of-friends have; this point has enormous second-hand trading value. Even if very few people actively post idle items at first, this group still has great second-hand trading energy. See the later text.</p>
+<p>Feature 3. Aggregation for entrepreneurship and job seeking. Users can see whether friends or friends-of-friends have idle resources such as factory buildings or office space, or the professional skills of friends and their friends and whether they are willing to participate in entrepreneurship, change jobs, or switch careers, as well as their intentions and directions.</p>
+<p>The above three major functions are the three major values of weak-tie social networking in SNS, and they are already fully technically feasible.</p>
+<p>Based on Tencent&rsquo;s powerful second-degree connection push system, on average each user can have at least 1,000+ second-degree connections (refer to Tencent Friends Network—I&rsquo;ve never managed mine and already have over ten thousand, sweat drop; too many at the start isn&rsquo;t good either). This makes it convenient, smooth, and highly efficient to achieve:</p>
+<p>a friend recommends his reliable friend to come buy something from you or sell you a used car.</p>
+<p>a friend recommends his reliable friend to come work at your company.</p>
+<p>a friend recommends his reliable friend to start a business with you.</p>
+<p>If the platform is designed conveniently enough and the features are clear enough, then:</p>
+<p>the trust barriers between first-degree and second-degree connections will gradually be eliminated through the above interaction process.</p>
+<p>Reasons:</p>
+<p>① Shopping and exchange of opinions are continuous needs. Trustworthy and sustainable providers of opinions are friends, or second-degree friends—for example, quite a few friends ask me about Android phones and recommend their friends to consult me, which is more reliable than Baidu Q&amp;A.</p>
+<p>② The demand for second-hand goods trading is also a continuous need, and the volume of second-hand goods resources within first-degree connections is insufficient. The resource volume and credibility of second-degree connections are just right. This can be combined with LBS; 58.com&rsquo;s Android client offers a perfect experience for users posting second-hand goods information.</p>
+<p>Example: I use the 58 client to search for nearby second-hand Android phones for sale and find quite a few. Even though they are right around me, I do not feel much urge to call.</p>
+<p>So what if the phone was being sold by a friend of a friend? Eighty percent of people would immediately tap the contact phone button in the client. They could chat with their friend for a bit, then have the friend take them to meet the friend who is selling the phone. More trust. Better price. What kind of experience is this? The ultimate experience of buying second-hand goods. There is no better way than this.</p>
+<p>Then what about second-hand housing? With Tencent&rsquo;s promotional capability, LBS + second-hand trading + SNS would easily make it an industry giant.</p>
+<p>③ Entrepreneurial needs, career-change needs. Let us go straight to an example: second-degree connections span all walks of life. When I publish a request within them to find friends to collaborate on an entrepreneurial project, the system automatically broadcasts it to people among my second-degree connections who have marked an interest in entrepreneurship. It can even target delivery by professional field. After I tap the delivery button, I receive a prompt showing how many second-degree connections meet the criteria and which of my first-degree connections contributed them. Then I start making calls. I call my first-degree connections and ask whether that second-degree connection is reliable. (Placing a tap-to-call button on the mobile end is more convenient and meets businesspeople&rsquo;s demand for efficiency—great Android.) If the person is reliable, the three of us go out for a meal together.</p>
+<p>What kind of experience is this? Perfect again.</p>
+<p>Job changes, recruiting, and mutual connections—same solution.</p>
+<p>This one move will effortlessly neutralize Sina Weibo&rsquo;s social recruiting advantage. For Weibo recruiting, refer to this article; or just search Baidu for Weibo recruiting—the news coverage is more comprehensive.</p>
+<p>Just thinking about it makes it seem so simple and wonderful. The greatest products are often those that make users feel they are the simplest. When that time comes, people will be very enthusiastic about exploring their second-degree connections, because that means more job opportunities, more entrepreneurial opportunities, easier and more worry-free handling of their second-hand items, safer online shopping without getting scammed, and for anything they buy, they can get the most valuable reference—the user experience of a friend or a friend&rsquo;s friend after buying the product! For example, I was previously very torn about whether to buy Sony&rsquo;s new MP3 player, and after finally buying it, I indeed felt dissatisfied. If only a friend of a friend who had bought it could tell me in detail how great it is! Out of 1,000 people, there&rsquo;s bound to be one who has bought it, right? If not, what about 10,000? Asking complete strangers—who has the time to bother with me? (Although Baidu Q&amp;A, based on its massive user base, still has a good chance of getting answers, the efficiency is too low, and the answers received aren&rsquo;t necessarily responsible. Usually it&rsquo;s just copy—paste.)</p>
+<p>When I post an announcement on the second-degree connections network—&ldquo;Friends of friends, can any of you tell me whether Sony&rsquo;s W262 is worth buying?&quot;—out of 10,000 people, there&rsquo;s bound to be one willing to tell me. When they reply, the system will indicate which friend contributed this second-degree connection, and then I&rsquo;ll tell them, &ldquo;So you know so-and-so too! What do you think of them?&ldquo;How fun and wonderful this experience is! And therefore, in this atmosphere of mutual trust, a small helping hand—no more than three to five times—will quickly and successfully upgrade second-degree connections to first-degree connections! This is the essence of weak-tie social networking in SNS! However big Taobao is, however many people shop on it, that is how big the traffic of the second-degree connection network will be! And its value will ultimately far exceed Taobao&rsquo;s! (Tencent&rsquo;s own Q&amp;A product can also be scrapped; Q&amp;A products + SNS are the way to go! 1+1&gt;2, haha)</p>
+<p>600 million users and a second-degree connection push system! On this point, Taobao currently cannot come close! For Tencent, it is as easy as taking something out of a bag! Once the commercial value of second-degree connections is fully activated, once enthusiasm is stirred up, whether it is interaction around the shopping experience, photographing and posting second-hand items, or posting and aggregating entrepreneurial assets, none of it will be a problem anymore!</p>
+<p>In such an interactive process, would you still worry about not finding a girlfriend? Still worry about not being able to marry yourself off? Also, that thing called “you know what,” hehe. The opposite-sex dating function that many domestic SNS websites persistently pursue is actually merely the superficial skin of SNS. (SNS directly entering the opposite-sex dating area has insurmountable obstacles; this is touched upon in another analytical article of mine)</p>
+<p>For Tencent, the advantageous competitor for Function One: Taobao. The advantageous competitor for Function Two: Taobao, 58.com. The advantageous competitor for Function Three: none.</p>
+<p>Tencent&rsquo;s own 600 million active users will usher in a new era of weak-tie social networking based on SNS, and will naturally transform weak ties into higher-value strong ties, completely breaking down the barriers of first-degree and second-degree connections. Ultimately, this will profoundly change social and economic development. Tencent does not need marketing, does not lack technology, does not lack capital—it only lacks sufficiently valuable talent and products!</p>
+<p><strong>第三部分</strong></p>
+<p>The ultimate vision of SNS:</p>
+<p>Next, please close your eyes and think: there is a website that contains all of your second-degree connections. Want to ask about something? Who do you ask? Friends, and all of your friends&rsquo; friends! Shopping, technology, emotions, life, how to stew meat so it tastes good, which bleaching powder works best for clothes…… absolutely everything……… My dear friends&rsquo; friends, can anyone help answer this? Would you be willing to use a website like this?</p>
+<p>Second-degree connections will replace Baidu Q&amp;A!</p>
+<p>Still not boiling yet?</p>
+<p>Then look at this—when you have 1,000 second-degree connections:</p>
+<p>Friends of friends, does anyone work at the railway bureau? Could you help me get a ticket during the Spring Festival?Then please join me and our mutual friend Wang Dapang for a big meal! (Broadcast to friends in the same city)</p>
+<p>Friends of friends, does anyone work at a mobile phone store? I want to buy a certain phone model. I&rsquo;ll go pick it out with our mutual friend Shouhou Li. You give me a discount, and I&rsquo;ll give you the sale!</p>
+<p>Friends of friends, does anyone work at an airport? Could you help me get a discounted ticket? When I get back, I&rsquo;ll bring a few packs of our local specialty big red dates and ask our mutual friend Zhang Qin to pass them on to you!</p>
+<p>Friends of friends, my girlfriend&rsquo;s birthday is tomorrow. To give her a surprise, let&rsquo;s do a super blessing text message bombardment. If you have time, please do me this small favor! The number is……</p>
+<p>Friends of friends, I&rsquo;m in a bad mood today. Who can go shopping with me? Of course, meals are on me all day! (Automatically sent to the same city and same area. LBS.)</p>
+<p>Please close your eyes and think: is this kind of second-degree network the network you want?</p>
+<p>(System setting: when two people within second-degree connections help and interact with each other more than 10 times, the system will prompt both parties whether to upgrade each other to first-degree connections (&ldquo;Do you agree that so-and-so can already become your most trusted good friend?&rdquo;). After both agree, they are upgraded to first-degree connections, and the system then opens up the several times as many second-degree connections attached to the other person to both of them.)</p>
+<p>When you have ten thousand second-degree connections!</p>
+<p>Friends of friends, does anyone have a second-hand apartment of their own to sell, inside the Third Ring Road? Then I and our mutual friend Xiaohan will go take a look together, and everyone can get to know each other and chat along the way. Let&rsquo;s play mahjong when we have time~</p>
+<p>Friends of friends, I want to travel to Sanya. Do any of you live in Sanya? Thanks to our mutual friend Wang Yu, would it be convenient for me to crash at your place for a few days? Of course, I&rsquo;ll bring your family five jin of our hometown specialty dried persimmons! (Automatically broadcast to Sanya friends)</p>
+<p>Friends, is anyone here studying at Sun Yat-sen University? I need to go there for an interview. Could I crash in your dorm? I&rsquo;ll tell you some embarrassing stories about our mutual friend so-and-so, haha! (Automatically broadcast to Sun Yat-sen University friends)</p>
+<p>Friends, our house is about to be renovated. Surely some of you know the building materials market. I&rsquo;ll pay 200 yuan in wages to hire one of you for a day to go with me to the building materials market to pick reliable materials. Who has time to help with this? Thanks a lot!Ask Xiao Wang (our mutual friend) to join in and share some renovation experience!</p>
+<p>The system is designed so that each time you help someone, you earn one credibility point. When you have helped others more than a hundred times and have no complaint record, you will be awarded the title of “Good Person.” At two hundred times, “Great Good Person”……</p>
+<p>After reaching five hundred times, Tencent offers a 500-yuan reward!</p>
+<p>Please close your eyes and imagine: second-degree connections will wipe out second-hand real estate agents, evaporate half of the hotel industry’s revenue, and double the visitor traffic at scenic spots! Second-degree connections will let you understand your friends better and make it easier to recall their kindness! Second-degree connections will give rise to two eternal words: friend-friend, and social expert (a professional high-credibility social expert who makes a living by doing small favors for others to earn Tencent bonuses)!</p>
+<p>When your second-degree connections reach one hundred thousand.</p>
+<p>Then, you can get to know Tencent’s president, Ma Huateng. You can get to know the nation’s president, Hu Jintao. Do you believe it? When Ma Huateng sees that your credibility rating has reached one hundred thousand, when the nation’s president sees that your credibility rating has reached two hundred thousand, they will be willing to meet you. Do you believe that?(Two hundred thousand reputation, huh, haha, I figure you&rsquo;d have to serve the people every single day to pull that off (-_-)y)</p>
+<p>President Ma or Old Hu might one day say to you: my esteemed friend, could you do me a small favor—just casually ask a few of your countless friends across the country for some local specialties? I&rsquo;d like to bring them home for the elders to taste during the New Year, but I&rsquo;m just too busy. Send them to me by courier then, but don&rsquo;t tell anyone my address, hehe. Your hundred thousand reputation—sure, that works, huh.</p>
+<p>Isn&rsquo;t such a moment worth looking forward to?</p>
+<p>And finally, one more: friends of friends, my reputation score is 200,000. My house needs renovating—could someone lend me 50,000 yuan first, hehe. I trust you, and you can trust me too! (Once second-degree network sites truly develop and a real reputation value system is established, such moments will arrive. This may well be the ultimate moment of SNS development, when second-degree connections can essentially be treated as first-degree connections.)</p>
+<p>If everyone gives a little love, the world will be a better place. This sentence, now, can be believed.</p>
+<p>Ultimately, ultimately, if you can see it, second-degree connections will equal the Internet. Will equal a second society, a perfect society.</p>
+<p>Me. You. Him. I trust you. You trust him. So, I am willing to trust him. It&rsquo;s that simple.</p>
+<p>A friend of a friend is a friend. A friend of a friend will help you.</p>
+<p>Hello, friends of friends. Which of you are still single? Let&rsquo;s fall in love—it&rsquo;s getting late. Of course, we have to bring along our mutual friend so-and-so. Introduced by someone our own age, even if it doesn&rsquo;t work out, we can just hang out together—better than the random matchmaking of the older generation, haha. Once again, wipe out the dating sites—heh, that&rsquo;s a bit hard.</p>
+<p>The dilemma of the SNS world is thus solved. The Internet will once again change the world. Tencent will very reliably tell you one simple sentence—go online, and you&rsquo;ll have more friends.</p>
+<p>(Even if, due to my limited experience, you big shots think most of the above analysis is nonsense, at least the SNS + Q&amp;A model is worth a try for Tencent. You could just add a little loudspeaker notification on QQ: one of your friends has posted a question on QQ Ask and hopes you&rsquo;ll answer it. But I think this approach would only produce a product, not an era. I sincerely welcome your guidance, experts!)</p>
+<p><strong>第四部分：二度人脉网站框架设计及基于LBS的功能拓展</strong></p>
+<p>Functional design principles:</p>
+<p>First, the principle that users are the laziest people.</p>
+<p>Second, The principle of precisely categorizing connections, so that when users have needs, they can mobilize their connections with maximum efficiency to achieve their goals.</p>
+<p>Third, the principle of being rigorous, efficient, and privacy-protecting.</p>
+<p>Fourth, the system design should be sufficiently precise and complex, while the user interface should be sufficiently friendly and simple.</p>
+<p><strong>第四部分第一块</strong></p>
+<p>Suppose I am a white-collar user; my first experience entering the Second-Degree Connections Network should be like this.</p>
+<p>See an ad and link in a QQ mini-broadcast——log in with a QQ account——the system prompts that this is the first login and begins building the connection network——build first-degree connections——the system imports the QQ friend list and prompts: please carefully consider your first-degree connections and select people you know relatively well; this is conducive to the effective development of your connection network. It is recommended that the initial build not exceed 50 people. The system sets that people in first-degree connections must be QQ friends whose real names you know; when selecting, you are required to enter their real names and current places of residence. (Later, the system can, based on multiple statistics of the other party&rsquo;s IP location (to avoid occasional inaccurate positioning), prompt me that the other party&rsquo;s residential address may have changed and ask whether to send a message to inquire about their recent situation (this helps make first-degree connections more stable, because first-degree connections also have emotional value; a sentence or two of caring words can achieve a relatively high sense of satisfaction and connection-maintenance effect)——I selected 50 people as first-level connections and entered their real names and current places of residence—the system lists these 50 people. After clicking open one of them, I see several small tags expanded: ① second-level connections ② education and major ③ current occupation ④ job change, job seeking, or entrepreneurship tag (based on the information the person filled in themselves; the corresponding tag lights up if present) ⑤ current place of residence ⑥ send message</p>
+<p>Clicking open the second-level connections tag reveals that person&rsquo;s second-level connections, with only two tags: major and location (the other tags are not worth displaying, because even if users see them, they will not start a conversation on that basis. But when users need people with, say, entrepreneurial inclinations, they can search all first- and second-level connection profiles through the system&rsquo;s search function. One&rsquo;s own second-level connections are also someone else&rsquo;s first-level connections, so naturally the system also contains information on whether they are entrepreneurially inclined)</p>
+<p>Example: I see that the job change tag of my good buddy Atao, a first-level connection, is lit up, so I send a message: Atao, what&rsquo;s up, are things not going well lately? (emotional value, even if I have no entrepreneurial need to organize anything. And because of the rather ethereal usage habits users have long formed toward QQ Zone, this kind of information usually would not let friends know about specific matters such as wanting to change jobs. It complements QQ Zone or Friend Network)</p>
+<p>If I see that the job change tag of someone among Atao&rsquo;s second-level connections is lit up, I ignore it. No time to deal with it.</p>
+<p>Useless information should be removed as much as possible—an aesthetic principle in UI design.</p>
+<p>If I have entrepreneurial needs and hope to seek reliable first- and second-degree connections for cooperation, or if I am a headhunter, then I use the system&rsquo;s advanced search box to conduct targeted, precise searches.</p>
+<p>For those with entrepreneurial needs: click the button &ldquo;Search Connection Resources&rdquo; — option, entrepreneurship — option — profession, whether there are idle resources (targets among first-degree connections can see whether there are idle resources and the specific items, funds, shops, etc.; for second-degree connections, only whether there are any can be seen) — current job, salary (likewise, open to first-degree connections, restricted for second-degree connections)</p>
+<p>For headhunters: click the button &ldquo;Search Connection Resources&rdquo; — option, executive recruitment — occupation and level — required salary (other detailed sub-options can be designed in detail at that time)</p>
+<p>The headhunter + website model can succeed.With reference to successful similar websites at home and abroad—which you experts certainly know well—you can design by drawing on those successful models; no need to say more here.)</p>
+<p>The success of the headhunting-plus-website model rests on three major factors: ① establishing a complete and reliable user profile system (easy to achieve with current technology); ② users believing that the website is rigorous, efficient, and privacy-protecting; ③ promotion capability with broad enough coverage, so that hunting and being hunted are both efficient (Tencent can easily achieve this).</p>
+<p>The second-degree connection network should likewise be designed on the principles of being rigorous, efficient, and privacy-protecting. The other factors are no problem for Tencent; this one point alone determines success or failure.</p>
+<p><strong>第四部分第二块</strong></p>
+<p>After the initial construction of the connection network comes the improvement of users&rsquo; own profiles and the design of the privacy system, and making users believe that this system is reliable.</p>
+<p>User profiles should include the following options:</p>
+<ol>
+<li>
+<p>Basic information such as age.</p>
+</li>
+<li>
+<p>Current salary (visible only to your first-degree connections; please choose your first-degree connections carefully).</p>
+</li>
+</ol>
+<p>3.Contact information (QQ number is automatically public; phone number can optionally be made visible to second-degree contacts or not, while it is automatically public to first-degree contacts and becomes a small tag next to the name)</p>
+<ol start="4">
+<li>
+<p>Recently purchased online item categories, names, and URLs (if filled in, they automatically become small tags under the names of first- and second-degree contacts, for example, Sony w262, Samsung p1000; clicking the small tag automatically jumps to the URL). No need to upload images, in line with the laziest-person principle. This information is enough. When users need to learn about a product, they can broadcast it to their two-degree contacts via a mini-broadcast and wait for others to respond (passive mode), or use the search box to retrieve it (active mode—ah, the great search engine, haha). Another mandatory feature: every 5 times a user logs into the second-degree contacts network, an interface automatically pops up requiring them to fill in recently purchased online items. Without placing too much burden on users, the system database is gradually improved.</p>
+</li>
+<li>
+<p>Whether there is any intention to seek employment, change jobs, start a business, etc.</p>
+</li>
+<li>
+<p>Whether there are idle resources or funds, etc. (only open to your first-degree contacts; please choose your first-degree contacts carefully)</p>
+</li>
+<li>
+<p>Whether there is any intention to buy a house, buy a car, etc. (only open to your first-degree contacts; please choose your first-degree contacts carefully) (This feature can eliminate intermediaries.Imagine buying a house or a car from a good friend in your reliable first-degree network: you get a discount, he gets the sale, and on top of that there&rsquo;s brotherly goodwill—maximizing both emotional and economic value. Meanwhile, the way this works is that among your good buddies there are people who want to sell houses or cars or do that kind of business, and they will proactively search your information through the second-degree network (a strong driving force). Transactions of such big-ticket items are not urgent, so after filling in your own details and posting them on the reliable second-degree network, you wait for a good friend to come to your door—a perfect experience. (Also, in the long run, once the website grows and you have more first-degree connections (anyone who spams you with ads gets immediately kicked down to second degree), a new economic model will form on the website, covering not only houses and cars but second-hand factory buildings and the like by the same logic. Efficiency and benefit maximized. Eliminating intermediaries is only right.)</p>
+</li>
+</ol>
+<p>The rest will be analyzed in detail during site construction.</p>
+<p><strong>第四部分第三块</strong></p>
+<p>Website Q&amp;A system. Interactive interface design.</p>
+<p>This part is relatively simple; although the functionality is important, it only needs to be analyzed when starting site construction and requires no prior consideration. There are already many mature and excellent works to reference.</p>
+<p>Any issues that would not cause the website to fail due to positioning problems can be left for the team to analyze in detail during site construction.</p>
+<p>Part Four, Block Four</p>
+<p>Intelligentization of the website&rsquo;s backend system. Users should be as lazy-friendly as possible.</p>
+<p>For example, when a user posts a food-related question in the Q&amp;A module, the system prioritizes broadcasting it to food professionals within their first- and second-degree connections. Such people are also happy to answer questions in their area of expertise.</p>
+<p>This feature will solve in one stroke the difficult problem of distributing value and interests between experts and users on domestic Q&amp;A websites. Because between the expert and the user, there will be a shared golden friend serving as a bridge. At the same time, anyone&rsquo;s contributions within the second-degree network can quickly and efficiently turn into returns.</p>
+<p>As the website develops further, based on the reputation system and personal information, functions such as &ldquo;certified headhunters&rdquo; can be opened up. When recruiting, certified headhunters will be able to access various Q&amp;A information about targets within the second-degree network, looking not only at diplomas but more at ability. Where is ability seen? In Q&amp;A. This is the essence of headhunter recruitment. Of course, when accessing it, user authorization is required. And to ensure the efficiency of user authorization, there should be an SMS authorization system.</p>
+<p>In fact, many functions in the Internet world should be integrated. In many cases, 1+1&gt;2.</p>
+<p>Technology is no longer a problem. The environment and psychology are also mature. What has long been divided must unite.</p>
+<p>The second-degree network will ultimately accomplish the great unification of users&rsquo; valuable information. Commercial yet pure, interest-driven yet friendly, perfect and unique.</p>
+<p>All of this, only Tencent can achieve.</p>
+<p>If it cannot be achieved, I also believe that this will be the ultimate vision of human relationships across the entire Internet. One day, it will come true. So great is it that I hope to have the chance to take part in it in this lifetime.</p>
+<p>By the way, the LBS extension. This part is only scratching the surface; it is a technical issue, not an essential one. We will discuss it later.</p>
+<p>Finally, thank you, dear readers, for your valuable time!</p>
+<p>Source: Contributed by Ye Jiejie</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/sns.html" rel="tag">Sns</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2832.html"><span>← Newer</span>Facebook&#39;s Ambitions as Seen from the 2011 F8 Conference</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2834.html"><span>Older →</span>Apple releases iPhone 4S</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6843.html">&#34;Internet celebrity&#34; Luke arrested in Africa for racial discrimination</a><span>→</span></li>
+    <li><a href="../archives/6634.html">How to Verify Sources on Social Networks</a><span>→</span></li>
+    <li><a href="../archives/6573.html">My take on the Li Ziqi incident</a><span>→</span></li>
+    <li><a href="../archives/6512.html">How to Stop Idiots on Social Networks</a><span>→</span></li>
+    <li><a href="../archives/5121.html">What you&#39;re chasing isn&#39;t the trending topic; it&#39;s loneliness.</a><span>→</span></li>
+    <li><a href="../archives/4365.html">The Biggest Lie of 2015: We-Media Never Existed</a><span>→</span></li>
+    <li><a href="../archives/4189.html">Self-Media People in the Company: What Use Are You?</a><span>→</span></li>
+    <li><a href="../archives/4004.html">The Survival Strategy of Social Networking Sites: Interest Is King</a><span>→</span></li>
+    <li><a href="../archives/3942.html">How Can Social Platforms Increase Dating Success Rates?</a><span>→</span></li>
+    <li><a href="../archives/3885.html">Characteristics of Mobile Internet Communication</a><span>→</span></li>
+    <li><a href="../archives/3779.html">&#34;Traditional Industries&#34; Defeat &#34;Internet Companies&#34;</a><span>→</span></li>
+    <li><a href="../archives/3615.html">Interpreting &#34;Community 3.0&#34;</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

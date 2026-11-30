@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In today&rsquo;s world where everyone is loudly proclaiming the &ldquo;big data era,&rdquo; data seems to have been elevated to an unprecedented height. Whether …">
+  <meta name="author" content="William Long">
+  <title>How to Collect and Analyze SEO Data in the Big Data Era | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3480.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How to Collect and Analyze SEO Data in the Big Data Era | Moonlight Blog">
+  <meta property="og:description" content="In today&rsquo;s world where everyone is loudly proclaiming the &ldquo;big data era,&rdquo; data seems to have been elevated to an unprecedented height. Whether …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3480.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to Collect and Analyze SEO Data in the Big Data Era</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>How to Collect and Analyze SEO Data in the Big Data Era</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-05-23">May 23, 2013</time>
+      <span aria-hidden="true">·</span>
+      16 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In today&rsquo;s world where everyone is loudly proclaiming the &ldquo;big data era,&rdquo; data seems to have been elevated to an unprecedented height. Whether it&rsquo;s individual webmasters or small and medium-sized companies, or large multinational corporations, whether it&rsquo;s online marketing or offline marketing, everyone is realizing the importance of data—everything is backed by data. However, according to the author&rsquo;s understanding, among many small and medium-sized companies and individual webmasters, there is more emphasis on data than actual utilization.</p>
+<p>Many people are unclear about what kind of data needs to be collected; some don&rsquo;t know through what channels to collect data; and most don&rsquo;t know how to analyze the data they&rsquo;ve collected and organized, and consequently don&rsquo;t know how to utilize this data. As a result, much of the data remains mere numbers, unable to be converted and serve the company&rsquo;s interests, becoming an ornate decoration or something of little value.</p>
+<p>Let&rsquo;s first discuss three types of people who turn data into mere decoration:</p>
+<ol>
+<li>
+<p>Those who value data but don&rsquo;t know how to collect it—this is the &ldquo;being data-driven&rdquo; type. They have a vague understanding of data. Because they live in this era of information explosion, constantly exposed to various messages about the importance of data, they naturally come to value data and know that companies and enterprises should rely on data to support their actions and plans. However, lacking professional data personnel, they have only a smattering of knowledge about what data their own company (or themselves as individual webmasters) should collect and through what channels to collect and organize it.Finally, the data may be pieced together by brainstorming, copying from so-called online tutorials, and consulting peers here and there. Data assembled this way is naturally nothing more than decoration.</p>
+</li>
+<li>
+<p>Understanding the needed data but with non-standard sources—this is the &ldquo;misleading data&rdquo; type. There is a relatively good understanding of data; after years of struggling on the Internet or in companies, one roughly knows, out of personal reasons and goals, what data is needed. But likewise, because there are no professional data personnel, the sources and production of data are not standardized, and data collection may contain errors. As a result, such data may be distorted and naturally of little value. In fact, this type of data is even more of a decoration than the first type.</p>
+</li>
+<li>
+<p>Able to work with data but unable to interpret and analyze it—this is the &ldquo;undervalued data&rdquo; type. There is a clear understanding of data, along with accurate data sources and relatively clear data requirements, yet it is like entering a treasure mountain and returning empty-handed, or sitting on a gold mine without knowing how to use it. Isn&rsquo;t that belittling data that could bring in real money? There is only simple collection and organization, turning data into visualized reports, but what problems can such data alone explain?</p>
+</li>
+</ol>
+<p>What is the meaning behind the data? How can data be interpreted to create value for companies and individuals? How can data be used to avoid potential risks? How can data be used to analyze emerging problems? These are the true value of data.</p>
+<p><img src="https://static.williamlong.org/upload/3480_1.jpg" alt="大数据时代SEO数据如何搜集和分析" loading="lazy">
+</p>
+<p>I&rsquo;ve digressed a little. Actually, what I mainly want to discuss today is the collection and analysis of website SEO data in online marketing. SEM and other media marketing basically have relatively mature data organization and analysis models, so I won&rsquo;t presume to elaborate on them here. What follows is also just a relatively mainstream data model.</p>
+<ol>
+<li>What data to collect. SEO-related data should cover three aspects:</li>
+</ol>
+<p>① Externally measurable and queryable data of your own and competitors&rsquo; websites: this part of the data can be obtained through comprehensive queries using external webmaster tools. It mainly includes, but is not limited to:</p>
+<p>Website URL, snapshot date, domain age, website response time, websites on the same IP, PR value, Baidu weight, index volume across search engines, number of backlinks across search engines, 24-hour Baidu indexing, number of Baidu ranking keywords, estimated Baidu traffic, number of external links, title, meta tags, server information. Apart from being applicable to the homepage, these data can also be appropriately used to query inner-page data.</p>
+<p>You can put these related data into an Excel spreadsheet for regular queries, and add or remove queried data according to actual needs.</p>
+<p>The query cycle can be daily, weekly, or monthly, etc., depending on actual needs and specific circumstances.</p>
+<p><a href="https://static.williamlong.org/upload/3480_3.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3480_2.jpg" alt="大数据时代SEO数据如何搜集和分析" loading="lazy">
+</a>
+</p>
+<p>② Website traffic statistics data</p>
+<p>At present, most companies and webmasters use traffic statistics tools for their website traffic, which greatly facilitates the work of SEO personnel in compiling and organizing data. Currently, the more professional data statistics tools include CNZZ, 51la and Baidu Statistics. In terms of professionalism, CNZZ is quite good; in terms of the accuracy and sensitivity of Baidu traffic, the author thinks Baidu Statistics is quite good. Without further ado, traffic data mainly includes but is not limited to:</p>
+<p>IP, PV, unique visitors, average page views per visitor, average visit duration, bounce rate, visited pages and domains, sources, search engine proportion, search keywords, visitor details, time-period analysis</p>
+<p>It is likewise recommended to make it into an Excel spreadsheet for regular querying, adding or removing the querying of relevant data according to actual needs.</p>
+<p>The query cycle can be daily, weekly or monthly, etc., depending on actual needs and specific circumstances.</p>
+<p><a href="https://static.williamlong.org/upload/3480_5.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3480_4.jpg" alt="大数据时代SEO数据如何搜集和分析" loading="lazy">
+</a>
+</p>
+<p>　</p>
+<p>③ Monitored keyword data</p>
+<p>Keyword monitoring is fairly simple, so there is not much to say, except that it is advisable to categorize, monitor and summarize keywords. This mainly includes but is not limited to:</p>
+<p>Main keywords, primary long-tail keywords, important traffic keywords, brand keywords</p>
+<p>It is likewise advisable to create an Excel spreadsheet for regular queries, adding or removing relevant data queries according to actual needs.</p>
+<p>The query cycle can be daily, weekly or monthly, depending on actual needs and specific circumstances.</p>
+<p><img src="https://static.williamlong.org/upload/3480_6.jpg" alt="大数据时代SEO数据如何搜集和分析" loading="lazy">
+</p>
+<ol start="2">
+<li>Through which channels to collect data</li>
+</ol>
+<p>The Internet era is also an era in which tools replace manual labor. Things done with tools are both fast and convenient, so why not use them?</p>
+<p>① Externally queryable and measurable data from your own and competitors&rsquo; websites. Since it is externally queryable, general webmaster tools can be used for queries. The author prefers two online query websites: Aizhan and Chinaz.Especially, webmaster home (站长之家) is relatively professional in terms of data.</p>
+<p>② Website traffic statistics data. The functions of traffic statistics tools have become rich, and mainstream ones such as cnzz and 51la all have data download functions.</p>
+<p>③ Monitorable keyword data. If you are an individual webmaster with a relatively small number of keywords, then manually verifying and querying bit by bit in search engines and backend traffic statistics is more accurate. If querying keywords in batches, it is best to use tools for the query, but current keyword ranking software generally produces errors in batch queries. If the company has the capability, it can develop or write its own program software for such functions.</p>
+<ol start="3">
+<li>How to analyze the collected and organized data</li>
+</ol>
+<p>A journey of ninety li is only half of a hundred; the most essential and valuable part of the data painstakingly observed and collected through various channels lies in having someone look at it, and moreover knowing how to look at it—using this data to gain some inspiration for one&rsquo;s own website, and bringing it into play to create certain benefits for oneself.</p>
+<p>① Externally statistically queryable data of one&rsquo;s own website and competitors&rsquo; websites.</p>
+<p>The analysis of this data is the most commonly used and most basic ability for an SEO to analyze one&rsquo;s own website and competitors. Through this data (which can be plotted into a trend chart after observation over a certain period), one can relatively clearly understand the website optimization situation of one&rsquo;s own website and competitors&rsquo; websites as well as their weight performance in search engines. The author briefly introduces how to interpret this data.</p>
+<p>Baidu snapshot: The newer a website&rsquo;s snapshot, the more it proves that the website&rsquo;s content is refreshed daily and that Baidu spiders crawl and update it relatively frequently. In other words, the snapshot reflects Baidu spiders&rsquo; recognition of the website.</p>
+<p>Domain age: It is widely believed in the industry that, all else being equal, the older the domain, the higher the weight it receives from search engines.</p>
+<p>Response time: This reflects the performance of the website&rsquo;s server. The larger the response value, the worse the server performance, which of course has an extremely negative impact on both user experience and search engines.</p>
+<p>Sites on the same IP: You can check how many websites are hosted under that IP, which roughly distinguishes whether the site owner has chosen web hosting or purchased a dedicated IP. If it is a dedicated IP, you can also see what other websites the owner has, and follow the trail to check the other sites—knowing the enemy and yourself.</p>
+<p>PR value: This was a concrete numerical representation previously assigned by Google officially to reflect its recognition and weight of a website, made known to the outside world. Although the PR value is increasingly downplayed now, as a manifestation of a standard for measuring a website&rsquo;s quality, it still has reference value.</p>
+<p>Baidu weight: This is a value speculated by third-party webmaster tools based on their own calculation systems regarding a website&rsquo;s weight performance in Baidu, and it has not been officially recognized by Baidu. However, as a reference for webmasters to measure a website&rsquo;s performance in Baidu, it also has reference value for the vast number of webmasters.</p>
+<p>Number of backlinks: The backlink figures queried through webmaster tools for search engines are actually mostly not very accurate, especially Baidu backlinks; the results obtained from query commands are quite unsatisfactory. The Baidu backlink value is actually just the search results for domains related to the queried domain. Regardless, it still has reference value for understanding one&rsquo;s own external link channels and for finding and understanding competitors&rsquo; external link tactics.</p>
+<p>Indexed volume: The total indexed volume of each search engine reflects the website&rsquo;s performance in each search engine. If the total number of website pages is known, it is also possible to more clearly judge how the website is indexed by each search engine, thereby analyzing whether the website has problems and what problems exist.</p>
+<p>Daily indexing/24-hour indexing: This reflects the degree to which the website is favored by search engine spiders and the degree of website link optimization.</p>
+<p>Number of ranking terms: By checking the number of ranking terms of one&rsquo;s own website and competitors&rsquo; websites, it is possible to identify gaps between website optimization efforts and then examine the page optimization status corresponding to these ranking keywords.</p>
+<p>Meta tags: Check how the title, description, and keywords of the page are written, especially for competitors. Analyzing why they are written this way will teach you more.</p>
+<p>② Website traffic statistics</p>
+<p>Accurate website traffic statistics of your own can give webmasters a better understanding of their sites. They reveal the current optimization status of the site and provide a valuable reference for its future operation.</p>
+<p>Traffic analysis is often not based on a single metric but on a comprehensive analysis and judgment of multiple values. This part of the analysis is also the most complex.</p>
+<p>IP: The analysis is often conducted through date comparisons, such as this Wednesday versus last Wednesday, or early this month versus early last month. By analyzing and examining traffic changes, you can see recent changes in the website. Of course, other factors also need to be considered, such as weather, holidays, keyword rankings, whether the website server has gone down, news events, and so on.</p>
+<p>PV: The value is often compared with the bounce rate and IP to judge the website&rsquo;s user experience and user stickiness.</p>
+<p>UV: Unique visitors, which can reflect how many computers there are and may also approximate how many real people are visiting the website.</p>
+<p>Page views per person, average visit duration, bounce rate: the ratio of IP to PV, reflecting whether the website&rsquo;s user experience is good or bad.</p>
+<p>Visited domains and pages: This shows which pages of the website are more popular and how they perform in terms of weight in search engines.</p>
+<p>Sources: Through which channels visitors enter the website, so as to determine the website&rsquo;s audience, and then further analyze audience-related attributes to gain a clearer understanding of the website&rsquo;s target group and the implementation of the website&rsquo;s operational strategy.</p>
+<p>Keywords: Which keywords users search to come to the website; this is a very good approach for placing keywords on the website and finding keyword optimization opportunities.</p>
+<p>Visitor attributes: By analyzing attributes such as visitors&rsquo; region, education level, browser, network access provider, operating system, and terminal type, we can understand the situation of the website&rsquo;s users in greater detail and provide reference for future website optimization and operations.</p>
+<p>Heatmap: This heatmap feature allows webmasters to see how page content is clicked by users, reflecting the user experience of the website&rsquo;s pages and providing reference for improving page content.</p>
+<p>There are some others that I will not introduce one by one.</p>
+<p>③ Monitorable keyword data</p>
+<p>Relatively speaking, this part of data analysis is somewhat simpler. By categorizing and organizing keywords, then checking their rankings in search engines, and further comparing and analyzing the conversions brought by keywords, you can see how the optimization is going. Which areas still need strengthening, which need maintenance, and which keywords rank high but bring no substantive value—then adjust the website optimization strategy accordingly.</p>
+<p>At the same time, through the traffic and conversions brought by keywords, you can also compare and analyze the conversions contributed by other traffic sources, thereby providing a reference for the overall website operation direction and company budget.</p>
+<p>Note: Most of the website SEO data collection, organization, and analysis process discussed above is aimed at small and medium-sized companies and individual webmasters, and due to limited energy, the content introduced is relatively simple. Please forgive me.</p>
+<p><strong>Postscript: Several notes on &ldquo;How to Collect and Analyze SEO Data in the Big Data Era&rdquo;</strong></p>
+<p>I previously wrote an article titled &ldquo;How to Collect and Analyze SEO Data in the Big Data Era.&rdquo; Since the content was quite extensive, and many parts could be excerpted separately to form their own articles, combining them into one piece inevitably made the explanation less detailed.To avoid excessive length affecting readability, the author published this on his personal blog in two separate posts: &ldquo;How to Collect and Organize SEO Data in a Standardized Way&rdquo; and &ldquo;How to Analyze Website SEO Data.&rdquo; In addition to the personal blog, the complete integrated article was published on Moonlight Blog under an unchanged title. It was originally intended to serve as a standard explanatory guide for organizing and analyzing website SEO data, but perhaps due to my limited ability to express things clearly, many readers misunderstood it. I hereby make the following clarifications and corrections:</p>
+<ol>
+<li>
+<p>The focus of the article is not on &ldquo;big data.&rdquo; To avoid misunderstanding, the article repeatedly emphasized that it was meant to provide reference for SEO data organization and analysis for small and medium-sized enterprises. At the beginning it already stated, &ldquo;First, let me make a disclaimer: before data experts, this article is somewhat superfluous, all childish showing off before an expert, so experts please do not waste your time.&rdquo; The title may indeed have had a bit of a clickbait flavor, rashly discussing &ldquo;big data,&rdquo; but for the vast number of small and medium-sized enterprises in China, big data and CloudComputing are very difficult to reflect within companies. However, with the arrival of the big data and CloudComputing era, even small and medium-sized enterprises, especially internet companies, will be affected. The author believes that the core of big data is not dead data, but the ability to analyze and predict data. Therefore, the core of this article is also the organization and analysis of data, rather than discussing big data, which is unrealistic for small and medium-sized enterprises, let alone anything about big data analytics.If you are not a multinational group or a large enterprise and cannot generate massive amounts of data, please do not keep talking about big data—it will only mislead others and yourself, and do not blindly worship big data</p>
+</li>
+<li>
+<p>The article content cannot be detailed due to limited space. At the end of the article, the author has already given a statement that, limited by length and personal energy, the collection and analysis of SEO data cannot be elaborated in detail. Some content is indeed introduced rather simply, and I did not intend to write it as a tutorial. Of course, this content is entirely based on personal experience and may be somewhat narrow in scope at the SEO level, but it is genuinely original. As for claims of copy-pasting, or that it merely explains some terms, then I have nothing to say. I believe a loud drum needs no heavy hammer, and there is no need to write a tutorial-style article step by step; this is written for SEO practitioners and marketing teams with some foundation.</p>
+</li>
+<li>
+<p>Why the corresponding SEO data should be collected has already been explained in the article. Many readers came to ask me why those data should be collected or exactly which SEO data should be collected. In fact, although limited by the article&rsquo;s length, I still roughly listed the SEO data that need to be collected and organized and explained why these data should be collected. In the section on how to analyze the collected and organized data, it actually not only introduces how to analyze the data content, but also briefly explains why these data are collected, because once you know how to look at these data, you understand why they should be collected.</p>
+</li>
+<li>
+<p>The Excel spreadsheet only serves as a simple illustration, not a real case explanation.To accompany the explanation of SEO data organization and analysis, I had to hastily put together a few simple Excel tables myself. Also, due to space constraints, detailed explanations or case studies would have made the article even longer, so I had to give up on that. So once again, please forgive me for not providing case studies; the Excel tables are merely simple illustrations and have no reference value.</p>
+</li>
+<li>
+<p>This article focuses on the approach, not on sharing hands-on operations. Many readers say I&rsquo;m just talking theory with nothing substantive. I won&rsquo;t explain away complaints of this kind, because most of them come from laypeople. To borrow an old saying: a good drum doesn&rsquo;t need a heavy hammer. This article merely introduces an approach to collection and analysis, along with a simple process and standardized explanation. Those hoping for a step-by-step tutorial will surely be greatly disappointed, because the so-called practical takeaways they want aren&rsquo;t here—this isn&rsquo;t that kind of article.</p>
+</li>
+</ol>
+<p>Most of my articles share approaches and strategies related to online marketing experience, and rarely discuss specific techniques or step-by-step tutorial-style operations. Because I firmly believe that teaching someone to fish is better than giving them a fish. The same operating methods and case techniques are not necessarily suitable for another website, but the approach to looking at problems and the strategies for handling matters are what&rsquo;s worth sharing and spreading.</p>
+<p>Source: Contributed by Beipiao Shusheng</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/seo.html" rel="tag">Seo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3479.html"><span>← Newer</span>How does the Apple App Store deduct taxes?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3481.html"><span>Older →</span>Countermeasures After a Website&#39;s Ranking Drops</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5509.html">Use the &#34;Google Mobile-Friendly Test&#34; tool to optimize your mobile website</a><span>→</span></li>
+    <li><a href="../archives/4970.html">Talking About MSO in the Internet Environment: Media Search Optimization</a><span>→</span></li>
+    <li><a href="../archives/4952.html">Why are aggregation pages or internal search pages penalized by Baidu?</a><span>→</span></li>
+    <li><a href="../archives/4915.html">The true essence of &#34;originality&#34; is actually content增益.</a><span>→</span></li>
+    <li><a href="../archives/4890.html">As search engine algorithms keep evolving, where should gray industries go from here?</a><span>→</span></li>
+    <li><a href="../archives/4876.html">15 Best Techniques for External Link Building</a><span>→</span></li>
+    <li><a href="../archives/4822.html">SEO Title Writing Techniques: This Is How Good Titles Are Thought Up</a><span>→</span></li>
+    <li><a href="../archives/4821.html">Master emotional thinking and easily write high-quality original SEO articles</a><span>→</span></li>
+    <li><a href="../archives/4772.html">Three Basic Approaches to Content Optimization</a><span>→</span></li>
+    <li><a href="../archives/4741.html">What are the future development trends of SEO?</a><span>→</span></li>
+    <li><a href="../archives/4702.html">An SEO who doesn&#39;t understand product is not a competent operations specialist.</a><span>→</span></li>
+    <li><a href="../archives/4575.html">Case Study: Basic SEO Optimization Recommendations for Corporate Websites</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

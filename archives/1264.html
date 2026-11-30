@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal network password security is an important part of overall network security. If a personal password is cracked by a hacker, it can have very serious …">
+  <meta name="author" content="William Long">
+  <title>Ten Common Methods for Cracking Network Passwords | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1264.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Ten Common Methods for Cracking Network Passwords | Moonlight Blog">
+  <meta property="og:description" content="Personal network password security is an important part of overall network security. If a personal password is cracked by a hacker, it can have very serious …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1264.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Ten Common Methods for Cracking Network Passwords</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Ten Common Methods for Cracking Network Passwords</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-03-06">March 6, 2008</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Personal network password security is an important part of overall network security. If a personal password is cracked by a hacker, it can have very serious consequences—for example, deposits in online banks being transferred and stolen, equipment or property in online games being stolen, QQ coins being misappropriated, and so on. Enhancing internet users&rsquo; security awareness is an important part of the process of network popularization. Therefore, before users understand password security and take security measures to protect their passwords, it is necessary to learn about popular methods of cracking network passwords in order to take appropriate countermeasures. Below is a summary of some common network password cracking methods.</p>
+<p><strong>1. Brute Force</strong></p>
+<p>The most basic password cracking technique is brute force, also known as password exhaustion. If a hacker already knows the account number—such as an email account, QQ user account, or online banking account—and the user has set a very simple password, such as a simple combination of numbers, the hacker can quickly crack the password using brute-force tools. Therefore users should try to set more complex passwords.</p>
+<p><strong>2. Keystroke Logging</strong></p>
+<p>If a user&rsquo;s password is relatively complex, it is difficult to crack by brute force. In this case, hackers often install Trojan viruses on the user&rsquo;s machine and design a “keystroke logging” program to record and monitor the user&rsquo;s keystrokes, then transmit the recorded keystrokes to the hacker by various means. In this way, the hacker can crack the user&rsquo;s password by analyzing the keystroke information.</p>
+<p><strong>3. Screen Recording</strong></p>
+<p>To counter keystroke logging tools, methods of entering passwords using the mouse and images emerged. Hackers can then use a Trojan program to take screenshots of the user&rsquo;s screen and record the positions of mouse clicks; by comparing the mouse positions with the screenshots, they can crack passwords entered using these methods.</p>
+<p><strong>4. Phishing</strong></p>
+<p>“Phishing” attacks use deceptive emails and fake website login pages to carry out fraud. Victims often disclose sensitive information (such as usernames, passwords, accounts, PINs, or credit card details). Phishing mainly works by sending emails that lure users into logging in to fake online banking or online securities websites, tricking them out of their account passwords in order to commit theft.</p>
+<p><strong>5. Sniffer</strong></p>
+<p>On a LAN, the most effective way for a hacker to quickly obtain large numbers of accounts (including usernames and passwords) is to use a Sniffer program. A Sniffer, translated into Chinese as a sniffing device, is a highly threatening passive attack tool. Using this tool, one can monitor network status, data flow, and information transmitted over the network. When information is transmitted in plaintext over the network, network monitoring can be used to steal data packets transmitted online. By setting the network interface to monitoring mode, the continuous stream of information traveling over the network can be intercepted. Any packets transmitted directly via HTTP, FTP, POP, SMTP, or TELNET protocols will be monitored by a Sniffer program.</p>
+<p><strong>6. System Vulnerabilities</strong></p>
+<p>Vulnerabilities are flaws in the specific implementation of hardware, software, or protocols, or in system security policies, that allow an attacker to access or damage a system without authorization. Many systems have all kinds of security vulnerabilities. Some are inherent in the operating system or application software itself; before patches are developed, these are generally difficult to defend against. Others are caused by misconfiguration by system administrators. All of these give hackers an opening and should be corrected promptly. The root reason that attacks exploiting system vulnerabilities can exist is the presence of security flaws in the system and mistakes made by humans in using it. Because it is difficult to guarantee that errors will not occur in system implementation and use, theoretically the problem of system attacks cannot be fundamentally solved. However, since system attacks rely on the various vulnerabilities present in a system, minimizing those vulnerabilities while strictly regulating user behavior and reducing the risk of human error can reduce the possibility of a system being attacked and damaged to the lowest possible level.</p>
+<p><strong>7. Remote Attacks</strong></p>
+<p>A remote attack refers to an attack over a network against any machine connected to the network. Depending on the attacker&rsquo;s purpose, it can generally be roughly divided into two parts: remote intrusion and destructive attack. A typical remote intrusion is when an intruder illegally gains the highest level of control over the resources of a target system through network technology. Using a remote-control Trojan to monitor all operations on the user&rsquo;s local computer, any keyboard or mouse actions of the user will be intercepted by the remote hacker. A destructive attack aims to steal confidential system information or destroy data on the target system.</p>
+<p><strong>8. Bad Habits</strong></p>
+<p>Although some company employees set very long passwords, they write them down on paper. Others use their own name or birthday as their password, and still others use common words. These bad habits make passwords extremely easy to crack.</p>
+<p><strong>9. Bypass Cracking</strong></p>
+<p>The principle of bypass cracking is very simple: it is essentially bypassing the password authentication mechanism. There are many ways to bypass, some depending on the system itself and others related to user habits. For example, if a user uses multiple systems, a hacker can first crack the user&rsquo;s password on the simpler system and then use the cracked password to infer the user&rsquo;s passwords on other systems—many users use the same password for all systems.</p>
+<p><strong>10. Password Psychology</strong></p>
+<p>A scheme that cracks passwords without tools is called a social engineering attack. Many famous hackers crack passwords not with any cutting-edge technology but by using password psychology: starting from the user&rsquo;s psychology, analyzing the user&rsquo;s information from subtle clues, and analyzing the user&rsquo;s mindset in order to crack the password more quickly. In fact, there are many ways to obtain information; if password psychology is mastered well, user information can be cracked and obtained very quickly.</p>
+<p>In short, after understanding these password attack methods, we can take targeted measures to strengthen password protection, thereby reducing the losses caused by the theft of our account passwords.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1263.html"><span>← Newer</span>Microsoft Office Live Workspace Opens Registration</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1265.html"><span>Older →</span>Ten Common Security Protection Measures for Network Passwords</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6998.html">A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</a><span>→</span></li>
+    <li><a href="../archives/6853.html">Hackers Peddle Massive Amounts of Chinese Citizen Data Online</a><span>→</span></li>
+    <li><a href="../archives/6021.html">Microsoft GitHub Suspected of Man-in-the-Middle Attack</a><span>→</span></li>
+    <li><a href="../archives/5413.html">Comparison of Two-Step Verification and SMS Verification Code Security</a><span>→</span></li>
+    <li><a href="../archives/4974.html">How to Prevent the New Ransomware &#34;EternalBlue&#34;</a><span>→</span></li>
+    <li><a href="../archives/4973.html">Experts advise against paying ransomware</a><span>→</span></li>
+    <li><a href="../archives/4946.html">Detection and Defense Methods for Botnets</a><span>→</span></li>
+    <li><a href="../archives/4923.html">What are the black-market industrial chains in China&#39;s Internet?</a><span>→</span></li>
+    <li><a href="../archives/4732.html">What to do with Alipay and WeChat after your phone is lost</a><span>→</span></li>
+    <li><a href="../archives/4577.html">The past and present of &#34;Dark Ghost&#34; (alias DCM)</a><span>→</span></li>
+    <li><a href="../archives/4576.html">A Case of SIM Swap Attack on WeChat Bank Cards</a><span>→</span></li>
+    <li><a href="../archives/4403.html">An In-Depth Analysis of Data Loss Prevention (DLP) Technology</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

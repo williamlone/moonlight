@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Previously I introduced static website hosting platforms such as Cloudflare Pages and GitHub Pages. So if a user wants to build a static website, they also need …">
+  <meta name="author" content="William Long">
+  <title>Hugo Static Website Building Tutorial | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/7559.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Hugo Static Website Building Tutorial | Moonlight Blog">
+  <meta property="og:description" content="Previously I introduced static website hosting platforms such as Cloudflare Pages and GitHub Pages. So if a user wants to build a static website, they also need …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/7559.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Hugo Static Website Building Tutorial</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Hugo Static Website Building Tutorial</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2026-08-30">August 30, 2026</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Previously I introduced static website hosting platforms such as Cloudflare Pages and GitHub Pages. So if a user wants to build a static website, they also need a static site generator. Among the many similar tools, such as Hexo, Jekyll, and so on, Hugo is the fastest and also the easiest to get started with. Because Hugo is written in the Go language, it is extremely fast—a site with thousands of pages can be generated in just a few seconds. This is also one of the best choices for personal website building platforms today. Below I will explain how to use Hugo to build a static website.</p>
+<p><strong>Step 1: Install Hugo</strong></p>
+<p>Before installing Hugo, you first need to install Git and Go from the following two addresses:</p>
+<p>Git download address: <a href="https://git-scm.com/install/" target="_blank" rel="noopener noreferrer">https://git-scm.com/install/</a>
+</p>
+<p>Go download address: <a href="https://go.dev/dl/" target="_blank" rel="noopener noreferrer">https://go.dev/dl/</a>
+</p>
+<p>After the installation is complete, you can install Hugo from the following address:</p>
+<p>Hugo download address: <a href="https://github.com/gohugoio/hugo/releases/latest" target="_blank" rel="noopener noreferrer">https://github.com/gohugoio/hugo/releases/latest</a>
+</p>
+<p>There are many Hugo versions at the address. It is recommended to choose and download the Hugo Extended version; this is the version that most package managers install by default.</p>
+<p>For Windows, Hugo itself is just a single EXE file. After downloading, you can place it in any directory, but that directory must be in the Path under &ldquo;System Variables,&rdquo; such as the C:\Windows directory.</p>
+<p>After that, open cmd or PowerShell and enter hugo version to check the current version number of the Hugo program.</p>
+<p><strong>Step 2: Create a Site</strong></p>
+<p>Once installed, you can use Hugo to build a website.</p>
+<p>First create a directory, then use a single command to generate the basic directory structure of a new static website: (in this example, the site is named mysite, but you can customize it):</p>
+<p>hugo new site mysite</p>
+<p>After that, you will see a new folder named mysite added to the current directory. This folder is Hugo&rsquo;s working directory.</p>
+<p>The following briefly explains the role of several key directories:</p>
+<p>content/: Stores your articles and page content (Markdown files)</p>
+<p>layouts/: Website template files</p>
+<p>static/: Static resources, such as images and fonts, which are copied as-is into the final generated website</p>
+<p>themes/: Theme storage directory</p>
+<p>hugo.toml: The site&rsquo;s core configuration file</p>
+<p>By modifying the hugo.toml file, you can change the website&rsquo;s language, title, URL, pagination, permalinks, and other features.</p>
+<p><strong>Step 3: Install a theme style</strong></p>
+<p>Hugo itself does not come with any styles built in; a theme must be installed separately. Here we take the PaperMod theme, known for being lightweight and minimalist, as an example and introduce it via a Git submodule:</p>
+<p>git submodule add <a href="https://github.com/adityatelange/hugo-PaperMod.git" target="_blank" rel="noopener noreferrer">https://github.com/adityatelange/hugo-PaperMod.git</a>
+ themes/PaperMod</p>
+<p>After that, edit hugo.toml and add the following line to the file to specify the use of this theme:</p>
+<p>theme = &ldquo;PaperMod&rdquo;</p>
+<p>If you don&rsquo;t want to use Git submodules, you can also download the theme&rsquo;s zip archive directly from the GitHub repository and extract it into the themes/ directory; the result is the same.</p>
+<p><strong>Step 4: Write an article</strong></p>
+<p>Now that the site has been created, there is still no content on it. Run the command below to create a post in markdown format:</p>
+<p>hugo new posts/hello-world.md</p>
+<p>The generated file is located at content/posts/hello-world.md, and when opened it looks roughly like this:</p>
+<hr>
+<p>title: &ldquo;Hello World&rdquo;</p>
+<p>date: 2026-08-30T10:00:00+08:00</p>
+<p>draft: true</p>
+<hr>
+<p>The part at the top wrapped in &mdash; is the post&rsquo;s configuration information, used to define metadata such as the title, publication time, whether it is a draft, tags, and table of contents. The body can be written using standard Markdown syntax, which supports common formats such as headings, lists, code blocks, and images.</p>
+<p>By adding tags and categories fields at the top, together with the theme&rsquo;s built-in archive pages, you can automatically generate a tag cloud and category list.</p>
+<p>By default, newly created articles are in draft status. You must change draft to false before they will display properly once published.</p>
+<p>Put images into the static/images/ directory, and reference them in articles using the relative path /images/xxx.png.</p>
+<p><strong>Step 5: Preview and generate static files</strong></p>
+<p>Once everything is ready, you can use the following command to start the local development server and preview the results in real time:</p>
+<p>hugo server</p>
+<p>After running the command, open http://localhost:1313 in your browser and you will see the website. After you modify and save any file, the page will refresh automatically, with no need to manually restart the service.</p>
+<p>Once you have confirmed that both the content and styles are fine, run the following command to generate the final static website:</p>
+<p>hugo</p>
+<p>Hugo will compile all content into the public/ directory. The files inside are the complete website ready for deployment—all pure HTML, CSS, and JS, with no dependency on any backend service. Publish this directory to a static website hosting platform such as Cloudflare Pages or GitHub Pages to complete deployment and go live. For details on how to deploy, you can refer to my two previous articles.</p>
+<p>If you are not satisfied with the page, you can modify the template. It is strongly recommended to use current AI programming tools such as Codex, Antigravity, or Trae to modify the template—the efficiency is very high.</p>
+<p><strong>Summary</strong></p>
+<p>Overall, the whole process is actually not complicated: install Hugo, initialize the site, install a theme, write Markdown, preview locally, generate static files, and push for deployment. Compared with traditional CMS website-building methods, the advantage of Hugo is that the content is all plain text files, which can be version-controlled with Git, and you don&rsquo;t need to worry about database and server security issues. It is particularly suitable for content-focused scenarios such as personal blogs and documentation sites.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/webmaster.html" rel="tag">Webmaster</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/7558.html"><span>← Newer</span>Resolving the 308 automatic redirect issue on Cloudflare Pages</a>
+  <a class="post-nav-link post-nav-right" href="../archives/7560.html"><span>Older →</span>My Mother Was Scammed by a Voice-Over Part-Time Job</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7570.html">Old Tree Sprouts New Buds: A Nine-Year-Old Server&#39;s Renewal Story</a><span>→</span></li>
+    <li><a href="../archives/7569.html">Tinkering with the Blog: Converting Z-Blog to Static, Moving from Windows to Linux</a><span>→</span></li>
+    <li><a href="../archives/7568.html">Practical Guide to Server Migration for Individual Webmasters: From Windows to Linux, AI Handled It All for Me</a><span>→</span></li>
+    <li><a href="../archives/7562.html">Building a Free CMS Website with PagesCMS and GitHub</a><span>→</span></li>
+    <li><a href="../archives/7561.html">Building a Free Website System with VS Code and GitHub</a><span>→</span></li>
+    <li><a href="../archives/7558.html">Resolving the 308 automatic redirect issue on Cloudflare Pages</a><span>→</span></li>
+    <li><a href="../archives/7519.html">A Guide to Building a Personal Website with Cloudflare Pages</a><span>→</span></li>
+    <li><a href="../archives/7518.html">A Guide to Building a Personal Website with GitHub Pages</a><span>→</span></li>
+    <li><a href="../archives/7347.html">Abandoning Baidu Site Search</a><span>→</span></li>
+    <li><a href="../archives/7122.html">How to Create an Anonymous Whistleblowing Website</a><span>→</span></li>
+    <li><a href="../archives/7100.html">Preventing Your Website from Being Exploited by Black Hat SEO</a><span>→</span></li>
+    <li><a href="../archives/6839.html">A Guide to Running and Maintaining a Website for Free</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

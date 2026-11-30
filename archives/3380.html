@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When developing mobile applications, should one choose Native, Web apps, or hybrid apps? The answer is that different mobile applications require different …">
+  <meta name="author" content="William Long">
+  <title>New HTML5 Development Features on iPhone5 and iOS6 | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3380.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="New HTML5 Development Features on iPhone5 and iOS6 | Moonlight Blog">
+  <meta property="og:description" content="When developing mobile applications, should one choose Native, Web apps, or hybrid apps? The answer is that different mobile applications require different …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3380.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">New HTML5 Development Features on iPhone5 and iOS6</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>New HTML5 Development Features on iPhone5 and iOS6</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-02-17">February 17, 2013</time>
+      <span aria-hidden="true">·</span>
+      17 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>When developing mobile applications, should one choose Native, Web apps, or hybrid apps?  The answer is that different mobile applications require different technologies; just choose the appropriate one.  In fact, for most mobile applications, whether enterprise mobile applications or Internet mobile applications,  HTML5-based Web technologies are sufficient for 90% of them.  In browsers on Android 4.0 and iOS 6 and above, they are already the fastest applications, faster than any native Weibo or WeChat,  with no need to update or upgrade, no need to upload to fragmented app markets,  and no need to suddenly have an app removed by Apple. Looking at the configurations of the recently released Firefox OS development phones also gives a rough idea that running most applications does not require such high specifications.</p>
+<p>Among current mainstream smart terminals,  iOS 6 still has the best level of HTML5 support,  ahead of Android and Windows Phone.As the performance of the iPhone 5 doubles once again,  and iOS&rsquo;s continuously improving canvas rendering performance,  combined with Android&rsquo;s WebGL and Win8/ WP8&rsquo;s native APIs being opened up to JavaScript,  performance is no longer the main barrier to developing excellent mobile applications.  What needs to be considered now is how to leverage the advantages of HTML5 to create applications that users will love.  Let&rsquo;s take a look below at the new features for HTML5 development on the iPhone 5 and iOS 6.</p>
+<p><strong>iPhone 5</strong>:</p>
+<ul>
+<li>New screen size</li>
+<li>New simulator</li>
+<li>What you need to do</li>
+<li>Issues</li>
+</ul>
+<p><strong>New features in iOS 6</strong>:</p>
+<ul>
+<li>File upload, access to the camera with media capture, and the File API</li>
+<li>Web Audio API</li>
+<li>Smart App Banners for native app integration</li>
+<li>CSS 3 filters</li>
+<li>CSS 3 cross-fade</li>
+<li>CSS partial image support</li>
+<li>Fullscreen support</li>
+<li>Animation Timing API</li>
+<li>Support for multi-resolution images</li>
+<li>Passbook coupons and passes delivery</li>
+<li>Storage API and changes to web applications</li>
+<li>Changes to Web View for native web apps</li>
+<li>Remote Web Inspector debugging</li>
+<li>Faster JavaScript engine and other new features</li>
+</ul>
+<p><strong>iPhone 5</strong></p>
+<p>The new iPhone 5, as well as the 5th generation iPod Touch, brings a major change for web development:screen resolution.These devices have a wide 4-inch screen, WDVGA (Wide Dual VGA) 640×1136 pixels, 326 DPI Retina Display. These devices have the same width as the iPhone 4/4S but are 176 pixels taller.</p>
+<p><strong>New Simulator</strong> </p>
+<p>  Xcode 4 iOS Simulator including the iPhone 5 emulator</p>
+<p>The new Xcode 4 (Mac AppStore ) includes the updated iPhone simulator. The new version of the iPhone simulator has three options: </p>
+<ul>
+<li>iPhone: iPhone 3GS, iPod Touch 1st and 3rd generation</li>
+<li>iPhone Retina 3.5“: iPhone 4, iPhone 4s, iPod Touch 4th generation</li>
+<li>iPhone Retina 4“: iPhone 5, the 5th generation iPod Touch</li>
+</ul>
+<p>The new simulator also includes the new Maps application that replaces Google Maps and Passbook k.</p>
+<p><strong>What you need to do for the new device</strong></p>
+<p>Normally, if your website/app is optimized and can scroll vertically,  there shouldn&rsquo;t be any problems. In the same viewport, icons and iPhone 4/4S technology should work properly. But when iOS is updated, the Web View is also updated: this means all native web apps,  such as PhoneGap/Apache Cordova apps and pseudo-browsers,  such as Google Chrome on iOS, are also updated. However, if your solution is highly relevant, then there may be a problem,  look at the following example, the Google Maps website on iPhone 4 and iPhone 5.Since this is said to be a constant height, the status bar is not hidden,  and there is a blank bar at the bottom.  </p>
+<p>  if you designed a Google Map with a specific height. As you can see (the image on the right comes from iPhone 5), there is a white bottom bar and the URL address bar cannot be hidden,  because there is not enough content.</p>
+<p>If you are using responsive web design, you should not have too much trouble,  usually, RWD techniques use width rather than height as a condition.</p>
+<p><strong>Device detection</strong></p>
+<p>At the time of writing this article, there was no iPhone 5 on the market yet. There is no way to detect iPhone 5 on the server side. The user agent is only iPhone with iOS 6 system,  as well as iPhone 4S and iPhone 5 with iOS 6 system using exactly the same user agent.</p>
+<p>Mozilla/5.0 (iPhone;CPU iPhone OS 6_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25</p>
+<p> Therefore, the only way to detect a 4-inch iPhone device on the client side is to use JavaScript or media queries. Keep in mind that these devices have a height of 1136 pixels, but what we are talking about here is CSS pixels (resolution-independent pixels) at roughly 568 pixels in height, which is half of those device pixels.</p>
+<p>isPhone4inches = (window.screen.height==568);</p>
+<p>Using CSS media queries and responsive web design techniques,  we can detect iPhone 5 with:</p>
+<p>@media (device-height: 568px) and (-webkit-min-device-pixel-ratio: 2) {</p>
+<p>/* iPhone 5 or iPod Touch 5th generation */</p>
+<p>}</p>
+<p><strong>Home screen webapps</strong></p>
+<p>The home screen webapps issue seems to be quite serious. I have already reported this issue, and under the NDA there has been no answer from Apple yet.</p>
+<p> When you add a website&rsquo;s homepage to the screen, a web app that supports the apple-mobile-web-app-capable meta tag only works in iPhone 3.5“ emulation mode (it does not take the full height into account). </p>
+<p> The black bars can be seen in the image. This is the default full-screen webapp on iPhone 5 and the new iPod Touch.</p>
+<p>If the operating system is uncertain whether it supports a wider screen,not giving the web app an extended height is a good idea. If you provide an apple-touch-startup-image of 640×1096, iPhone 5 will resize it to 640×920 and place it on the home screen.</p>
+<p>The solution is that you need to forget the viewport&rsquo;s width=device-width or width=320. If no viewport is provided, webapps will work normally.Similarly, if you use other attributes instead of width, it works the same way,  If you don&rsquo;t want the viewport to default to 980px, you can do this:</p>
+<meta name="viewport" content="initial-scale=1.0">
+<p>Or even if you want to specify a width different from 320, you can do this:</p>
+<meta name="viewport" content="width=320.1">
+<p>Without touching the viewport, the following script can also achieve the goal:</p>
+<p>if (window.screen.height==568) { // iPhone 4&quot;</p>
+<p>document.querySelector(&ldquo;meta[name=viewport]&rdquo;).content=&ldquo;width=320.1&rdquo;;</p>
+<p>}</p>
+<p>If the program&rsquo;s startup image is 640×1096,  and you want to use different images on different devices, you can use media queries. Some reports say that you need to name the startup image like a native app, as “Default-568h@2x.png”, but that is incorrect. However, you can name it that way if you want. But the size attribute is completely ignored.</p>
+<p>You can use media queries to provide different startup images:</p>
+<p>&lt;link href=&ldquo;startup-568h.png&rdquo; rel=&ldquo;apple-touch-startup-image&rdquo; media=&quot;(device-height: 568px)&quot;&gt;</p>
+<p>&lt;link href=&ldquo;startup.png&rdquo; rel=&ldquo;apple-touch-startup-image&rdquo; sizes=&ldquo;640x920&rdquo; media=&quot;(device-height: 480px)&quot;&gt;</p>
+<p>If you want to provide an alternative version for low-resolution devices,  then you can use WebKit&rsquo;s device pixel ratio condition. If you&rsquo;re wondering why it&rsquo;s 568px and not 1136px,  remember that we&rsquo;re using CSS pixels and the pixel ratio of these devices is 2.</p>
+<p>Another issue is whether, after purchasing a new device, iTunes will once again install shortcut icons from the backup; this is unclear</p>
+<p><strong>iOS 6 and HTML5 Development</strong></p>
+<p>iOS 6 is offered as a free update for every iOS 5 device, except the first-generation iPad,so we will see that this version browses the web really fast,and the iPad market is segmented for the first time. The survey results below apply to all iOS devices upgraded to iOS.</p>
+<p><strong>File Management Issues</strong></p>
+<p>The Safari browser on iOS 6 supports file uploads and has<a href="http://www.w3.org/TR/html-media-capture/" target="_blank" rel="noopener noreferrer">HTML Media Capture</a>
+partial support. A simple file upload will ask the user to input a file from the camera or photo album,as you can see in the figure. I really like that Safari shows an image preview instead of a temporary file name.</p>
+<p>&lt;Single file</p>
+<p>We can also use the new HTML5 boolean attribute to request multiple files. In this case, the user does not have to use the camera as the source.</p>
+<p>Multiple files</p>
+<p> We can use file upload to access the camera and photo album</p>
+<p>Although there is no way to force the use of the camera, we can use the accept attribute to specify only the images or videos we want to capture.</p>
+<p>does not support other file types, such as audio, Pages documents, or PDF files. Nor is there getUserMedia camera live streaming support.</p>
+<p>What can you do once you have image and video selection?</p>
+<ul>
+<li>Upload via multipart POST form submission</li>
+<li>Use <a href="http://www.w3.org/TR/XMLHttpRequest/" target="_blank" rel="noopener noreferrer">XMLHttpRequest</a>
+ 2 AJAX upload (with even progress support)</li>
+<li>Use the  <a href="http://www.w3.org/TR/FileAPI/" target="_blank" rel="noopener noreferrer">File API</a>
+  ; in iOS 6, JavaScript is allowed to directly read the byte count and manipulate files on the client side.  <a href="http://www.html5rocks.com/en/tutorials/file/dndfiles/" target="_blank" rel="noopener noreferrer">HTML5ROCKS</a>
+  has a great API example.</li>
+</ul>
+<p><strong>Web Audio API</strong></p>
+<p>HTML5 game developers should love it! <a href="http://www.w3.org/TR/webaudio/" target="_blank" rel="noopener noreferrer">Web Audio API</a>
+ makes its first appearance in mobile browsers. This JavaScript API allows us to process and synthesize audio. If you have never played with low-level audio,  API may seem a bit strange, but after a while it is not hard to understand. Likewise, <a href="http://www.html5rocks.com/en/tutorials/webaudio/intro/" target="_blank" rel="noopener noreferrer">HTML5ROCKS</a>
+ has a good article on getting started with the Audio API.</p>
+<p>For more information and news about the API, see <a href="http://www.html5audio.org/" target="_blank" rel="noopener noreferrer">http://www.html5audio.org</a>
+</p>
+<p><strong>Smart App Banners</strong></p>
+<p>Website or native app? If we have both,  we can now connect our website with our native app. With Smart App Banners, when a website has an associated native app, Safari can display a banner.If the user has not installed this application, an &ldquo;Install&rdquo; button will be displayed,  or if it is already installed, a &ldquo;View&rdquo; button will be displayed to open it. We can also send parameters from the web to the native application. For example, opening the native application at the same location as the content the user is viewing on the website.</p>
+<p>To define a smart app banner, we need to create a meta tag with name=&ldquo;apple-itunes-app&rdquo;. First, we need to go to <a href="http://itunes.apple.com/linkmaker/" target="_blank" rel="noopener noreferrer">iTunes Link Maker</a>
+ to search for our application and application ID.</p>
+ <meta name="apple-itunes-app" content="app-id=9999999"> 
+<p>We can use app-argument to provide a string value; if we join the <a href="http://www.apple.com/itunes/affiliates/" target="_blank" rel="noopener noreferrer">iTunes Affiliate Program</a>
+,  we can also add affiliate data to the same meta tag data </p>
+<meta name="apple-itunes-app" content="app-id=9999999, app-argument=xxxxxx">
+<meta name="apple-itunes-app" content="app-id=9999999, app-argument=xxxxxx, affiliate-data=partnerId=99&siteID=XXXX">
+<p>The banner needs to be 156 pixels (312 on hi-dpi devices) at the top, until the user clicks on the content below or the close button,  only then will your website display its full height. It is like an HTML DOM object, but it is not a real DOM. </p>
+<p>With Smart App Banners,  the browser automatically invites users to install or open the native app</p>
+<p>Within seconds, while the banner displays a “loading”  animation, the system verifies that the app is valid for the current user&rsquo;s device and the App Store. If it is invalid, the banner automatically hides—for example,  if it is an iPad-only app,  you are browsing on an iPhone, or the app is only available in the German App Store while your account is in the United States.</p>
+<p><strong>CSS 3 Filters</strong></p>
+<p><a href="https://dvcs.w3.org/hg/FXTF/raw-file/tip/filters/index.html" target="_blank" rel="noopener noreferrer">CSS 3 Filters</a>
+  are a set of image operations; we can use CSS features such as grayscale,  blur, drop shadow, brightness, and other effects. These features are applied before the content is displayed on the screen. We can use spaces to apply multiple filters.</p>
+<p>Here you can try a good  <a href="http://html5-demos.appspot.com/static/css/filters/index.html" target="_blank" rel="noopener noreferrer">demo</a>
+ . A simple example, for instance:</p>
+<p>-webkit-filter: blur(5px) grayscale (.5) opacity(0.66) hue-rotate(100deg);</p>
+<p><strong>CSS 3 cross-fade</strong></p>
+<p>Starting with iOS 6, some new <a href="http://www.w3.org/TR/2011/WD-css3-images-20110217/#cross-fade-function" target="_blank" rel="noopener noreferrer">CSS Image Values</a>
+ are supported, including the cross-fade feature. With this feature, we can place two images in the same spot with different degrees of transparency, and it can even be part of a transition or animation.</p>
+<p>A simple example:</p>
+<p>background-image: -webkit-cross-fade(url(&ldquo;logo1.png&rdquo;), url(&ldquo;logo2.png&rdquo;), 50%);</p>
+<p><strong>Full-screen in Safari</strong></p>
+<p>In addition to the chrome-less home screen meta tag, the iPhone and iPod Touch (but not the iPad) now support full-screen mode windows. This is perfect for immersive experiences such as games or multimedia applications. There is no way to force full-screen mode; it must be initiated by the user (the last icon on the toolbar). However, we can invite the user to move to the window, and press the on-screen full-screen icon to activate our application. If we mix in some touch event handling, we can hide the URL address bar to provide a good interface, until the user leaves full-screen.</p>
+<p> Full-screen navigation on iPhone and iPod Touch</p>
+<p>You will always find two or three buttons covering the bottom; you should know  which is the back button, the optional forward button, and cancel full screen.</p>
+<p>You can use the onresize event to detect whether the user has switched to full screen.</p>
+<p><strong>Animation Timing API</strong></p>
+<p>Game developers are in luck. iOS 6 supports the  <a href="http://www.w3.org/TR/animation-timing/" target="_blank" rel="noopener noreferrer">Animation Timing API</a>
+  ,  also known as requestAnimationFrame,  a new way to manage JavaScript-based animations. Here is a good demo; for a more detailed explanation, see  <a href="http://paulirish.com/2011/requestanimationframe-for-smart-animating/" target="_blank" rel="noopener noreferrer">Paul Irish&rsquo;s blog</a>
+  .</p>
+<p>CSS Image Set, which is not part of any standards group. This is a new image feature; an image set accepts a set of additional conditions or images.With this new feature,  we no longer need to use media queries to define different images for different resolutions. The working syntax is:</p>
+<p>-webkit-image-set(url(low.png) 1x, url(hi.jpg) 2x)</p>
+<p>It works just like a CSS background image.  With this new syntax, we can have sharper multi-resolution image clarity,  so we don&rsquo;t need to use media queries and background-size values.</p>
+<p><strong>Passbook</strong> </p>
+<p>Passbook is a new iOS app, a virtual container,  such as passes, tickets, coupons, membership cards, gift cards. As a web developer, you may want to offer users coupons, tickets,  an e-ticket for your next flight, or a loyalty card.</p>
+<p>Apple allows websites to offer such passes without requiring a native app.</p>
+<p>To provide passes on your website,  you need to use the application/vnd.apple.pkpass MIME type or send them via email.</p>
+<p>Apple provides a tool,  that lets you quickly install, package, and customize signed passes on your server, which may include the current user&rsquo;s information.</p>
+<p>The files to pass along are simply a JSON metadata file and a pair of images. We need to package the files and sign them. Unfortunately, to sign a pass, we need Apple&rsquo;s signature, which means web developers need an iPhone Developer Program account ( $99/year). If you receive notification that it has been signed, you can put it on your own website.</p>
+<p>One of the powerful features of passes is that once installation is complete, and through the push notification service,  you can provide some web services to users and push message reminders.  The operating system will call your web service to update the pass information.</p>
+<p>More Passbook information can be found at developer.apple.com</p>
+<p><strong>Storage API and web application updates</strong></p>
+<p>There are no new storage APIs. There is no Indexed Database support. However, there are some changes you should consider:</p>
+<ul>
+<li>The application cache limit has been increased to 25MB.</li>
+<li>Chromeless web applications (using the apple-mobile-web-app-capable meta tag) now have their own storage sandbox. This means that even if they come from the same domain, web apps from the home screen will each have their own persistent local storage and SQL storage. Even if you install the icon multiple times, each icon will have its own sandbox.While this is good news,  but if you pass information from the website to the home screen widget via storage,  it could also be a problem. See George Henner&rsquo;s  <a href="http://www.nsbasic.com/blog/?p=928" target="_blank" rel="noopener noreferrer">article</a>
+  .</li>
+<li>There is a new undocumented meta tag that can be used on any website (the apple-mobile-web-app-capable meta tag), allowing us to define a different title for the home screen icon. As you may know,  by default Safari limits the document title to 13 characters. Now we can define an alternative title for use on the home screen</li>
+</ul>
+<meta name="apple-mobile-web-app-title" content="My App Name">
+<p>I also found that apple-mobile-web-app-orientations accepts possible values of portrait, portrait-upside-down, landscape-right, landscape-left, portrait-any.</p>
+<p><strong>Web View Update</strong></p>
+<p>Javascript runs 3.3 times slower on Web View (pseudobrowsers, PhoneGap/Cordova applications, embedded browsers) than on Safari (or rather, the Nitro engine in the Safari browser is 3.3 times faster for web applications).</p>
+<p>We can find some other good news:</p>
+<ul>
+<li>debugging of web applications with Remote Web Inspector</li>
+<li>a new boolean property called supressesIncrementalRender ing, which improves the partial rendering mechanism. I believe this feature is very useful for reducing the perceived loading time of web pages.</li>
+<li>a new boolean feature called WebKitStoreWebDataForBacku p in info.plist,  where we can define the locations we want to store in local storage and Web SQL databases for backup, such as in iCloud. This issue had already appeared in iOS 5.01, and now it is resolved</li>
+<li>Changes to the developer agreement seem to restrict parsing HTML and JS to only using the native WebView. This is good, if someone from Apple can confirm it. Internally, the WebKit engine is the only engine capable of downloading and executing new code,  ensuring the same expected application behavior.If you don&rsquo;t download code from the web, you can use your own engine. This may open a door&hellip; such as providing our own engine, for example, WebGL support.</li>
+</ul>
+<p><strong>Remote debugging</strong></p>
+<p>This is a huge change for web developers. For the first time, Safari on iOS includes an official Remote Web Inspector. Therefore, <a href="http://www.iwebinspector.com/" target="_blank" rel="noopener noreferrer">iWebInspector</a>
+ or the Weinre tool  will become obsolete because of this version. The remote debugger can work with the simulator or with a device connected via USB.</p>
+<p>To start a remote inspection session, you need to use the desktop <a href="http://www.apple.com/safari/" target="_blank" rel="noopener noreferrer">Safari 6 browser</a>
+ . This is the bad news: you can only debug your web app on a Mac desktop computer.This is a silent change,  but Safari for Windows no longer exists,  so it stays at 5.x. Therefore, only with a Mac OS computer can you start (at least officially for now)  web debugging sessions on your iOS device.</p>
+<p>For security reasons, you need to first enable the Web Inspector under &ldquo;Settings&rdquo; &gt; &ldquo;Safari&rdquo; &gt; &ldquo;Advanced&rdquo;. The new inspection method means the old JavaScript console is no longer available.</p>
+<p>  You can start a debugging session:</p>
+<ul>
+<li>in the Safari window on your iOS device or simulator</li>
+<li>in a chrome-less webapp installed on your iOS device or simulator</li>
+<li>using a Web View native application, such as an Apache Cordova/PhoneGap app.</li>
+</ul>
+<p>When it comes to native applications, you can only inspect applications installed on the device by Xcode ( your own application). Therefore, there is no way to inspect Google Chrome on iOS from a website.</p>
+<p> If you are using Webkit Inspector connected to Safari 5 or Chrome, you will see a completely redesigned version of the Inspector in Safari 6 based on the native development UI of Xcode. Using the Inspector debugging session, you can:</p>
+<ul>
+<li>view real-time changes to HTML and CSS</li>
+<li>access your storage: cookies, local storage,  session storage and SQL databases</li>
+<li>review and profile web applications, including network requests,  layout and rendering, and performance reports for JavaScript and events. This is a big step forward in terms of performance tools.</li>
+<li>Search your DOM</li>
+<li>View all errors and warnings in one place</li>
+<li>Manage your workers (threads)</li>
+<li>Manage JavaScript breakpoints and set breakpoints on uncaught exceptions.</li>
+<li>Access the console and execute JavaScript</li>
+<li>Debug JavaScript code</li>
+<li>Touch inspection: there is a small hand icon in the inspector,which lets you touch on the device and find DOM elements in the inspector.</li>
+</ul>
+<p>Good job Apple, we have been waiting for this on iOS for a long time. Apache Cordova users should like this feature too.</p>
+<p><strong>Other smaller updates</strong></p>
+<ul>
+<li>Apple claims to have a faster JavaScript engine. It seems to be true.In the SunSpider test, JavaScript performance on iOS 6 improved by 20% compared to iOS 5.1 on the same device.</li>
+<li>Google Maps is no longer available on iOS 6; now <a href="http://maps.google.comredirects" target="_blank" rel="noopener noreferrer">http://maps.google.comredirects</a>
+ to the Google Maps website instead of the native app. Therefore there is a new URL scheme, maps, which opens the new native Maps application. The syntax is maps:?q=<query>, query can be a search term or latitude and longitude (comma-separated). To launch route navigation, the parameters are: maps:?saddr=<source>&amp;daddr=<destination>.</li>
+<li>XHR2: Now XMLHttpRequestProgressEvent gets support for</li>
+<li>the autocomplete attribute&rsquo;s input follows the DOM specification</li>
+<li>Mutation Observers from DOM4 have been implemented.You can use the WebKitMutationObserver constructor  to capture DOM changes</li>
+<li>Safari no longer always creates a hardware-accelerated layer for elements using -webkit-transform:preserve-3d, and we should stop using it.</li>
+<li>Through the Selection API of window.selection</li>
+<li>The <keygen> element</li>
+<li>Canvas updates: createImageData has one parameter,  Two new features are now ready,  Use webkitGetImageDataHD and webkitPutImageDataHD to provide high-resolution images.</li>
+<li>Updated SVG processor and event constructors</li>
+<li>New CSS viewport-related measurements: VH (viewport height), VW (viewport width) and VMIN (the minimum between VW and VH)</li>
+<li>CSS3 Exclusions and CSS Regions were offered in Beta 1, but they were removed in the final version. This is a shame, although they were too new and not mature enough.</li>
+<li>iCloud tabs. You can sync your tabs across all devices, including Mac computers, iPhone and iPad. So, the same URL will be available across all devices. Be careful with mobile web architecture!</li>
+</ul>
+<p><strong>We are still waiting for</strong></p>
+<p>There are some things we still need to wait for the next version, such as:</p>
+<ul>
+<li>IndexedDB</li>
+<li>File System API</li>
+<li>Performance Timing API</li>
+<li>WebRTC and getUserMedia</li>
+<li>WebGL is still disabled</li>
+<li>Orientation Lock API for games/immersive applications</li>
+<li>Native APIs for integrating Facebook and Twitter accounts,  so we can automatically use the current operating system user&rsquo;s credentials,  instead of forcing users to log in again.</li>
+</ul>
+<p><strong>Final Thoughts</strong></p>
+<p>Safari on iOS 6 is a big step forward for <a href="http://itindex.net/" target="_blank" rel="noopener noreferrer">HTML5 development</a>
+ debugging tools, new APIs, and better JavaScript performance. However, I must say, Apple still forgets to update documentation and communicate properly with web developers. </p>
+<p>Source: <a href="http://itindex.net/" target="_blank" rel="noopener noreferrer">IT瘾</a>
+ submission, original text translated from: <a href="http://mobile.dzone.com/articles/new-iphone-5-and-ios-6" target="_blank" rel="noopener noreferrer">New iPhone 5 and iOS 6 Features for HTML 5 Developers</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/iphone.html" rel="tag">Iphone</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3379.html"><span>← Newer</span>Facebook Hacked</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3381.html"><span>Older →</span>Data Shows: Usage Rate of &#34;Jike Search&#34; Is Almost Zero</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3014.html">How to Develop a Successful iPhone Game</a><span>→</span></li>
+    <li><a href="../archives/7290.html">Apple&#39;s iPhone 15 series models officially open for pre-order</a><span>→</span></li>
+    <li><a href="../archives/7288.html">Foreign Ministry responds: Apple phones are not banned</a><span>→</span></li>
+    <li><a href="../archives/7281.html">iPhone Users Spend 7.4 Times More on Apps Than Android Users on Average</a><span>→</span></li>
+    <li><a href="../archives/7250.html">Apple responds to earthquake warning feature.</a><span>→</span></li>
+    <li><a href="../archives/7005.html">Security Tips for Using iPhone Apps</a><span>→</span></li>
+    <li><a href="../archives/6987.html">Apple releases official iOS 16.1.1: AirDrop no longer accepts incoming transfers by default</a><span>→</span></li>
+    <li><a href="../archives/6957.html">Woman Rides Roller Coaster, iPhone Detects Crash and Automatically Calls Emergency Services</a><span>→</span></li>
+    <li><a href="../archives/6926.html">The iPhone 14 series has a hot debut, and Cook expressed his feelings late at night.</a><span>→</span></li>
+    <li><a href="../archives/6863.html">Huawei&#39;s exit leaves Apple alone at the top of China&#39;s high-end phone market</a><span>→</span></li>
+    <li><a href="../archives/6733.html">The new iPhone SE is priced starting at 3,499 yuan in China.</a><span>→</span></li>
+    <li><a href="../archives/6732.html">Apple stops selling iPhone in Russia</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

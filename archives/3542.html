@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Internet has its own logic of development. By understanding its underlying patterns, we can effectively grasp the direction of innovation, gain structural …">
+  <meta name="author" content="William Long">
+  <title>The Logical Framework of Internet Development | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3542.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The Logical Framework of Internet Development | Moonlight Blog">
+  <meta property="og:description" content="The Internet has its own logic of development. By understanding its underlying patterns, we can effectively grasp the direction of innovation, gain structural …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3542.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The Logical Framework of Internet Development</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>The Logical Framework of Internet Development</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-07-23">July 23, 2013</time>
+      <span aria-hidden="true">·</span>
+      18 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The Internet has its own logic of development. By understanding its underlying patterns, we can effectively grasp the direction of innovation, gain structural analysis and cognition of random innovation, and clearly understand its development direction and shortcomings. Through sorting out and discussing Internet applications, we demonstrate part of this development logic.</p>
+<p>First, a bit of common sense.</p>
+<p>On Sina Weibo, tens of thousands of posts are published every second. Some are commented on and forwarded, appearing before countless unknown netizens. Our cities are the same: hundreds of thousands or even millions of citizens leave home in the morning and rush to every corner of the city to begin their day, and in the evening they cross the city once again and return home. The city&rsquo;s vast transportation network supports the frequent flow of people and sustains the city&rsquo;s prosperity. The massive data dissemination of social networks is even more inseparable from an efficient information dissemination system. FB and Sina Weibo, as social networks, are like beautiful cities that we know well, while the information dissemination system, like the city&rsquo;s transportation system, silently supports the development and growth of social networks and cities. The information dissemination system and social networks are two completely different concepts, and confusing the two is a misunderstanding held by many.</p>
+<p>We believe that the development logic of the Internet is also like the three primary colors: through the deduction of three basic modules, most Internet applications can be described. These three modules are information production, information dissemination, and information reception. We will first briefly discuss these three modules, and then interpret specific cases.</p>
+<p>**Basic Modules**</p>
+<p>The first is the display category: how information is displayed before us is the first step in disseminating and processing it.This type of innovation can be divided into two aspects: software and hardware. Software refers to innovation in content arrangement methods, such as Flipboard magazine, Pinterest waterfall flow, Win8 grid, Weavepic that displays according to image logic, 3D, showcase browsing, infinite zoom, multi-layer page display, etc. Hardware aspects include resolution, size, curved screens, multi-screen display, projection, wearable equipment, etc.The forms of information we come into contact with are roughly text, sound, images, and video, and information production refers to the applications that generate the above content. In terms of text, there are input methods, Internet buzzwords, long Weibo, design poetry, third-party comments, etc.; in terms of sound, there are WeChat, Papa, Changba, voice Weibo, etc.; for images, there are camera applications and image processing applications, Instagram, Meitu Xiuxiu, sticker emoticons, etc.; for video, there are selfies, Vine is relatively rare. This is the software aspect, while the hardware aspect includes motion sensing, sensors and smartphones, Google Glass, Lumia, Leap Motion, Haidian Bridge traffic conditions, dang! dang! dang!.</p>
+<p>At this point, we can already carry out methodical innovation. For example, in display, add a timeline, with different preset templates displayed at different time points to satisfy different content presentation in different contexts. In text, it is innovation in typesetting, modularization of text, consideration of comment content, more convenient mixed arrangement of text and images, GIFs, sound and video, to satisfy the current demand for fast, interactive reading. Make images motion-based, make videos image-based, and highlight the movement of specific objects in video processing, so as to satisfy different information needs according to video characteristics. Innovations that can lower the threshold for Internet users&rsquo; information production can basically conform to the general direction of current Internet users&rsquo; needs and will not lead to directional errors.</p>
+<p>The information dissemination system is the core of innovation at the current stage.There are many ways to disseminate information, such as one-to-many, the relationship between bloggers and followers on Weibo, public accounts on WeChat, the repost networks of Weibo, and keyword propagation—this is one-to-unknown-many. If it is one-to-many acquaintances, there are Moments, Weibo groups, and so on; one-to-one includes private messages, WeChat, @ mentions, Momo, and so on; one-to-unknown-one includes targeted publishing. Multiple dissemination methods form an information dissemination system that maintains the effective spread of information. It is just like the transportation system in a city, where subways, buses, taxis, and private cars serve different mobility needs.</p>
+<p>Finally, there is the information receiving module. Information is seen by us on Weibo, WeChat, maps, browsers, Taobao, and app markets, and this is also the battle for entry points. However, we know that information appears at the endpoints of dissemination channels; wherever the dissemination channel is, information will appear there. Therefore, the original meaning of the battle for entry points should be the possession of dissemination channels. In the social media stage, channels are dynamic and uncontrollable. When you post a Weibo message, you do not know who will repost it or which groups of people this Weibo message will be disseminated to. The dynamism of dissemination channels leads to the variability of entry points, and the existing way of thinking in the battle for entry points is problematic. The personal information processing center will be the interface of the information receiving module. Sohu Browser and news terminals like NetEase have such prototypes. In terms of hardware, it is about which terminals information is displayed on—smartphones, smart home appliances, cars, wearable hardware, motion-sensing devices, and so on. This extends the discussion to the mobile Internet and the Internet of Things. The logic of the Internet&rsquo;s development is coherent.</p>
+<p><strong>Decomposition of applications</strong></p>
+<p>We can use these three basic modules, like building blocks, to interpret Internet applications.Successful innovation is being able to satisfy some need of users. Today, users are simultaneously producers, consumers, and disseminators. For example, when taking a photo or checking in, they produce the photo and check-in information, and at the same time disseminate that photo and check-in information to their friends and followers. There are two ways to understand this: I share a photo with friends and we communicate and interact—this is a social activity; alternatively, I use the photo to build a dissemination network. Perhaps only a few friends happen to see it, and those who see it may not necessarily interact with me about the photo, but through such a dissemination system I effectively spread the photo to a specific group of people.</p>
+<p>We can look at Meitu Xiuxiu and Jiepang. First, can they let users conveniently take photos, retouch them, and easily produce information? Can Jiepang let people quickly check in and tag contexts? Once this problem is solved, different dissemination channels are chosen according to the needs being satisfied. Photo sharing represents different meanings in different need contexts—it may be recording, showing off, communicating, being funny, and many other things. This leads to different choices in dissemination paths: classifying the groups with whom one shares in order to share in a targeted way, letting photos spread within circles of acquaintances or among family members, tagging photos and sharing according to tags, and so on, to satisfy different needs. The same applies to Jiepang. In addition to setting different dissemination channels according to different users, the other side of sharing is information acquisition. We use tags to disseminate our own content, and at the same time content we are interested in can also be received conveniently. When I tag a women&rsquo;s clothing store, I enter a dissemination network tagged with women&rsquo;s clothing. In this network, I can establish connections with related people, directly view the store&rsquo;s pictures, reviews, and discount information, or ask the shop owner for the specific address.</p>
+<p>I also envisioned such a scenario: in the morning on the subway or bus, you open an app and enter what you ate for breakfast—bread, steamed bun, or noodles—thus establishing a communication channel themed around &ldquo;what you had for breakfast.&rdquo; Within that channel, you receive morning fun facts and amusing stories, or get statistics on the number of people within one carriage or one kilometer, and engage in various interactions such as bread-versus-steamed-bun-versus-noodles game battles. This is a template that can be extended by analogy to many other cases.</p>
+<p>Let us extend the building blocks a bit further. We discussed earlier that both the hardware for publishing and receiving information can be realized through smart terminals such as mobile phones, so our discussion can be shifted into the realm of the mobile Internet. The PC Internet and the mobile Internet are essentially the same; their homogeneity far outweighs the differences that are proclaimed. To discuss the mobile Internet, one must talk about O2O, which we divide into two parts: Offline 2 Online and Online 2 Offline. The migration from offline to the Internet lies in gaining greater dissemination influence through the Internet and providing users with a better consumption experience; the migration from the Internet to offline lies in finding the right time and place to match one&rsquo;s own needs. To do O2O, the first thing to consider is whether the two groups of people—offline and online—miss transaction opportunities due to the two factors of time and place, such as taxis, venues, and technicians&rsquo; service hours. If so, doing O2O helps the two parties communicate information and creates transaction opportunities. The other case is that communication between the two parties achieves a better consumption experience—checking the specific conditions of a venue, making reservations, selecting seats and ordering, and so on.Once the target users&rsquo; needs are confirmed, the next step is the Offline 2 Online process. You can use a mobile phone, or if you think more broadly, smart terminals and sensor-type devices, to simplify the information production steps of Offline and get online quickly. What follows is the choice of a dissemination system—how to match Offline and Online information. Different needs require different dissemination channels: WeChat is one option, tagged dissemination channels are another, and one-to-many broadcast dissemination also counts as one. This is the rough framework of O2O. If you dig deeper, O2O can be regarded as a subdivided channel on Weibo.</p>
+<p>O2O is closely related to e-commerce, so let&rsquo;s move on to Taobao. For a transaction to be completed, first everyone must be able to meet together—that is, a trading opportunity; the second step is reaching agreement on the value and price of the goods; finally, the deal is closed, payment is made, and the goods are taken. Taobao&rsquo;s value lies in providing trading opportunities, bringing traffic to stores, and facilitating negotiation between stores and consumers. Yet this ability to provide trading opportunities is disappearing from Taobao. In the social media stage, consumers can easily establish dissemination channels based on their own needs—for example, by creating a tag for sneakers. Through this tag, I can obtain a large amount of information about sneakers, including a huge number of sellers. Not only that, after selecting a few general styles, I can again establish dissemination channels tagged by those styles, easily collect value evaluations of those styles, and form a more accurate judgment about sneakers. The information provided by the relevant dissemination channels is more detailed, accurate, and personalized according to the specific context of users&rsquo; needs and the differences in those needs. Second, the evolution of the relationship between suppliers and consumers, and the expansion of the C2B form, are also a major shock to existing stores. The foundation and ability of Taobao to maintain its commercial ecosystem are gradually being dismantled, and Taobao&rsquo;s decline will be unavoidable.</p>
+<p>Let&rsquo;s talk about Weibo and WeChat.Weibo has a complete information dissemination system—one-to-one, one-to-many, keywords, reposts, and so on—while WeChat has one-to-one and one-to-many public accounts. As I compared earlier, Weibo is like a city&rsquo;s transportation system, whereas WeChat is a taxi; the two are no longer on the same level in terms of information dissemination efficiency. WeChat&rsquo;s one-to-one is like a taxi going point-to-point, direct and effective; its one-to-many public accounts are like taxi pooling—there&rsquo;s content I need, but I have to put up with some junk information. To pool a ride, you have to endure detours. When a public account sends too much information, it&rsquo;s like over-pooling: after dropping off the passengers in the east of the city and then the west, it&rsquo;s finally the turn of you in the south. Such efficiency is worse than taking the bus—just follow the information sources directly on Weibo. All the effects achieved by WeChat&rsquo;s dissemination system can be achieved on Weibo, even better. Speaking of CRM, if on WeChat users still need to follow a specific airline or bank, then on Weibo wouldn&rsquo;t it be more effective for me to post an inquiry and @ them? And if I want to receive their new services, then on Weibo I can set up a group for myself and put all my relevant service providers—official accounts for cars, banks, home appliances, etc.—into it. The information they post is all stored there, and users can check it when interested—isn&rsquo;t that less of a disturbance to users? Do you read every message sent on WeChat? At least I see too many simply ignored. Sina Weibo has ignored its own dissemination system and become addicted to social networking. WeChat has already demonstrated the importance of a dissemination system through examples. WeChat&rsquo;s various current innovations—like taking a taxi to deliver drinks—cannot compare in information dissemination efficiency with the entire transportation system.</p>
+<p><strong>Application Innovation, Media Transformation</strong></p>
+<p>Those who feel channel changes most directly should be the various magazines. Let&rsquo;s see how IT media will transform.</p>
+<p>In social media, everyone is a writer, everyone is a disseminator, and at the same time a user of information. For writers, they can directly face a large number of users, and writers can gain attention and reposts with their own views (which in effect is recognition of their thinking patterns); that is to say, writers have the ability to influence certain segmented dissemination channels (because everyone is a disseminator), and this is precisely where the confidence of self-media lies. The numerous self-media can quickly respond to users&rsquo; reading needs, react swiftly to events, offer interpretations from multiple angles, and interact directly with users. Articles have become short, plain and fast, quick in pace and high in output, and are submerged as soon as they are read. Articles are also self-driven to become a kind of fast-moving consumer good.</p>
+<p>Because of the natural existence of self-media, users can also directly obtain enough information within their own dissemination systems, without needing to go through traditional media anymore. Writers, who were originally the competitive strength of the media, become self-media overnight and turn into the media&rsquo;s competitors, and users also bypass the media to communicate and interact directly with self-media. In this way, traditional media are collusively left with no ground beneath them.</p>
+<p>The transformation of the media lies in whether it can find its own position and gain value in the new dissemination relationships. If the media can continue to provide value to self-media and users, then the transformation is half successful. So what is the user&rsquo;s need—is it to obtain information? Just as when we buy an electric drill what we need is not the electric drill but merely the hole it drills, obtaining information is not the user&rsquo;s goal; rather, they want to know “what this is all about“, and the professionalism of the media happens to be able to help users achieve this goal. The media can organize and process the content of self-media according to the true logic of events, show users the complete event, and shift from providing content to providing services.Having addressed the user side, let us now look at the value of media to self-media. As discussed earlier, self-media gains recognition from a segment of people because of its viewpoints and thinking patterns, and can thereby wield influence in certain communication channels, which is directly tied to its own value. At the same time, we know that monetizing content value is difficult, and the same is true for how self-media can monetize its content value. If media can help self-media monetize content value more efficiently, then it can reconnect self-media with users.</p>
+<p>With positioning settled, what media can do becomes easier. First is a change in the form of content organization. If media is to present an event completely, it must be able to show the event&rsquo;s causes and consequences as well as the latest current status, so that when users want to understand an event, they can take it all in at a glance. I wrote an article titled &ldquo;Smart TVs and Lifestyle,&rdquo; and after finishing it I found that several IT media outlets were doing special reports on smart TVs, but they had already finished. I clicked in to take a look and felt it was a pity they missed mine. A special report can be finished, but thinking about smart TVs will not end. The value of media lies in presenting a complete event to users, and it should therefore continuously track the events users hope to understand; otherwise, users would just go directly to self-media for the latest information. Second, what is the essence of an article? Maximizing the value of an article creates a win-win-win situation. The essence of an article does not lie in the author&rsquo;s thinking patterns, nor in whether the viewpoint is sharp, but in Shenyou. The emergence of Shenyou means dissemination, means interaction; the value of an article is nothing more than this. Therefore, media should create favorable conditions for the emergence of Shenyou: making commenting easier, dissemination simpler, comment mining more effortless, and so on. Other forms of organization should be gradually explored in practice.</p>
+<p>What media can do in monetizing content value.Information integrity and timeliness: every self-media outlet has its own thinking model and viewpoints, so its observations of a given event are sometimes very valuable—guest commentators, for instance; this model is already quite mature. Timeliness lies in the time gap in obtaining information, and this too is already quite mature: subscribed users participate in discussions of the latest viewpoints, while free users are delayed. Personalized value: when the media provides services to users, it can give priority to serving subscribed users&rsquo; topic requests, or it can organize self-media to discuss paid topics; new media can offer niche, personalized topic services. Not just topics—when the media transforms into a service provider, users will raise all kinds of demands: paying for interaction, paying for comments, self-media naming fees&hellip; and so on. The value of data: the media can turn the viewpoints from discussed articles into books or e-books. An e-book is not a simple compilation—that would be too cheap; an e-book is a data book that employs multiple forms of expression and interaction, through which users can understand and participate in events rather than merely reading. Beyond e-books, mining data to create new services is also multifaceted. The value of channels: self-media influence a portion of channels, and the media&rsquo;s own influence—both, as segmented channels, have value that can be realized.</p>
+<p>The change in the mode of information dissemination has redefined the role and status of the media; under the conditions of new technology, the media needs to rediscover its own value through new models and new positioning.</p>
+<p>The information dissemination system is the core of innovation today; the several cases above all unfold around this core. Once you understand the information dissemination system, you hold the key to social media.Although this is easy to understand, changing one&rsquo;s thinking is difficult. The word seen most often now is &ldquo;platform.&rdquo; Everyone wants to build one, anyone can build one, everyone can build one—with a casual click of the mouse, one can stumble upon a platform. This kind of platform thinking is a continuation of portal website thinking: once you control the channel, you can extend your business lines on that basis. But in the social media stage, users are both users and disseminators of products. Whoever&rsquo;s product has users simultaneously possesses channels. Users&rsquo; needs differ, and as they gather in different places, different dissemination channels are formed—hence channels flying everywhere and platforms being built all over. The platform phenomenon reflects, from another angle, the dynamic characteristics and universality of channels in the social media stage.</p>
+<p>The innovation of the Internet and its revolution against traditional industries lie in this: the Internet&rsquo;s socialized information dissemination system has greatly improved the efficiency of information production and dissemination, thereby expanding the value and functions of information. Functions that did not exist or were impossible before are now realized through the socialized dissemination system, redefining users&rsquo; original needs. We must either actively adapt to the already-changed expectations of user needs, or actively explore new needs for users, reshape the industry ecosystem, and lead industry transformation. The same is true of innovation in the mobile Internet and the Internet of Things.</p>
+<p><img src="https://static.williamlong.org/upload/3542_1.jpg" alt="互联网发展的逻辑框架" loading="lazy">
+</p>
+<p> </p>
+<p>硬件扩展</p>
+<p>Besides the information dissemination part, the other two building blocks are the production and reception of information.Information production and reception are carried out by smartphones, motion-sensing devices, wearable hardware, and the like. The chipization of hardware serves people&rsquo;s needs, and in different demand scenarios we use different information functions, with hardware being the carrier that realizes these information functions. The environments we commonly inhabit are the office, the home, the car, and so on. Hardware intelligence in such environments, or the creation of new functions through socialized dissemination systems—these are the directions for innovation. Intelligent office equipment—desks and chairs, lighting, input and output devices, atmosphere regulation, and so on; for example, desks and chairs that detect working hours, status, and physical condition, colleague-interaction displays, and the like. Under the home category there will be more variety: modules for storing information about items, modules for communication between appliances, health modules for monitoring germs or mosquitoes, and various functional sensors. The same holds for the in-car environment: according to different needs, different hardware carriers and interaction methods are chosen. Wearable hardware is flashy and cool, and this often makes us lose focus. Hardware is the carrier for satisfying some information need of people; satisfying the information need is the main thing, not the flashiness or coolness of the hardware.</p>
+<p><img src="https://static.williamlong.org/upload/3542_2.jpg" alt="互联网发展的逻辑框架" loading="lazy">
+</p>
+<p>The Internet takes the pattern of information production&mdash;&gt;dissemination&mdash;-&gt;reception as its cornerstone. Different module settings and different ways of organizing dissemination form different product forms and realize different information functions to satisfy our various needs. When the implementing subjects of the Internet extend to smartphones and smart hardware, the Internet migrates at the same time, forming the mobile Internet and the Internet of Things, and there is no essential difference in their behavioral patterns.The development of the Internet follows a strong internal logic. By applying structured thinking, we can systematically analyze applications and make application innovation follow a predictable path. Great truths are always simple—the Internet is not that complicated.</p>
+<p>Source: Contributed by sbumblebee, <a href="http://weibo.com/u/1655823927" target="_blank" rel="noopener noreferrer">author&rsquo;s Weibo</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/internet.html" rel="tag">Internet</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3541.html"><span>← Newer</span>Self-Media: The Current State and How to Play the Game</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3543.html"><span>Older →</span>A Look at the Integration of Google Blogger and Google&#43;</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7430.html">Chinese internet content is gradually disappearing.</a><span>→</span></li>
+    <li><a href="../archives/6237.html">Top 10 Electronic Tech Products That Boost Happiness</a><span>→</span></li>
+    <li><a href="../archives/4924.html">How can China&#39;s Internet develop in a healthy way?</a><span>→</span></li>
+    <li><a href="../archives/4472.html">Top 10 Pretentious Buzzwords of China&#39;s Internet in 2015</a><span>→</span></li>
+    <li><a href="../archives/4436.html">The Fifteen Worst Tech Products in History</a><span>→</span></li>
+    <li><a href="../archives/4331.html">Follow Your Personality to Start a Business</a><span>→</span></li>
+    <li><a href="../archives/4329.html">Refuting the Geography Theory of Entrepreneurship: Entrepreneurship Is Ultimately About People</a><span>→</span></li>
+    <li><a href="../archives/4261.html">Is the Internet Really Booming?</a><span>→</span></li>
+    <li><a href="../archives/4203.html">Internet Plus: Are You Still Playing with Concepts?</a><span>→</span></li>
+    <li><a href="../archives/4137.html">How has the media been transformed over 10 years of Internet change?</a><span>→</span></li>
+    <li><a href="../archives/4119.html">Outlook for China&#39;s Internet Development in 2015</a><span>→</span></li>
+    <li><a href="../archives/4117.html">Nine Major Trends in China&#39;s Internet Development in 2015</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

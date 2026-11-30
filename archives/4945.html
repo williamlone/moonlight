@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="On April 10, news of a &ldquo;man versus machine&rdquo; match surfaced once again, and the confrontation between humans and AI once more gripped the …">
+  <meta name="author" content="William Long">
+  <title>AlphaGo: Humanity&#39;s millennia-old way of playing Go is wrong | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4945.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="AlphaGo: Humanity&#39;s millennia-old way of playing Go is wrong | Moonlight Blog">
+  <meta property="og:description" content="On April 10, news of a &ldquo;man versus machine&rdquo; match surfaced once again, and the confrontation between humans and AI once more gripped the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4945.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">AlphaGo: Humanity&#39;s millennia-old way of playing Go is wrong</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>AlphaGo: Humanity&#39;s millennia-old way of playing Go is wrong</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2017-04-16">April 16, 2017</time>
+      <span aria-hidden="true">·</span>
+      23 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>On April 10, news of a &ldquo;man versus machine&rdquo; match surfaced once again, and the confrontation between humans and AI once more gripped the world&rsquo;s attention.</p>
+<p>&ldquo;I will enter with a determination to win and a resolve to fight to the death. I am determined to defeat AlphaGo!&rdquo; said Ke Jie, the world&rsquo;s current number-one ranked Chinese professional 9-dan player, boldly declaring his intentions for his matches against the Go AI program AlphaGo from May 23 to 27. Yet AlphaGo&rsquo;s father said, &ldquo;We didn&rsquo;t invent AlphaGo to win Go matches.&rdquo;</p>
+<p>Demis Hassabis, AlphaGo&rsquo;s father, recently gave a talk titled &ldquo;Beyond the Limits of Human Cognition&rdquo; at his alma mater, Cambridge University in the UK, answering many of the world&rsquo;s questions about artificial intelligence and AlphaGo—over the past 3,000 years, which part of the board have humans underestimated the importance of? Which few killer moves did AlphaGo use to beat Korean professional 9-dan Lee Sedol last year? Is the mysterious player Master, who defeated several international masters earlier this year, actually AlphaGo? Why is Go an unsolved mystery for artificial intelligence?</p>
+<p><img src="https://static.williamlong.org/upload/4945_1.jpg" alt="AlphaGo: Humanity&rsquo;s millennia-old way of playing Go is wrong" loading="lazy">
+</p>
+<p>Demis·Demis Hassabis, founder of DeepMind and father of AlphaGo. Demis Hassabis, founder of DeepMind and father of AlphaGo.</p>
+<p>Demis Hassabis, founder of DeepMind and father of AlphaGo (Alpha Dog), began playing chess at the age of 4. At 8, his success on the chessboard prompted him to start thinking about two questions that have troubled him ever since: First, how does the human brain learn to accomplish complex tasks? Second, can computers do the same? By the age of 17, Hassabis was in charge of developing the classic simulation game &ldquo;Theme Park,&rdquo; which was released in 1994. He then completed a degree in computer science at Cambridge University, and in 2005 entered University College London to pursue a PhD in neuroscience, hoping to understand how the real brain actually works in order to advance the development of artificial intelligence. In 2014 he founded the company DeepMind, whose product AlphaGo rose to fame overnight during its 2016 match against Go champion Lee Sedol.</p>
+<p>In his speech that day, Hassabis revealed the fatal reason why South Korean Go player Lee Sedol lost to AlphaGo last year. At the end, he also mentioned the Chinese Go player Ke Jie, whom AlphaGo was about to face. He said, &ldquo;Ke Jie also played against AlphaGo online. After the match, Ke Jie said that humans have studied Go for thousands of years, yet artificial intelligence tells us that we haven&rsquo;t even scratched the surface. In a similar vein, Ke Jie mentioned the truth of Go; what we are talking about here is the truth of science.&ldquo;I was on site to listen to the 45-minute lecture given by the father of AlphaGo at Cambridge University. It was packed with insights—please don&rsquo;t miss a single detail:</p>
+<p>Thank you all very much for being here today. Today I will talk about artificial intelligence and what DeepMind has been doing recently. I have titled this talk “Beyond the Limits of Human Cognition.” I hope that by the end of the talk, everyone will clearly understand the ideas I want to convey.</p>
+<p><strong>1. Do you really know what artificial intelligence is?</strong></p>
+<p>For those who don&rsquo;t know DeepMind, let me give a brief introduction. We founded the company in London in 2010, and in 2014 we were acquired by Google, hoping to accelerate our progress in artificial intelligence technology. What is our mission? Our primary mission is to solve the problem of artificial intelligence; once that problem is solved, in theory any problem can be solved. These are our two major missions. It may sound a bit cunning, but we truly believe that if the most fundamental problems of artificial intelligence are solved, no problem will be difficult.</p>
+<p>So how do we plan to achieve this goal? DeepMind is now working hard to build the world&rsquo;s first general learning machine. Broadly speaking, learning can be divided into two categories: one is learning directly from input and experience, with no predetermined procedures or rules to follow—the system needs to learn on its own from raw data; the second type of learning system is a general learning system, meaning an algorithm that can be applied to different tasks and domains, even entirely new domains it has never seen before. You will surely ask, how does the system accomplish this?</p>
+<p>In fact, the human brain is a very obvious example. This is possible; the key lies in how to find the most suitable solution and algorithm through massive data resources. We call this kind of system general artificial intelligence, to distinguish it from the narrow artificial intelligence that most of us currently use, which only excels in a single field. This narrow artificial intelligence has been very popular over the past 40-50 years.</p>
+<p>The DeepBlue system invented by IBM is a good example of narrow artificial intelligence. In the late 1990s, it defeated the chess champion Gary Kasparov. Today, we have reached a new turning point in artificial intelligence, and we have more advanced and more suitable technologies.</p>
+<p><strong>2. How do we make machines obey human commands?</strong></p>
+<p>You may want to ask how machines obey human commands. In fact, it is not the machines or the algorithms themselves, but the crystallization of the wisdom of a group of smart programmers. They talked with every chess master, drew on their experience, turned it into code and rules, and built the strongest team of human chess masters. But such a system is limited to chess and cannot be used for other games. For a new game, you need to start programming all over again. To some extent, these technologies are still not perfect. They are not complete artificial intelligence in the traditional sense. What is missing is universality and learning ability. We want to solve this problem through &ldquo;reinforcement learning.&rdquo; Let me explain reinforcement learning here. I believe many people are familiar with this algorithm.</p>
+<p>First, imagine an agent—in the field of AI, we call our artificial intelligence systems agents—that needs to understand the environment it is in and do its best to figure out the goals it wants to achieve. The environment here can refer to real events, it can be a robot, or it can be a virtual world, such as a game environment. The agent interacts with its surrounding environment in two ways: it first becomes familiar with the environment through observation—we initially rely on vision, and also on hearing, touch, and so on, and we are also developing multi-sensory systems;</p>
+<p>The second task is, on this basis, to build models and find the best choices. This may involve expectations about the future, imagination, and hypothesis testing. The agent is often in a real environment, and when the time comes, the system needs to output the best plan it has found so far. This plan may more or less change the environment it is in, thereby further driving the results of observation and feeding them back to the agent.</p>
+<p>Simply put, this is the principle of reinforcement learning. Although the diagram is simple, it involves extremely complex algorithms and principles. If we can solve most problems, we can build general artificial intelligence. This is for two main reasons: first, from a mathematical perspective, my partner, a PhD, built a system called ‘AI-XI’, and with this model he proved, under the conditions of unlimited computer hardware and time, the information needed to build general artificial intelligence. In addition, from a biological perspective, animals and humans, etc.—the human brain is controlled by dopamine, and it is performing reinforcement learning behavior. Therefore, whether from a mathematical or a biological perspective, reinforcement learning is an effective tool for solving artificial intelligence problems.</p>
+<p><strong>3. Why is Go an unsolved mystery for artificial intelligence?</strong></p>
+<p>Next, I will focus on our recent technology, namely AlphaGo, which was born last year. I hope everyone here will learn about this game and try playing it—it is a wonderful game. Go is played on a square grid board with round black and white stones. The board has 19 vertical and 19 horizontal lines that divide it into 361 intersection points. Stones are placed on the intersections, and the two sides take turns moving. The player who surrounds more territory wins. The rules of Go are not complicated; I can teach them to everyone in five minutes. This image shows a finished game, with the board basically full of stones. Then you count the space enclosed by your stones and the space enclosed by your opponent&rsquo;s stones—whoever has more space wins. In the closely matched game shown here, White wins narrowly by one point.</p>
+<p>In fact, the ultimate objective of this game is very difficult to understand, because unlike chess, it does not have a direct and clear goal. In Go, everything is based on intuition, and even determining how the game ends is difficult for beginners. Go is a game with a long history of more than 3,000 years. It originated in China, and in Asia it has profound cultural significance. Confucius once pointed out that Go is one of the four skills every true scholar should master (qin, qi, shu, hua—music, Go, calligraphy, and painting), so in Asia Go is an art, and experts all play it.</p>
+<p>Today, the game is even more popular. Forty million people play Go, and there are more than 2,000 top experts. If children show talent in Go at the age of 4 or 5, they will be selected and sent to special professional Go schools, where students begin at age 6 and spend 12 hours a day studying Go, seven days a week, every day without fail.</p>
+<p>Until you become an expert in this field, you cannot leave school and graduate. These experts basically devote their entire lives to figuring out, learning, and mastering this skill. I think Go is perhaps the most elegant game of all.As I said, this game has only two very simple rules, yet its complexity is unimaginable. There are a total of 10170 (10 to the 170th power) possible positions, a number far greater than the 1080 (10 to the 80th power) atoms in the entire universe. It is impossible to exhaustively enumerate all possible outcomes of Go. We need a smarter method. You might ask why it is so difficult for computers to play Go. In 1997, IBM&rsquo;s artificial intelligence DeepBlue (Deep Blue) defeated the then world chess champion GarryKasparov. Go has always been an unsolved mystery in the field of artificial intelligence. Can we create an algorithm to compete with the world Go champion? To do this, there are two major challenges:</p>
+<p>First, the search space is enormous (the branching factor is 200). A good example is that in Go, on average each stone has two hundred possible positions, while in chess it is only 20. The branching factor of Go is far greater than that of chess.</p>
+<p>Second, and even more difficult than this, there is almost no suitable evaluation function to define who is the winner and by how much; this evaluation function is crucial to the system. For chess, writing an evaluation function is very simple, because chess is not only a relatively simple game, but also physical—you only need to count the pieces on both sides to easily reach a conclusion. You can also evaluate chess through other indicators, such as piece mobility.</p>
+<p>All of this is impossible in Go. Not all parts are the same; even a tiny change in one small part can completely transform the overall situation, so every small stone has a crucial impact on the game. The hardest part is this: I call chess a destructive game. At the start, all the pieces are on the board, and as the game proceeds, pieces are captured by the opponent, the number of pieces keeps decreasing, and the game becomes simpler and simpler. Go, by contrast, is a constructive game. At the beginning, the board is empty, and the two sides slowly fill it up.</p>
+<p>Therefore, if you want to assess the current situation in the middle game, in chess you only need to look at the current board and it will tell you the general picture; in Go, you must evaluate what may happen in the future in order to assess the current position, so comparatively speaking, Go is much harder. Many people have tried to apply DeepBlue&rsquo;s technology to Go, but the results were not good. These technologies could not even beat a professional Go player, let alone a world champion.</p>
+<p>So everyone will ask: if it is so difficult even for computers to handle, how do humans solve this problem? In fact, humans rely on intuition, and Go was a game based on intuition rather than calculation from the very beginning. So if you ask a chess player why he made a certain move, he will tell you that after this move, the next move and the move after that will proceed in such and such a way, and thus achieve such and such a goal. Such a plan may sometimes not be entirely satisfactory, but at least the player has a reason.</p>
+<p>Go, however, is different. If you ask world-class masters why they made a certain move, they often answer that their intuition told them to play that way. This is true; they are simply unable to describe the reason.</p>
+<p>We improved the artificial neural network algorithm through reinforcement learning, hoping to solve this problem. We tried to imitate this intuitive behavior of humans through deep neural networks. Here, two neural networks need to be trained. One is the policy network. We downloaded millions of amateur Go games from the Internet and, through supervised learning, had AlphaGo simulate human Go-playing behavior. We selected a move point arbitrarily on the board and trained the system to predict the next decision humans would make. The system&rsquo;s input was the top five or top ten most likely moves at that particular position. In this way, you only need to look at those 5-10 possibilities instead of analyzing all 200 possibilities.Once we had this, we trained the system millions of times through error-reinforcement learning. For cases where it won, we made the system realize that the next time a similar situation appeared, it would be more likely to make a similar decision. Conversely, if the system lost, then the next time a similar situation appeared, it would not choose that move. We built our own game database and trained the system through millions of games to obtain the second neural network. By choosing different move points and learning through confidence intervals, we selected situations that could lead to a win. This probability ranged between 0 and 1: 0 meant it was impossible to win, and 1 meant a 100 percent win.</p>
+<p>By combining these two neural networks (the policy network and the value network), we could roughly estimate the current situation. These two neural network trees, through the Monte Carlo algorithm, made this otherwise unsolvable problem solvable. We covered most Go moves and then played against the European Go champion. The result was that AlphaGo won. That was our first breakthrough, and the related algorithm was also published in the scientific journal <em>Nature</em>.</p>
+<p>Next, we established a prize of one million US dollars in South Korea and, in March 2016, held a match against the world Go champion Lee Sedol. Mr. Lee Sedol is a legend in the Go world and had been regarded as the top Go expert for the past decade. In playing against him, we found that he had many innovative ways of playing, and at times AlphaGo found it hard to keep things under control. Before the match began, everyone in the world (including he himself) believed he would easily win the five games, but the actual result was that our AlphaGo won 4:1. Go experts and experts in the field of artificial intelligence both called this epoch-making. For people in the industry, this had not been expected at all.</p>
+<p><strong>4. Which key area of the board did humans overlook?</strong></p>
+<p>For us, this was also a once-in-a-lifetime chance event. This match drew the attention of 2.8 billion people worldwide, with more than 35,000 reports about it. All of South Korea was focused on this topic for the entire week. It really was a wonderful thing. For us, what matters is not that AlphaGo won the match, but understanding and analyzing how it won and how strong the system&rsquo;s capacity for innovation is. AlphaGo does not merely imitate how other human players play; it keeps innovating. Here is an example, a situation from the second game, move 37. This move is my favorite move in the entire match. Here, black stones represent AlphaGo, and it placed a stone at the position marked by the triangle in the figure. Why is this move so critical? Why was everyone so shocked?</p>
+<p><img src="https://static.williamlong.org/upload/4945_2.jpg" alt="AlphaGo: Humanity&rsquo;s millennia-old way of playing Go is wrong" loading="lazy">
+</p>
+<p>Left: In the second game, move 37, the position of Black&rsquo;s stone. Right: The two stones that previously seemed to be in trouble. Left: In the second game, move 37, the position of Black&rsquo;s stone. Right: The two stones that previously seemed to be in trouble.</p>
+<p>In fact, there are two crucial dividing lines in Go: the third line from the right. If you move a stone along the third line, it means you will occupy the territory to the right of that line. And if you place a stone on the fourth line, it means you want to advance toward the center of the board, and potentially, in the future, you will occupy territory in other parts of the board, possibly comparable to the territory you gain on the third line.</p>
+<p>So for more than 3,000 years, people believed that playing on the third line and playing on the fourth line were of equal importance. But in this game, everyone saw that on move 37, AlphaGo placed its stone on the fifth line, advancing into the central region of the board. Compared with the fourth line, this line is closer to the central region. This may mean that for thousands of years, people have underestimated the importance of the central region of the board.</p>
+<p>Interestingly, Go is an art, an objective art. Every one of us sitting here may generate hundreds or thousands of new ideas depending on our mood, but that does not mean every idea is good. AlphaGo, however, is objective; its goal is to win the game.</p>
+<p><strong>5. What were the key moves that AlphaGo used to defeat Lee Sedol?</strong></p>
+<p>As you can see in the current board position, the two stones marked with triangles in the lower-left corner appear to be in trouble, but 15 moves later, the influence of these two stones spread to the center of the board and extended all the way to the right side, making Move 37 land exactly there and become a decisive factor in winning. AlphaGo was extremely innovative with this move. I myself am a very amateur player, so let&rsquo;s see how Michael Redmond, a world-class expert, evaluated this move. Michael is a 9-dan player (the highest rank in Go), like a black belt in kung fu, and he said: &ldquo;This is a very surprising move, like a mistake.&rdquo; In the actual simulation, Michael had initially placed the stone somewhere else and never expected AlphaGo to play this move. AlphaGo had many innovations like this in the match. Here, I especially want to thank Mr. Lee Sedol; in fact, when we won the first three games, he was down.</p>
+<p>Those were three very difficult games, especially the first one. Because we needed to continuously train our algorithm, AlphaGo had previously beaten the European champion, and through this match, we learned the difference between the European champion and the world champion. Theoretically, our system also improved. But when you train this system, we don&rsquo;t know how much of it is overfitting, so before the first game ended, the system did not know its own statistical results. So, in fact, we were very nervous during the first game, because if we lost the first game, it was very likely that our algorithm had a huge flaw and we might lose five games in a row.But if we had won the first game, it would have proven that our weighting system was right.</p>
+<p>However, Mr. Lee Sedol came back in the fourth game. Perhaps the pressure had eased a lot, and he made a very innovative move, which I consider an innovation in history. This move confused AlphaGo and caused its decision tree to make a wrong estimate. Some Chinese experts even called it the &ldquo;divine move.&rdquo; Through this example, we can see how much philosophy is contained in Go. These top experts spend their entire lives trying to find such divine moves. In fact, in this move, AlphaGo knew it was a very unusual move. At that time, it estimated that Lee Sedol&rsquo;s probability of winning through this move was 0.007%. AlphaGo had never seen such a way of placing stones before. In those 2 minutes, it needed to search and recalculate its decisions. I have just mentioned the impact of this game: 2.8 billion people watched it, 35,000 related articles were reported in the media, Go boards sold online in the West were snapped up, and I heard that at MIT and many other universities, many people newly joined Go clubs.</p>
+<p><img src="https://static.williamlong.org/upload/4945_3.jpg" alt="AlphaGo：人类数千年的围棋下法是错的" loading="lazy">
+</p>
+<p>Lee Sedol&rsquo;s innovative move 78 in the fourth game. Lee Sedol&rsquo;s innovative move 78 in the fourth game.</p>
+<p>I just talked about intuition and innovation. Intuition is an implicit expression; it is a form of thinking based on human experience and instinct and does not require precise calculation.The accuracy of this decision can be judged through behavior. In Go, it is very simple: we input the positions of the stones into the system to evaluate their importance. AlphaGo is simulating this kind of intuitive human behavior. Innovation, I believe, is producing an original, creative viewpoint on the basis of existing knowledge and experience. AlphaGo clearly demonstrates both of these abilities.</p>
+<p><strong>6. Is the mysterious player Master really AlphaGo?</strong></p>
+<p>So our theme today is “beyond the limits of human cognition.” What should the next step be? Since last March, we have been continuously improving and refining AlphaGo. Everyone will surely ask: since we are already the world champion, what else is there to improve? In fact, we believe AlphaGo is still not perfect and needs more research.</p>
+<p>First, we want to continue studying the fourth game against Lee Sedol mentioned earlier, to fill in the gaps in knowledge. This problem has actually already been solved. We built a new AlphaGo subsystem. Unlike the main system, this branch system is used to confuse the main system. We have also optimized the system&rsquo;s behavior. Previously we needed at least 3 months to train the system; now it takes only one week.</p>
+<p>Second, we need to understand the decisions AlphaGo makes and explain them: what is the reason AlphaGo does this, whether it conforms to human thinking, and so on. By comparing the human brain&rsquo;s reactions to different stone positions with AlphaGo&rsquo;s reactions to stone positions, we hope to discover some new knowledge. In essence, we want to make the system more professional.We played against the world&rsquo;s top experts online. At first we used a pseudonym (Master), and after a string of victories everyone guessed it was AlphaGo. These are all top experts, and so far we have beaten 60 masters. If you do a simple Bayesian analysis, you&rsquo;ll find that AlphaGo&rsquo;s ease in defeating different opponents varies. Moreover, AlphaGo is constantly innovating on its own—for example, the stone in the lower right corner of the image (marked with a circle), placed on the second line. In the past, we did not consider this an effective position. In fact, some teams in Korea have booked these games, wanting to study the new meaning and information within them.</p>
+<p><img src="https://static.williamlong.org/upload/4945_4.jpg" alt="AlphaGo: Humanity&rsquo;s millennia-old way of playing Go is wrong" loading="lazy">
+</p>
+<p>AlphaGo innovates on its own, placing a stone on the second line. AlphaGo innovates on its own, placing a stone on the second line.</p>
+<p>Ke Jie is both China&rsquo;s Go champion and the current world Go champion, and he is only 19. He also played against AlphaGo online, and after the match he said that humans have studied Go for thousands of years, yet artificial intelligence tells us that we haven&rsquo;t even scratched the surface. He also said that the union of humans and AI will usher in a new era and together discover the true essence of Go. In a similar vein, Ke Jie mentioned the truth of Go; what we are discussing here is scientific truth.</p>
+<p>So has the new era of Go truly arrived?</p>
+<p>Such epoch-making events have occurred twice in the history of Go. The first took place in Japan around 1600, and the second in Japan during the 1930s and 1940s, when a highly distinguished Japanese Go master, Wu Qingyuan, proposed an entirely new theory of Go that elevated the game to a whole new realm. People say that today, AlphaGo has brought about the third revolution in the world of Go.<strong>7. Why is artificial intelligence “better at Go” than at “chess”?</strong></p>
+<p>I would like to explain why artificial intelligence&rsquo;s contribution to the world of Go is far greater than to the world of chess. If we look at the current world chess champion, Magnus · Carlsen, he is actually not much different from previous world champions—they are all outstanding and all very intelligent. But why is it that when artificial intelligence emerged, it could far surpass humans? I believe the reason is that chess places more emphasis on tactics, whereas AlphaGo places more emphasis on strategy. Today&rsquo;s top chess programs no longer make technical errors, whereas it is impossible for humans not to make mistakes.</p>
+<p>Second, chess has an enormous database. When there are fewer than 9 pieces on the board, mathematical algorithms can calculate who will win and who will lose. Computers can work this out through tens of thousands of iterative algorithms. Therefore, when there are fewer than nine pieces on the board, humans have no way to win at chess.</p>
+<p>As a result, chess algorithms have already reached near perfection, and there is no way for us to improve them further.Yet AlphaGo in Go keeps creating new ideas, and these entirely new ideas, when it plays against real people, can also be taken into consideration by top players, who thereby keep improving themselves.</p>
+<p>As Fan Hui, the European Go champion (the first human professional player to face AlphaGo), said, during his matches with AlphaGo, the machine&rsquo;s constant innovations in play also pushed humans to break out of their own mental limitations and keep improving. Everyone knows that after more than 30 years of training in professional Go schools, many of their ways of thinking have become rigid, and the machine&rsquo;s innovative ideas can bring them unexpected inspiration. I truly believe that if humans and machines are combined, many incredible things can be created. Our nature and true potential will be truly unleashed.</p>
+<p><strong>8. If AlphaGo is not meant to win matches, then what is it for?</strong></p>
+<p>Just as astronomers use the Hubble Space Telescope to observe the universe, Go experts can use AlphaGo to explore their unknown world and uncover the mysteries of the game. We did not invent AlphaGo to win Go matches; we wanted to build an effective platform for testing our own AI algorithms, and our ultimate goal is to apply these algorithms to the real world in the service of society.</p>
+<p>One of the great challenges facing today&rsquo;s world is excessive information and complex systems. How can we find the patterns and structures within them? From disease to climate, we need to solve problems in different domains. These domains are extremely complex, and even the smartest humans cannot solve such problems.</p>
+<p>I believe artificial intelligence is a potential way to solve these problems.In today&rsquo;s era, filled with all kinds of new technologies, artificial intelligence must be developed and utilized within the bounds of human ethical standards. Originally, technology is neutral, but the purpose for which we use it and the scope within which we use it greatly determine its function and nature. This must be a technology that benefits everyone.</p>
+<p>My own ideal is that through my own efforts, I can make artificial intelligence scientists or artificial intelligence assistants and medical assistants possible. Through this technology, we can truly accelerate the renewal and progress of technology.</p>
+<p>(The author of this article is a doctoral student in neuroscience at the University of Cambridge in the United Kingdom and a Cambridge alumnus of Hassabis, the father of AlphaGo. The subheadings in the article were added by the editor.)</p>
+<p>The father of AlphaGo: Humanity has made mistakes about Go: <code>http://video.sina.com.cn/view/251136281.html</code></p>
+<p>Source: The Paper</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/go.html" rel="tag">GO</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4944.html"><span>← Newer</span>The profession most inclined to have an affair: IT men top the list</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4946.html"><span>Older →</span>Detection and Defense Methods for Botnets</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4983.html">AlphaGo in Depth</a><span>→</span></li>
+    <li><a href="../archives/4501.html">Chen Jing: Google&#39;s Go Algorithm Has Flaws and Cannot Reach the Highest Human Level</a><span>→</span></li>
+    <li><a href="../archives/4496.html">Google&#39;s Artificial Intelligence Software Defeats European Go Champion</a><span>→</span></li>
+    <li><a href="../archives/7554.html">Shin Jinseo 9-dan defeats KataGo in a handicap game.</a><span>→</span></li>
+    <li><a href="../archives/7552.html">Shin Jinseo 9-dan challenges KataGo with a two-stone handicap</a><span>→</span></li>
+    <li><a href="../archives/7360.html">Playing Go Well with AI: A Curated Selection of Go Software for Desktop and Mobile</a><span>→</span></li>
+    <li><a href="../archives/5226.html">Ke Jie loses to Go AI in a handicap game</a><span>→</span></li>
+    <li><a href="../archives/5185.html">AlphaGo launches a Go teaching tool</a><span>→</span></li>
+    <li><a href="../archives/5175.html">Google launches &#34;Searching for Go Pioneers&#34; youth Go promotion campaign</a><span>→</span></li>
+    <li><a href="../archives/5132.html">The new version of AlphaGo will be used for drug research and development</a><span>→</span></li>
+    <li><a href="../archives/5131.html">Self-Taught Master AlphaGo Zero Bursts onto the Scene</a><span>→</span></li>
+    <li><a href="../archives/4995.html">What exactly happened in the three games between Ke Jie and AlphaGo?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

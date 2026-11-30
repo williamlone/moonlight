@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In this article &ldquo;基于现实生活的社交网络&rdquo; by a Google UX researcher, an interesting user experience problem is raised: in a user&rsquo;s Gmail contact list, …">
+  <meta name="author" content="William Long">
+  <title>Social holes and self-censorship | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2335.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Social holes and self-censorship | Moonlight Blog">
+  <meta property="og:description" content="In this article &ldquo;基于现实生活的社交网络&rdquo; by a Google UX researcher, an interesting user experience problem is raised: in a user&rsquo;s Gmail contact list, …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2335.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Social holes and self-censorship</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Social holes and self-censorship</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-09-20">September 20, 2010</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In this article &ldquo;<a href="http://dongxi.net/b01rC" target="_blank" rel="noopener noreferrer">基于现实生活的社交网络</a>
+&rdquo; by a Google UX researcher, an interesting user experience problem is raised: in a user&rsquo;s Gmail contact list, there are people he is close to and people he is not close to. But all these people are listed indiscriminately in one big group. If there are people in this contact list whom I don&rsquo;t want to chat with, and if I am afraid that such people will see that I am online and greet me, then I will appear offline. As a result, everyone in the list will see me as offline. This user experience is terrible. Because the people I care about and the people I want to chat with will all see me as &ldquo;offline.&rdquo;</p>
+<p>However, in fact, the author also admits that no matter how much the user experience is improved, it is almost impossible to design a product that can satisfy all kinds of relationships. Consider the following example:</p>
+<p><img src="https://static.williamlong.org/upload/2335_1.jpg" alt="社交洞与自我审查" loading="lazy">
+</p>
+<p>A, B, C, D, and E form a bidirectional social network. A tries to convey message M to B, C, and D, but he does not want E to see this message. However, because he knows that the network BCDE exists, he cannot guarantee that his message will not be forwarded by B, C, or D. So after deliberation, he decides to give up posting message M.</p>
+<p>Here, external information M could originally have been conveyed from A to B, C, and D, but because A is unwilling to let E see this information, its propagation path terminates at A. This phenomenon may as well be called a social hole.</p>
+<p>In reality, we are constantly self-censoring: jokes about the boss in the office cannot be told to those who are too close to the boss or who cannot keep their mouths shut; the videos stored on our computers will certainly not be shown to the close friends of the girl we have a crush on; anyone who holds a degree from Pacific Western University must absolutely be kept from Fang Zhouzi&rsquo;s knowledge; and if we run into a gathering attended by an ex-girlfriend, we will certainly show up only looking polished and presentable.</p>
+<p>Through self-censorship, people consciously publish some information to social networks while blocking other information. In this hidden information filtering, social orientation plays a considerable role in shaping ordinary users&rsquo; tendency to create information. The general real-name social networking system merely transplants people&rsquo;s relationship networks from real life and restricts people from publishing information that clearly conflicts with the social value system. However, when social consensus is lacking, class divisions are severe, and different groups of people in a user&rsquo;s social network hold vastly divergent views, even merely stating an opinion on a certain phenomenon may make people think twice before acting. The consequence of excessive information filtering is the continuous emergence of social holes in real-name SNS. If, in real life, a user cannot possibly possess a network capable of stably disseminating information, then an SNS that attempts to transplant it online is naturally crippled from birth.</p>
+<p>In addition, the prevalence of successology and utilitarianism, along with the uniformity of social evaluation standards, further narrows ordinary users&rsquo; choices in disseminating information. On the one hand, this causes the information circulating within the network to become increasingly homogeneous; on the other hand, it causes users whose returns within the network fall below their own psychological expectations to voluntarily fade out of that network.This can also serve as a possible explanation for why domestic SNS platforms rely so heavily on gaming applications. How to build a healthier community system and ensure that users benefit more from information sharing within the network is an issue that horizontal SNS platforms cannot afford to ignore. Even setting aside the content that is constrained by regulation, there is still plenty of room for improvement.</p>
+<p>Source: Submitted by reader blindc.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/sns.html" rel="tag">Sns</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2334.html"><span>← Newer</span>Summer Vacation China Group-Buying Website Statistical Report</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2336.html"><span>Older →</span>The Madness of Free: On 360 Security Guard&#39;s Blocking of Online Ads</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6843.html">&#34;Internet celebrity&#34; Luke arrested in Africa for racial discrimination</a><span>→</span></li>
+    <li><a href="../archives/6634.html">How to Verify Sources on Social Networks</a><span>→</span></li>
+    <li><a href="../archives/6573.html">My take on the Li Ziqi incident</a><span>→</span></li>
+    <li><a href="../archives/6512.html">How to Stop Idiots on Social Networks</a><span>→</span></li>
+    <li><a href="../archives/5121.html">What you&#39;re chasing isn&#39;t the trending topic; it&#39;s loneliness.</a><span>→</span></li>
+    <li><a href="../archives/4365.html">The Biggest Lie of 2015: We-Media Never Existed</a><span>→</span></li>
+    <li><a href="../archives/4189.html">Self-Media People in the Company: What Use Are You?</a><span>→</span></li>
+    <li><a href="../archives/4004.html">The Survival Strategy of Social Networking Sites: Interest Is King</a><span>→</span></li>
+    <li><a href="../archives/3942.html">How Can Social Platforms Increase Dating Success Rates?</a><span>→</span></li>
+    <li><a href="../archives/3885.html">Characteristics of Mobile Internet Communication</a><span>→</span></li>
+    <li><a href="../archives/3779.html">&#34;Traditional Industries&#34; Defeat &#34;Internet Companies&#34;</a><span>→</span></li>
+    <li><a href="../archives/3615.html">Interpreting &#34;Community 3.0&#34;</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

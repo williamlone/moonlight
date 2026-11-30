@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SPDY is an application-layer protocol developed by Google based on the Transmission Control Protocol (TCP). The development team is pushing for SPDY to become a …">
+  <meta name="author" content="William Long">
+  <title>What is SPDY? How do you deploy SPDY? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3119.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="What is SPDY? How do you deploy SPDY? | Moonlight Blog">
+  <meta property="og:description" content="SPDY is an application-layer protocol developed by Google based on the Transmission Control Protocol (TCP). The development team is pushing for SPDY to become a …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3119.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">What is SPDY? How do you deploy SPDY?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>What is SPDY? How do you deploy SPDY?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-06-10">June 10, 2012</time>
+      <span aria-hidden="true">·</span>
+      8 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>SPDY is an application-layer protocol developed by Google based on the Transmission Control Protocol (TCP). The development team is pushing for SPDY to become a formal standard (it is currently an Internet Draft). The SPDY protocol aims to shorten web page load times and improve security through compression, multiplexing, and prioritization. (SPDY is a play on the word &ldquo;Speedy,&rdquo; meaning faster.)</p>
+<h3 id="the-relationship-between-spdy-and-http">The Relationship Between SPDY and HTTP</h3>
+<p>The SPDY protocol only greatly optimizes HTTP in terms of performance; its core idea is to minimize the number of connections, while it does not make major modifications to HTTP semantics. Specifically, SPDY uses HTTP methods and headers, but removes some headers and rewrites the parts of HTTP that manage connections and data transfer formats, so it is basically compatible with HTTP.</p>
+<p>In its SPDY whitepaper, Google stated that it intends to penetrate down the protocol stack and replace the transport-layer protocol (TCP), but because this is currently quite difficult both to deploy and to implement, Google plans to first improve the application-layer protocol HTTP by adding a session layer above SSL to implement the SPDY protocol, while keeping the GET and POST message formats of HTTP unchanged—that is, all existing server-side applications need not make any modifications.</p>
+<p>Therefore, at present, the purpose of SPDY is to strengthen HTTP, serving as a better implementation and support for HTTP. As for whether SPDY, once widely adopted in the future, will pull off a bait-and-switch, replacing HTTP and completely overturning the entire Internet—that is Google&rsquo;s business.</p>
+<h4 id="why-establish-a-new-spdy">Why establish a new SPDY?</h4>
+<p>More than a decade has passed since Tim Berners-Lee, the father of the World Wide Web, invented HTTP and propelled it to become today&rsquo;s most popular Internet protocol (the current HTTP 1.1 specification has also been stagnant for 13 years). With the rapid development of WEB technologies today, especially the continuous evolution of HTML5, including the emergence of the WebSockets protocol as well as changes in the current network environment and shifts in transmitted content, the original HTTP specification has gradually become unable to meet people&rsquo;s needs. HTTP needs further development, so the HTTPbis working group has been formed and authorized to consider HTTP 2.0, hoping to resolve the many limitations brought by the current HTTP. SPDY is precisely the protocol Google launched as HTTP was about to leap from 1.1 to 2.0, attempting to become the next generation of Internet communication, and has long been regarded as the only viable choice for HTTP 2.0.</p>
+<h3 id="shortcomings-of-the-http-protocol">Shortcomings of the HTTP Protocol</h3>
+<h5 id="1-single-connection-requests-are-inefficient"><strong>1. Single-connection requests are inefficient</strong></h5>
+<p>The biggest drawback of the HTTP protocol is that each TCP connection can correspond to only one HTTP request, meaning each HTTP connection requests only one resource, and browsers can only work around this by establishing multiple connections. In addition, HTTP processes requests in a strict first-in-first-out (FIFO) manner, so if some request in the middle takes a long time to process, it will block the requests behind it.</p>
+<p>(Note: Although HTTP pipelining improves connection requests, it adds considerable complexity and has not become widespread)</p>
+<h5 id="2-http-only-allows-requests-to-be-initiated-proactively-by-the-client"><strong>2. HTTP only allows requests to be initiated proactively by the client</strong></h5>
+<p>The server can only wait for the client to send a request, which is a constraint given the current need to support preloading.</p>
+<h5 id="3-http-header-redundancy"><strong>3. HTTP header redundancy</strong></h5>
+<p>HTTP headers are sent repeatedly within the same session, and redundant information in between, such as User-Agent, Host, and other information that does not need to be sent repeatedly, is also sent over and over, wasting bandwidth and resources.</p>
+<h3 id="advantages-of-the-spdy-protocol">Advantages of the SPDY protocol</h3>
+<h5 id="1-multiplexing-and-request-optimization"><strong>1. Multiplexing and request optimization</strong></h5>
+<p>SPDY specifies that an unlimited number of parallel requests can exist within a single SPDY connection, meaning multiple concurrent HTTP requests are allowed to share one TCP session. In this way, SPDY multiplexes multiple requests over a single TCP connection rather than opening a separate connection for each request, so all the resources on a web page can be transmitted over just one TCP connection. This not only reduces the time spent on message round trips but also avoids the latency caused by creating new connections, making TCP more efficient.</p>
+<p>In addition, SPDY&rsquo;s multiplexing allows priorities to be set. Unlike traditional HTTP, which processes requests strictly one by one in first-in-first-out order, SPDY selectively transmits more important resources such as CSS first and then less important resources such as website icons, avoiding the problem of non-critical resources occupying network channels and improving TCP performance.</p>
+<h5 id="2-support-for-server-push-technology"><strong>2. Support for server push technology</strong></h5>
+<p>The server can proactively initiate communication with the client and push data to it. This preloading keeps users on a consistently fast network.</p>
+<h5 id="3-spdy-compresses-http-headers"><strong>3. SPDY compresses HTTP headers</strong></h5>
+<p>It discards unnecessary header information, and after compression it can save the waiting time and bandwidth caused by redundant data transmission.</p>
+<h5 id="4-enforce-the-use-of-the-ssl-transport-protocol"><strong>4. Enforce the use of the SSL transport protocol</strong></h5>
+<p>Google believes that the future direction of the Web must be secure network connections; once all requests are SSL-encrypted, information transmission becomes more secure.</p>
+<h4 id="the-significance-of-the-spdy-protocol">The significance of the SPDY protocol</h4>
+<p>According to Google, the sole purpose for which SPDY was created is to strive to make the whole web fast, and its name SPDY (Speedy) seems to hint at this as well. So where does the significance of SPDY lie?</p>
+<h3 id="1-ordinary-users">1. Ordinary users:</h3>
+<p>For users, SPDY hidden beneath the browser is no different from HTTP, but we can feel that Google services are unusually fast under Chrome, and this is thanks to SPDY.In addition, once website information transmission is encrypted, there is no need to worry about information being intercepted, which greatly increases security and confidentiality.</p>
+<h3 id="2-front-end-personnel">2. Front-end personnel:</h3>
+<p>For front-end engineers, improving page efficiency is a very important matter. At present, methods such as CSS Sprites are mostly used to optimize websites, because when a page loads, each image and icon requests a connection, and even different images are referenced on different pages to reduce the number of image requests within a single page. Now, with SPDY&rsquo;s request optimization, the request order can be rearranged, which can greatly alleviate the impact of image requests during page loading. For example, on the registration page of Geek Park, if there are too many registered users, such as the Geek Park 2012 Innovation Conference or Geek Park&rsquo;s 27th Great Wall Meeting, it is very obvious that avatar requests drag down the overall page loading and make it slower or even laggy. I believe those who frequently visit Taobao or browse Weibo will deeply understand this. Once the network speed is slightly slow, abnormal page loading occurs. There are also application distribution platforms such as Apple App Store (excluding server delays due to regions) and Wandoujia, where application icon refresh is slow, as shown in the video below.</p>
+<h3 id="3-operations-personnel">3. Operations personnel:</h3>
+<p>While reducing the number of connections, SPDY also reduces the resources occupied by each client on the server, thereby freeing up more memory and CPU. In addition, overall SPDY can double browsing speed, with improvements in page loading delay reaching 64%.</p>
+<h4 id="the-spdy-protocol-supported-by-many">The SPDY protocol supported by many</h4>
+<p>If you are using the Chrome browser and also using Google network services such as Gmail, you are actually no longer accessing these services via HTTP. If you open chrome://net-internals/#spdy in the browser, you will find that you are already using the SPDY protocol. (In addition to Google&rsquo;s own services such as Gmail and Google Plus, other public sites such as Twitter and Webtide have also supported this protocol. In China, the WebKit-based Wandoujia 2.0 also once stated that it would introduce Chrome&rsquo;s SPDY technology to further improve speed.</p>
+<p>The implementation of SPDY requires simultaneous support from both the browser client and the web server. On the client browser side, Google&rsquo;s own Chrome and the entire Chromium series, needless to say, already support SPDY; Mozilla&rsquo;s Firefox has also enabled SPDY support by default since Firefox 13. And Amazon&rsquo;s Silk actually makes use of SPDY no less deeply than Google&rsquo;s own Chrome and Firefox.</p>
+<p>On the web server side, including the most popular and widely used Apache, Netty, Jetty, Varnish, Erlang and Hightide application servers, as well as servers for node.js, have all announced support for SPDY. (Nginx has also indicated it will support SPDY.)</p>
+<h4 id="how-to-deploy-spdy">How to deploy SPDY?</h4>
+<p>Recently, Google officially released mod_spdy, a plugin for the most popular web server Apache. After downloading and installing it, your Apache server can use the SPDY protocol to communicate with SPDY-compatible browsers such as Chrome and FireFox. As mentioned earlier, SPDY runs over HTTPS, and non-HTTPS traffic will not be affected by mod_spdy.</p>
+<h3 id="spdy-deployment-requirements">SPDY deployment requirements:</h3>
+<ol>
+<li>
+<p>Apache 2.2 (≥2.2.4)</p>
+</li>
+<li>
+<p>Enable the mod_ssl module</p>
+</li>
+</ol>
+<h3 id="spdy-deployment-steps">SPDY deployment steps:</h3>
+<h5 id="1-download-the-mod_spdy-module">1. Download the mod_spdy module</h5>
+<p>Go to<a href="https://developers.google.com/speed/spdy/mod_spdy/" title="mod_spdy 下载" target="_blank" rel="noopener noreferrer">the download page</a>
+to download the installation package for your system</p>
+<h5 id="2-install-the-mod_spdy-module">2. Install the mod_spdy module</h5>
+<p>Run the following command in the system terminal</p>
+<blockquote>
+<p>dpkg -i mod-spdy-*.deb<br>
+apt-get -f install</p>
+<ul>
+<li>The system is Debian/Ubuntu</li>
+</ul>
+</blockquote>
+<hr>
+<blockquote>
+<p>yum install at (if you do not already have &lsquo;at&rsquo; installed)<br>
+rpm -U mod-spdy-*.rpm</p>
+<ul>
+<li>for CentOS/Fedora systems</li>
+</ul>
+</blockquote>
+<h5 id="3-restart-the-server-apache">3. Restart the server (Apache)</h5>
+<blockquote>
+<p>sudo /etc/init.d/apache2 restart (Debian/Ubuntu)</p>
+</blockquote>
+<h5 id="4-determine-whether-it-is-enabled">4. Determine whether it is enabled</h5>
+<p>Open the Chrome browser, enter and go to the chrome://net-internals/#spdy page, and check whether the host name appears in the identifier column.If it appears, deployment is complete; if not, check the server error log (error.log).</p>
+<h4 id="the-future-foundation-of-the-web">The future foundation of the web?</h4>
+<p>In the latest  <a href="http://dev.chromium.org/spdy/spdy-protocol" title="spdy 协议文档" target="_blank" rel="noopener noreferrer">protocol documentation</a>
+ , Google has re-divided SPDY into two layers, one of which is described as HTTP-like, strongly suggesting an intent to replace HTTP (a recent Google article has already directly called  <a href="http://googledevelopers.blogspot.com/2012/05/spdy-performance-on-mobile-networks.html" title="spdy 将替代 https" target="_blank" rel="noopener noreferrer">SPDY &ldquo;a replacement for HTTP&rdquo;</a>
+ ). At the same time, the HTTP 2.0 standards working group (HTTPbis) also stated that <a href="http://lists.w3.org/Archives/Public/ietf-http-wg/2012JanMar/0098.html" title="spdy 将代替 http" target="_blank" rel="noopener noreferrer">SPDY is very promising as a replacement for the current HTTP transport implementation</a>
+.</p>
+<p>Considering the share of Chrome and Android as well as the push from standards, I believe SPDY will have a good future. Therefore, choosing to support SPDY at this moment is also a wise choice.</p>
+<p>Source: Geek Park submission, <a href="http://www.geekpark.net/read/view/158198" target="_blank" rel="noopener noreferrer">original link</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3118.html"><span>← Newer</span>The Secret to Blizzard&#39;s Success</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3120.html"><span>Older →</span>Breaking Platform Monopoly in the Socialization of the Internet</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

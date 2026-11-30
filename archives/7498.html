@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abstract: A method for automatically updating and synchronizing podcasts across multiple platforms: find some specific materials, import them into notebooklm in …">
+  <meta name="author" content="William Long">
+  <title>Podcast Automated Update and Distribution Tutorial | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/7498.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Podcast Automated Update and Distribution Tutorial | Moonlight Blog">
+  <meta property="og:description" content="Abstract: A method for automatically updating and synchronizing podcasts across multiple platforms: find some specific materials, import them into notebooklm in …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/7498.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Podcast Automated Update and Distribution Tutorial</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Podcast Automated Update and Distribution Tutorial</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2025-05-10">May 10, 2025</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Abstract: A method for automatically updating and synchronizing podcasts across multiple platforms: find some specific materials, import them into notebooklm in batches, enter prompts, and generate audio files. Create a podcast on Ximalaya (domestic) or Spotify (international), upload the audio files, and generate an RSS Feed. Create podcasts on platforms such as iTunes, YouTube, and NetEase Cloud Music, choose to use RSS, and import it. After that, you only need to update Ximalaya or Spotify, and the podcast can be synchronized and published to multiple platforms.</p>
+<p>Today I will explain how to use AI + automation tools to achieve &ldquo;produce once, distribute to multiple platforms&rdquo; for podcast content.</p>
+<p><strong>What is a podcast? Who is still listening now?</strong></p>
+<p>Podcast (English: Podcast) refers to audio content produced through digital broadcasting technology and distributed on the Internet. Simply put, a podcast is &ldquo;a subscribable audio program&rdquo;; you can understand it as &ldquo;a column article in audio form&rdquo; or &ldquo;a radio program you can listen to at any time.&rdquo; Unlike live streaming, it does not require you to stare at a screen, and unlike video, it does not consume a lot of data. It is suitable for listening while driving, cooking, or taking a walk.</p>
+<p>In today&rsquo;s world of content overload, podcasts have instead become a &ldquo;pure land&rdquo; amid the scarcity of attention—slow in pace, rich in substance, and with strong listener loyalty.</p>
+<p>Currently, the mainstream podcast platforms include:</p>
+<p>Domestic platforms: Ximalaya, NetEase Cloud Music, Xiaoyuzhou</p>
+<p>Overseas platforms: Apple Podcasts, Spotify, YouTube Music, Pocket Casts</p>
+<p>Most platforms support automatic subscription to content updates via RSS Feed——this is the key point that enables us to &ldquo;auto-sync.&rdquo;</p>
+<p>According to the &ldquo;PodFest China 2020 Chinese Podcast Listeners and Consumption Survey,&rdquo; the five most commonly used listening channels among Chinese podcast listeners are: Apple Podcasts (49.7%), Ximalaya (37.9%), NetEase Cloud Music (35.0%), audio embedded in WeChat Official Accounts (21.9%), and Pocket Casts (19.5%).</p>
+<p><img src="https://static.williamlong.org/upload/7498_1.jpg" alt="播客自动更新分发" loading="lazy">
+</p>
+<p><strong>Why automate podcast updates?</strong></p>
+<p>Those of us who create content all know that the biggest problem isn&rsquo;t just creation—the cumbersome publishing process is also a major issue. You have to upload audio one by one, write descriptions, and sync cover art. Just publishing a single podcast episode to five platforms is enough to make you want to give up.</p>
+<p>But if there were a method that let me upload just once and have all platforms update in sync, wouldn&rsquo;t that save time and effort while looking polished? And so this approach was born: AI-generated podcasts + multi-platform synchronization.</p>
+<p><strong>Step 1: Use AI to generate podcast content in bulk</strong></p>
+<p>Let&rsquo;s start with the most core step——where does the podcast content come from?</p>
+<p>My method is: find some structured or clearly themed materials (such as ebook chapters, collections of technical articles, industry reports, etc.), then import them into the NotebookLM tool in batches.</p>
+<p>The great thing about this tool is that it can understand the content of the materials, and then you can use prompts to have it generate a decent-quality audio segment in a tone similar to that of a podcast host. By adjusting the prompts, you can optimize and tweak the output podcast audio from different angles.</p>
+<p><strong>Step 2: Create a podcast on the main platform and upload the audio</strong></p>
+<p>Once the content is ready, you need to find a &ldquo;main base&rdquo; to upload the audio files. I tried two:</p>
+<p>Spotify for Podcasters (overseas)</p>
+<p>Ximalaya (domestic)</p>
+<p>Both share a common feature: they can generate an RSS Feed and have a large user base.</p>
+<p>This RSS Feed is extremely critical; it is like the podcast&rsquo;s &ldquo;distribution hub&quot;With it, other platforms can automatically subscribe to and update your podcast content.</p>
+<p>Here I&rsquo;ll focus on Ximalaya&rsquo;s RSS Feed, which is hidden very deep and hard to find. Log in to the Ximalaya Creator Center backend, click &ldquo;Creator Lab,&rdquo; and select &ldquo;Apple Podcast Hosting Service&rdquo; to generate an RSS Feed. This RSS Feed can not only sync to Apple Podcasts but also sync to other podcast platforms without any problem.</p>
+<p>Spotify&rsquo;s RSS Feed is much easier to find. Log in to the spotify for creators backend, click &ldquo;Settings&rdquo; - &ldquo;Availability,&rdquo; and you&rsquo;ll see the link under RSS Distribution.</p>
+<p>Once you&rsquo;ve uploaded the audio and set the title, description, and cover, your podcast goes live, and a corresponding RSS link is automatically generated at the same time.</p>
+<p><strong>Step 3: Sync the RSS to other platforms</strong></p>
+<p>With the RSS link you just generated, you can go to the following platforms to register and import: iTunes Podcasts (Apple), YouTube Music, NetEase Cloud Music, Xiaoyuzhou, Pocket Casts, and so on.</p>
+<p>When creating a podcast, these platforms generally have a &ldquo;Import using RSS&rdquo; option. Just paste your link, and they will automatically fetch updates.</p>
+<p>This way, you only need to maintain one source on Ximalaya or Spotify, and all other platforms will sync and update automatically without you having to worry about it.</p>
+<p>The subsequent update process is simply &ldquo;upload once, sync everywhere.&rdquo;</p>
+<p>Starting from the second episode of audio, you&rsquo;ll be cruising. The process is as follows:</p>
+<p>Drop the new content into NotebookLM, design a prompt, and generate the audio.</p>
+<p>Upload the audio to your main platform (e.g., Ximalaya).</p>
+<p>All platforms bound to the RSS feed will update automatically.</p>
+<p>Isn&rsquo;t this exactly the &ldquo;automated workflow&rdquo; we programmers love most?</p>
+<p><strong>A Few Practical Tips</strong></p>
+<p>Material limits: NotebookLM has the following restrictions on the length of text it processes (including Chinese): 1. Per source file limit: Each source file uploaded to NotebookLM (e.g., PDF, Google Docs, text files, etc.) has a maximum of 500,000 characters. Additionally, the maximum size for uploaded local files is 200MB. 2. Per notebook limit: The number of sources a notebook can contain is capped at 50 for regular users.</p>
+<p>Pacing control: It&rsquo;s best to keep AI-generated content to 10–20 minutes—it&rsquo;s neither exhausting nor hard to finish listening to.</p>
+<p>Images and covers: ChatGPT generates images very quickly with high quality, and you can conveniently create accompanying promotional images for social media as well.</p>
+<p><strong>Conclusion: Don&rsquo;t Wait for Perfection—Just Get on Board</strong></p>
+<p>Many people assume there&rsquo;s a high barrier to starting a podcast, but with today&rsquo;s AI tools and automated sync tools, it&rsquo;s really not difficult. What matters isn&rsquo;t being perfect from the start—it&rsquo;s getting things running first. Optimization can come gradually.</p>
+<p>If you also want to create a knowledge-based podcast, this approach is worth trying: lightweight, automated, hassle-free, and scalable.</p>
+<p><strong>My Podcast Links</strong></p>
+<p>Below are the podcast links I&rsquo;ve created on various platforms:</p>
+<p>YouTube: <a href="https://www.youtube.com/@williamlong" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@williamlong</a>
+</p>
+<p>Apple Podcasts: <a href="https://podcasts.apple.com/podcast/%E6%9C%88%E5%85%89%E6%92%AD%E5%AE%A2/id1816103541" target="_blank" rel="noopener noreferrer">https://podcasts.apple.com/podcast/%E6%9C%88%E5%85%89%E6%92%AD%E5%AE%A2/id1816103541</a>
+</p>
+<p>Spotify: <a href="https://open.spotify.com/show/4iGoK7x88ul8V8MdibQy9C" target="_blank" rel="noopener noreferrer">https://open.spotify.com/show/4iGoK7x88ul8V8MdibQy9C</a>
+</p>
+<p>Ximalaya: <a href="https://www.ximalaya.com/album/92461056" target="_blank" rel="noopener noreferrer">https://www.ximalaya.com/album/92461056</a>
+</p>
+<p>NetEase Cloud Music: <a href="https://music.163.com/#/djradio" target="_blank" rel="noopener noreferrer">https://music.163.com/#/djradio</a>
+?</p>
+<p>id=1224404483
+Xiaoyuzhou: <a href="https://www.xiaoyuzhoufm.com/podcast/68302549457b22ce0d25dc08" target="_blank" rel="noopener noreferrer">https://www.xiaoyuzhoufm.com/podcast/68302549457b22ce0d25dc08</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/sns.html" rel="tag">Sns</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/7497.html"><span>← Newer</span>Character Analysis of Fortress Besieged: The Predicament of Intellectuals in Their Era</a>
+  <a class="post-nav-link post-nav-right" href="../archives/7499.html"><span>Older →</span>HBO TV Series &#34;The Last of Us&#34; Season 2 Review</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5032.html">Advertising isn&#39;t scary; tricks are.</a><span>→</span></li>
+    <li><a href="../archives/1270.html">This February&#39;s Ranking of U.S. Social Network Websites</a><span>→</span></li>
+    <li><a href="../archives/7470.html">Li Ziqi has officially changed her name and resumed updating.</a><span>→</span></li>
+    <li><a href="../archives/7467.html">Hu Xijin resumes updates on social media platforms.</a><span>→</span></li>
+    <li><a href="../archives/7446.html">Hu Xijin has stopped updating for three months.</a><span>→</span></li>
+    <li><a href="../archives/7337.html">Major platforms implement &#34;front-end real-name system&#34;</a><span>→</span></li>
+    <li><a href="../archives/7320.html">Hu Xijin supports the real-name front-end system for verified big Vs.</a><span>→</span></li>
+    <li><a href="../archives/7319.html">&#34;Front-end real-name system&#34; trends on social media, sparking controversy.</a><span>→</span></li>
+    <li><a href="../archives/7318.html">All internet influencers will be subject to real-name verification on the front end.</a><span>→</span></li>
+    <li><a href="../archives/7221.html">Zhihu announces it will discontinue its anonymous feature.</a><span>→</span></li>
+    <li><a href="../archives/7200.html">Guterres: Counter hate speech, promote inclusive societies</a><span>→</span></li>
+    <li><a href="../archives/7178.html">Tianya founder responds to shutdown for the first time.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

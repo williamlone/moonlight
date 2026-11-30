@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Let me start with something else: scientists have proven that the horse first appeared on the American continent, but after a long process of evolution, the …">
+  <meta name="author" content="William Long">
+  <title>Everything is software, everything is an API. | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4303.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Everything is software, everything is an API. | Moonlight Blog">
+  <meta property="og:description" content="Let me start with something else: scientists have proven that the horse first appeared on the American continent, but after a long process of evolution, the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4303.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Everything is software, everything is an API.</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>Everything is software, everything is an API.</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-07-22">July 22, 2015</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Let me start with something else: scientists have proven that the horse first appeared on the American continent, but after a long process of evolution, the horses there actually became extinct. A fairly reasonable explanation is that before the arrival of Europeans, horses were merely hunted by the locals, just like chickens, ducks, and cattle, rather than being domesticated as &ldquo;hunting tools.&rdquo; One direct result of this was that the locals could not match the Europeans, who possessed powerful cavalry, on the battlefield.</p>
+<p>This illustrates two principles. First, to make yourself strong, you must enter a higher-level collaborative system. Second, to survive better, you must also ensure that your collaborators can gain better opportunities for growth.</p>
+<p>Of course, today we are mainly not talking about horses. We are talking about collaboration—a collaboration mechanism that will play an important role in enterprises—the API.</p>
+<p>What is an API? API stands for Application Programming Interface. The earliest concept of the API arose together with operating systems. We can regard the operating system itself as an aggregate containing a rich set of API interfaces. Nowadays, API also broadly refers to application interfaces above the operating system. So, for most programmers, this is not an unfamiliar concept.However, in the earliest years, because API business interfaces lacked unified standards and were mostly used for business-specific integration between enterprises, a company cooperating with however many partners had to define that many APIs, which in turn required a great deal of time and effort to develop. In addition, the vast majority of these APIs did not provide the expected convenience in subsequent use and gradually became useless.With the rise of cloud computing, APIs began to exist as an independent application serving as an important medium between software programs. “Everything is software, everything is API” is a viewpoint expounded by Dr. Zhang Xia, Chief Cloud Computing Enterprise Advisor at AWS, at an event recently held in Shenzhen. This viewpoint can be regarded as an extension of the previously prevalent idea that “software defines everything.”</p>
+<p>Within an enterprise, organizations can achieve automatic software configuration through API calls, and gradually APIs will become richer. The traditional software organizational structure built through communication among departments such as development, operations and maintenance, and quality assurance will be broken and replaced by smaller development organizations. With only API calls between organizations, the entire development process can become more collaborative and more efficient.</p>
+<p>At the same time, APIs are also an important means of establishing a sound software development ecosystem.</p>
+<p>In Microsoft’s view, today’s API update is the first step in its new development direction. In the future, it will be possible to use unified APIs to develop applications for various platforms and provide OneDrive support, so that applications on each platform can use the latest OneDrive features, and third-party developers can also quickly update related features.</p>
+<p>Not long ago, AWS also released its latest application: API Gateway, whose services can easily connect applications with AWS cloud services (naturally), and can also be used to modernize legacy, isolated network services and applications.</p>
+<p>For many small and medium-sized startups, especially SaaS startups, calling APIs allows them to directly enjoy the IaaS services from the giants, saving the cost of building their own infrastructure. More importantly, enterprises can also achieve business collaboration with each other. This is like building blocks, complementing each other to form a more complete functional system. For example, startups such as opencom, which focuses on the Community 3.0 concept, and Duobeifen, which specializes in cloud data backup services, all fully integrate their businesses with the outside world through API access.</p>
+<p><img src="https://static.williamlong.org/upload/4303_1.jpg" alt="Everything is software, everything is API" loading="lazy">
+</p>
+<p>Facing tens of millions of Internet users, entrepreneurs and giants have never stopped thinking about how to make money. Therefore, more and more people are turning their attention to APIs. Their starting point is: build a product or platform that provides services to developers, which can help developers improve development efficiency and save development costs while also making some money.</p>
+<p>So, will developers pay for APIs?</p>
+<p>Independent developers and enterprise developers will understand APIs faster. Especially if they can get more from legacy systems and make them more cloud-friendly.For developers, the growing number of API services does bring some convenience—for example, they can call complex cloud-based functions through them without having to develop anything themselves.</p>
+<p>However, whether for developers or enterprises, their programs don&rsquo;t just call Facebook&rsquo;s API alone; they may also call Twitter&rsquo;s, Google&rsquo;s, and others at the same time. As more and more APIs are called, their development costs will also rise. This pain point has given rise to platforms that bring these APIs together, such as Singly (which received investment from Bezos), AWS&rsquo;s API Gateway, and Baidu&rsquo;s API Store.</p>
+<p>The specific pricing strategies of such third-party service platforms are set by the service providers themselves, such as per-call or monthly subscription. For example, after the first 1 million free calls, API Gateway charges $3.50 per 1 million API calls. Data transfer and caching will add slightly to the cost. Of course, the platform provides a range of value-added services to service providers, such as service hosting, user authentication, call frequency control, rate limiting and caching, service monitoring, and online debugging, making it easy to lower service providers&rsquo; development and integration costs while maximizing the guarantee of low-cost service usage for users.</p>
+<p>Whether centralized or decentralized, abstractly speaking, the Internet is simply a combination of software and hardware. With the development of cloud computing, hardware issues can be left to Moore&rsquo;s Law to solve, while software issues will be solved by APIs. In the future, your phone, clothes, and car can all have APIs.</p>
+<p>Source: Contributed article, Author: Cheng Xiaowei (WeChat: ch18666297060), focusing on B2B, cloud computing and other fields</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/software.html" rel="tag">Software</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4302.html"><span>← Newer</span>How to Create a Trending Weibo Post</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4304.html"><span>Older →</span>How can you create content without going off the deep end?</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
+    <li><a href="../archives/6694.html">Using Regular Expressions for Chinese Typography</a><span>→</span></li>
+    <li><a href="../archives/6676.html">Top 10 Recommended Foreign Online Storage Services</a><span>→</span></li>
+    <li><a href="../archives/6410.html">LiveWebinar Video Conferencing System</a><span>→</span></li>
+    <li><a href="../archives/6144.html">India Bans Another 47 Chinese Apps</a><span>→</span></li>
+    <li><a href="../archives/6116.html">The Indian government bans 59 Chinese software apps.</a><span>→</span></li>
+    <li><a href="../archives/6020.html">Why are more and more Internet users turning to anonymity?</a><span>→</span></li>
+    <li><a href="../archives/5953.html">Follow-up on the CAS &#34;Mulan&#34;: the person involved was demoted and barred from promotion for five years</a><span>→</span></li>
+    <li><a href="../archives/5952.html">The programming language independently developed by the Chinese Academy of Sciences has been accused of being a Python wrapper.</a><span>→</span></li>
+    <li><a href="../archives/5951.html">The Story of Losing a DJI Drone in a Crash</a><span>→</span></li>
+    <li><a href="../archives/5814.html">How was ZAO, the face-swapping app from the Momo family, created?</a><span>→</span></li>
+    <li><a href="../archives/5586.html">Installing the TCP BBR congestion algorithm on CentOS 7</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

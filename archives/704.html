@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This article is a foundational introduction to software encryption technology. It briefly covers some basic concepts of software encryption and a number of …">
+  <meta name="author" content="William Long">
+  <title>Software Encryption Technologies and Registration Mechanisms | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/704.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Software Encryption Technologies and Registration Mechanisms | Moonlight Blog">
+  <meta property="og:description" content="This article is a foundational introduction to software encryption technology. It briefly covers some basic concepts of software encryption and a number of …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/704.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Software Encryption Technologies and Registration Mechanisms</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Software Encryption Technologies and Registration Mechanisms</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-11-26">November 26, 2006</time>
+      <span aria-hidden="true">·</span>
+      17 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>This article is a foundational introduction to software encryption technology. It briefly covers some basic concepts of software encryption and a number of encryption products, and is intended as reading and reference for domestic software developers or individual shareware developers.</p>
+<p><strong>1. Overview of Encryption Technology</strong></p>
+<p>The security of a cryptosystem lies only in the secrecy of the key, not in the secrecy of the algorithm.</p>
+<p>This is indeed the case for the encryption of pure data. For people you do not want to see the data (the plaintext of the data), if a reliable encryption algorithm is used, then as long as the cracker does not know the key of the encrypted data, they cannot decipher the data.</p>
+<p>However, software encryption differs from data encryption; it can only “hide”. Whether you are willing or not to let him (a legitimate user, or a Cracker) see this data (the software&rsquo;s plaintext), the software must ultimately run on a machine, and to the machine it must be plaintext. Since the machine can “see” this plaintext, a Cracker, through various techniques, can also see this plaintext.</p>
+<p>Thus, in theory, any software encryption technology can be cracked. It is only a matter of the difficulty involved. Some may keep the most skilled Crackers busy for months, while others may be broken with no effort at all.</p>
+<p>Therefore, the task of anti-piracy (technical anti-piracy, not administrative anti-piracy) is to increase the difficulty for Crackers. Make the cost they spend on cracking the software higher than the profit they gain from cracking it. In this way, cracking becomes meaningless to the Cracker——who would spend more money on pirated software than on the legitimate version?</p>
+<p><strong>2. Introduction to Cryptography</strong></p>
+<p><strong>2.1   Concepts</strong></p>
+<p><strong>(1) Sender and Recipient</strong></p>
+<p>Suppose the sender wants to send a message to the recipient and wants to send the information securely: she wants to be confident that an eavesdropper cannot read the message sent.</p>
+<p><strong>(2) Messages and Encryption</strong></p>
+<p>A message is called plaintext. The process of disguising a message in some way to hide its content is called encryption; an encrypted message is called ciphertext; and the process of transforming ciphertext back into plaintext is called decryption.</p>
+<p>Plaintext is denoted by M (message) or P (plaintext). It may be a bit stream (a text file, bitmap, digitized speech stream, or digitized video image). As far as computers are concerned, P is simply binary data. Plaintext can be transmitted or stored; in either case, M refers to the message to be encrypted.</p>
+<p>Ciphertext is denoted by C. It is also binary data and is sometimes the same size as M and sometimes slightly larger (through a combination of compression and encryption, C may be smaller than P; however, encryption alone usually cannot achieve this). The encryption function E acts on M to obtain ciphertext C, expressed mathematically as:</p>
+<p>E（M）=C.</p>
+<p>Conversely, the decryption function D acts on C to produce M</p>
+<p>D（C）=M.</p>
+<p>After first encrypting and then decrypting a message, the original plaintext will be recovered, so the following equation must hold:</p>
+<p>D（E（M））=M</p>
+<p><strong>(3) Authentication, Integrity, and Non-repudiation</strong></p>
+<p>In addition to providing confidentiality, cryptography usually has other roles:.</p>
+<p>(a) Authentication</p>
+<p>The recipient of a message should be able to confirm its origin; an intruder cannot impersonate someone else.</p>
+<p>(b) Integrity Checking</p>
+<p>The recipient of a message should be able to verify that the message has not been modified during transmission; an intruder cannot replace a legitimate message with a false one.</p>
+<p>(c) Non-repudiation</p>
+<p>The sender cannot later falsely deny the message they sent.</p>
+<p><strong>(4) Algorithms and Keys</strong></p>
+<p>A cryptographic algorithm, also called a cipher, is a mathematical function used for encryption and decryption. (Typically, there are two related functions: one used for encryption and the other used for decryption.)</p>
+<p>If an algorithm&rsquo;s secrecy is based on keeping the algorithm secret, such an algorithm is called a restricted algorithm. Restricted algorithms are of historical significance, but by today&rsquo;s standards their secrecy is far from adequate. Large or frequently changing user organizations cannot use them, because every time a user leaves the organization, the other users must switch to a different algorithm. If someone inadvertently reveals the secret, everyone must change their algorithms.</p>
+<p>Worse still, restricted cryptographic algorithms cannot undergo quality control or standardization. Every user organization must have its own unique algorithm. Such an organization cannot adopt popular hardware or software products. But an eavesdropper can buy these popular products and learn the algorithm, so users have to write and implement algorithms themselves. If the organization has no good cryptographers, they cannot know whether they have a secure algorithm.</p>
+<p>Despite these major drawbacks, restricted algorithms remain popular for low-security applications, where users either do not recognize or do not care about the inherent problems in their systems.</p>
+<p>Modern cryptography solves this problem with keys, denoted by K. K can be any value among many possible values. The range of possible values for key K is called the keyspace. Both encryption and decryption operations use this key (that is, the operations depend on the key, indicated by K as a subscript), so the encryption/decryption functions now become:</p>
+<p>EK（M）=C</p>
+<p>DK（C）=M.</p>
+<p>DK（EK（M））=M.</p>
+<p>Some algorithms use different encryption and decryption keys; that is, the encryption key K1 differs from the corresponding decryption key K2. In this case:</p>
+<p>EK1（M）=C</p>
+<p>DK2（C）=M</p>
+<p>DK2 （EK1（M））=M</p>
+<p>The security of all these algorithms is based on the security of the key; not on the security of the algorithm&rsquo;s details. This means the algorithm can be made public and analyzed, and products using the algorithm can be mass-produced; it does not matter if an eavesdropper knows your algorithm. As long as they do not know the specific key you use, they cannot read your messages.</p>
+<p>A cryptosystem consists of an algorithm and all possible plaintexts, ciphertexts, and keys.</p>
+<p>Key-based algorithms generally fall into two categories: symmetric algorithms and public-key algorithms. They are introduced separately below:</p>
+<p><strong>2.2   Symmetric Cryptographic Algorithms</strong></p>
+<p>Symmetric algorithms are sometimes also called traditional cryptographic algorithms. They are algorithms in which the encryption key can be derived from the decryption key, and vice versa. In most symmetric algorithms, the encryption/decryption keys are the same. These algorithms are also called secret-key algorithms or single-key algorithms. They require the sender and recipient to agree on a key before communicating securely. The security of symmetric algorithms depends on the key; leaking the key means anyone can encrypt/decrypt messages. As long as communication must be kept confidential, the key must be kept secret.</p>
+<p>The encryption and decryption of a symmetric algorithm are expressed as:</p>
+<p>EK（M）=C</p>
+<p>DK（C）=M</p>
+<p>Symmetric algorithms can be divided into two types. Algorithms that operate on a single bit (sometimes a byte) of plaintext at a time are called stream algorithms or stream ciphers. Another type operates on groups of bits in the plaintext; these groups are called blocks, and the corresponding algorithms are called block algorithms or block ciphers. The typical block length of modern computer cryptographic algorithms is 64 bits——large enough to prevent cryptanalysis, yet small enough to be convenient to use (before computers, algorithms generally operated on only a single character of plaintext at a time and can be regarded as stream ciphers operating on a sequence of characters).</p>
+<p><strong>2.3   Public-Key Cryptographic Algorithms</strong></p>
+<p>Public-key algorithms (also called asymmetric algorithms) are designed so that the key used for encryption differs from the key used for decryption, and the decryption key cannot be calculated from the encryption key (at least not within a reasonably assumed long period of time). They are called public-key algorithms because the encryption key can be made public: strangers can use the encryption key to encrypt information, but only the corresponding decryption key can decrypt it. In these systems, the encryption key is called the public key (or simply the public key), and the decryption key is called the private key (or simply the private key). The private key is sometimes also called the secret key. To avoid confusion with symmetric algorithms, the term “secret key” is not used here.</p>
+<p>Encryption with public key K is expressed as</p>
+<p>EK（M）=C.</p>
+<p>Although the public key and private key are different, decryption with the corresponding private key is expressed as:</p>
+<p>DK（C）=M</p>
+<p>Sometimes a message is encrypted with the private key and decrypted with the public key. This is used for digital signatures (described in detail later). Although it may cause confusion, these operations can be expressed respectively as:</p>
+<p>EK（M）=C</p>
+<p>DK（C）=M</p>
+<p>Compared with symmetric cryptographic algorithms, today&rsquo;s public-key cryptographic algorithms are much slower, which limits their use in encrypting large volumes of data.</p>
+<p><strong>2.4   One-Way Hash Functions</strong></p>
+<p>A one-way hash function H（M） acts on a message M of arbitrary length; it returns a fixed-length hash value h, where the length of h is m .</p>
+<p>There are many functions that accept arbitrary-length input and produce fixed-length output, but a one-way hash function also has other properties that make it one-way:</p>
+<p>(1) Given M , it is easy to compute h ;</p>
+<p>(2) Given h , it is difficult to compute M from H（M） = h ;</p>
+<p>(3) Given M , it is difficult to find another message M‘ that satisfies H（M） = H（M’）.</p>
+<p>In many applications, one-wayness alone is not enough; a condition called “collision resistance” is also required:</p>
+<p>It is difficult to find two random messages M and M‘ such that H（M） = H（M’） .</p>
+<p>Because of these properties of hash functions, and because public-key cryptographic algorithms are often slow to compute, in some cryptographic protocols it can serve as a digest of a message M, replacing the original message M and letting the sender sign H（M） rather than M .</p>
+<p>For example, the SHA hash algorithm is used in the digital signature protocol DSA.</p>
+<p><strong>2.5   Digital Signatures</strong></p>
+<p>Digital signatures cannot be discussed without public-key cryptosystems and hashing techniques.</p>
+<p>Several public-key algorithms can be used for digital signatures. In some algorithms, such as RSA, either the public key or the private key can be used for encryption. Encrypting a file with your private key gives you a secure digital signature. In other cases, such as DSA, the algorithm makes a distinction??the digital signature algorithm cannot be used for encryption. This idea was first proposed by Diffie and Hellman .</p>
+<p>The basic protocol is simple :</p>
+<p>(1) A encrypts the file with her private key, thereby signing the file.</p>
+<p>(2) A sends the signed file to B.</p>
+<p>(3) B decrypts the file with A&rsquo;s public key, thereby verifying the signature.</p>
+<p>In this protocol, it is only necessary to prove that A&rsquo;s public key really is hers. If B cannot complete step (3), then he knows the signature is invalid.</p>
+<p>This protocol also satisfies the following characteristics:</p>
+<p>(1) Signatures are trustworthy. When B verifies the message with A&rsquo;s public key, he knows it was signed by A.</p>
+<p>(2) Signatures cannot be forged. Only A knows her private key.</p>
+<p>(3) Signatures cannot be reused. A signature is a function of the file and cannot be converted into another file.</p>
+<p>(4) The signed file cannot be altered. If the file is changed in any way, it can no longer be verified with A&rsquo;s public key.</p>
+<p>(5) Signatures are non-repudiable. B can verify A&rsquo;s signature without A&rsquo;s help.</p>
+<p>In practical applications, because public-key cryptographic algorithms are too slow, signers often sign a hash of the message rather than the message itself. Doing so does not reduce the trustworthiness of the signature.</p>
+<p><strong>3    Some Currently Popular Software Protection Technologies</strong></p>
+<p>3.1   Serial Number Protection</p>
+<p>Mathematical algorithms have always been at the core of cryptographic encryption, but in ordinary software encryption they do not seem to attract much attention, because most of the time software encryption itself is implemented as a programming technique. But in recent years, with the proliferation of serial-number encryption programs, mathematical algorithms seem to account for an ever greater share of software encryption.</p>
+<p>Let us look at how serial-number encryption, which is rampant on the network, works. After a user downloads a piece of shareware——shared software——from the network, it generally has a time limit on use. Once the trial period is over, you must register with the software&rsquo;s company before you can continue using it. The registration process generally involves the user telling the software company their personal information (usually mainly their name) along with their credit card number. The software company calculates a serial code based on the user&rsquo;s information. After receiving this serial code, the user enters the registration information and registration code in the software according to the required steps. Once the software verifies that the registration information is valid, it removes its various restrictions. This kind of encryption is relatively simple to implement, requires no extra cost, and is very convenient for users to purchase; 80% of software on the internet is protected in this way.</p>
+<p>The process by which software verifies the validity of a serial number is actually the process of verifying whether the conversion relationship between the username and serial number is correct. There are two basic verification methods. One is to generate a registration code from the name entered by the user and then compare it with the registration code entered by the user, expressed as a formula:</p>
+<p>Serial Number = F（User Name）</p>
+<p>But this method effectively reproduces, in the user&rsquo;s software, the software company&rsquo;s process for generating registration codes. In practice it is very insecure: no matter how complex the conversion process, a cracker only needs to extract your conversion process from the program and can then write a universal registration program.</p>
+<p>Another method uses the registration code to verify the correctness of the username, expressed as:</p>
+<p>User Name = F-inverse（Serial Number） （e.g., ACDSEE）</p>
+<p>This is actually the inverse algorithm of the software company&rsquo;s registration-code calculation process. If the forward and reverse algorithms are not symmetric, it is indeed somewhat difficult for a cracker, but such an algorithm is quite difficult to design.</p>
+<p>So someone considered the following algorithm:</p>
+<p>F1（User Name） = F2（Serial Number）</p>
+<p>F1 and F2 are two completely different algorithms, but the characteristic word computed from the username through F1 equals the characteristic word computed from the serial number through F2. This algorithm is relatively simple to design and offers much better secrecy than the previous two. If F1 and F2 can be designed as irreversible algorithms, secrecy is quite good; but once a cracker finds the inverse algorithm of either one, the scheme is no longer secure. It seems that no matter how hard one works on single-variable algorithms, major breakthroughs are difficult. What about two variables?</p>
+<p>Specific Value = F（User Name, Serial Number）</p>
+<p>This algorithm looks quite good: the relationship between username and serial number is no longer so clear, but at the same time the one-to-one correspondence between username and serial number is lost. Software developers must maintain the uniqueness between usernames and serial numbers themselves, which does not seem difficult; just build a database. Of course, you can also divide usernames and serial numbers into several parts to construct a multi-variable algorithm.</p>
+<p>Specific Value = F（User Name1, User Name2, &hellip;Serial Number1, Serial Number2&hellip;）</p>
+<p>Most existing serial-number encryption algorithms are designed by software developers themselves, and most are quite simple. Moreover, although the authors of some algorithms have put in a great deal of effort, the results often fail to achieve what they hoped for.</p>
+<p>3.2   Time Limits</p>
+<p>Some trial versions of programs have a time limit on every run. For example, after running for 10 or 20 minutes they stop working and the program must be run again before it works normally. Naturally, such programs contain a timer that tracks the program&rsquo;s running time.</p>
+<p>This method is used less often.</p>
+<p>3.3   Key File Protection</p>
+<p>Key File (registration file) is a protection method that uses a file to register software. A Key File is generally a small file; it can be a plain-text file or a binary file containing non-displayable characters. Its content is some encrypted or unencrypted data, which may include information such as the username and registration code. The file format is defined by the software author. The trial version has no registration file. After the user pays the author to register, they receive a registration file sent by the author, which may contain the user&rsquo;s personal information. The user only needs to place this file in the specified directory to turn the software into the full version. This file is generally placed in the software&rsquo;s installation directory or a system directory. Each time the software starts, it reads data from the file, processes it with some algorithm, and determines from the result whether it is the correct registration file; if it is correct, the software runs in registered mode.</p>
+<p>This protection method is not widely used either.</p>
+<p>3.4   CD-check</p>
+<p>That is, optical disc protection technology. At startup, the program determines whether a specific file exists on the disc in the optical drive. If it does not, the program assumes the user does not have a genuine disc and refuses to run. During program execution, the presence of the disc is generally not checked again. The typical implementation under Windows is as follows: first use GetLogicalDriveStrings（ ） or GetLogicalDrives（ ） to obtain a list of all drives installed in the system, then use GetDriveType（ ） to check each drive. If it is an optical drive, use functions such as CreateFileA（ ） or FindFirstFileA（ ） to check whether a specific file exists, and possibly further check the file&rsquo;s attributes, size, contents, and so on.</p>
+<p>3.5   Software Dongles</p>
+<p>A software dongle is an intelligent encryption tool. It is a hardware circuit installed on interfaces such as parallel ports and serial ports, accompanied by a set of interface software and tools for various languages. When software protected by a dongle runs, the program sends a query command to the dongle plugged into the computer. The dongle quickly computes the query and returns a response; the correct response allows the software to continue running. Without the dongle, the program cannot run. Complex software and hardware technologies are combined to prevent software piracy. Software with genuine commercial value is generally protected by dongles.</p>
+<p>Common dongles include “foreign dongles” (foreign-made dongles) and “local dongles” (Chinese-made dongles). Here, “foreign dongles” mainly refer to Rainbow in the United States and HASP in Israel, while “local dongles” mainly include Jintiandi (now a joint venture with Rainbow of the United States, called “Rainbow Tiandi”), SenseLock, and Jianshi. Overall, “foreign dongles” are not as good as “local dongles” in “soft” aspects such as software interfaces, packing, and anti-tracing, but their hardware is extremely difficult to crack. “Local dongles” do very well on the software side, but are inferior to “foreign dongles” in hardware; anyone with some microcontroller skill can copy them.</p>
+<p>3.6   Floppy Disk Encryption</p>
+<p>By formatting some non-standard tracks on a floppy disk and writing data to those tracks, such as the software&rsquo;s decryption key, the disk becomes a “key disk”. When the software runs, the user inserts the floppy disk; the software reads the data in those tracks and determines whether it is a legitimate “key disk”.</p>
+<p>There are other floppy-disk encryption techniques, such as weak-bit encryption.</p>
+<p>With the decline of floppy disks in recent years, this method has basically retired from the historical stage.</p>
+<p>3.7   Combining Software with Machine Hardware Information</p>
+<p>After users obtain (buy or download) the software, during installation the software retrieves some hardware information from the user&rsquo;s machine (such as the hard drive serial number, BOIS serial number, and so on), then performs calculations with this information together with the user&rsquo;s serial number and username, thereby binding the software partly to the hardware to a certain extent. The user needs to send this serial number to the software provider or developer by Email, phone, or post. The software developer uses a key generator (software) to produce the software&rsquo;s registration number and sends it to the user. Although this kind of software encryption is weaker than hardware methods in encryption strength, it has advantages such as very low cost and convenient use. It is very suitable as an encryption scheme for software distributed on CDROM and similar media.</p>
+<p>Advantages of this encryption algorithm</p>
+<p>·    Different registration codes for different machines. A password obtained by a user can only be used to register and run the software on one machine. Unlike the registration method used by most software today, where knowing the registration code allows installation and registration on any machine.</p>
+<p>·    No hardware or floppy disk is required</p>
+<p>·    You can choose what machine the software runs on, how long it runs, or how many times</p>
+<p>·    The software can function as demo software before registration, running only for a period of time or offering only some features. After registration, it immediately becomes the full version</p>
+<p>·    Using special techniques, it is difficult for crackers to find the rules for generating registration numbers</p>
+<p>·    When using registration-number generation software (a key generator), methods such as passwords, key disks, and total-use limits can be employed</p>
+<p>·    Convenient and easy to use, and inexpensive.</p>
+<p>This encryption also has the following characteristics</p>
+<ol>
+<li>
+<p>Registered/encrypted software can be installed and used on only one machine. Copying the software to another machine will not run.</p>
+</li>
+<li>
+<p>If a user wants to install and run it on another machine, they must send the serial number generated when the software runs on that machine to the software publisher in exchange for a registration password. Of course, they should pay another software fee.</p>
+</li>
+<li>
+<p>This encryption method is particularly suitable for software distributed over the internet and on optical discs.</p>
+</li>
+</ol>
+<p>Notes:</p>
+<ol>
+<li>
+<p>Part of the content in “Overview of Encryption Technology” was adapted from the university textbook “Foundations of Cryptography”.</p>
+</li>
+<li>
+<p>Part of the content in “Some Currently Popular Software Protection Technologies” was adapted from the article “Encryption and Decryption&ndash;Software Protection Technologies and Complete Solutions”.</p>
+</li>
+</ol>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/encryption.html" rel="tag">Encryption</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/703.html"><span>← Newer</span>Opening Cinematics of the Dynasty Warriors Game Series</a>
+  <a class="post-nav-link post-nav-right" href="../archives/705.html"><span>Older →</span>A Review of Domestic Software Encryption Lock Products</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3784.html">Methods for Self-Protecting the Copyright of Digital Resources Such as Articles and Photos</a><span>→</span></li>
+    <li><a href="../archives/3439.html">A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures</a><span>→</span></li>
+    <li><a href="../archives/3241.html">Continued: Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3229.html">Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3214.html">Current State and Development Trends of the Software Encryption Industry</a><span>→</span></li>
+    <li><a href="../archives/2944.html">The Security of the MD5 Algorithm</a><span>→</span></li>
+    <li><a href="../archives/2611.html">Dongles and Cloud Licensing</a><span>→</span></li>
+    <li><a href="../archives/2429.html">Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection</a><span>→</span></li>
+    <li><a href="../archives/1922.html">UCenter password algorithm rules and generation method</a><span>→</span></li>
+    <li><a href="../archives/1895.html">Discussion on the Security of Passwords After MD5 Encryption</a><span>→</span></li>
+    <li><a href="../archives/1882.html">Is your password still secure?</a><span>→</span></li>
+    <li><a href="../archives/1832.html">Methods for Using a USB Flash Drive for Software Encryption</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

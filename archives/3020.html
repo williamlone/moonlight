@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Google announced today that it will rename its online store for apps, videos, music, and e-books from Android Marketto Google Play Store, a move by Google to …">
+  <meta name="author" content="William Long">
+  <title>Parsing the Renaming of Android Market to Google Play Store | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3020.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Parsing the Renaming of Android Market to Google Play Store | Moonlight Blog">
+  <meta property="og:description" content="Google announced today that it will rename its online store for apps, videos, music, and e-books from Android Marketto Google Play Store, a move by Google to …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3020.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Parsing the Renaming of Android Market to Google Play Store</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>Parsing the Renaming of Android Market to Google Play Store</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-03-07">March 7, 2012</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Google announced today that it will rename its online store for apps, videos, music, and e-books from <a href="https://www.williamlong.info/archives/2517.html" target="_blank" rel="noopener noreferrer">Android Market</a>
+ to Google Play Store, a move by Google to enhance its image in the electronic content sales market and better compete with Apple and Amazon.</p>
+<p>When accessing the new Google app store using a US IP, you will find that &ldquo;Music,&rdquo; &ldquo;E-books,&rdquo; &ldquo;Movies,&rdquo; and &ldquo;Apps&rdquo; have all been integrated together, allowing direct purchase on a single page. However, when accessing with a Chinese IP, &ldquo;Music,&rdquo; &ldquo;E-books,&rdquo; and &ldquo;Movies&rdquo; are all invisible, making it effectively no different from the original Android store; it is possible that Google does not plan to launch these content offerings in China.</p>
+<p>In Apple&rsquo;s China-region iTunes store, there are likewise no sections for &ldquo;Music,&rdquo; &ldquo;E-books,&rdquo; or &ldquo;Movies&rdquo;—on this point, Apple&rsquo;s online store and Google&rsquo;s online store are consistent.</p>
+<p><a href="https://static.williamlong.org/upload/3020_4.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3020_3.jpg" alt="Google应用商店" loading="lazy">
+</a>
+</p>
+<p><strong>Analysis of Renaming Reasons</strong></p>
+<p>Google&rsquo;s decision demonstrates its intent to downplay the Android market while emphasizing the importance of the Google brand, and to integrate the existing <a href="https://www.williamlong.info/archives/2893.html" target="_blank" rel="noopener noreferrer">Google Music</a>
+ and <a href="https://www.williamlong.info/blog/archives/627.html" target="_blank" rel="noopener noreferrer">Google Books</a>
+ channels. These two channels have been available for some time, but they offer no advantage against major competitors like Apple&rsquo;s iTunes and Amazon&rsquo;s Kindle. Although Android Market has achieved some success, there is still a considerable gap compared to Apple&rsquo;s App Store. Integrating these three will help improve the overall competitiveness of Google&rsquo;s app store and enhance its brand image.</p>
+<p>However, Google&rsquo;s rebranding is somewhat late, revealing deficiencies in the initial planning of its app store. Early in the establishment of Google&rsquo;s app store, it should have referenced the then highly successful Apple App Store model to build its own online marketplace. Although copying and imitating a success may be reluctant for Google, it is indeed a good way to avoid detours.Otherwise, Android Market has already been operating for some time, and rebranding at this point not only confuses users but also leaves a large number of developers at a loss; the change of domain name will also greatly diminish the original search engine optimization.</p>
+<p>To sum up, Google&rsquo;s renaming of Android Market to Google Play Store has these advantages: 1) better use of the Google brand; 2) an easier-to-remember web address; 3) a comprehensive store for games, music, e-books, movies, and apps. The disadvantages are: 1) the changes to a large number of URLs and domain names will affect SEO and also leave developers at a loss. 2) The brand changes too frequently, giving people a sense of confusion.</p>
+<p><strong>The app store problem</strong></p>
+<p><a href="https://static.williamlong.org/upload/3020_2.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3020_1.jpg" alt="Google应用商店" loading="lazy">
+</a>
+</p>
+<p>Finally, it must be mentioned that the first popular app on the homepage of the Chinese version of the Google Play Store is an erotic novel app. Google should learn from Apple in this regard; in principle, Apple does not allow erotic apps to be listed.</p>
+<p>Apple&rsquo;s stance on pornography is clear-cut. Apple&rsquo;s App Store sticks to its principles and does not allow erotic app vendors. Former Apple CEO Steve Jobs <a href="http://techcrunch.com/2010/04/19/steve-jobs-android-porn/" target="_blank" rel="noopener noreferrer">explained this</a>
+ by saying, “We still believe we have a moral responsibility to keep pornography off the iPhone; those who want to view pornography can buy an Android.</p>
+<p>Placing pornographic apps in the app store may, first, lead certain countries to block the app store, causing a small loss to outweigh a big gain—especially in China&rsquo;s environment, where this is not a good thing for Chinese Google, as the relevant authorities can conveniently find an excuse to ban it. Second, many unscrupulous developers embed malicious programs in pornographic apps, harming users&rsquo; interests, so Google&rsquo;s approach is indeed rather inappropriate.</p>
+<p>Google Play Store URL:<a href="https://play.google.com/" target="_blank" rel="noopener noreferrer">https://play.google.com</a>
+</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/android.html" rel="tag">Android</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3019.html"><span>← Newer</span>Real-name registration for microblogs: Microblogs will lead to centralized civil society</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3021.html"><span>Older →</span>Apple releases a new generation iPad</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7010.html">Google Play announces the Best Games and Apps of 2022</a><span>→</span></li>
+    <li><a href="../archives/6712.html">Google announces the launch of &#34;Privacy Sandbox&#34; within the Android system.</a><span>→</span></li>
+    <li><a href="../archives/5982.html">Google Warns Samsung: Don&#39;t Mess with Android Code</a><span>→</span></li>
+    <li><a href="../archives/5804.html">Android Q is renamed Android 10</a><span>→</span></li>
+    <li><a href="../archives/5647.html">Google Play Store is standardizing app icons</a><span>→</span></li>
+    <li><a href="../archives/5403.html">After being heavily fined by the EU, Google warns: Android may no longer be free!</a><span>→</span></li>
+    <li><a href="../archives/5278.html">Android Wear is renamed Wear OS</a><span>→</span></li>
+    <li><a href="../archives/5238.html">Chinese Android phones encounter a 404 error when accessing Google Play.</a><span>→</span></li>
+    <li><a href="../archives/4824.html">Google Play announces the best games and apps of 2016</a><span>→</span></li>
+    <li><a href="../archives/4794.html">Did a Chinese company leave a &#34;backdoor&#34; in Android phones?</a><span>→</span></li>
+    <li><a href="../archives/4490.html">Google Play, Google&#39;s app store, is about to return to China.</a><span>→</span></li>
+    <li><a href="../archives/4440.html">Google Play announces the best games and apps of 2015</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

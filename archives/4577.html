@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="After the &ldquo;Dark Ghost&rdquo; (DCM) Trojan was exposed by Tencent PC Manager, it attracted intense attention from industry insiders. This Trojan is …">
+  <meta name="author" content="William Long">
+  <title>The past and present of &#34;Dark Ghost&#34; (alias DCM) | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4577.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The past and present of &#34;Dark Ghost&#34; (alias DCM) | Moonlight Blog">
+  <meta property="og:description" content="After the &ldquo;Dark Ghost&rdquo; (DCM) Trojan was exposed by Tencent PC Manager, it attracted intense attention from industry insiders. This Trojan is …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4577.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The past and present of &#34;Dark Ghost&#34; (alias DCM)</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>The past and present of &#34;Dark Ghost&#34; (alias DCM)</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2016-04-17">April 17, 2016</time>
+      <span aria-hidden="true">·</span>
+      13 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>After the &ldquo;Dark Ghost&rdquo; (DCM) Trojan was exposed by Tencent PC Manager, it attracted intense attention from industry insiders. This Trojan is powerful and behaves eerily: as soon as you plug in a network cable or connect to WiFi, without any action on your part, your computer becomes infected within moments. According to analysis, the &ldquo;Dark Ghost&rdquo; (DCM) Trojan has the following characteristics:</p>
+<ol>
+<li>
+<p>The Trojan is powerful, mainly focused on intelligence gathering. It can monitor and eavesdrop on a large number of chat applications, collect network access records, monitor Gmail, capture screenshots, and monitor microphones and cameras, among other things.</p>
+</li>
+<li>
+<p>The Trojan is highly resilient, capable of bypassing the active defense of virtually all security software, with a particular focus on countering domestic security products. It can call the interfaces of security software themselves to add the Trojan to their whitelists; the authors invested considerable effort in reverse-engineering security software.</p>
+</li>
+<li>
+<p>The Trojan&rsquo;s infection method is unusual: it infects through network hijacking, primarily hijacking the automatic update programs of mainstream software. When these programs connect to the Internet to download updates, the Trojan replaces them on the network, causing users to become infected without any awareness.</p>
+</li>
+<li>
+<p>The Trojan&rsquo;s communication method is unusual: it encapsulates data into DNS protocol packets with a fixed header and sends them to large websites to achieve data transmission. This method can bypass virtually all firewalls, but for hackers to intercept this data, they must sniff and intercept it along the path the packets must traverse. Combined with the Trojan&rsquo;s infection method, it can be inferred that hijacking exists on the victim&rsquo;s network path.</p>
+</li>
+<li>
+<p>The Trojan&rsquo;s attack scope is relatively small, highly targeted, and lasts for several years, which is consistent with the characteristics of an APT attack.</p>
+</li>
+</ol>
+<p>So where exactly does the Dark Ghost Trojan come from? An anonymous author, DcmTeamMember, published <a href="https://www.v2ex.com/t/271590" target="_blank" rel="noopener noreferrer">an article</a>
+ on v2ex, revealing the past and present of the &ldquo;Dark Ghost&rdquo; (alias DCM) Trojan. The full text of the article is below.<br>
+ </p>
+<p>&mdash;&ndash;BEGIN PGP SIGNED MESSAGE&mdash;&ndash;<br>
+Hash: SHA256</p>
+<p>Top Secret: The Past and Present of the &ldquo;Dark Ghost&rdquo; (alias DCM) Trojan</p>
+<p>First of all, I have shamelessly gone anonymous (multiple layers of VPN proxies, so those of you who are reading this article but whose purpose is not the main content of this article can save your effort)</p>
+<p>Regarding this Trojan called DCM, alias &ldquo;Dark Ghost,&rdquo; I was instantly shocked when I saw the analysis report on this Trojan. The reason I was shocked was not because of the Trojan&rsquo;s powerful functionality, nor because of its evasion techniques, but because I am one of the designers and developers of this Trojan! The design and development team consisted of about 10 people, but team members are now scattered across companies in many different industries throughout the country, so I think the likelihood of all of us being invited in for tea is not high. Moreover, even if I really were invited in for tea, I would pretend I had never seen this article.</p>
+<p>True—anyone could step forward and claim to be the author or designer of this Trojan. But I have no way to prove what I write without revealing my real identity, so if you, as a reader of this article, do not believe what I have written, then there is no need to keep reading.</p>
+<p>The past life of the DCM Trojan</p>
+<p>First, let me confirm everyone&rsquo;s speculation: this Trojan is indeed connected to G0V and is a special-purpose dedicated Trojan. It is not convenient for me to disclose the identity of the specific client.</p>
+<p>This Trojan project began around 2011, with the goal of serving as the successor to a Trojan then in service (hereinafter referred to as the old horse). The reason a successor to the old horse was needed is that the old horse was modified based on an open-source remote control software (hereinafter referred to as the prototype RAT), and it mainly had the following shortcomings:</p>
+<p>* AV evasion</p>
+<p>The prototype RAT is relatively well known in hacker circles, and there are many Trojan variants based on it. As a result, antivirus software scans and removes it aggressively, making AV evasion relatively difficult, and the evasion lasts for a relatively short time, often requiring updates.</p>
+<p>* Stealth</p>
+<p>The old horse followed the prototype RAT&rsquo;s TCP reverse connection protocol, so the controller needed to have an IP address, and in some application environments it had to be a public IP address, thus carrying the risk of exposing the Trojan user&rsquo;s identity.</p>
+<p>* Functionality</p>
+<p>The prototype Trojan was designed more like Gh0st, where after the controlled end comes online it receives commands sent by the control end and then sends the results back to the control end. Although the old horse tried hard to change this design, it was constrained by the prototype Trojan&rsquo;s framework, and major functional changes proved difficult.</p>
+<p>Due to the inherent flaws of the prototype Trojan, the old malware suffered from shortcomings in various aspects that were difficult to remedy, so the need for a new successor Trojan arose.</p>
+<p>The Birth of the DCM Trojan</p>
+<p>The design philosophy of this successor included the following points:</p>
+<p>* No processes, no windows</p>
+<p>The victim of this Trojan must not be able to clearly detect anything unusual.</p>
+<p>* Long-term antivirus evasion</p>
+<p>Antivirus software and firewalls must not be able to detect or intercept it, including the Trojan&rsquo;s installation process and its long-term operation after successful installation.</p>
+<p>* No leakage of user information</p>
+<p>The identity of the Trojan&rsquo;s controller must be absolutely secure. Under no circumstances may the controller&rsquo;s IP address, domain name, or any other valuable identity information be leaked. Even if a sample is obtained and analyzed by antivirus vendors, the controller&rsquo;s exact identity cannot be determined.</p>
+<p>* Fully automated</p>
+<p>No manual intervention is required. Based on pre-configured settings, it automatically steals information and sends it back. When there is no network connection, it must save the acquired information and send it back once an available network connection is detected.</p>
+<p>After several months of design and development, this successor Trojan was born.</p>
+<p>There is no need to elaborate on the functions and characteristics of this Trojan here; the analysis articles online describe them clearly. In summary, it automatically records and sends all private content on the infected computer.</p>
+<p>How the DCM Trojan Infects</p>
+<p>Actually, the Trojan itself does not actively spread; it is designed to lie dormant and send data back. Its propagation relies on several other systems (hereinafter collectively referred to as propagation systems), and these propagation methods are not limited to spreading the DCM Trojan.</p>
+<p>Of course, the infection methods of these propagation systems are not limited to the method mentioned in the analysis articles of replacing the automatic update files of normal software. In addition, this Trojan is only used for &ldquo;targeted strikes&rdquo; against specific target groups and will not spread in large quantities.* Automatic updates of legitimate software</p>
+<p>As already written in online analysis articles, by replacing the automatic update network data of normal software, these software are made to download and execute the Trojan. Many legitimate software programs run directly in administrator mode, which also saves the Trojan the trouble of privilege escalation.</p>
+<p>* Download executable file bundling</p>
+<p>If a computer listed for &ldquo;targeted strikes&rdquo; downloads an EXE file not exceeding a preset size, the propagation system will bundle the Trojan into these normal EXE files without damaging the original executable files. Once the user runs the downloaded EXE file, they will be infected.</p>
+<p>* Compressed file infection</p>
+<p>If a computer listed for &ldquo;targeted strikes&rdquo; downloads a compressed file meeting certain conditions, the propagation system will, according to configuration, insert the Trojan into the compressed file, replace the executable files in the compressed file, or replace the entire compressed file, thereby achieving the goal of infecting the target host.</p>
+<p>* Browser hijacking infection</p>
+<p>This infection method is rather extreme and is used only in a small number of cases. When this infection method is activated, the user&rsquo;s computer cannot normally browse some or even all websites, and the browser is redirected to a phishing page, requiring the user to install a &ldquo;browser plugin&rdquo; or &ldquo;necessary update&quot;and similar content, thereby inducing or even forcing users to install Trojans.</p>
+<p>Other Trojan projects related to the DCM Trojan</p>
+<p>There is no doubt that DCM is a Trojan targeting the Windows platform, but this does not mean that other platforms are safe. However, for my own security reasons, I cannot disclose more details here.</p>
+<p>DCM Team Member</p>
+<p>April 16, 2016<br>
+&mdash;&ndash;BEGIN PGP SIGNATURE&mdash;&ndash;</p>
+<p>iQEcBAEBCAAGBQJXEa7kAAoJECudGUQ3ThEDPtQIAOKPr17Ro17cEd/SzLelCK30<br>
+l4MM6AiKBMUHSOCDCs3/7B5uBfFkJ/JokdVf9SkxUK9xXruWc5nR81XzM4yr0RwR<br>
+druFEPsFv0g/O8xkcNczmYqSIoEL7WxW2F+m3NiYCs1CbEnmpkFBMX95ANnpFCMO<br>
+dqVryOlQtwOYfXhgBwxoKzrAIb/jsilX6QFLHPTGCjnWZbSAg4Bw44FgoYH71jxr<br>
+ekMmHK/YtMkHAJO2v0dcIdTHFnzDaV7zoxUYUi9aXTSTMMuVezl02dbiyygg9hcK<br>
+ZjsLNJAJds70CmLqTXYiJAVx9s7FbXnp0gS231ZL8uDBF+xS920C763O28ryyPc=<br>
+=JJmr<br>
+&mdash;&ndash;END PGP SIGNATURE&mdash;&ndash;</p>
+<p>&mdash;&ndash;BEGIN PGP SIGNED MESSAGE&mdash;&ndash; <br>
+Hash: SHA256 </p>
+<p>Highly Confidential: Unpublished Information on the &ldquo;Dark Ghost&rdquo; (Alias DCM) Trojan </p>
+<p>After the previous article was published, many people said that all the content in it was already public information, so let me disclose some unpublished, non-sensitive information. </p>
+<p>In terms of the DCM Trojan&rsquo;s communication method, in 2011 the Trojan constructed a DNS packet whose header was a DNS query for a subdomain of microsoft.com, while the payload was another encapsulated packet containing the file name, file size, fragment sequence number, and the actual data content after LZMA compression. The Trojan would send this packet to an IP address belonging to Microsoft and control the sending speed according to the network&rsquo;s uplink bandwidth. Since the target IP address is not a valid DNS server, the Trojan would not receive any reply data. The reason for sending to a Microsoft IP address was based on the following considerations: </p>
+<p>* Foreign IP </p>
+<p>Choosing a foreign IP address ensures that the packets pass through the city gateway, the provincial gateway, and China&rsquo;s international internet gateway, thereby greatly increasing the success rate of our interception of these DNS packets. Moreover, when users carry infected laptops and other portable devices to other provinces and cities without deployed monitoring, we can still intercept the required data from the UDP 53 uplink data at the international gateway. </p>
+<p>* Reduce suspicion </p>
+<p>The Windows operating system itself already sends a large number of DNS requests for the microsoft.com domain, including automatic updates, error reports, and many other functions, all of which are sent to Microsoft. Therefore, we also disguise our requests as similar DNS requests, thereby reducing the suspiciousness of the packets. Even if a firewall alert is triggered, the user still has a high probability of choosing to allow them. </p>
+<p>* Microsoft is not a &ldquo;hostile force&rdquo; in China </p>
+<p>Initially, we once set data to be sent to Google, but our client believed that Google was a &ldquo;foreign hostile force&rdquo; and that sending such sensitive data to Google was absolutely unacceptable. So after discussion, we concluded that Microsoft itself, as the developer of the operating system, already has a large amount of private data sent to it, and would not mind a little more. Moreover, if this matter really is discovered by everyone and security experts begin to pay attention to this Trojan (just as now), Microsoft can also become a reasonable &ldquo;suspect,&rdquo; and our responsibility can naturally be shifted onto Microsoft. </p>
+<p>The reassembly of data packets relies on multi-layer network probe devices. As I said earlier, behind this Trojan is a state organ, so the channels through which we can obtain these DNS packets are very broad. Taking a home user as an example, the following nodes are available to us for obtaining this data: </p>
+<p>* Broadband routers or modems provided by the carrier </p>
+<p>Some models have reserved backdoors that can be activated remotely. Even if the router and modem in your home have no backdoor, when it is truly necessary we will interfere with your network, forcing you to contact the carrier for repairs on your own initiative, and then we will send someone disguised as carrier personnel to &ldquo;repair&rdquo; the equipment in your home or even directly suggest that you replace the equipment (with excuses such as equipment aging). In addition, we will also collect information on devices within the LAN—especially information on wireless devices—through active scanning and passive monitoring within the local network. </p>
+<p>* Community switches </p>
+<p>Many communities have their own telephone switches. We will directly install small, low-power devices inside the telephone switch cabinets to mirror your network data and store it on the device&rsquo;s hard drive or forward it to other IP addresses. If forwarding mode is used, it may reuse your broadband network; in any case, users capturing packets in your home will absolutely not see anything abnormal. </p>
+<p>* ISP equipment rooms </p>
+<p>No need to explain; everyone knows what this is about. The advantage of an ISP equipment room is that there are no limits on device power consumption or size, so more can be done. The disadvantage is that plugging and unplugging telephone lines will temporarily interrupt the user&rsquo;s network, and ISP equipment rooms are only open to us during working hours, so occasionally users may notice the network and telephone suddenly being interrupted for anywhere from tens of seconds to several minutes. </p>
+<p>* Local public security equipment rooms </p>
+<p>ISPs mirror some data to public security organs, mainly TCP port 80 uplink and UDP port 53 uplink, because the uplink data volume on these two ports is not large and contains most of the information we care about. This is also one of the reasons why the DCM Trojan chose to use DNS packets. </p>
+<p>* City egress </p>
+<p>The internet egress of first- and second-tier large cities almost all have our equipment, but in 2011 the coverage rate in small and medium-sized cities was relatively low; today&rsquo;s coverage rate has probably already included most of the internet-developed third-tier cities. </p>
+<p>* Provincial egress </p>
+<p>All provincial-level internet egress points in China have large numbers of network probe devices, some of which are ours and some of which belong to other government departments. </p>
+<p>* International egress </p>
+<p>Actually, we have no way to directly access the international egress; only in exceptional cases, when needed, can we obtain mirrored data, but this can serve as a last opportunity. </p>
+<p>Some of these layers temporarily or permanently retain data—for example, public security machine rooms and international egress points—where data is selectively stored for later review. </p>
+<p>However, the IP addresses found in that analysis article were domestic IPs such as Baidu&rsquo;s, which is probably related to policy changes in recent years. Perhaps Microsoft has also become one of the overseas “hostile forces”; as can be seen from the blocking of Microsoft&rsquo;s OneDrive service, China&rsquo;s attitude toward Microsoft is also one of distrust or incomplete trust. </p>
+<p>DCM Team Member <br>
+April 17, 2016 <br>
+&mdash;&ndash;BEGIN PGP SIGNATURE&mdash;&ndash; </p>
+<p>iQEcBAEBCAAGBQJXEtJCAAoJECudGUQ3ThEDhDkIAIjbT9K1qcwf3U0BVzm2Sal7 <br>
+t/iv+2leM0XVrH+KiqKxOPPwS4AxuZXZLLz1GzistZJXozv+EhLJHZ3tcEazd1eE <br>
+Wfdx67//b5PM7TrFYniZmTnMXrMd6RiVu/Vhn/ynP6hbXMiRU+D9qPSymfKS85ZG <br>
+AtG7C6TSMshnClK1W/aJ8XtJ+wUmm6FOsp9gN62R63u/Aw/s6qonqoBLmqT7IILd <br>
+4zsgHG12fMgck8foepd+vRRunIVq5CCWBi01eiqnOpksom5rG0xwauIdCCAyfuDg <br>
+2NkIIY9nvbM41aLO5ImifE3NoHCy5dLnzriCwHRYtYHxqk4Qbk6socdLHwwjgFc= <br>
+=KwHw <br>
+&mdash;&ndash;END PGP SIGNATURE&mdash;&ndash; </p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>Text encoding: UTF-8   
+</span></span><span style="display:flex;"><span>PGP Key ID: 0xE75EDBBD207EA30C   
+</span></span><span style="display:flex;"><span>dcm\_member@mail2tor.com OR dcm\_member@mail2tor2zyjdctd.onion   
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>Also, some people say that my PGP key was generated on the very day I published the post. My answer to this question is actually quite simple: do you think I could still remain anonymous if I used a key that I had been using for several years to sign this content? 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>I signed the content of this article for two main reasons. First, I do not want others to tamper with this content and then forward it. Second, I cannot guarantee how much longer the current account will survive. Once, for some reason, I am no longer able to continue using this account, I will need to use a new account to post and be able to prove my own identity.
+</span></span></code></pre></div>
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4576.html"><span>← Newer</span>A Case of SIM Swap Attack on WeChat Bank Cards</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4578.html"><span>Older →</span>Tencent Enterprise WeChat officially released</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6998.html">A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</a><span>→</span></li>
+    <li><a href="../archives/6853.html">Hackers Peddle Massive Amounts of Chinese Citizen Data Online</a><span>→</span></li>
+    <li><a href="../archives/6021.html">Microsoft GitHub Suspected of Man-in-the-Middle Attack</a><span>→</span></li>
+    <li><a href="../archives/5413.html">Comparison of Two-Step Verification and SMS Verification Code Security</a><span>→</span></li>
+    <li><a href="../archives/4974.html">How to Prevent the New Ransomware &#34;EternalBlue&#34;</a><span>→</span></li>
+    <li><a href="../archives/4973.html">Experts advise against paying ransomware</a><span>→</span></li>
+    <li><a href="../archives/4946.html">Detection and Defense Methods for Botnets</a><span>→</span></li>
+    <li><a href="../archives/4923.html">What are the black-market industrial chains in China&#39;s Internet?</a><span>→</span></li>
+    <li><a href="../archives/4732.html">What to do with Alipay and WeChat after your phone is lost</a><span>→</span></li>
+    <li><a href="../archives/4576.html">A Case of SIM Swap Attack on WeChat Bank Cards</a><span>→</span></li>
+    <li><a href="../archives/4403.html">An In-Depth Analysis of Data Loss Prevention (DLP) Technology</a><span>→</span></li>
+    <li><a href="../archives/4368.html">Analysis and Protection of a New Cisco Router Backdoor</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

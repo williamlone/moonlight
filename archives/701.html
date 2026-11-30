@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today is Thanksgiving, and I almost ended up working overtime at the company again. Fortunately, Web Service programs are not particularly difficult to deal …">
+  <meta name="author" content="William Long">
+  <title>Developing Web Service Programs with Axis | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/701.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Developing Web Service Programs with Axis | Moonlight Blog">
+  <meta property="og:description" content="Today is Thanksgiving, and I almost ended up working overtime at the company again. Fortunately, Web Service programs are not particularly difficult to deal …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/701.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Developing Web Service Programs with Axis</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Developing Web Service Programs with Axis</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-11-23">November 23, 2006</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today is Thanksgiving, and I almost ended up working overtime at the company again. Fortunately, Web Service programs are not particularly difficult to deal with; in the afternoon I finally got it working in Eclipse, correctly generating the server-side and client-side Java code. Apache products really are excellent.</p>
+<p>Speaking of Web Service development, <a href="https://www.williamlong.info/archives/441.html" target="_blank" rel="noopener noreferrer">eight months ago</a>
+, when I was working overtime debugging <a href="https://www.williamlong.info/archives/428.html" target="_blank" rel="noopener noreferrer">the interface between our company&rsquo;s system and China Telecom&rsquo;s Business Navigator system</a>
+, I used Web Service. Web Service has many advantages: using it enables data exchange between different programming languages. At the time I was not familiar with Web Service either, so a colleague helped me generate a large pile of Web Service framework code, while I developed the business code separately.</p>
+<p>Another project this time also needed Web Service, but with fewer people on hand and nobody to help with Web Service, I had to do it myself.</p>
+<p>Fortunately, before development began, a colleague gave some training to those of us programmers who were not familiar with Web Service. That was when I learned that Web Service code can be generated automatically and isn&rsquo;t difficult at all. After one afternoon of experimentation, I had both the client-side and server-side Web Service code working. Really nice.</p>
+<p>To help more programmers who love development quickly understand Web Service development, I have put together some key points for developing Web Service with Axis, hoping to help developers unfamiliar with Web Service master it quickly.</p>
+<p><strong>I. Installing the Axis Environment</strong></p>
+<ol>
+<li>
+<p>Installation environment: J2SE SDK 1.4, Tomcat 5.0, Eclipse 3.2.</p>
+</li>
+<li>
+<p>Go to the <code>http://xml.apache.org</code>  website to download the Axis installation package.</p>
+</li>
+<li>
+<p>Place the Axis-related package files in the WEB-INF\lib directory.</p>
+</li>
+<li>
+<p>Optional Axis packages: activation.jar; mail.jar; xmlsec-1.4.Beta1.jar; copy them to the WEB-INF directory, where they are needed when generating the client.</p>
+</li>
+</ol>
+<p>Axis supports three approaches to web service deployment and development, namely:</p>
+<ol>
+<li>
+<p>Dynamic Invocation Interface (DII)</p>
+</li>
+<li>
+<p>Dynamic Proxy method</p>
+</li>
+<li>
+<p>Stubs method</p>
+</li>
+</ol>
+<p>I will skip the first two methods. My colleagues told me that they don&rsquo;t use them themselves and suggested that we use the Stubs method, so I will mainly introduce the third one. Note that my own Java source code is placed in the D：\workspace\test\ directory, and the Axis-related package files are placed in the D：\workspace\test\WEB-INF directory.</p>
+<p><strong>II. Writing a wsdd to Publish a Web Service, and Writing a Stub Client to Access a Web Service</strong></p>
+<ol>
+<li>Write the server-side program server, SayHello.java, and compile server.SayHello.java</li>
+</ol>
+<p>package server;<br>
+public class SayHello<br>
+{<br>
+    public String getName(String name)<br>
+    {<br>
+        return &ldquo;hello &ldquo;+name;<br>
+    }<br>
+}</p>
+<ol start="2">
+<li>Write the wsdd file</li>
+</ol>
+<p>The contents of deploy.wsdd are as follows:</p>
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">  
+ <service name="SayHello" provider="java:RPC">  
+  <parameter name="className" value="server.SayHello.getName"/>  
+  <parameter name="allowedMethods" value="\*"/>  
+ </service>  
+</deployment>
+<ol start="3">
+<li>Publish the service:</li>
+</ol>
+<p>Create a deploy.bat, with Axis_Lib set to the path to axis.jar. The contents are as follows:</p>
+<p>set Axis_Lib=D:\workspace\test\WEB-INF\lib<br>
+set Java_Cmd=java -Djava.ext.dirs=%Axis_Lib%<br>
+set Axis_Servlet=http://localhost:8080/test/servlet/AxisServlet<br>
+%Java_Cmd% org.apache.axis.client.AdminClient -l%Axis_Servlet% deploy.wsdd</p>
+<p>Run this batch file; if it reports success, visiting <code>http://localhost:8080/test/services</code> will display the service list.</p>
+<ol start="4">
+<li>Generate the client stub file</li>
+</ol>
+<p>Access the server-side service in a browser to download the WSDL file; with Axis&rsquo;s tools, you can automatically generate Web Service client code from the WSDL file.</p>
+<p>Create a WSDL2Java.bat file with the following contents:</p>
+<p>set Axis_Lib=D:\workspace\test\WEB-INF\lib<br>
+set Java_Cmd=java -Djava.ext.dirs=%Axis_Lib%<br>
+set Output_Path=D:\workspace\test\src<br>
+set Package=server.SayHello<br>
+%Java_Cmd% org.apache.axis.wsdl.WSDL2Java -o%Output_Path% -p%Package% SayHello.wsdl</p>
+<p>Running this batch file generates the client stub.</p>
+<p>The generated stub client files are: SayHello.java, SayHelloService.java, SayHelloServiceLocator.java, SayHelloSoapBindingStub.java .</p>
+<ol start="5">
+<li>Write the client program, compile it, and run it</li>
+</ol>
+<p>Below is a piece of junit client test code.</p>
+<p>import java.net.URL;<br>
+import junit.framework.Test;<br>
+import junit.framework.TestCase;<br>
+import junit.framework.TestSuite;</p>
+<p>public class TestWSClient extends TestCase {</p>
+<p>    public TestWSClient(String string) {<br>
+        super(string);<br>
+    }</p>
+<p>    public void SayHelloClient() throws Exception {</p>
+<p>        SayHelloService service = new SayHelloServiceLocator();<br>
+        SayHello_PortType client = service.getSayHello() ;<br>
+        String retValue = client.getName(&ldquo;clientname&rdquo;);<br>
+        System.out.println(retValue);</p>
+<p>    }</p>
+<p>    public static Test suite() {<br>
+        TestSuite suite = new TestSuite();<br>
+        suite.addTest(new TestWSClient(&ldquo;SayHelloClient&rdquo;));<br>
+        return suite;<br>
+    }<br>
+}</p>
+<p>At this point, the entire server-side and client-side Web Service framework code is complete. All that remains is to add your business code to it. See? Web Service development isn&rsquo;t difficult at all.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/700.html"><span>← Newer</span>Baidu Soucang Launch Imminent</a>
+  <a class="post-nav-link post-nav-right" href="../archives/702.html"><span>Older →</span>The 50 Best FireFox Extensions to Improve Your Browsing Experience</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

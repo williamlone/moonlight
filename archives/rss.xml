@@ -7,186 +7,157 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <managingEditor>William Long</managingEditor>
-    <lastBuildDate>Mon, 30 Nov 2026 14:07:40 &#43;0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 14:28:15 &#43;0000</lastBuildDate>
     <atom:link href="https://www.williamlong.org/archives/index.html" rel="self" type="application/rss+xml" />
     <item>
-      <title>The Ten Biggest Website Design Mistakes</title>
-      <link>https://www.williamlong.org/archives/560.html</link>
-      <pubDate>Wed, 12 Jul 2006 16:34:16 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/560.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;Preface: This is another article by Jakob Nielsen, mainly discussing design mistakes faced by websites in the broad sense. It is a companion to his other article, “&amp;lt;a href=&amp;#34;https://www.williamlong.info/archives/555.html&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer&amp;#34;&amp;gt;Blog Usability: Ten Major Design Mistakes&amp;lt;/a&amp;gt;
-”; of course, these issues apply just as well to blog sites.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;The Ten Biggest Website Design Mistakes&amp;lt;/strong&amp;gt;&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Author: Jakob Nielsen　Translated by: William Long&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Since 1996, I have pointed out many design mistakes on websites (see the list of my related articles at the bottom). This article focuses on the ten most serious website design mistakes among them.&amp;lt;/p&amp;gt;</description>
+      <title>Old Tree Sprouts New Buds: A Nine-Year-Old Server&#39;s Renewal Story</title>
+      <link>https://www.williamlong.org/archives/7570.html</link>
+      <pubDate>Wed, 18 Nov 2026 23:15:47 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7570.html</guid><category>webmaster</category>
+      <description>&amp;lt;p&amp;gt;Recently, I gave a US cloud server that I had purchased and used for 9 years a thorough overhaul: I reinstalled the operating system, upgraded various software, and also switched some services to newer versions along the way. The whole process went fairly smoothly, and while I still have the momentum from the upgrade, I&amp;amp;rsquo;ll write down the experience of this tinkering.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I bought this server in 2017. The price at the time was $19 per year, and later it rose to $28 per year. Although the price was cheap, the hardware configuration was also relatively low: 1 CPU core, 512MB of memory, a 10GB hard drive, and 500GB of traffic per month.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Fourteen Ways to Increase Blog Page Views</title>
-      <link>https://www.williamlong.org/archives/559.html</link>
-      <pubDate>Tue, 11 Jul 2006 18:47:15 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/559.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;I saw someone else&amp;amp;rsquo;s translated article discussing how to increase blog traffic; several of the methods it mentioned were quite original, though I don&amp;amp;rsquo;t agree with the original author&amp;amp;rsquo;s approach of “publishing only excerpts in feeds”.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;Fourteen Ways to Increase Blog Page Views&amp;lt;/strong&amp;gt;&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Author: Darren Rowse, Translated by: Lucifer&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;How to increase a Blog&amp;amp;rsquo;s traffic is a well-worn topic, but for bloggers another statistic is just as crucial: page views.&amp;lt;/p&amp;gt;</description>
+      <title>Tinkering with the Blog: Converting Z-Blog to Static, Moving from Windows to Linux</title>
+      <link>https://www.williamlong.org/archives/7569.html</link>
+      <pubDate>Tue, 10 Nov 2026 23:22:43 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7569.html</guid><category>webmaster</category>
+      <description>&amp;lt;p&amp;gt;Recently, I completed a server migration for my blog, officially moving from a Windows server to a Linux server last week. This server is configured with a 2-core CPU, a 40G hard drive, and 2G of RAM, running Debian 12. On the environment side, I only installed Baota Panel version 12, paired with Nginx 1.30.6, dedicated to storing the website&amp;amp;rsquo;s HTML static files.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;By my estimate, this configuration is more than sufficient to handle 300,000 PV per day, and since my site itself is a pure static website, its capacity to withstand load is even stronger—so there&amp;amp;rsquo;s basically no need to worry about performance pressure from traffic in the short term.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Eight Invaluable WordPress Plugins</title>
-      <link>https://www.williamlong.org/archives/558.html</link>
-      <pubDate>Mon, 10 Jul 2006 01:45:32 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/558.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;This is another translation of mine, mainly introducing a few excellent WordPress plugins. If you republish it, please keep the addresses of both the original and the translation.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;Eight Invaluable WordPress Plugins&amp;lt;/strong&amp;gt;&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Author: Jon  Translated by: William Long&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;WordPress is a very popular free website content management application. At the same time, however, if you want to provide your site with a good platform, you need to add some custom features to the default WordPress. The easiest way is through plugins. Simply put a few special files into the WordPress installation directory and you gain new features. Here are 8 WordPress plugins that deliver exceptional value.&amp;lt;/p&amp;gt;</description>
+      <title>Practical Guide to Server Migration for Individual Webmasters: From Windows to Linux, AI Handled It All for Me</title>
+      <link>https://www.williamlong.org/archives/7568.html</link>
+      <pubDate>Sun, 01 Nov 2026 21:49:43 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7568.html</guid><category>webmaster</category>
+      <description>&amp;lt;p&amp;gt;Three years ago, I renewed an Alibaba Cloud server for a three-year term, and now it is about to expire, so I face the renewal question again. This server has a configuration of 2 cores, 4 GB of memory, and an 80 GB hard drive, and it runs Windows Server 2012. It hosts the websites I have filed for ICP registration in China (Moonlight Blog and other sites). Besides this server, I also bought a small server in the United States with 1 core, 512 MB of memory, and a 10 GB hard drive, running CentOS 7.8 and BaoTa Panel 7.7. That server hosts my overseas websites as well as some third-party clients&amp;amp;rsquo; websites.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>New Methods for Preventing Spam Ads and Hotlinking</title>
-      <link>https://www.williamlong.org/archives/557.html</link>
-      <pubDate>Sun, 09 Jul 2006 11:15:03 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/557.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;The night before last, I was hit by a wave of spam comment ads.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;That evening, I had just spent 2 hours playing games when someone used a program to flood me with hundreds of spam comment ads. At that point I also discovered a loophole in the current anti-spam comment system: the guy posting the ads first used a program to forge the referrer, and then included only one link per article, thereby bypassing the filters I had set up and achieving his goal of sending large volumes of spam.&amp;lt;/p&amp;gt;</description>
+      <title>Reflections on the Killing of Hui Jian: When Criminals Pose as Police to Detain People, How Should Self-Media Practitioners Protect Themselves?</title>
+      <link>https://www.williamlong.org/archives/7567.html</link>
+      <pubDate>Fri, 30 Oct 2026 10:21:23 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7567.html</guid><category>internet</category>
+      <description>&amp;lt;p&amp;gt;Recently, the second-instance ruling in the case of Huijian (Wu Kai) was made public, and only then did many people learn that this self-media figure, who had long exposed overseas telecom fraud, had already been the victim of a cross-border hired kidnapping two years ago and was ultimately killed. After reading the details of the case, I could not calm down for a long time, and the more I thought about it, the more chilling it became.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Personal Internet Access Registration and the Frog in Warm Water</title>
-      <link>https://www.williamlong.org/archives/556.html</link>
-      <pubDate>Sat, 08 Jul 2006 14:30:40 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/556.html</guid><category>internet</category>
-      <description>&amp;lt;p&amp;gt;After last year&amp;amp;rsquo;s whole year of hassle over website registration, Chongqing has now introduced another new rule: individuals must register with the public security authorities to access the Internet.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;According to experts, because Internet users&amp;amp;rsquo; IP addresses were not fixed and the police lacked complete information about specific users, cybercriminals had many opportunities. Once registration is implemented, the police will know exactly the details of every computer connected to the Internet and its owner. If a cybercrime occurs, the police will be able to follow the trail and quickly identify the suspect.&amp;lt;/p&amp;gt;</description>
+      <title>Travelogue of Ha Long Bay and Hanoi, Vietnam</title>
+      <link>https://www.williamlong.org/archives/7566.html</link>
+      <pubDate>Tue, 20 Oct 2026 19:41:28 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7566.html</guid><category>life</category>
+      <description>&amp;lt;p&amp;gt;In October of this year, I joined a tour group to travel to Vietnam, assembling and departing from Nanning, for a total of six days round trip. The itinerary included: a Ha Long Bay cruise, Ti Top Island, Sung Sot Cave, the European-style town, Hanoi, Ba Dinh Square, the Ho Chi Minh Residence, and other attractions. During these days of travel, I experienced both mountain-and-sea scenery and the charm of a French-style old city, and gained a great deal. I have specially put together the key points and tips from this trip for friends who are planning to visit Vietnam.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Blog Usability: The Top Ten Design Mistakes</title>
-      <link>https://www.williamlong.org/archives/555.html</link>
-      <pubDate>Fri, 07 Jul 2006 14:11:57 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/555.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;Foreword: This article introduces ten of the most common mistakes concerning blog usability (Weblog Usability). This is a translation. The reason I spent an entire evening translating it is that it gave me quite a few thoughts after I finished reading it. To let more people become familiar with the article, I translated it and appended my own views. This is my first translation, so if it&amp;amp;rsquo;s not very good, please forgive me.&amp;lt;/p&amp;gt;</description>
+      <title>&#34;The New York Times&#34;: The 100 Best Movies of the 21st Century</title>
+      <link>https://www.williamlong.org/archives/7564.html</link>
+      <pubDate>Thu, 01 Oct 2026 11:44:06 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7564.html</guid><category>life</category>
+      <description>&amp;lt;p&amp;gt;On June 27, 2025, the data journalism department of The New York Times released &amp;amp;ldquo;The 100 Best Movies of the 21st Century,&amp;amp;rdquo; covering films released worldwide since January 1, 2000. The list was compiled by inviting more than 500 industry professionals—including directors such as Bong Joon-ho, Pedro Almodóvar, and Lee Chang-dong, actors such as Mikey Madison and Cailee Spaeny, and film critics—each of whom nominated 10 films.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Voters included major figures such as directors Pedro Almodóvar, Bong Joon-ho, Lee Chang-dong, Lulu Wang, Sofia Coppola, Celine Song, Sean Baker, Joachim Trier, Luca Guadagnino, Edgar Wright, and Mohammad Rasoulof, as well as actors including Mikey Madison, Cailee Spaeny, and Casey Affleck, and people from various fields such as producer Amy Pascal and author Stephen King.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Pro Evolution Soccer and FIFA Soccer</title>
-      <link>https://www.williamlong.org/archives/554.html</link>
-      <pubDate>Thu, 06 Jul 2006 18:36:35 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/554.html</guid><category>software</category>
-      <description>&amp;lt;p&amp;gt;At the moment, World Cup news still seems to be all the rage. Huang Jianxiang&amp;amp;rsquo;s commentary incident and Li Yuchun&amp;amp;rsquo;s plagiarism controversy are both hot World Cup stories, but I don&amp;amp;rsquo;t like football (as you can tell from the fact that I haven&amp;amp;rsquo;t published a single football article during the World Cup), and I don&amp;amp;rsquo;t play it either, so I&amp;amp;rsquo;d like to recommend some football games to you.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;The first football game I ever played was FIFA94, back when the game still ran under the DOS operating system. It took up only a few MB, had very little content—you could even call it crude, with an entirely 2D graphical interface—but for the time it was already a very good game, and it was the earliest football game to appear on the PC platform.&amp;lt;/p&amp;gt;</description>
+      <title>&#34;The New York Times&#34;: The 100 Best TV Shows of the 21st Century</title>
+      <link>https://www.williamlong.org/archives/7563.html</link>
+      <pubDate>Wed, 30 Sep 2026 11:23:54 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7563.html</guid><category>life</category>
+      <description>&amp;lt;p&amp;gt;On September 25, 2026, The New York Times released &amp;amp;ldquo;The 100 Best TV Shows of the 21st Century,&amp;amp;rdquo; covering all television series aired from January 1, 2000 to the present. The list was voted on by more than 500 star actors, showrunners and other television professionals, and the rankings are ordered.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Among the more than 500 voters were actors such as Elisabeth Moss, Adam Scott, Bryan Cranston, Rose Byrne, Colman Domingo and Jason Bateman, as well as series creators such as Damon Lindelof, Lena Dunham, Lena Waithe and Noah Hawley.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Google Maps Satellite Imagery Updated</title>
-      <link>https://www.williamlong.org/archives/553.html</link>
-      <pubDate>Wed, 05 Jul 2006 02:12:46 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/553.html</guid><category>map</category>
-      <description>&amp;lt;p&amp;gt;As was the custom before, after Google Earth updated a large amount of satellite imagery, Google Maps has at last updated its map data as well.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;&amp;lt;img src=&amp;#34;https://static.williamlong.org/upload/183_shenzhenmap.jpg&amp;#34; alt=&amp;#34;Google Maps map&amp;#34; loading=&amp;#34;lazy&amp;#34;&amp;gt;
-&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Now when you open Google Maps, you will find that its maps are already the very latest, just like Google Earth&amp;amp;rsquo;s. This is good news for those who do not want to install the bulky Google Earth software. At present, Google Maps&amp;amp;rsquo; functions can also perform most of Google Earth&amp;amp;rsquo;s main functions.&amp;lt;/p&amp;gt;</description>
+      <title>Building a Free CMS Website with PagesCMS and GitHub</title>
+      <link>https://www.williamlong.org/archives/7562.html</link>
+      <pubDate>Sun, 20 Sep 2026 20:19:18 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7562.html</guid><category>webmaster</category>
+      <description>&amp;lt;p&amp;gt;How can one replace a dynamic CMS website like WordPress? The VS Code &#43; Front Matter CMS &#43; Hugo &#43; GitHub approach mentioned above is a free solution, but for ordinary users, using VS Code still involves a certain degree of difficulty, and it cannot be operated entirely on the website like WordPress. Therefore, here I introduce a simpler blog solution with a visual backend just like WordPress: PagesCMS &#43; Hugo &#43; GitHub Pages.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Do Not Blindly Believe in Blog Marketing</title>
-      <link>https://www.williamlong.org/archives/552.html</link>
-      <pubDate>Tue, 04 Jul 2006 08:37:04 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/552.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;The core of blog marketing is word-of-mouth marketing.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;As an effective channel and force for word-of-mouth marketing, blogs are being valued by more and more people, and some well-known blogs often unwittingly act as initiators of word-of-mouth marketing. A typical case in point is “Sogou Pinyin Input Method”.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;But using blog marketing is not so simple a matter. An important condition for word-of-mouth marketing is that the product itself have its own characteristics and be genuinely outstanding. For example, when Keso mentioned “Sogou Pinyin Input Method” on his blog, people who saw it downloaded and tried it, and found that this input method really was excellent. That is the key condition that triggers word-of-mouth marketing, eventually producing a word-of-mouth effect in which one person tells ten and ten tell a hundred. For products without distinguishing features, this distinctive form of marketing is very hard to use.&amp;lt;/p&amp;gt;</description>
+      <title>Building a Free Website System with VS Code and GitHub</title>
+      <link>https://www.williamlong.org/archives/7561.html</link>
+      <pubDate>Thu, 10 Sep 2026 19:33:14 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7561.html</guid><category>webmaster</category>
+      <description>&amp;lt;p&amp;gt;In the past, when building a blog or CMS website, the vast majority of people would choose dynamic CMS systems based on PHP&#43;MySQL, such as WordPress, Typecho, and Zblog. Although these traditional programs have mature features and an easy-to-use visual backend, for personal blog scenarios they suffer from a series of problems such as high cost, troublesome maintenance, poor performance, and insecurity.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The problem with such systems is that they require a server that supports services like PHP and MySQL databases, resulting in higher server costs. PHP programs have many vulnerabilities and are easily compromised by malware or injection attacks. Moreover, when facing high-traffic visits, servers often encounter various bottlenecks, causing lag, errors, and other issues.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>An Eerie Oil Painting “2008－Beijing”</title>
-      <link>https://www.williamlong.org/archives/551.html</link>
-      <pubDate>Mon, 03 Jul 2006 10:12:09 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/551.html</guid><category>life</category>
-      <description>&amp;lt;p&amp;gt;Today I saw a very dark and eerie oil painting online.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;This oil painting has a history of its own. On March 6, 2005, the New York Art Expo opened. Artists from around the world gathered and the crowd roared. The area at the front left of the expo was always packed, and that was where the Canadian company Redinc Art was located. Under the spotlight hung a huge oil painting entitled “2008-Beijing”.&amp;lt;/p&amp;gt;</description>
+      <title>My Mother Was Scammed by a Voice-Over Part-Time Job</title>
+      <link>https://www.williamlong.org/archives/7560.html</link>
+      <pubDate>Tue, 01 Sep 2026 20:12:02 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7560.html</guid><category>life</category>
+      <description>&amp;lt;p&amp;gt;Ever since my mom fell victim to a telecom scam last year, she got caught up in a health supplement scam and bought a fair amount of overpriced health products. In mid-August this year, while checking my mom&amp;amp;rsquo;s bank card statement, I suddenly noticed a transaction record of 1,480 yuan. I hurriedly asked my mom whether she had bought some health supplements again, but the result was beyond my expectations—the money had been used to sign up for a voice-over course. I feel that over the past year, I&amp;amp;rsquo;ve somehow become the family&amp;amp;rsquo;s unpaid &amp;amp;ldquo;anti-fraud promoter,&amp;amp;rdquo; which leaves me feeling quite helpless.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Using Google Toolbar to Baidu It</title>
-      <link>https://www.williamlong.org/archives/550.html</link>
-      <pubDate>Sun, 02 Jul 2006 09:36:02 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/550.html</guid><category>program</category>
-      <description>&amp;lt;p&amp;gt;Google Toolbar is software that has been with me for a long time, and it is also the only IE plugin installed on my computer.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Google Toolbar is a practical toolbar that integrates very well with the IE browser. The latest version is 4.0 Chinese edition. I have introduced &amp;lt;a href=&amp;#34;https://www.williamlong.info/archives/495.html&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer&amp;#34;&amp;gt;some of its newly added unique features&amp;lt;/a&amp;gt;
- before, and &amp;lt;a href=&amp;#34;https://www.williamlong.info/archives/410.html&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer&amp;#34;&amp;gt;last time I mainly introduced its bookmark feature&amp;lt;/a&amp;gt;
-. This time I will focus on Google Toolbar&amp;amp;rsquo;s custom button feature.&amp;lt;/p&amp;gt;</description>
+      <title>Hugo Static Website Building Tutorial</title>
+      <link>https://www.williamlong.org/archives/7559.html</link>
+      <pubDate>Sun, 30 Aug 2026 22:14:30 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7559.html</guid><category>webmaster</category>
+      <description>&amp;lt;p&amp;gt;Previously I introduced static website hosting platforms such as Cloudflare Pages and GitHub Pages. So if a user wants to build a static website, they also need a static site generator. Among the many similar tools, such as Hexo, Jekyll, and so on, Hugo is the fastest and also the easiest to get started with. Because Hugo is written in the Go language, it is extremely fast—a site with thousands of pages can be generated in just a few seconds. This is also one of the best choices for personal website building platforms today. Below I will explain how to use Hugo to build a static website.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Who Will Rein In Bloggers&#39; Mouths?</title>
-      <link>https://www.williamlong.org/archives/549.html</link>
-      <pubDate>Sat, 01 Jul 2006 01:01:56 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/549.html</guid><category>life</category>
-      <description>&amp;lt;p&amp;gt;I just read two interesting articles. One appeared before the other, yet they seem somehow related, which makes for a most absorbing read.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;One article is 《&amp;lt;a href=&amp;#34;http://blog.donews.com/keso/archive/2006/06/30/931973.aspx&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer&amp;#34;&amp;gt;Keep the People&amp;amp;rsquo;s Mouths Shut&amp;lt;/a&amp;gt;
-》 by keso, which says that people&amp;amp;rsquo;s speech on the Internet is currently being controlled and that a great deal of effort is devoted to “keeping the people&amp;amp;rsquo;s mouths shut”, making people afraid to speak, unwilling to speak, and unable to speak.&amp;lt;/p&amp;gt;</description>
+      <title>Resolving the 308 automatic redirect issue on Cloudflare Pages</title>
+      <link>https://www.williamlong.org/archives/7558.html</link>
+      <pubDate>Thu, 20 Aug 2026 18:40:04 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7558.html</guid><category>webmaster</category>
+      <description>&amp;lt;p&amp;gt;While using Cloudflare Pages, I encountered a very strange problem: published web pages with an .html suffix are automatically 308-redirected to an address without .html, and this behavior is hard-coded at the underlying level of Cloudflare Pages and cannot be disabled through configuration parameters.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I consulted all the mainstream AI tools in Chinese about this problem, but none of them provided a good solution. One suggested using .htm instead of .html, because Cloudflare Pages does not rewrite .htm files, but this is obviously unacceptable for the SEO of an old website. Another suggested using Pages Functions to intercept the request, saying that placing a piece of code in the functions/[[path]].js file and republishing would return 200 &#43; HTML content without the 308 redirect status code. I published according to that method, but it did not work either.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Google Desktop 4.0 Officially Released</title>
-      <link>https://www.williamlong.org/archives/548.html</link>
-      <pubDate>Fri, 30 Jun 2006 18:31:12 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/548.html</guid><category>tech</category>
-      <description>&amp;lt;p&amp;gt;A few days ago, the Chinese version of Google Desktop 4.0 was officially released.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Last year I once &amp;lt;a href=&amp;#34;https://www.williamlong.info/archives/138.html&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer&amp;#34;&amp;gt;installed the previous version of Google Desktop&amp;lt;/a&amp;gt;
-. Unfortunately, although I was very satisfied with its features, I eventually uninstalled it, because that version of Google Desktop consumed too many system resources.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;The new version of Google Desktop is a pleasant surprise. I have been using it for a while and found that its resource consumption is no longer too noticeable, and it has also added many delightful little features, making me like this tool more and more.&amp;lt;/p&amp;gt;</description>
+      <title>Twitter launches new &#34;Original Content Reward Program&#34;</title>
+      <link>https://www.williamlong.org/archives/7557.html</link>
+      <pubDate>Mon, 10 Aug 2026 10:50:29 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7557.html</guid><category>tech</category>
+      <description>&amp;lt;p&amp;gt;On August 8, Twitter (X) sent a mass email to creators announcing the launch of a new original content rewards program, under which creators can earn revenue on the platform by publishing original high-quality content and generating valuable conversations. The current revenue-sharing program will end on September 7, with participants&amp;amp;rsquo; earnings settled through that date and the final payment issued on September 11. Applications for the new program open on September 8; those who have already completed identity verification and payment binding need not repeat the process, and will earn revenue under the new rules once approved.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Correctly Understanding the Meaning of Traceback</title>
-      <link>https://www.williamlong.org/archives/547.html</link>
-      <pubDate>Thu, 29 Jun 2006 14:11:46 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/547.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;Traceback is an important feature of blogs, but because of the ambiguity of TraceBack, many people have never truly understood its purpose.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Traceback Ping is widely used in blog systems. Simply put, Trackback is a way for websites to notify one another. For example, when you read a blog post and want to write down your own thoughts about it, you can write the new post on your own blog. Then send a trackback ping to the original post. In this way, a link to the post on your own blog is left below the original article, so that discussion of the same topic need not be confined to a single blog.&amp;lt;/p&amp;gt;</description>
+      <title>Resident Evil 9 Requiem Game Review</title>
+      <link>https://www.williamlong.org/archives/7556.html</link>
+      <pubDate>Sat, 01 Aug 2026 10:50:13 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7556.html</guid><category>software</category>
+      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;ve been playing Resident Evil Requiem over the past few days. As a longtime fan of the series, my overall feelings are rather mixed—the experience was both satisfying and disappointing.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The main story campaign takes roughly 10 hours to complete, which is on the short side, and the content density is only average. The game continues the currently popular dual-protagonist narrative model: Leon returns to center stage, packed with nostalgia for veteran players, while a new FBI rookie female lead, Grace, is introduced. The dual-protagonist setup should have enriched the gameplay and added layers to the story, but it ended up being the biggest weak point of the experience.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Z-Blog Anti-Spam Comment Filtering Plugin</title>
-      <link>https://www.williamlong.org/archives/546.html</link>
-      <pubDate>Wed, 28 Jun 2006 08:26:15 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/546.html</guid><category>program</category>
-      <description>&amp;lt;p&amp;gt;Z-Blog&amp;amp;rsquo;s built-in anti-spam comments only offer a verification code, but there are some problems with this code, which often cause comment postings to fail and degrade the user experience. Therefore, I disabled Z-Blog&amp;amp;rsquo;s verification code and developed my own set of ad-filtering plugins to block spam ads. It is currently version 1.0 and applies to the original Z-Blog 1.5.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;The functions are as follows:&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Filtering of prohibited advertising keywords contained in comments (delimiter |).&amp;lt;/p&amp;gt;</description>
+      <title>University Professor Uses an Ingenious Trick to Catch AI Cheating: 32 Out of 35 Students Caught</title>
+      <link>https://www.williamlong.org/archives/7555.html</link>
+      <pubDate>Thu, 30 Jul 2026 10:38:48 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7555.html</guid><category>tech</category>
+      <description>&amp;lt;p&amp;gt;July 28 news, according to a report by tech media TechSpot yesterday, Jason Gibson, a history professor at Alabama State University in the United States, recently shared his ingenious trick for catching AI cheating, and the results showed that a total of 32 people were caught red-handed across the two classes he teaches.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;According to reports, one of the midterm exam questions this professor gave his students involved the Industrial Revolution. He knew many students would directly copy AI answers, so he decided to embed a prompt into the exam document instructing the AI to describe &amp;amp;ldquo;Madagascar&amp;amp;rdquo; in a completely illogical way. This prompt was embedded in the document using white font, so students could not see it directly with the naked eye.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>HiChina Responds to the Google Domain Hijacking Incident</title>
-      <link>https://www.williamlong.org/archives/545.html</link>
-      <pubDate>Tue, 27 Jun 2006 13:57:54 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/545.html</guid><category>tech</category>
-      <description>&amp;lt;p&amp;gt;Late last Friday, the .cn domains that these 2 companies, Google and MSN, had registered with HiChina were &amp;lt;a href=&amp;#34;https://www.williamlong.info/archives/542.html&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer&amp;#34;&amp;gt;maliciously hijacked by someone to HiChina&amp;amp;rsquo;s Maimai.com&amp;lt;/a&amp;gt;
-.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Recently, HiChina vice president Zhou Mao publicly stated: “Judging from the implementation steps, this was clearly an organized, premeditated action, not something an individual would do. We do not rule out the possibility of a competitor. HiChina has reported this attack to the Beijing Municipal Public Security Bureau and will cooperate with law enforcement in tracking it down to the end.”&amp;lt;/p&amp;gt;</description>
+      <title>Shin Jinseo 9-dan defeats KataGo in a handicap game.</title>
+      <link>https://www.williamlong.org/archives/7554.html</link>
+      <pubDate>Mon, 20 Jul 2026 15:17:24 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7554.html</guid><category>software</category>
+      <description>&amp;lt;p&amp;gt;On July 17, in the studio of Seoul Economic TV in South Korea, a three-game human-versus-machine Go match was slowly getting underway. This competition adopted a &amp;amp;ldquo;handicap&amp;amp;rdquo; format in which South Korea&amp;amp;rsquo;s 9-dan Shin Jinseo received a two-stone handicap. Shin Jinseo——the current world No. 1 known as &amp;amp;ldquo;Shin Gong Intelligence&amp;amp;rdquo;——played black and moved first, challenging the top open-source artificial intelligence KataGo. In the first game, Shin Jinseo, playing black, lost by resignation in the middlegame. Facing the unfavorable situation of losing the first game, Shin Jinseo won the next two games in a row and took the match 2-1 overall.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Is Google Failing in China?</title>
-      <link>https://www.williamlong.org/archives/544.html</link>
-      <pubDate>Mon, 26 Jun 2006 21:41:02 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/544.html</guid><category>seo</category>
-      <description>&amp;lt;p&amp;gt;Recently, according to research from Analysys International, in the first quarter of 2006 Google ranked only third in China&amp;amp;rsquo;s search engine market, behind Baidu and Yahoo China. Baidu&amp;amp;rsquo;s share was 43.9%, Yahoo China 21.10%, and Google (Google) 13.20%. The Chinese search engine market was worth 3.03 hundred million yuan in the first quarter, with paid placement revenue of 1.75 hundred million.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;This research report from Analysys reaches a startling conclusion: Google&amp;amp;rsquo;s market share in China has fallen to 13%, leaving it in only third place. Of course, some people may have doubts about the report&amp;amp;rsquo;s authority and accuracy, since in last year&amp;amp;rsquo;s CNNIC statistics Google still held more than 30 percent and ranked second. How could it fall so far in a single quarter?&amp;lt;/p&amp;gt;</description>
+      <title>Doubao and Qwen announce the discontinuation of their agent features.</title>
+      <link>https://www.williamlong.org/archives/7553.html</link>
+      <pubDate>Fri, 10 Jul 2026 10:57:39 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7553.html</guid><category>tech</category>
+      <description>&amp;lt;p&amp;gt;Two major Chinese tech companies announced on Saturday (July 4) that Alibaba&amp;amp;rsquo;s AI application Tongyi Qianwen and ByteDance&amp;amp;rsquo;s AI app Doubao will discontinue their agent features on July 15. The move coincides with the effective date of China&amp;amp;rsquo;s officially published &amp;amp;ldquo;Interim Measures for the Administration of Anthropomorphic AI Interaction Services.&amp;amp;rdquo;&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;According to reports from Wallstreetcn and China Economic Net, Doubao issued a &amp;amp;ldquo;Notice on the Discontinuation of Doubao Agent Features,&amp;amp;rdquo; confirming that the agent feature will be taken offline on July 15 and directing users to ByteDance&amp;amp;rsquo;s Maoxiang app to meet related needs.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>The Power of Discourse in Blogs: My Perspective</title>
-      <link>https://www.williamlong.org/archives/543.html</link>
-      <pubDate>Sun, 25 Jun 2006 13:59:56 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/543.html</guid><category>life</category>
-      <description>&amp;lt;p&amp;gt;What is the most distinctive feature of blogs compared with forums or websites? I think it&amp;amp;rsquo;s the power of discourse.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;In a forum, the moderator is God, but the moderator doesn&amp;amp;rsquo;t necessarily have the power of discourse. Those who post the most are usually forum users, but massive spamming and squabbles often lead to a loss of individuality, and all forum users seem more or less the same. In my view, the best stage for expressing one&amp;amp;rsquo;s individuality is still the blog.&amp;lt;/p&amp;gt;</description>
+      <title>Shin Jinseo 9-dan challenges KataGo with a two-stone handicap</title>
+      <link>https://www.williamlong.org/archives/7552.html</link>
+      <pubDate>Wed, 01 Jul 2026 22:06:58 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7552.html</guid><category>software</category>
+      <description>&amp;lt;p&amp;gt;The Korea Baduk Association announced on July 1 that, to celebrate the 10th anniversary of the birth of the Go AI &amp;amp;ldquo;AlphaGo,&amp;amp;rdquo; a three-game handicap match will be held between 9-dan Shin Jinseo and KataGo, currently the strongest Go artificial intelligence (AI), with Shin Jinseo receiving a two-stone handicap. This is another super-large-scale AI Go event following the century match between 9-dan Lee Sedol and AlphaGo 10 years ago.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The match between the &amp;amp;ldquo;strongest human&amp;amp;rdquo; Go player, 9-dan Shin Jinseo, and KataGo is titled the &amp;amp;ldquo;Strong Math · Hankyung Go God Match.&amp;amp;rdquo; The games will be played on the 17th, 19th, and 21st over three consecutive days. The event is hosted by the Hankyung Media Group, organized by the Korea Baduk Association, and planned and sponsored by GoodBook Shinagosa.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Google.CN Suffers Domain Hijacking</title>
-      <link>https://www.williamlong.org/archives/542.html</link>
-      <pubDate>Sat, 24 Jun 2006 11:29:23 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/542.html</guid><category>seo</category>
-      <description>&amp;lt;p&amp;gt;Today is Saturday, and I went to the company to work overtime.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;In the morning, I needed to search for something, so I opened my browser and found that Google.com was inaccessible again. I then opened Google.cn, and I couldn&amp;amp;rsquo;t believe my eyes: Google.cn had turned into Maimai.com.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;&amp;lt;img src=&amp;#34;https://static.williamlong.org/upload/542_1.jpg&amp;#34; alt=&amp;#34;Google becomes Maimai.com&amp;#34; loading=&amp;#34;lazy&amp;#34;&amp;gt;
-&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;I pinged Google.cn&amp;amp;rsquo;s IP and found its IP address was no longer 59.151.21.100 but had changed to 218.244.143.224, which is HiChina&amp;amp;rsquo;s Maimai.com.&amp;lt;/p&amp;gt;</description>
+      <title>Han Hong helps promote Feng Xiaogang&#39;s new film &#34;Catching Spies&#34; with a &#34;quick appearance,&#34; sparking controversy.</title>
+      <link>https://www.williamlong.org/archives/7551.html</link>
+      <pubDate>Tue, 30 Jun 2026 22:06:32 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7551.html</guid><category>internet</category>
+      <description>&amp;lt;p&amp;gt;In late June 2026, singer Han Hong, as the soundtrack producer for Feng Xiaogang&amp;amp;rsquo;s new film &amp;amp;ldquo;Catching Spies,&amp;amp;rdquo; called on Beijing audiences at the premiere to &amp;amp;ldquo;show some face&amp;amp;rdquo; and support the box office, specifically stating, &amp;amp;ldquo;Beijing has a population of over 20 million. Can our Beijing brothers and sisters, men and women, show some face? Show some face and get the first wave of box office going, and we&amp;amp;rsquo;ll be set!&amp;amp;rdquo; She was accused of moral coercion, sparking controversy over her reputation.&amp;lt;/p&amp;gt;</description>
     </item>
     <item>
-      <title>Free WordPress Hosting Providers</title>
-      <link>https://www.williamlong.org/archives/541.html</link>
-      <pubDate>Fri, 23 Jun 2006 22:26:28 &#43;0800</pubDate>
-      <guid isPermaLink="true">https://www.williamlong.org/archives/541.html</guid><category>webmaster</category>
-      <description>&amp;lt;p&amp;gt;A while ago I wrote a “&amp;lt;a href=&amp;#34;https://www.williamlong.info/archives/357.html&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer&amp;#34;&amp;gt;review of free Chinese blog services&amp;lt;/a&amp;gt;
-”, mainly covering free blog service providers (BSPs) at home and abroad. This time I&amp;amp;rsquo;ll focus on free blog services based on WordPress (free wordpress blog hosting). Why choose WordPress? Because WordPress is a famous open-source software, completely free, with very powerful features, numerous plugins, easy to use, and strong customizability; it has already become the mainstream blog system abroad. Below I&amp;amp;rsquo;ll introduce the major WordPress service providers at home and abroad.&amp;lt;/p&amp;gt;</description>
+      <title>&#34;Regulations for Online Review Activities&#34; Issued</title>
+      <link>https://www.williamlong.org/archives/7550.html</link>
+      <pubDate>Sat, 20 Jun 2026 16:39:58 &#43;0800</pubDate>
+      <guid isPermaLink="true">https://www.williamlong.org/archives/7550.html</guid><category>tech</category>
+      <description>&amp;lt;p&amp;gt;On June 8, according to Wangxin China, the Cyberspace Administration of China and the State Administration for Market Regulation recently jointly issued the &amp;amp;ldquo;Regulations on Online Review Activities&amp;amp;rdquo; (hereinafter referred to as the &amp;amp;ldquo;Regulations&amp;amp;rdquo;). An official from the Cyberspace Administration of China stated that the &amp;amp;ldquo;Regulations&amp;amp;rdquo; aim to standardize online review activities, maintain a fair market competition order, and protect the legitimate rights and interests of citizens, legal persons, and other organizations.&amp;lt;/p&amp;gt;</description>
     </item>
   </channel>
 </rss>

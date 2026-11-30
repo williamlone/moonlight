@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The socialization of the Internet has unleashed the creativity of netizens, producing massive amounts of data. Platforms such as Facebook and Sina have …">
+  <meta name="author" content="William Long">
+  <title>Analysis of Socialized Internet Trends (2) | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3115.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Analysis of Socialized Internet Trends (2) | Moonlight Blog">
+  <meta property="og:description" content="The socialization of the Internet has unleashed the creativity of netizens, producing massive amounts of data. Platforms such as Facebook and Sina have …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3115.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Analysis of Socialized Internet Trends (2)</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Analysis of Socialized Internet Trends (2)</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-06-06">June 6, 2012</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The socialization of the Internet has unleashed the creativity of netizens, producing massive amounts of data. Platforms such as Facebook and Sina have completed the stage of information aggregation. How to efficiently utilize the massive data on these platforms will be the focus of the Internet&rsquo;s next stage of development. We will provide a socialized dissemination solution by introducing relationship-chain propagation products.</p>
+<p>Product Model</p>
+<p>We will introduce and explain the relationship-chain propagation model step by step according to the product implementation steps.</p>
+<p>I. Categorized Display</p>
+<p>The microblog platform is a comprehensive information platform. As shown in the image seen in the previous article on relationship chains, we can obtain various types of information, but they are intermingled—ordered yet chaotic. We now need to simplify it, reducing complexity to simplicity. We will display information on the microblog platform by category, which can be classified by news, sports, video, location, etc. This step is simple and easy to implement, and it is also what many startup companies are currently doing (they do it in a more complex way, also incorporating calculation results from recommendation engines). In short, after categorization, information is organized and clear at a glance.</p>
+<p>II. Channel Introduction</p>
+<p>We know that relationship chains are information dissemination channels and the veins of the microblog platform. The platform relies on the operation of relationship chains to generate large amounts of data and to give the data effective dissemination power. Therefore, we should not only categorize content, but also introduce two basic social behaviors of netizens: commenting and reposting.Whether a piece of information is worth commenting on or forwarding is decided by the users themselves; the users drive the generation of information and the scope of its dissemination. At this point we see a miniaturized and reorganized microblog platform, because we have extracted the operating mechanism of microblog, and its operating results will certainly be similar to those of the original template. Some websites have also added categories and introduced comments and forwarding, but their information is still dominated by the calculation results of recommendation engines, and the scope of information dissemination is still dominated by recommendation engines; the social behavior of users is merely decoration. Such websites can only be regarded as enhanced RSS subscriptions. This is very easy to confuse, so it is recommended to better understand relationship chains.</p>
+<p>III. Tag System</p>
+<p>Through the above two steps, we have built the framework of relationship chains, and now we need to enrich them. The third characteristic of relationship chains is that the users on the relationship chain share commonalities and have one or more things in common. Therefore, we can use tags to connect them and establish dissemination channels. If we use NBA as a content classification tag, then users who subscribe to or view this type of content are all interested in the NBA, and we can use the NBA tag to bring together users with this common interest and form a topic-focused relationship circle. They can share and communicate with each other about everything related to the NBA. For users, through the NBA tag, they can quickly find like-minded friends, quickly obtain related information of this type, and display their comments on this platform so that more people can see them.Tags remain flexible. For instance, when traveling to Hangzhou on business, one can subscribe to @Hangzhou + @Hotel, and then receive microblog information from hotels that have accounts, enabling online communication with them. If one subscribes to @Location, it becomes an LBS information platform: @Discount Information + @Food + @Location + @Corporate Brand + @Company Group… Through flexible combinations of tags, netizens with commonalities are automatically aggregated and freely paired, satisfying netizens&rsquo; different information needs under different circumstances. Through the tag system, we can build our own &ldquo;Beautiful Say.&rdquo;</p>
+<p>IV. Perfection of Functions</p>
+<p>This point can be perfected according to netizens&rsquo; needs and in combination with specific industry characteristics, such as adding an information management module, cloud storage functionality, and so on.</p>
+<p>Through the above steps, we have reorganized microblog information with the relationship-chain propagation channel as the main body, purifying the information propagation channel. For bloggers, their information can be quickly received by potential audiences, and the propagation target will be clearer. For audiences, related information can be quickly obtained through the channel, and the flexible tag system allows audiences to organize information in a personalized way according to their own needs.</p>
+<p>Sina&rsquo;s Attempt</p>
+<p><img src="https://static.williamlong.org/upload/3115_1.jpg" alt="新浪" loading="lazy">
+</p>
+<p>This image is said to be the new mobile client for Sina Weibo. Weibo has always spread through relationship chains, so once its content is categorized, it naturally becomes a channel classification. One can imagine that by clicking into the reading category, you would see rich information related to reading, without having to pay attention to the calculation results of the recommendation engine.</p>
+<p>Organizing information according to content tags can aggregate together netizens who are reading, who are at the same location, and who are listening to music, thereby escaping the limitation of layer-by-layer propagation through word of mouth among netizens.</p>
+<p>The shortcoming is that without establishing a tag system, it is impossible to use tags to reconstruct the propagation channels of relationship chains. A tag system is not just the classification of reading, but also includes the classification of comments and reposts. The absence of a tag system greatly reduces the propagation effect of the relationship-chain propagation channels.</p>
+<p>By the way, let me mention WeChat. WeChat&rsquo;s communication based on LBS connects its relationship-chain channels through geographic location. This information channel has strong matching ability and can be combined with any other interest channel—local readers, local music lovers, local radio—and has good scalability. However, the current level of development of relationship-chain channels has not yet reached the stage of large-scale combined applications, so LBS still occupies a concubine-like position, and the time for it to become official has not yet arrived. By a lucky coincidence, the optional and dispensable nature of LBS saves WeChat from spending effort on relationship-chain channels.On Weibo, communication is mainly through text; the waterfall layout uses images; Instagram uses photos. While they spread content through relationship-chain channels, they must also innovate communication methods. WeChat only needs to focus on innovating communication methods—using voice, video, text, and other means—creating a communication experience they cannot match. WeChat&rsquo;s communication methods are likewise universal: in any relationship-chain transmission channel, communication between netizens requires WeChat-style communication methods. WeChat can be grafted onto any relationship chain, or rather, any relationship chain will gradually acquire WeChat-style communication methods.</p>
+<p>The next stage of the Internet thus has two development paths. First, clarify the relationship-chain transmission channels; Sina develops its own instant communication applications on the channels. The other path is for WeChat to gradually integrate with each relationship-chain channel, through combined use of LBS and relationship-chain channels, or by embedding WeChat as a functional module into the relationship chain. Sina has the advantage of massive platform data and can quickly build multiple categories of relationship-chain channels—a data advantage other entrepreneurs cannot match. Newly built relationship-chain channels, however, need to rebuild data. For example, Meilishuo needs to generate large amounts of data from scratch, which is not the work of a single day. From this perspective, WeChat is not a competitor to Sina at the same level. Nevertheless, WeChat&rsquo;s instant communication experience plus LBS can likewise build temporary relationship-chain channels to satisfy users&rsquo; contextual information needs, and such application scenarios are also very broad. The development differences between the two platforms, WeChat and Sina, will gradually become apparent after half a year; organizing relationship-chain channels takes time.</p>
+<p>We have architected the relationship chain channel and built a highway for information dissemination. What follows is how to filter information quality, so that high-quality information travels farther and lasts longer, while the dissemination momentum of homogeneous junk information quickly decays. Before solving this problem, let us take a brief detour. Sina, with its platform&rsquo;s content advantages, undoubtedly holds an absolute advantage in the development of relationship chains. What we need to examine is how long this advantage can be maintained and what methods exist to break Sina&rsquo;s content monopoly. This is something that comes after relationship chains and has yet to happen, but such logical deduction is a pleasure. Let us look at the competitive landscape of post-platforms and the paths to breaking Sina&rsquo;s content monopoly.</p>
+<p>Source: contributed by sbumblebee, <a href="http://blog.sina.com.cn/s/blog_62b1de370101688b.html" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/sns.html" rel="tag">Sns</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3114.html"><span>← Newer</span>The Relationship Chain of Internet Socialization</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3116.html"><span>Older →</span>Z-Blog Category and Tag Site-wide Staticization Solution</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6843.html">&#34;Internet celebrity&#34; Luke arrested in Africa for racial discrimination</a><span>→</span></li>
+    <li><a href="../archives/6634.html">How to Verify Sources on Social Networks</a><span>→</span></li>
+    <li><a href="../archives/6573.html">My take on the Li Ziqi incident</a><span>→</span></li>
+    <li><a href="../archives/6512.html">How to Stop Idiots on Social Networks</a><span>→</span></li>
+    <li><a href="../archives/5121.html">What you&#39;re chasing isn&#39;t the trending topic; it&#39;s loneliness.</a><span>→</span></li>
+    <li><a href="../archives/4365.html">The Biggest Lie of 2015: We-Media Never Existed</a><span>→</span></li>
+    <li><a href="../archives/4189.html">Self-Media People in the Company: What Use Are You?</a><span>→</span></li>
+    <li><a href="../archives/4004.html">The Survival Strategy of Social Networking Sites: Interest Is King</a><span>→</span></li>
+    <li><a href="../archives/3942.html">How Can Social Platforms Increase Dating Success Rates?</a><span>→</span></li>
+    <li><a href="../archives/3885.html">Characteristics of Mobile Internet Communication</a><span>→</span></li>
+    <li><a href="../archives/3779.html">&#34;Traditional Industries&#34; Defeat &#34;Internet Companies&#34;</a><span>→</span></li>
+    <li><a href="../archives/3615.html">Interpreting &#34;Community 3.0&#34;</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

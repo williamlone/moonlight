@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When using Shenzhen Telecom&rsquo;s broadband dial-up Internet access, if you do not manually set the DNS, the system default DNS will be used after dialing: …">
+  <meta name="author" content="William Long">
+  <title>Use Shenzhen Telecom DNS with Caution | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/6842.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Use Shenzhen Telecom DNS with Caution | Moonlight Blog">
+  <meta property="og:description" content="When using Shenzhen Telecom&rsquo;s broadband dial-up Internet access, if you do not manually set the DNS, the system default DNS will be used after dialing: …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/6842.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Use Shenzhen Telecom DNS with Caution</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Use Shenzhen Telecom DNS with Caution</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2022-06-25">June 25, 2022</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>When using Shenzhen Telecom&rsquo;s broadband dial-up Internet access, if you do not manually set the DNS, the system default DNS will be used after dialing: Shenzhen Telecom&rsquo;s DNS. This DNS has many problems. It is recommended that Telecom users use more professional and effective <a href="https://www.williamlong.info/archives/3939.html" target="_blank" rel="noopener noreferrer">domestic public DNS</a>
+, such as Alibaba DNS, Tencent DNS, etc.</p>
+<p>Recently, when I was surfing the Internet, I found that many frequently visited web pages had problems, such as images failing to display, JavaScript failing to run, and other errors. After extensive troubleshooting, I discovered that the root cause was that I was using an unreliable DNS: Shenzhen Telecom&rsquo;s DNS (IP address 202.96.134.133).</p>
+<p>The specific situation was like this: when I used Google Translate for Chinese-English translation, I found that some images on the website could not be displayed. I pressed F12 to open the Google Chrome console and found that resources under the fonts.gstatic.com domain could not be accessed. In addition, when I visited other websites, I found that JavaScript could not run. I pressed F12 to open the Google Chrome console and found that cdnjs.cloudflare.com, the domain where jQuery is located, could not be accessed.</p>
+<p>I pinged these two domains and found that the IP addresses were both wrong; they had been changed to 127.0.0.1. To confirm whether it was a DNS problem, I used the nslookup command to verify.</p>
+<p>The nslookup command is used to query DNS records and check whether domain name resolution is working properly. It is used to diagnose network problems when network failures occur. The command format is: nslookup domain [dns-server]</p>
+<p>I entered the following commands</p>
+<p>nslookup fonts.gstatic.com 202.96.134.133</p>
+<p>nslookup cdnjs.cloudflare.com 202.96.134.133</p>
+<p><img src="https://static.williamlong.org/upload/6841_1.jpg" alt="nslookup" loading="lazy">
+</p>
+<p>The IP addresses returned by the system were ::1 and 127.0.0.1. ::1 is an IPv6 address, equivalent to 127.0.0.1 in IPv4.</p>
+<p>For comparison, I used commonly used domestic public DNS services, such as Alibaba DNS, Tencent DNS, Baidu DNS, and 114DNS, for verification, and all of them were able to return the correct IP addresses, as shown in the figure below.</p>
+<p><img src="https://static.williamlong.org/upload/6841_2.jpg" alt="nslookup" loading="lazy">
+</p>
+<p>Therefore I conclude that Shenzhen Telecom is messing around.</p>
+<p>I have only discovered two legitimate website domain resolutions that were illegally tampered with here. I believe the actual number of illegally tampered domains is likely very large. Given that Shenzhen Telecom&rsquo;s DNS is so unprofessional and unreliable, I recommend that telecom users in the Shenzhen area manually set their DNS to other more professional and reliable <a href="https://www.williamlong.info/archives/3939.html" target="_blank" rel="noopener noreferrer">domestic public DNS</a>
+ services when going online, such as Alibaba, Tencent, and other DNS services, and stop using Shenzhen Telecom&rsquo;s DNS, so as to avoid bringing a large number of unnecessary problems to their internet experience.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/telecom.html" rel="tag">Telecom</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/6841.html"><span>← Newer</span>Two departments jointly issue the &#34;Code of Conduct for Online Streamers&#34;</a>
+  <a class="post-nav-link post-nav-right" href="../archives/6843.html"><span>Older →</span>&#34;Internet celebrity&#34; Luke arrested in Africa for racial discrimination</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5314.html">The Warnings and Lessons of the ZTE Incident</a><span>→</span></li>
+    <li><a href="../archives/4232.html">Why do broadband operators limit upstream bandwidth for home networks?</a><span>→</span></li>
+    <li><a href="../archives/4229.html">&#34;Traffic Monetization&#34; Has Great Potential</a><span>→</span></li>
+    <li><a href="../archives/4181.html">The ultimate technical means to prevent ISP HTTP hijacking</a><span>→</span></li>
+    <li><a href="../archives/4005.html">Comparison of 4G Applications from the Three Major Operators</a><span>→</span></li>
+    <li><a href="../archives/3737.html">Large-scale DNS resolution failure occurs in China</a><span>→</span></li>
+    <li><a href="../archives/3059.html">Large-scale network outage occurs in China</a><span>→</span></li>
+    <li><a href="../archives/2031.html">China Telecom Blocks Port 80 for ADSL Users</a><span>→</span></li>
+    <li><a href="../archives/1901.html">Methods to Solve China Telecom ADSL Shared Internet Access Restrictions</a><span>→</span></li>
+    <li><a href="../archives/1802.html">Large-scale network outage occurs in China</a><span>→</span></li>
+    <li><a href="../archives/1788.html">How to Deal with &#34;One-Ring&#34; Phone Scams</a><span>→</span></li>
+    <li><a href="../archives/1679.html">Accessing the Internet on a Mobile Phone via a China Telecom ADSL Wireless Router</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

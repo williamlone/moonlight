@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Before briefly analyzing Storm&rsquo;s release versions, let me first gripe about Storm&rsquo;s version numbering. I first came into contact with Storm starting …">
+  <meta name="author" content="William Long">
+  <title>A Brief Analysis of Apache Storm 0.10.0-beta Release: Aiming at Heron | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4268.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Brief Analysis of Apache Storm 0.10.0-beta Release: Aiming at Heron | Moonlight Blog">
+  <meta property="og:description" content="Before briefly analyzing Storm&rsquo;s release versions, let me first gripe about Storm&rsquo;s version numbering. I first came into contact with Storm starting …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4268.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Brief Analysis of Apache Storm 0.10.0-beta Release: Aiming at Heron</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>A Brief Analysis of Apache Storm 0.10.0-beta Release: Aiming at Heron</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-06-17">June 17, 2015</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Before briefly analyzing Storm&rsquo;s release versions, let me first gripe about Storm&rsquo;s version numbering. I first came into contact with Storm starting from version 0.8.0; at that time Storm was still an open-source project from Twitter. As a half-veteran of Storm, seeing Storm roll out yet another new version naturally gives me some thoughts. After Apache took over Storm in 2013, the version numbering continued the previous style. To put it plainly, despite everyone&rsquo;s expectations for countless years, the version still has not gone past &ldquo;1&rdquo;.</p>
+<p><strong>A Brief Analysis of Storm 0.10.0-beta</strong></p>
+<p>//The order follows the key points on the official website, translation + personal views</p>
+<p><strong>1. Cluster security and multi-user scheduling deployment.</strong></p>
+<p><strong>Let&rsquo;s first list the points listed on the official website:</strong></p>
+<ul>
+<li>Kerberos Authentication with Automatic Credential Push and Renewal</li>
+<li>Pluggable Authorization and ACLs</li>
+<li>Multi-Tenant Scheduling with Per-User isolation and configurable resource limits.</li>
+<li>User Impersonation</li>
+<li>SSL Support for Storm UI, Log Viewer, and DRPC (Distributed Remote Procedure Call)</li>
+<li>Secure integration with other Hadoop Projects (such as ZooKeeper, HDFS, HBase, etc.)</li>
+<li>User isolation (Storm topologies run as the user who submitted them)</li>
+</ul>
+<p>In the early design of Storm, system security was not taken into consideration.</p>
+<p>In fact, the development process of most open-source software is quite similar: early development is certainly focused on functionality and performance, and only after reaching a certain stage is system security taken into consideration. Today, with the development of Storm and the rising demand for real-time business, actual cluster deployments are also increasing, and the need for security is growing higher and higher.</p>
+<p>In terms of security support this time, in addition to the Storm community, Yahoo, Symantec, and Hortonworks also made no small contribution.</p>
+<p><strong>Main changes:</strong></p>
+<ul>
+<li>(1) Automatic update of the Kerberos authentication mechanism;</li>
+<li>(2) Pluggable access authorization and access control mechanisms;</li>
+<li>(3) Support for multi-user scheduling, with flexible resource configuration for different users; // this point moves toward centralized resource scheduling</li>
+<li>(4) Simulated multi-user scheduling;</li>
+<li>(5) UI improvements, supporting SSL-protocol log viewers and DRPC page monitoring;</li>
+<li>(6) Optimized integration with the Hadoop ecosystem, mainly in terms of security, including Zookeeper, Hbase, and HDFS, among others;</li>
+</ul>
+<p>// With the integration of big data platforms and the spread of Storm, more and more Hadoop ecosystem components will be integrated.- (7) Multi-user isolation, meaning each user is allowed to operate only the topology tasks they themselves submitted; // Actually, this is something that inevitably needs to be supported once multi-user functionality is introduced.
+<strong>Summary:</strong></p>
+<p>On the security front, there&rsquo;s not much to say—blogchong (WeChat ID: blogchong) feels that for the average enterprise, this point actually isn&rsquo;t a high priority;</p>
+<p>The key focus is support for multi-user scheduling and optimization in resource management. Since Hadoop 2.0, centralized resource management has been a hot direction, so Storm&rsquo;s optimizations in this area are worth looking forward to.</p>
+<p><strong>II. Version upgrades and continuous improvement optimizations</strong></p>
+<p>In the past, upgrading Storm often caused many problems, involving topology changes, topology redeployment, and so on. The reason is that the data structures between different versions often differ. Therefore, the upgrade process is not a fully backward-compatible one.</p>
+<p>Starting from Storm 0.10.0, version upgrades will be greatly optimized—it may even be possible to perform version upgrades without stopping topology tasks, and the entire process can be automated.</p>
+<p><strong>Summary:</strong></p>
+<p>As the number of actual Storm deployment nodes continues to grow, version upgrades will inevitably become necessary, so this improvement is very important, because it poses a huge challenge to users&rsquo; continued use going forward.</p>
+<p><strong>III. Improvements and optimizations in task and topology deployment</strong></p>
+<p>Friends familiar with Storm may know that for the deployment of topology tasks, any topology change often requires us to recompile the code. If the deployed topology is large in scale, this will have a significant impact.</p>
+<p>In the new direction of improvement, the hope is to define the topology layout and related configurations through external configuration files.</p>
+<p><strong>First, let&rsquo;s list the improvements from the official website:</strong></p>
+<ul>
+<li>Easily configure and deploy Storm topologies (Both Storm core and Micro-batch API) without embedding configuration in your topology code</li>
+<li>Support for existing topology code</li>
+<li>Define Storm Core API (Spouts/Bolts) using a flexible YAML DSL</li>
+<li>YAML DSL support for most Storm components (storm-kafka, storm-hdfs, storm-hbase, etc.)</li>
+<li>Convenient support for multi-lang components</li>
+<li>External property substitution/filtering for easilyswitching between configurations/environments (similar to Maven-style ${variable.name} substitution)</li>
+</ul>
+<p><strong>Main changes:</strong></p>
+<ul>
+<li>(1) Optimize topology configuration and deployment, separating topology-structure-related elements from the code;</li>
+<li>(2) Still supports existing topology code; // backward compatible</li>
+<li>(3) Uses a flexible YAML DSL to define Spouts and Bolts; // put plainly, it&rsquo;s still optimizing topology construction</li>
+<li>(4) Still supports some existing interfaces, such as storm-kafka, storm-hbase, storm-hdfs; // still backward compatible, needless to say more</li>
+<li>(5) Support for multi-language components; // although it previously claimed multi-language support, in reality, languages other than Python and Java were still quite difficult to develop in</li>
+<li>(6) Supports switching between configuration environments, similar to ${variable name} substitution in Maven;</li>
+</ul>
+<p><strong>Summary:</strong></p>
+<p>As for the backward-compatible items, we won&rsquo;t dwell on them; these are features that a version upgrade should naturally support;</p>
+<p>The key lies in the revolutionary change to topology structure. In fact, we can see that Storm 0.10.0 has made many improvements in flexibility of use, including this topology structure</p>
+<p><strong>IV. Providing a new grouping strategy: local keyword grouping</strong></p>
+<p>The existing Storm grouping strategies have remained unchanged from version 0.8 to now, and today a new grouping strategy has been introduced: the local keyword grouping strategy.</p>
+<p>Local keyword grouping is the same as field grouping (Grouping), except that it takes into account the load of downstream Bolts, makes better use of remaining resources, and strives to achieve load balancing among nodes.</p>
+<p><strong>Summary:</strong></p>
+<p>From this point we can see that Storm&rsquo;s revolutionary improvements are not only in flexibility, but also spare no effort in resource scheduling.</p>
+<p><strong>V. Optimized logging framework</strong></p>
+<p>Debugging distributed programs is a difficult task. Usually we analyze through a primary source of information, namely the log files produced by the program.</p>
+<p>But this also creates a contradiction. Storm is a real-time architecture system, and it is difficult to control the logging level: too much, and it easily floods the disk; too little, and it is difficult to find problems.</p>
+<p>In Storm 0.10.0, log4j v2 is used, a logging architecture with higher throughput and lower latency. It also uses resources more efficiently, and for business logic, we can easily trace it.</p>
+<p>Similarly, here are the key points in English:</p>
+<ul>
+<li>Rolling log files with size, duration, and date-based triggers that are composable</li>
+<li>Dynamic log configuration updates without dropping log messages</li>
+<li>Remote log monitoring and (re)configuration via JMX</li>
+<li>A Syslog/RFC-5424-compliant appender.</li>
+<li>Integration with log aggregators such as syslog-ng</li>
+</ul>
+<p><strong>Main key points:</strong></p>
+<ul>
+<li>
+<p>(1) Triggering log rolling through a combination of log file size and date/time;</p>
+</li>
+<li>
+<p>(2) Dynamically modify log configuration without losing log data;</p>
+</li>
+<li>
+<p>(3) Support remote monitoring of logs, as well as remote configuration via JMX;</p>
+</li>
+<li>
+<p>(4) Support the RFC-5424 protocol;</p>
+</li>
+<li>
+<p>(5) Integration with Syslog-ng and support for log aggregation; // It is very likely that syslog-ng will completely replace syslog in the future, but time is needed to verify this
+<strong>Summary:</strong></p>
+</li>
+</ul>
+<p>As for the logging part, there is actually not much to say. The existing logging is already sufficient, and the problems are not significant. Of course, if there is better support and optimization, it would certainly be highly praised.</p>
+<p><strong>VI. Support for Hive data ingestion</strong></p>
+<p>This feature will be introduced in 0.13, providing an API for ingesting data from Hive into Storm, as well as an API for persisting data to Hive, making the data flow from Storm to Hive more reasonable and convenient. Once data is submitted at the source, it can be queried in Hive.</p>
+<p>Realize the integration of Storm and Hive, and support Hive in micro-batch processing and transactional processing.</p>
+<p><strong>Summary:</strong></p>
+<p>This is still an improvement in the integration of the big data platform, further “merging” Storm with the Hadoop ecosystem.</p>
+<p><strong>VII. Integration with Microsoft Azure Event Hubs</strong></p>
+<p>Support for Storm deployment and execution on the Azure cloud computing platform—needless to say more. It only goes to show that Storm&rsquo;s influence is growing ever greater, and many cloud platforms have proactively &ldquo;tied the knot&rdquo; with Storm.</p>
+<p><strong>VIII. Support for Redis</strong></p>
+<p>Beyond the Hadoop ecosystem, Storm has also begun integrating with the ubiquitous NoSQL. Similar to its support for other components, it provides some use cases—again reflecting the trend of Storm&rsquo;s grand convergence.</p>
+<p><strong>IX. JDBC/RDBMS Integration</strong></p>
+<p>Storm 0.10.0 supports highly flexible and customizable integration, compatible with virtually any type of JDBC. It even allows topology tuple data and database data to interact flexibly within the topology.</p>
+<p><strong>Conclusion:</strong></p>
+<p>Before Hadoop rose to prominence, Storm&rsquo;s approach to data persistence was rather monotonous, and storing data processed by Storm into databases was one of the mainstream methods. Therefore, optimization in this area can be said to have resolved many legacy issues.</p>
+<p><strong>X. Optimization of Dependency Conflicts</strong></p>
+<p>Let me summarize directly: in past historical versions of Storm, dependency version conflicts were actually a fairly common occurrence. In Storm 0.10.0, optimizations were made in this regard. Well, another legacy issue—showing that Storm is becoming further standardized.</p>
+<p><strong>Let&rsquo;s sort through the summary</strong></p>
+<p>Just days after Twitter released Heron, Apache released Storm 0.10.0—one could hardly call it anything but timely.</p>
+<p>No wonder—Heron claims a disruptive design. Although it is not yet open source, and although Storm already occupies half of the real-time data processing field, the sense of crisis is still very much present.</p>
+<p>OK, back to the point—let me share my thoughts:</p>
+<p><strong>(1) The trend toward unified integration of big data platforms</strong></p>
+<p>In my article &ldquo;Reflections on the Transformation of the DT Era,&rdquo; I once said: the core that supports the development of big data is the data platform.</p>
+<p>Today, as large-scale offline data processing technology based on Hadoop matures day by day, the demand for real-time business is gradually rising—and this is one of the reasons Storm has been able to develop rapidly.</p>
+<p>The real-time processing platform and the now-prevalent Hadoop ecosystem platform are two different directions, logically separate.</p>
+<p>As the demands of big data processing diversify, the need for data to flow across different platforms becomes urgent.</p>
+<p>Today, whether it is the current version of Storm&rsquo;s support for Hive and for redis, or its past support for HDFS, Hbase, Zookeeper, and so on, these are all efforts Storm has made toward the integration of data platforms.</p>
+<p>In the realm of big data platforms, whether it is real-time processing, batch offline processing as represented by Hadoop, or Nosql storage and other aspects, the unified integration of platforms will be a trend.</p>
+<p><strong>(2) Centralized resource management</strong></p>
+<p>Storm has always had a weak spot when it comes to resource allocation for topology tasks. After Hadoop 2.0, Hadoop&rsquo;s resources were handed over uniformly to Yarn for management, which basically set off a wave of resource management optimization in the distributed space.</p>
+<p>PS: If there are any errors in the translation or my personal views, corrections are welcome.</p>
+<p>Source: Contributed by Blogchong, <a href="http://www.blogchong.com/post/121.html" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/software.html" rel="tag">Software</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4267.html"><span>← Newer</span>Online password manager LastPass hacked</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4269.html"><span>Older →</span>Seagate Personal Cloud: A Home NAS Solution</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7006.html">Telegram plans to build a cryptocurrency wallet and a decentralized exchange.</a><span>→</span></li>
+    <li><a href="../archives/6892.html">The United States announces an EDA supply cutoff to China.</a><span>→</span></li>
+    <li><a href="../archives/6824.html">Nike Running App Announces Withdrawal from China</a><span>→</span></li>
+    <li><a href="../archives/6418.html">The Ministry of Industry and Information Technology plans to stipulate: after a user refuses an authorization request, the app must not force an exit.</a><span>→</span></li>
+    <li><a href="../archives/6337.html">Kuaishou listed on the Hong Kong Stock Exchange.</a><span>→</span></li>
+    <li><a href="../archives/6265.html">India bans 43 more Chinese apps</a><span>→</span></li>
+    <li><a href="../archives/6181.html">The Indian government announces a ban on 118 Chinese apps.</a><span>→</span></li>
+    <li><a href="../archives/5506.html">IBM acquires Linux company Red Hat</a><span>→</span></li>
+    <li><a href="../archives/5421.html">Today&#39;s Headlines quietly &#34;revived&#34; Neihan Duanzi</a><span>→</span></li>
+    <li><a href="../archives/5357.html">Meipai taken down and suspended for 30 days</a><span>→</span></li>
+    <li><a href="../archives/5171.html">Xunlei Issues Announcement Revoking Authorization for Big Data Company</a><span>→</span></li>
+    <li><a href="../archives/5164.html">Thunder&#39;s Stock Price Soars Sixfold</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

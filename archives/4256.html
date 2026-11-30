@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recently, there have been a series of security and operations incidents. First, Alipay services were partially interrupted because a cable was dug up; then …">
+  <meta name="author" content="William Long">
+  <title>How can enterprises achieve effective data protection? | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4256.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How can enterprises achieve effective data protection? | Moonlight Blog">
+  <meta property="og:description" content="Recently, there have been a series of security and operations incidents. First, Alipay services were partially interrupted because a cable was dug up; then …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4256.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How can enterprises achieve effective data protection?</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>How can enterprises achieve effective data protection?</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-06-05">June 5, 2015</time>
+      <span aria-hidden="true">·</span>
+      11 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Recently, there have been a series of security and operations incidents. First, Alipay services were partially interrupted because a cable was dug up; then Ctrip&rsquo;s entire site was deleted, causing enormous losses to the company. So far, Ctrip has taken more than 10 hours to fully recover. During this period, all kinds of news were flying around: some discussed why there were no backups, some discussed why the dual-active setup had not taken effect, some discussed the system being hacked, some discussed it being done by internal employees, and some said a bug had been introduced and the released content was immediately deleted. Finally, it was officially determined to have been caused by employee misoperation. Behind incidents throughout history, there is always a chain of stories, but in the final analysis, they still fall into those familiar categories: hardware failure, human sabotage, misoperation, software design flaws, and so on. I still quote what was said on WeChat: security is detailed work, but no matter how detailed the work is, even the strongest team cannot avoid problems entirely. But how can they be avoided?</p>
+<p>In fact, the fundamental principle remains the same. Any complex problem, whether internal or external, whether caused by a vulnerability being exploited or a flaw in process mechanisms, whether hardware or software, apart from the necessary basic defense and security control processes, can ultimately be simplified when it comes to data protection: do the simplest and easiest-to-implement thing well—implement effective backup measures and hold the last line of defense for security! However, this last line of defense is not something ordinary enterprises can truly implement well. The awareness of many company leaders and mid-to-senior execution teams has actually not caught up, which is why low-probability events occur. Generally speaking, business protection requires layers of defense and should be implemented through a tiered strategy. Let us take a closer look.</p>
+<p><strong>Implement manually, take basic introductory measures—if you haven&rsquo;t done them yet, get started right away</strong></p>
+<p>Online businesses/core businesses, especially for enterprises that rely on Internet channels for sales, are the top priority for the enterprise and should be protected as priority No. 1. First and foremost is to deploy a primary-secondary setup for their core databases. If there&rsquo;s money, these nodes should also have a certain degree of node fault tolerance—that is, technologies like RAID should be put in place. But with the primary-secondary issue, in reality quite a few enterprises haven&rsquo;t set up the secondary—how terrifying. If this has been done, +1 point. After setting up the secondary, local backups are also needed; if there is any awareness of backups, this has actually already been done. But is that enough? NO—local backups are only a very simple solution, and in theory the probability of problems is basically the same; they get deleted just the same, and hardware failures render them useless just the same. At this point, you need to manually copy a set to another location for off-site backup. If this is done, +1 more point—unfortunately, even fewer enterprises do this.</p>
+<p>The above is a simple solution for backing up core databases, but it is only a foundation. With small data and simple business, it isn&rsquo;t difficult—just write a few scripts. Once the data and business scale grow, data volume, business types, number of nodes, version iterations, R&amp;D processes and so on will all comprehensively affect the data management strategy. Unfortunately, judging from the information currently available, the heads or execution teams of quite a few enterprises have not progressed along with the business and have ignored the value of data continuity—which is exactly why what looks like a very low-probability event ultimately turns into the next Ctrip.</p>
+<p>Overall, the manual approach depends on a team that is both committed and dedicated; otherwise, this approach is highly likely to run into problems.</p>
+<p><strong>Full automation and systematization are encouraged for scenarios with large data volumes, many businesses, and large teams.</strong></p>
+<p>Let us simply imagine: with tens of terabytes of data, 100 nodes, 10 DBs, 30 businesses, plus Internet-style agile iteration on a daily or weekly basis, the backup tricks commonly used by Internet company operations teams—master-slave, manual, local, offsite, manual archiving, and so on—will become troublesome: forgetting to back up, backup failures due to full storage, inability to find the backup version, slow backups, abnormal transmission interruptions, slow recovery, staff turnover, and even backups that one dares not use for recovery…… What use is that, you ask?</p>
+<p>Real scenarios are even more complex: online systems, internal R&amp;D systems, key business support systems, and so on—once the team grows large, this whole matter basically becomes complicated.</p>
+<p>In this regard, a better approach is to systematically sort out business types and data types (DB, images, videos, documents, code), whether the data is crawled or editorially produced, internal or external, the policies requiring protection, including frequency and the historical retention period of data, the selection of storage facilities with fault tolerance, the sensitivity level of business data, and so on; to abstract the results of several kinds of behavior; to uniformly back up data and application code both locally and offsite; and to archive relatively historical data directly to offline locations. At the same time, consider that after an emergency occurs, it is best to be able to quickly recover core systems, or even instantly recover files and individual database tables in some core links.With automated logic in place, no matter how large the scale, whether viewed by internal/external, by business, or by department, everything can be managed centrally in one system. A single system gives a global grasp of the enterprise&rsquo;s core business distribution and data protection status. When such an emergency occurs, the automated system can restore things in an orderly manner in just tens of minutes; everything is under control. Tell me, wouldn&rsquo;t that be wonderful? Of course, Ctrip&rsquo;s actual network structure is more complex, and implementing this across the entire network requires a fairly long period of sorting out and design. If a network-wide failure like the one on 5.28 occurs, recovery would take somewhat longer.</p>
+<p>There are quite a lot of automation solutions—no fewer than 500 IT companies work on data management and protection. Established listed companies like IBM, HP, Dell, EMC, Symantec, CommVault, FalconStor, Iron Mountain, CA, and Carbonite, due to their traditional IT heritage, are generally hard-pressed to adapt to the Internet type, and Internet companies are generally unwilling to use them. There are also many new Internet startups, such as Datto, Code42, Druva, Rubrik, and others. A company in Shenzhen, Duobeifen, is a rising star, with an Internet-style product and a brand-new hybrid-cloud automated backup and protection approach, offering one-stop support for all mainstream DB systems, OSes, and centralized management and protection of various data types. Whether online or in internal systems, no matter how many files there are, it can be very friendly to the IT operations team, with centralized management through a single panel, which is better suited to governing a situation like Ctrip&rsquo;s.</p>
+<p><strong>So, it&rsquo;s already been done—how did it go? Don&rsquo;t put all your eggs in one basket</strong></p>
+<p>The same disk, the same node, the same data center, maintenance by the same person, unified storage devices—all of these are examples of putting eggs in one basket. For important data, this is not a good strategy.In many cases, problems arise from these types of causes. Therefore</p>
+<p>In any case, a robust data protection system must be capable of avoiding them. Multi-point storage, off-site placement, and cross-checking still need to be used in combination.</p>
+<p>I often hear many colleagues mention that we use the cloud, we use this company&rsquo;s cloud, a very powerful cloud, with many case studies, but so what? The cloud is not omnipotent; it is all written by people in code and built up with machines. Where there are people, mistakes will be made, and hardware is no exception, nor are data centers. Microsoft has had incidents, and AWS has had incidents too. Snapshots of cloud disks themselves can only achieve overall recovery, and storage mainly addresses hardware failures. The recovery actions when problems occur are actually quite substantial. The larger the data, the harder it is to keep controllable. For a reliable backup mechanism, fine-grained backup and recovery are necessary. There are too many backup scenarios and recovery requirements. The strength of cloud platforms is virtualized computing and storage. This is why cloud platforms, including AWS, Alibaba Cloud, and others, all have backup and protection services.</p>
+<p>From another perspective, a platform still has the all-eggs-in-one-basket problem, so we encourage enterprises to carry out cross-deployment and cross-backup management when doing data backup. Particular attention should be paid to critical business systems and important data, especially for enterprises in critical development stages, enterprises about to go public, extra attention is needed.</p>
+<p>At present, in this area, the hardware solutions launched by traditional IT companies on the market find this relatively difficult to achieve. Generally, a batch of hardware needs to be purchased for deployment, and the implementation cost is still relatively high. Cloud-oriented solutions are better suited to such scenarios. Some foreign companies such as Datto and Rubrik all offer hybrid cloud and local protection solutions; in China, heterogeneous, off-site, and cross-cloud combinations can be made according to needs.</p>
+<p><strong>What to Do When Willing but Unable</strong></p>
+<p>Of course, there are also enterprise execution teams with a strong awareness of backup and data protection. The problem is that once the data grows large, the budget climbs immediately. In such a situation, you are willing but unable—so what can be done? In fact, there is a second option: technology based on the hybrid cloud. Cloud-based technology requires a very low upfront investment—you can take off with just a few thousand yuan—and the cost is spread thin as the enterprise grows. This is naturally an off-site solution. If you worry about security, there is actually no need to; just encrypt the data before uploading it. To put it bluntly, even if the cloud platform were breached, you need not worry. In fact, the mainstream cloud platforms in China are all first-tier enterprises—who else would you choose but them? Security is their lifeblood, and they care about it more than any other enterprise. If you are still not reassured and say your data is more confidential than what banks require, then for some relatively historical or peripheral data, you can choose to encrypt it before putting it in the cloud. Of course, the cloud alone cannot solve the problem of rapid recovery, especially when the data scale is relatively large. In that case, you need a hybrid local-and-cloud solution. Locally, use ordinary NAS, servers, or, once the data reaches the 10TB level, use SAN for something more professional. When a problem occurs, you can synchronously recover in parallel from the local side to each node and system. In a situation like Ctrip&rsquo;s, a few minutes to a few dozen minutes would be enough—at least for a few key business systems. Subsequently, some peripheral businesses can be restored batch by batch while the main system is being recovered. Basically, the entire network can be restored within 1–2 hours. If the local backup system is also wiped out, you can still perform disaster recovery from the cloud at speeds of several Gb per second.I have learned that some innovative companies in China are already doing this kind of work, offering automated, hybrid-cloud-based, centrally managed solutions. No matter how complex the business structure is, it can be clearly sorted out and managed in an orderly manner, effectively avoiding human, natural, and system-related factors.</p>
+<p><strong>Finally, how should it be integrated?</strong></p>
+<p>Of course, you may say that you are a very capable company with many people and plenty of money, and that you are willing to invest in an IT operations tool development team of dozens of people and spend hundreds of thousands to millions to develop a system that automates these tasks. But are you willing to do it, and can you actually do it? Fewer than 1 in 1,000 companies will invest in this way. Of course, you may say that you can combine open-source tools to do it, including file synchronization, database export tools, and even binary logs, and that is not impossible. The biggest problem still lies in the volume of data and business and the complexity of the network structure; once these become complex, all of this turns into a problem. Gradually, your company will become dependent on a team that is unwilling to repeatedly do similar things, rather than on a targeted system to solve the problem.</p>
+<p>Therefore, the final view of this article is: exchange a small investment for evergreen foundations! Leave professional matters to professional services! Solve Internet problems with Internet tools!</p>
+<p>Source: Submission, Author: Chen Yuanqiang, CTO of Duobeifen</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4255.html"><span>← Newer</span>The Four Key Components of Internet Thinking</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4257.html"><span>Older →</span>Methods for Recovering Deleted Files</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6998.html">A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</a><span>→</span></li>
+    <li><a href="../archives/6853.html">Hackers Peddle Massive Amounts of Chinese Citizen Data Online</a><span>→</span></li>
+    <li><a href="../archives/6021.html">Microsoft GitHub Suspected of Man-in-the-Middle Attack</a><span>→</span></li>
+    <li><a href="../archives/5413.html">Comparison of Two-Step Verification and SMS Verification Code Security</a><span>→</span></li>
+    <li><a href="../archives/4974.html">How to Prevent the New Ransomware &#34;EternalBlue&#34;</a><span>→</span></li>
+    <li><a href="../archives/4973.html">Experts advise against paying ransomware</a><span>→</span></li>
+    <li><a href="../archives/4946.html">Detection and Defense Methods for Botnets</a><span>→</span></li>
+    <li><a href="../archives/4923.html">What are the black-market industrial chains in China&#39;s Internet?</a><span>→</span></li>
+    <li><a href="../archives/4732.html">What to do with Alipay and WeChat after your phone is lost</a><span>→</span></li>
+    <li><a href="../archives/4577.html">The past and present of &#34;Dark Ghost&#34; (alias DCM)</a><span>→</span></li>
+    <li><a href="../archives/4576.html">A Case of SIM Swap Attack on WeChat Bank Cards</a><span>→</span></li>
+    <li><a href="../archives/4403.html">An In-Depth Analysis of Data Loss Prevention (DLP) Technology</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

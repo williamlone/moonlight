@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Internet is rather like the legendary jianghu: there are feuds between factions, scheming and intrigue, all sorts of trades and walks of life, and no …">
+  <meta name="author" content="William Long">
+  <title>Counting seventeen types of security threats on the Internet | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2366.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Counting seventeen types of security threats on the Internet | Moonlight Blog">
+  <meta property="og:description" content="The Internet is rather like the legendary jianghu: there are feuds between factions, scheming and intrigue, all sorts of trades and walks of life, and no …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2366.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Counting seventeen types of security threats on the Internet</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Counting seventeen types of security threats on the Internet</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-10-14">October 14, 2010</time>
+      <span aria-hidden="true">·</span>
+      17 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The Internet is rather like the legendary jianghu: there are feuds between factions, scheming and intrigue, all sorts of trades and walks of life, and no shortage of Eastern Heretics and Western Poisons. The Internet has many dangerous places—some are everyday services you never suspect, some are search engines you once trusted deeply, and some are entirely of your own exposure.</p>
+<p><strong>一、会感染电脑的恶意Flash文件</strong></p>
+<p>Location: any website that uses Flash.</p>
+<p>In recent years, Adobe&rsquo;s Flash graphics software has become a major target for malware, so Adobe frequently releases security patches.</p>
+<p>Perhaps you are still unaware of another danger related to Flash Cookies. Flash Cookies (i.e., Local Shared Objects/LSOs) store Flash-related configuration data on the user&rsquo;s computer. Like ordinary cookies, Flash Cookies can also track the websites you have visited. Generally speaking, when you delete browser cookies, Flash Cookies remain on the computer. Recommendation:</p>
+<ol>
+<li>
+<p>Update your browser&rsquo;s Flash plugin to the latest version. Alternatively, you can set the Flash plugin to ask you before downloading Flash Cookies. If I remember correctly, when a new version of the Flash plugin is available, it will automatically prompt you to download the update.</p>
+</li>
+<li>
+<p>How do you delete Flash Cookies?a. Use a cleanup tool. b. If you are uneasy about cleanup tools, delete manually. The method is as follows: root drive:\Documents and Settings\***\Application Data\Macromedia\Flash Player#SharedObjects### (*** is the computer username, ### is the file name).</p>
+</li>
+</ol>
+<p><strong>二、指向危险链接的短网址</strong></p>
+<p>Location: Microblog (Twitter, etc.) or links generated by URL-shortening services.</p>
+<p>Microblogging—the key lies in the “micro,” so the word count is limited, and short URLs are used to save space. For example, when you paste a hyperlink into a microblog, the published link is already “unrecognizable.” Therefore, some scammers exploit this to publish hyperlinks with potential threats.</p>
+<p>In addition, some websites that provide URL-shortening services, such as Bit.ly, TinyURL, and Google&rsquo;s newly launched goo.gl, also work hard to filter malicious URLs, but some malicious URLs still fail to be filtered in time.</p>
+<p>Recommendations:</p>
+<ol>
+<li>
+<p>Do not click short URLs in microblogs casually. Point the mouse cursor at the short URL, and in less than a second a “destination link” prompt will appear.Compare the differences between Sina Weibo and Tencent Weibo on this point: Sina Weibo&rsquo;s prompt only says &ldquo;destination link,&rdquo; while Tencent Weibo, in addition to &ldquo;destination direct link,&rdquo; also includes the sentence &ldquo;the original link is risky.&rdquo;</p>
+</li>
+<li>
+<p>After seeing the &ldquo;destination link&rdquo; behind the shortened URL, if it is a trusted website you are familiar with, you can click it with confidence. If it is an unfamiliar website, you can search for the URL on Google. If the search results show the prompt: &ldquo;This website may contain malicious software and may harm your computer,&rdquo; please visit with caution.</p>
+</li>
+<li>
+<p>For links generated by shortened URL services, it is recommended to access them through a proxy. In addition, TinyURL has a reverse lookup feature for shortened URLs, which functions similarly to the prompts in Weibo and allows you to see the &ldquo;destination link&rdquo; in advance.</p>
+</li>
+</ol>
+<p><strong>三、钓鱼/欺诈邮件或让你安装恶意软件的附件</strong></p>
+<p>Location: your inbox</p>
+<p>Although phishing emails and infected emails are no longer anything new, cybercriminals&rsquo; deception tactics have been constantly evolving and improving. In some cases, these illegal emails are almost identical to legitimate emails. My Yahoo Mail inbox often receives emails like &ldquo;Yahoo Administrator Prize.&rdquo; In fact, these emails are very easy to identify—just carefully check the email address to tell whether they are genuine or fake.</p>
+<p>Recommendation: It is best not to trust any unfamiliar emails, best not to click any links in them, and best not to believe there is pie in your inbox! You can try switching email providers (among the editor&rsquo;s many mailboxes, Yahoo receives the most ads/spam, Gmail the least.)</p>
+<p><strong>四、隐藏于视频/音乐/软件下载后的恶意软件</strong></p>
+<p>Location: Torrent sites (such as download sites, P2P)</p>
+<p>The P2P technology that was popularized by Shawn Fanning&rsquo;s Napster had very good intentions; the Torrent sites (such as BitTorrent) that emerged with second-generation P2P technology are usually used to share pirated music, videos or software, and of course there is no shortage of various malware among them. Unfortunately, many people do not check the files they have downloaded.</p>
+<p>Ben Edelman, a privacy researcher and assistant professor at Harvard Business School, believes that Torrent sites are among the most dangerous places on the Internet, because these sites have no business model and no good reputation (by contrast, many adult sites seem more trustworthy). “The users of these sites, they really do not want to pay (the fees for legitimate copyright),” he said.</p>
+<p>Compared with foreign download sites, domestic download sites are overall very chaotic. Although some websites have been rectified, there are still many websites covered with colorful, shiny fraudulent links that constantly prompt you to download and download.The download links that users truly need are playing hide-and-seek with them. Some download sites do not even publish their contact information—how can such sites inspire confidence?</p>
+<p>Recommendations:</p>
+<ol>
+<li>
+<p>Given the presence of untrustworthy content, it is best to stay away from such websites. However, if you must visit them, it is advisable to use a secondary computer (or a virtual machine) to protect your main system. If you have antivirus software, keep it updated in a timely manner. Because some of the latest malicious programs are not yet in the antivirus virus database, downloaded files should be scanned after a period of time before being opened.</p>
+</li>
+<li>
+<p>If you want to download software, the first choice is to download from its official website. If there is no official website for the software, choose a trustworthy and commonly used download site (for English software, search overseas download sites). If only unknown or poorly reputed websites are available, download with caution; on such sites, do not click the mouse casually, and beware of being tricked into downloading.</p>
+</li>
+<li>
+<p>When installing downloaded software, pay attention to whether other programs are bundled with it, and be careful of default installations.</p>
+</li>
+</ol>
+<p><strong>五、很黄很暴力的图片/视频</strong></p>
+<p>Location: &ldquo;legal&rdquo; &ldquo;adult websites&rdquo;</p>
+<p>Although adult websites do not have as good a reputation as mainstream websites, this statement does not mean that all mainstream websites are good. &ldquo;__Needless to say, visiting these low-reputation websites is very dangerous. If you visit them often, your computer will one day be attacked, ”said Roger Thompson, chief research officer at AVG Security. “Unfortunately, staying away from these websites cannot guarantee your (computer&rsquo;s) safety either, because there are always innocent websites being attacked, and these attacked websites in turn lead you to those websites.”</p>
+<p>As mentioned earlier, many adult websites actually operate legally in order to attract and retain users. That is to say, it is difficult to distinguish which are “legitimate” adult websites and which are malicious websites using provocative images/videos to attract people. (Note: this refers to U.S. websites. Such websites are illegal in China.)</p>
+<p>Some adult websites strive to move closer to the mainstream, while some so-called mainstream websites move closer to “very pornographic and very violent,” and among them there is no lack of websites that should have been serious. With these images posted, how could Google not index them, and how could people not feel unsettled?</p>
+<p>Advice: Download videos with caution, and be especially careful with websites that require you to install a video codec before you can watch videos. It is best to stay away from this kind of unsettling website.</p>
+<p><strong>六、伪装成视频解码器的木马</strong></p>
+<p>Location: video download sites and P2P networks</p>
+<p>If you watch videos online or download videos, you will very likely see a prompt asking you to download a video codec.Generally speaking, most of these programs are legitimate (e.g., DivX decoder), but some disreputable download sites or video sites may lead you to Trojans disguised as video decoders below.</p>
+<p>Recommendation: If you want to watch videos, whether movies or TV shows, the best approach is to stick to well-known video sites, such as YouTube and Vimeo outside the wall, and the major domestic video sites.</p>
+<p><img src="https://static.williamlong.org/upload/2366_1.jpg" alt="伪装成视频解码器的木马" loading="lazy">
+</p>
+<p><strong>七、泄露隐私的地理位置服务</strong></p>
+<p>Location: Your smartphone</p>
+<p>The smartphone market is still in its infancy, so dangers exist here as well. One of them is the application/abuse of geolocation. Although there is a lot of legitimate location data, improper use exists alongside it. In one case, a game in the Android Market channel was actually a spy application in real life. In addition, on FourSquare-type sites, there is a feature that can show whether so-and-so is at home. Although the original intent of these sites is not to encourage theft, this potential problem must be guarded against.</p>
+<p>Apple recently updated its privacy policy, disclosing how it handles geolocation data on iOS 4. The policy states: &ldquo;In order to provide location-based services on Apple products, Apple and its partners and licensees may collect, use, and share precise location data.” For related details, please see Apple&rsquo;s new privacy policy on its website.</p>
+<p>Tip: Be mindful of the location-based websites, applications and services you use.</p>
+<p><strong>八、导向恶意网站的搜索引擎搜索结果</strong></p>
+<p>Location: Search engines</p>
+<p>If you are a veteran netizen, you have probably seen warning messages in search engine results. For example, Google displays the following notice in its search results: “This site may harm your computer. If you are a new netizen, just pay a little more attention in normal times and you will see it.</p>
+<p>According to a recent study by the security firm McAfee, for example, 19% of search results for &ldquo;Cameron Diaz and screensavers&rdquo; contained malicious programs. Breaking news and Facebook are also targets sought by this type of attacker.</p>
+<p>It is not frightening to find websites containing malicious programs through search engines; what is frightening is that some search engines actually tolerate malicious or phishing websites, placing their results among the top few, or even first. For example, the phishing website that impersonated the official Taobao site some time ago. In the face of this complex online environment, this article &quot; <a href="http://www.jobbole.com/entry.php/67" target="_blank" rel="noopener noreferrer">如何识别并判断虚假、假冒和不正规的网站</a>
+&rdquo; may be of some help to you.</p>
+<p>Recommendations:</p>
+<ol>
+<li>
+<p>Try to use search engines that warn you when certain websites are dangerous;</p>
+</li>
+<li>
+<p>Look carefully at search results and do not click blindly;</p>
+</li>
+<li>
+<p>If you have always used IE, switch to Firefox (FF is somewhat more secure; if you visit a site that contains malicious programs and someone has already reported it, FF will show you a warning page).</p>
+</li>
+</ol>
+<p><strong>九、恶意PDF文件</strong></p>
+<p>Location: hacked websites and your inbox</p>
+<p>In the past few years, Microsoft has paid more attention to Windows security, so attackers have had to look for new ways to attack computers. One of these is a vulnerability in Adobe Acrobat. Infected PDF files have been modified, and these modified PDF files trigger a bug in Adobe Reader. Hackers publish these PDF files on hacked websites; once you download and open such a PDF file, the hacker can take control of your computer and thereby steal your files and personal information.</p>
+<p>There is a new variant that can insert malicious programs into documents that appear to be PDFs. Although Adobe Reader may pop up a warning window, hackers can modify this warning message to trick you into opening the file.</p>
+<p>How serious is this problem? According to a Symantec research report, in 2009, attacks exploiting malicious PDF files accounted for 49% of network-based attacks, and the proportion of spam caused by malicious PDF files has exceeded 80%. PDF has become the preferred medium for targeted hacker attacks, and for the first time in history it has surpassed Microsoft Office to become the number one vehicle for cybercrime.</p>
+<p>Recommendations:</p>
+<ol>
+<li>
+<p>Keep Adobe Reader updated;</p>
+</li>
+<li>
+<p>If you have higher security requirements, you should use another PDF reader (for example, Foxit Reader) or use third-party applications and browser plug-ins, etc.;</p>
+</li>
+<li>
+<p>Disable the feature in Adobe Reader that opens non-PDF documents.</p>
+</li>
+</ol>
+<p><strong>十、利用播放器软件漏洞攻击电脑的恶意视频文件</strong></p>
+<p>Location: Video download sites</p>
+<p>Hackers are already exploiting vulnerabilities in player software (such as QuickTime) to attack personal computers. This threat is similar to malicious PDF files: the file is tampered with to trigger a bug in the player, thereby snooping on your computer or planting malware on it.</p>
+<p>Recommendation: Keep your player software up to date. Apple and Microsoft periodically release security patches for QuickTime and Windows Media Player. Do not download videos indiscriminately. Stick to well-known video sites, or use iTunes.</p>
+<p><img src="https://static.williamlong.org/upload/2366_2.jpg" alt="利用播放器软件漏洞攻击电脑的恶意视频文件" loading="lazy">
+</p>
+<p><strong>十一、访问某网站时，隐蔽下载恶意软件</strong></p>
+<p>Location: Compromised legitimate websites and malicious websites</p>
+<p>Drive-by downloads often occur in two situations: when downloading legitimate files or when installing programs. Their toxicity rivals Washington&rsquo;s &ldquo;One-Day Death Powder&rdquo;—colorless and tasteless, killing PCs invisibly, truly a must-have tool for certain people&rsquo;s home-based mischief. Some websites exist specifically for drive-by downloads. A common attack method: hackers hijack a webpage, usually one on a legitimate site, and insert special code. When a user visits that page, malware begins downloading silently.</p>
+<p>Recommendation: This threat is hard to guard against. Keep your antivirus software up to date and scan for malicious programs. If you notice anything unusual with your computer—such as slow performance, slow network speeds, or clicking sounds from the hard drive—check for suspicious processes.</p>
+<p><strong>十二、假冒杀毒软件骗钱骗信用卡信息</strong></p>
+<p>Location: Inbox and hacked legitimate websites</p>
+<p>These days, fake antivirus software clones the appearance and behavior of real antivirus programs almost perfectly, complete with full alert messages. If it weren&rsquo;t for the fact that these alerts are full of holes, how would you even know you&rsquo;d been duped?</p>
+<p>Most fake antivirus software is actually ransomware; its trial version nags you endlessly to buy the full version, and if you don&rsquo;t buy, it keeps nagging—but if you do buy, you&rsquo;ve been scammed. Once you&rsquo;ve sent your credit card information to criminals, how they&rsquo;ll use your card is left to your imagination.</p>
+<p>Beyond swindling you out of money, this kind of software has other ways to make your life miserable. For example, it also colludes with covert downloads, quietly installing malware on your computer.</p>
+<p>Advice: If you receive an alert message saying your computer is infected with a virus and telling you what to do next, but it wasn&rsquo;t issued by the antivirus software you already have installed, then reboot your computer immediately and scan it in safe mode with your legitimate antivirus software. However, this may very well fail to completely remove the malicious program—perhaps because the virus definitions aren&rsquo;t up to date, or perhaps because it isn&rsquo;t an ordinary malicious program. If you truly can&rsquo;t remove it, seek help from a professional.</p>
+<p><img src="https://static.williamlong.org/upload/2366_3.jpg" alt="假冒杀毒软件骗钱骗信用卡信息" loading="lazy">
+</p>
+<p>This is a screenshot of a highly convincing phishing email received in the editor&rsquo;s Yahoo mailbox. Look at the URL you are asked to enter in the image—at first glance it seems real, but it is actually another phishing website using a special second-level domain. Careless or inexperienced users can easily be fooled.</p>
+<p><strong>十三、虚假/欺诈广告</strong></p>
+<p>Location: Websites with advertisements</p>
+<p>Placing advertisements on websites (specifically legitimate advertisements) is in itself beyond reproach; it is also the basis on which legitimate websites survive and continue to provide services. But the number of false/fraudulent advertisements on the Internet is so great that one is &ldquo;dazzled.&rdquo; For more related information, please see this reference article &ldquo;<a href="http://www.jobbole.com/entry.php/261" target="_blank" rel="noopener noreferrer">虚假广告的分类、排行榜和识别方法</a>
+.&rdquo;</p>
+<p>Some websites, in pursuit of profit, do not hesitate to place false/fraudulent advertisements against their conscience; some search websites even indirectly support those fake medicines; some portal/news websites also carry advertisements that &ldquo;sell dog meat under a sheep&rsquo;s head&rdquo;; the content of some websites is exclusively scraped—they are outright advertising sites (such websites are often called &ldquo;spam websites&rdquo;). The harm of false advertising needs no elaboration from the editor; even if you have not yet been deceived, friends around you may already have had a &ldquo;taste&rdquo; of it.</p>
+<p>Recommendation: Under the current circumstances, it is still best to be extra careful yourself! Before spending money, learn as much as possible about the product and the reputation of the company that produces it. Common ways to find out include asking directly and searching on Google for netizens&rsquo; reviews. (Among netizens&rsquo; reviews, it cannot be ruled out that some are shills deliberately praising the product and some are paid online attackers deliberately disparaging it.) In addition, this kind of fraudulent advertising often colludes with malware.</p>
+<p><strong>十四、可疑的Facebook类应用程序</strong></p>
+<p>Location: Facebook-type websites</p>
+<p>Facebook applications have always been a focus of security experts. You never know who developed an application or what the data collected by the application is used for. Whether you verify that an application is legitimate or illegitimate, your user profile may already have long been in the hands of the application developer. The fact that you cannot access Facebook does not mean your information has not been leaked. Since Facebook users have this kind of problem, users of other Facebook-like websites face the same kind of problem as well.</p>
+<p>Recommendation: In your Facebook-type user profile, add applications selectively. Make sure your privacy settings are correct. (The editor has seen some websites whose privacy settings are public by default.) On SNS-type websites, you can set whether personal information is public to a certain group.</p>
+<p><strong>十五、引诱你登录并注册后向你发送垃圾邮件的网站</strong></p>
+<p>Location: Websites that require registration</p>
+<p>You have probably seen this kind of scenario on some websites: free iPad! Free laptop! Free iPod! Free **! These sites are not dangerous websites in the usual sense; your computer will generally not be infected with malware, but your personal information may be sold to others. As for the buyers, the better ones send you normal product advertising emails; but most, presumably, send fake ads or promotional spam.</p>
+<p>Recommendations:</p>
+<ol>
+<li>
+<p>Before registering, read the privacy policy carefully; (although some websites claim they will protect your information well, they may still sell it to third parties)</p>
+</li>
+<li>
+<p>Register an email account specifically for registering on websites/forums;</p>
+</li>
+<li>
+<p>When registering, avoid filling in information that is not required; avoid using real information whenever possible.</p>
+</li>
+</ol>
+<p><strong>十六、诱使你下载恶意软件或出售你的信息的钓鱼社交网站</strong></p>
+<p>Location: Social networking sites</p>
+<p>The dangers hidden on social networking sites are not just suspicious Facebook-type applications and malicious short URLs.Phishing on sites like Facebook is also common. Generally, scammers hijack Zhang San&rsquo;s Facebook account and then trick Zhang San&rsquo;s friends into clicking malicious links, visiting spam websites, or giving Zhang San&rsquo;s account information to more scammers.</p>
+<p>This trick of luring clicks is probably familiar to everyone. On your instant messaging software (QQ or MSN), you have probably received passionate website links sent by friends.</p>
+<p>&ldquo;At present, the biggest dangers faced by users of social networking sites like Facebook and Twitter include malware, adware and spyware,&rdquo; said Eric Howey, head of malware research at Sunbelt Software. &ldquo;Users may receive spam, links to interesting videos, or plug-ins that enhance Facebook accounts. In many cases, what users receive is adware, spyware, or malware that can control the user&rsquo;s computer.&rdquo;</p>
+<p>Advice: Be cautious about links sent to you by &ldquo;friends&rdquo; on SNS websites. Before opening them, you can search for the link on Google. If you suspect your account has been stolen, immediately change it to a stronger password.</p>
+<p><strong>十七、过度分享，在社交网站上过度暴露个人信息</strong></p>
+<p>Location: SNS websites or forum websites</p>
+<p>Among your friends on SNS websites, how many have made public those optional pieces of information? Oversharing is no longer a trivial matter; it exposes your private information to everyone. But this is entirely avoidable.</p>
+<p>&ldquo;Few people understand the potential dangers on social networking sites—information leakage,&rdquo; said Roger Thompson of AVG. &ldquo;People, especially teenagers, put all kinds of information online without realizing that many people other than their friends can see it.&rdquo;</p>
+<p>Advice: This particular danger can be avoided relatively easily, as long as you keep in mind: Is it really necessary for me to fill in or make public this information? Check whether your privacy settings are correct.</p>
+<p><img src="https://static.williamlong.org/upload/2366_4.jpg" alt="安全上网的5个建议" loading="lazy">
+</p>
+<p><strong>安全上网的5个建议</strong></p>
+<p>After discussing so many dangers, it all sounds rather frightening. Although corresponding advice has been given for each danger, here are some summary recommendations.</p>
+<p><strong>1. 保持更新</strong></p>
+<p>Not only should the operating system be kept up to date, but antivirus software and other commonly used applications should also stay on the latest versions.</p>
+<p><strong>2. 密码安全</strong></p>
+<p>Do not use the same password in multiple places; use longer secrets (for example: 15 characters); enforce password strength, and it is recommended to use a combination of special characters + letters + numbers (for example: %^a113jobBole#@); if you have many account passwords, it is advisable to use professional password management software.</p>
+<p><strong>3. 安全软件</strong></p>
+<p>Although computer viruses seem to stay ahead of security software, security software can still help block a large amount of malware. Keep your antivirus and security software up to date.</p>
+<p><strong>4. 时刻戒备</strong></p>
+<p>Security software is not foolproof, so when it comes to information security and computer security, you must be paranoid and question everything! Even if a link is sent to you by a friend, make sure to verify it clearly!</p>
+<p><strong>5. 洁身自好</strong></p>
+<p>No matter how racy the pictures or videos may be, no matter how tempting the text may be, no matter how low the price or even free the item is, please keep your integrity—there is no such thing as a free lunch online.</p>
+<p>Source: Submitted to Jobbole, <a href="http://www.jobbole.com/entry.php/257" target="_blank" rel="noopener noreferrer">原文链接</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2365.html"><span>← Newer</span>Baidu Experience goes live</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2367.html"><span>Older →</span>Nokia&#39;s Melancholy Autumn</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6998.html">A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</a><span>→</span></li>
+    <li><a href="../archives/6853.html">Hackers Peddle Massive Amounts of Chinese Citizen Data Online</a><span>→</span></li>
+    <li><a href="../archives/6021.html">Microsoft GitHub Suspected of Man-in-the-Middle Attack</a><span>→</span></li>
+    <li><a href="../archives/5413.html">Comparison of Two-Step Verification and SMS Verification Code Security</a><span>→</span></li>
+    <li><a href="../archives/4974.html">How to Prevent the New Ransomware &#34;EternalBlue&#34;</a><span>→</span></li>
+    <li><a href="../archives/4973.html">Experts advise against paying ransomware</a><span>→</span></li>
+    <li><a href="../archives/4946.html">Detection and Defense Methods for Botnets</a><span>→</span></li>
+    <li><a href="../archives/4923.html">What are the black-market industrial chains in China&#39;s Internet?</a><span>→</span></li>
+    <li><a href="../archives/4732.html">What to do with Alipay and WeChat after your phone is lost</a><span>→</span></li>
+    <li><a href="../archives/4577.html">The past and present of &#34;Dark Ghost&#34; (alias DCM)</a><span>→</span></li>
+    <li><a href="../archives/4576.html">A Case of SIM Swap Attack on WeChat Bank Cards</a><span>→</span></li>
+    <li><a href="../archives/4403.html">An In-Depth Analysis of Data Loss Prevention (DLP) Technology</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

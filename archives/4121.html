@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Usually, when we buy an inexpensive cloud server such as a VPS, we install some Internet-access software on it. For the installation plan of Internet-access …">
+  <meta name="author" content="William Long">
+  <title>Tutorial on Installing Internet Access Software on a Server | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4121.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Tutorial on Installing Internet Access Software on a Server | Moonlight Blog">
+  <meta property="og:description" content="Usually, when we buy an inexpensive cloud server such as a VPS, we install some Internet-access software on it. For the installation plan of Internet-access …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4121.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Tutorial on Installing Internet Access Software on a Server</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Tutorial on Installing Internet Access Software on a Server</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-01-22">January 22, 2015</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Usually, when we buy an inexpensive cloud server such as a VPS, we install some Internet-access software on it. For the installation plan of Internet-access software, I suggest several options. The system comes with SSH built in, and it takes only a few minutes to install VPN (PPTP) and ShadowSocks, which is equivalent to spending one sum of money to buy three Internet-access tools with different functions. In addition, VPN and SSH can also be used to open multiple accounts for friends to use, and if you have time, you can even build a website on it to make money, achieving multiple benefits at once.</p>
+<ol>
+<li><strong><a href="https://www.williamlong.info/archives/1952.html" target="_blank" rel="noopener noreferrer">SSH Internet-access solution</a>
+</strong></li>
+</ol>
+<p>Among SSH, VPN and ShadowSocks, SSH is the simplest. After activating the VPS, the SSH account can be used immediately, and no configuration is required on the server side.</p>
+<p>The SSH client has two options: one is <a href="https://github.com/nemesis2/MyEnTunnel" target="_blank" rel="noopener noreferrer">MyEnTunnel</a>
+ + <a href="http://www.putty.org/" target="_blank" rel="noopener noreferrer">PuTTY</a>
+, and the other is <a href="http://www.bitvise.com/" target="_blank" rel="noopener noreferrer">Bitvise SSH Client</a>
+. MyEnTunnel supports automatic login; for Bitvise SSH Client to log in automatically, you need to add the parameter -loginOnStartup, which also enables automatic login.</p>
+<p>In terms of setup, MyEnTunnel is very simple—just fill in everything according to the Chinese interface. Bitvise SSH setup is relatively more troublesome and requires extra care: on the “Login” tab, select password for Initial meth, then enter the password; on the “Option” tab, select Always reconnect automatically, and at On Login do not select Open Terminal or Open SFTP. On the “Services” tab, check Enable Socks Https Proxy Forwarding, and in the “For &ldquo;Listen Port&rdquo;, fill in a local port number according to your own needs (generally 1080 is fine).</p>
+<p>Once configured, the SSH-based approach to getting online is: add MyEnTunnel or BitviseSSH to the computer&rsquo;s startup group, then have various applications such as Dropbox connect via SOCKS5; install Proxy SwitchySharp or Proxy SwitchyOmega in Chrome, set the proxy protocol to SOCKS5, the proxy server address to 127.0.0.1, and the proxy port to 1080, and choose the auto-switch mode—this way, access to both domestic and foreign sites is fast. Firefox users can <a href="https://www.williamlong.info/archives/1952.html" target="_blank" rel="noopener noreferrer">refer to this article</a>
+ for configuration.</p>
+<p>However, SSH is not very convenient on mobile phones, and if a single IP address is used too much it may be interfered with, so do not let many people on a LAN use it together; therefore it is best to have a backup VPN, or choose ShadowSocks instead.</p>
+<p><img src="https://static.williamlong.info/upload/4121_1.jpg" alt="Circumventing Internet Censorship" loading="lazy">
+</p>
+<p>II. <strong><a href="https://www.williamlong.info/archives/4680.html" target="_blank" rel="noopener noreferrer">ShadowSocks Internet Access Solution</a>
+</strong></p>
+<p>ShadowSocks is also a Socks5 proxy similar to SSHD, and it is an open-source project. ShadowSocks uses a custom protocol, making it more difficult to block and interfere with, so it is relatively more stable.</p>
+<p>A netizen has created a one-click server-side installation script for ShadowSocks. Log in as the root user and run the following commands:</p>
+<p>wget &ndash;no-check-certificate <a href="https://raw.githubusercontent.com/teddysun/shadowsocks" target="_blank" rel="noopener noreferrer">https://raw.githubusercontent.com/teddysun/shadowsocks</a>
+_install/master/shadowsocks.sh</p>
+<p>chmod +x shadowsocks.sh</p>
+<p>./shadowsocks.sh 2&gt;&amp;1 | tee shadowsocks.log</p>
+<p>After installation, the resulting server port is 8989, the client port is 1080, and the password is the one you set yourself.</p>
+<p>If you want to install shadowsocksR, simply replace shadowsocks with shadowsocksR in the one-click installation script above.</p>
+<p>Uninstallation method: Log in as the root user and run the following command:</p>
+<p>./shadowsocks.sh uninstall</p>
+<p>Once installation is complete, shadowsocks has already been started in the background. Run:</p>
+<p>ps -ef | grep ss-server | grep -v ps | grep -v grep</p>
+<p>to check whether the process exists. After this script finishes installing, it will add shadowsocks to the startup items so it launches automatically on boot.</p>
+<p>Use the following commands:</p>
+<p>Start: /etc/init.d/shadowsocks start</p>
+<p>Stop: /etc/init.d/shadowsocks stop</p>
+<p>Restart: /etc/init.d/shadowsocks restart</p>
+<p>Check status: /etc/init.d/shadowsocks status</p>
+<p>Uninstall: ./shadowsocks.sh uninstall</p>
+<p>Modify the port and encryption method: edit the configuration file /etc/shadowsocks/config.json</p>
+<p>Restart the service every 1 hour: crontab -u root -e and enter 0 */1 * * * /etc/init.d/shadowsocks restart</p>
+<p>The ShadowSocks Windows client can be downloaded by <a href="https://github.com/shadowsocks/shadowsocks-windows/releases" target="_blank" rel="noopener noreferrer">clicking here</a>
+. After installation is complete, configure the client parameters.</p>
+<p>If you have a smart router, installing ShadowSocks on the router means you do not need to install the client on your computer.</p>
+<p>Once configured, the ShadowSocks approach to getting online is as follows: set Shadowsocks to start automatically, and keep almost all other settings identical to SSH. In various applications such as Dropbox, connect via SOCKS5; in Chrome, install Proxy SwitchySharp or Proxy SwitchyOmega, set the proxy protocol to SOCKS5, the proxy server address to 127.0.0.1, and the proxy port to 1080, then select auto-switch mode.</p>
+<p>ShadowSocks also has clients for iOS and Android. For non-jailbroken iOS, the ShadowSocks client can support a global proxy.</p>
+<p>III. <strong><a href="https://www.williamlong.info/blog/archives/397.html" target="_blank" rel="noopener noreferrer">VPN Internet Access Solution</a>
+</strong></p>
+<p>For non-jailbroken iOS, VPN&rsquo;s support for a global proxy lets users get online conveniently.</p>
+<p>The VPN installation method differs somewhat across operating systems. Below is a one-click VPN installation package, using CentOS as an example.</p>
+<p>You can choose to run any of the example scripts below to complete the installation successfully.</p>
+<p>Install the PPTP script</p>
+<blockquote>
+<p>wget &ndash;no-check-certificate <a href="https://raw.githubusercontent.com/teddysun/across/master/pptp.sh" target="_blank" rel="noopener noreferrer">https://raw.githubusercontent.com/teddysun/across/master/pptp.sh</a>
+</p>
+<p>chmod +x pptp.sh</p>
+<p>bash pptp.sh</p>
+</blockquote>
+<p>Install the ipsec script</p>
+<blockquote>
+<p>wget <a href="https://raw.githubusercontent.com/quericy/one-key-ikev2-vpn/master/one-key-ikev2.sh" target="_blank" rel="noopener noreferrer">https://raw.githubusercontent.com/quericy/one-key-ikev2-vpn/master/one-key-ikev2.sh</a>
+</p>
+<p>chmod +x one-key-ikev2.sh</p>
+<p>bash one-key-ikev2.sh</p>
+</blockquote>
+<p>(Choose 2 for the VPS type, leave the rest blank, and just press Enter all the way through)</p>
+<p>Install the L2TP script</p>
+<blockquote>
+<p>wget &ndash;no-check-certificate <a href="https://raw.githubusercontent.com/teddysun/across/master/l2tp.sh" target="_blank" rel="noopener noreferrer">https://raw.githubusercontent.com/teddysun/across/master/l2tp.sh</a>
+</p>
+<p>chmod +x l2tp.sh</p>
+<p>./l2tp.sh</p>
+</blockquote>
+<p>If you want to manage users, you can use the following commands:</p>
+<p>l2tp -a Add a user</p>
+<p>l2tp -d Delete a user</p>
+<p>l2tp -m Modify an existing user&rsquo;s password</p>
+<p>l2tp -l List all usernames and passwords</p>
+<p>l2tp -h List help information</p>
+<p>Use the commands:</p>
+<p>ipsec status (View IPSec running status)</p>
+<p>ipsec verify (View IPSec check results)</p>
+<p>/etc/init.d/ipsec start|stop|restart|status (for use on CentOS6)</p>
+<p>/etc/init.d/xl2tpd start|stop|restart (for use on CentOS6)</p>
+<p>systemctl start|stop|restart|status ipsec (for use on CentOS7)</p>
+<p>systemctl start|stop|restart xl2tpd (for use on CentOS7)</p>
+<p>service ipsec start|stop|restart|status (Debian/Using on Ubuntu)</p>
+<p>service xl2tpd start|stop|restart (using on Debian/Ubuntu)</p>
+<p>Other notes:</p>
+<ol>
+<li>
+<p>After the script finishes installation, it has automatically started the process and added it to startup on boot.</p>
+</li>
+<li>
+<p>The script will modify iptables or firewalld rules.</p>
+</li>
+<li>
+<p>During installation, the script writes installation logs in real time to the /root/l2tp.log file. If the installation fails, you can use this file to look for error information.</p>
+</li>
+</ol>
+<p><strong>Ports that need to be opened on the firewall</strong>:</p>
+<p>L2TP (UDP 1701)</p>
+<p>IPSEC_ISAKMP (UDP 500) (IKE)</p>
+<p>NAT-T (UDP 4500)</p>
+<p>ESP (IP 50)</p>
+<p>AH (IP 51)</p>
+<p>PPTP requires (TCP 1723)</p>
+<p><strong>Windows computer VPN settings</strong></p>
+<p>VPN has no client; just a few configurations on the computer are enough. Open Control Panel, click &ldquo;View network status and tasks&rdquo; to enter Network and Sharing Center, click &ldquo;Set up a new connection or network&rdquo;, select &ldquo;Connect to a workplace&rdquo;, click the &ldquo;Next&rdquo; button, and in the &ldquo;How do you want to connect?&rdquo; option, select &ldquo;Use my Internet connection (VPN)&rdquo;, then click &ldquo;Next&rdquo;</p>
+<p>button, enter any company name, click Next, select &ldquo;Do not dial the initial connection&rdquo;, then for the host name (address), enter the host address to complete the VPN creation. Set the username and password to your own account credentials, then click the &ldquo;Create&rdquo; button to finish creating it.
+In &ldquo;Network Connections&rdquo;, double-click this VPN. A VPN user login window will pop up. Enter your VPN account and password, and click &ldquo;Connect&rdquo;. Once connected successfully, a VPN connection icon will appear in the taskbar at the bottom right corner of the screen, and you can then use the VPN connection to access the Internet.</p>
+<p><strong>iOS Phone VPN Settings</strong></p>
+<ol>
+<li>
+<p>Tap Settings - General - VPN - Add VPN Configuration on your phone;</p>
+</li>
+<li>
+<p>Add the VPN address, VPN account and VPN password;</p>
+</li>
+<li>
+<p>Tap Save, turn on the VPN switch, and when you see &ldquo;VPN&rdquo; displayed at the top of the phone, it means you&rsquo;re connected.</p>
+</li>
+</ol>
+<p><strong>Android Phone VPN Settings</strong></p>
+<ol>
+<li>
+<p>Tap Settings - More;</p>
+</li>
+<li>
+<p>Tap VPN, then select the plus sign in the upper right corner to add a VPN;</p>
+</li>
+<li>
+<p>Add the VPN address, VPN account and VPN password; enter any name you like. The server address is the server hostname or IP address found in the VPN. After filling it in, tap Save;</p>
+</li>
+</ol>
+<p>Click the VPN you just saved, and a menu will pop up. Enter your username and password, check &ldquo;Save account information,&rdquo; and click Connect;
+4. A key icon in the upper-left corner also indicates that the VPN connection is successful. Click the VPN account you just set up to disconnect at any time, or long-press it to modify the settings you just configured.</p>
+<p>As for purchasing a VPS server, there is Linode, known as the &ldquo;rich and handsome&rdquo; VPS, and of course some OpenVZ-type &ldquo;loser&rdquo; VPS. VPS plans at different prices offer different traffic allowances, so you can choose according to your specific needs.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/proxy.html" rel="tag">Proxy</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4120.html"><span>← Newer</span>The Self-Cultivation of PR at Internet Companies</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4122.html"><span>Older →</span>Microsoft Says Outlook Email Targeted by Hackers in China</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3882.html">Security Risks of GoAgent</a><span>→</span></li>
+    <li><a href="../archives/2764.html">Intranet Users Can Easily Traverse the External Network</a><span>→</span></li>
+    <li><a href="../archives/2696.html">An Incomplete Guide to Using I2P</a><span>→</span></li>
+    <li><a href="../archives/2283.html">Proxy Servers in the Battle of Network Access</a><span>→</span></li>
+    <li><a href="../archives/2232.html">The Battle of Network Access: Attack and Defense</a><span>→</span></li>
+    <li><a href="../archives/2210.html">A Brief Review of the Security of Using HTTP Proxy Servers</a><span>→</span></li>
+    <li><a href="../archives/2057.html">How to Use a Proxy Server to Access the Internet</a><span>→</span></li>
+    <li><a href="../archives/2024.html">SocksCap Proxy Usage Tutorial</a><span>→</span></li>
+    <li><a href="../archives/1952.html">SSH encrypted tunnel configuration</a><span>→</span></li>
+    <li><a href="../archives/1697.html">Open-source proxy software GAppProxy</a><span>→</span></li>
+    <li><a href="../archives/760.html">FireFox Proxy Server Extensions</a><span>→</span></li>
+    <li><a href="../archives/739.html">How to Configure and Use a Free Proxy Server</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

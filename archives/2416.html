@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The concept of software protection is formulated from the developer&rsquo;s perspective, emphasizing software encryption and prevention of piracy. Common …">
+  <meta name="author" content="William Long">
+  <title>From Software Protection to Software Licensing | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2416.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="From Software Protection to Software Licensing | Moonlight Blog">
+  <meta property="og:description" content="The concept of software protection is formulated from the developer&rsquo;s perspective, emphasizing software encryption and prevention of piracy. Common …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2416.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">From Software Protection to Software Licensing</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>From Software Protection to Software Licensing</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-11-20">November 20, 2010</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>The concept of software protection is formulated from the developer&rsquo;s perspective, emphasizing software encryption and prevention of piracy. Common software protection methods include software encryption and hardware encryption. The concept of software licensing, on the other hand, was proposed with both developers and end users in mind. The term &ldquo;licensing&rdquo; softens the antagonism that &ldquo;protection&rdquo; evokes in end users and emphasizes the use of software under license.</p>
+<p><strong>一. 软件保护</strong></p>
+<p>The concept of software protection is formulated from the developer&rsquo;s perspective, emphasizing the use of encryption-based technical means to protect software from being cracked. Theoretically, given sufficient resources and time, all software protection technologies can be cracked. However, if a protection technology achieves a level of security strength that forces crackers to pay a higher cost than purchasing the software, that protection technology is successful and worth using.</p>
+<p>Common software protection methods are generally divided into two types: <a href="https://www.williamlong.info/archives/719.html" target="_blank" rel="noopener noreferrer">软加密</a>
+ and <a href="https://www.williamlong.info/archives/705.html" target="_blank" rel="noopener noreferrer">硬加密</a>
+. Software encryption typically takes the form of <a href="https://www.williamlong.info/archives/719.html" target="_blank" rel="noopener noreferrer">电子许可证</a>
+ bound to computer hardware characteristics. Hardware encryption mainly refers to <a href="https://www.williamlong.info/archives/706.html" target="_blank" rel="noopener noreferrer">加密狗</a>
+ or <a href="https://www.williamlong.info/archives/705.html" target="_blank" rel="noopener noreferrer">加密锁</a>
+. Traditional solutions using electronic licenses and dongles to protect software generally do not include licensing and user management functions, and software developers often need to develop their own initialization tools and user management tools. Pure software protection functionality cannot meet the requirements of electronic software distribution and on-demand sales in the Internet era.</p>
+<p><img src="https://static.williamlong.org/upload/2416_1.jpg" alt="从软件保护到软件授权" loading="lazy">
+</p>
+<p><strong>二. 软件授权</strong></p>
+<p>Software licensing is an extension and development of the concept of software protection. Its target subjects cover both developers and end users. Its purpose is to protect software from piracy while creating a more convenient and flexible sales model for developers.</p>
+<p>Building on the technologies that implement software protection, software licensing can provide a complete set of solutions ranging from the design, development integration, and debugging of software licensing to the generation, distribution, and management of software licenses. The transition from traditional software protection to software licensing is not only an inevitable outcome of software protection&rsquo;s development in the Internet era, but also a strong desire of developers to reduce the cost of protecting and distributing software and to respond more quickly to changes in user needs and the market.</p>
+<p><strong>三. 为什么需要软件授权</strong></p>
+<p>More and more developers are no longer satisfied with existing single-function software protection products; they hope the market will offer more software protection products that incorporate Internet technologies and rich license management features. This is because:</p>
+<p>1. The gradual popularization and rapid development of the Internet have dramatically changed the way we work and live. Software protection and licensing should therefore also be combined with Internet technologies to achieve instant communication, convenient management, and cost savings.</p>
+<p>2. Software features and modules are increasing, user needs are becoming more personalized, and market changes are increasingly difficult to predict. All of this requires software developers to continuously create new on-demand sales models to gain more profits.</p>
+<p>3. Software license management should ideally be integrated with the software developer&rsquo;s existing ERP/CRM and other management systems, achieving architectural scalability and intelligent, automated functionality to further enhance the enterprise&rsquo;s management level and competitiveness.</p>
+<p><strong>四. 软件授权的要素</strong></p>
+<p>Since software licensing is an extension and development of the software protection concept, software licensing, while fulfilling the basic element of software protection, should also possess its own characteristics. Specifically, software licensing must include at least the following three elements:</p>
+<p>Software encryption: Software licensing still needs to use encryption algorithms as the primary technical means of protecting software. Unlike software protection, the encryption schemes required for software licensing must be more flexible, capable of meeting the needs of different licensing requirements and business models.</p>
+<p>License management: Licensing inevitably involves management. Providing each software user with a different licensing scheme and upgrading as needed requires a complete system, including functions such as license design, issuance, upgrade, management, and statistics. If software protection is primarily a client-side technology for a software application, then license management is a system architecture.</p>
+<p>Central service: Software licensing requires the establishment of a central licensing service system for the design and issuance of licenses, and for providing convenient and efficient services to licensed users. All software protection and licensing work must be centered on the central licensing system, with Internet technology as the link, to achieve unified, intelligent, and automated software protection and licensing.</p>
+<p><strong>五. 软件授权的主要模式</strong></p>
+<p>Depending on whether the license file resides locally or on a server——the cloud, software licensing is mainly divided into two major categories: local licensing and cloud licensing.</p>
+<p>5.1. Local Licensing</p>
+<p>Local licensing means that the software usage license resides on the client side, and is mainly used by traditional software protection models. The two most commonly used forms of local licensing are the hardware dongle and the electronic license mentioned earlier. The advantage of the hardware dongle is that license issuance is simple and it is portable. However, as Internet usage becomes increasingly widespread, it has also exposed quite a few shortcomings:</p>
+<p>1. It is suitable for traditional one-time perpetual licensing and cannot implement trial versions or on-demand purchasing.</p>
+<p>2. The existence of hardware brings additional costs for production, initialization, logistics, installation, and maintenance.</p>
+<p>3. Installing drivers and client components as well as additional hardware devices affects the customer experience.</p>
+<p>4. Electronic distribution over the Internet cannot be achieved.</p>
+<p>5. Upgrades, tracking, and after-sales management are difficult to carry out.</p>
+<p>An electronic license is issued to the customer after the machine&rsquo;s hardware characteristics are obtained, with the authorization bound to those hardware characteristics through some mechanism. A &ldquo;two-factor&rdquo; electronic authorization security mechanism combined with server verification offers more advantages than a dongle in terms of overall architectural security and security effectiveness.</p>
+<p>An electronic license requires no hardware on the client side and no installation of drivers or client components; it offers good reliability and compatibility, enables electronic distribution of software, and saves developers substantial software protection and distribution costs. However, it is still essentially a local authorization method and does not have the features of the &ldquo;cloud authorization&rdquo; method described below, such as real-time authorization, cloud storage, portability, and ultra-high security.</p>
+<p>5.2. Cloud authorization</p>
+<p>Cloud authorization is a SaaS-model authorization. The developer&rsquo;s software still runs locally, but the license is always stored on the authorization server—the &ldquo;cloud.&rdquo; Cloud authorization requires the client software to have network connectivity, and depending on the specific circumstances, it may require being online at all times or connecting to the network at fixed intervals so that authorizations can be tracked and managed.Compared with local licensing, cloud licensing offers a higher level of security because the core licensing mechanism exists only on the server, and a highly secure communication protocol is used between the server and the application software.</p>
+<p>The outstanding advantages of cloud licensing are:</p>
+<p>1. Protect the developer&rsquo;s investment in and technological accumulation for current products, and achieve a smooth transition of existing products and technologies to future cloud computing models.</p>
+<p>2. Ultra-high security.</p>
+<p>3. The client can be moved and is not bound to a computer or dongle.</p>
+<p>4. Real-time user management and license management.</p>
+<p>5. Cloud storage of software configurations and user configurations.</p>
+<p><strong>六. 软件保护和授权方案提供商</strong></p>
+<p><a href="http://www.flexerasoftware.com/" target="_blank" rel="noopener noreferrer">Flexera Software</a>
+: the provider of the well-known Flex NET license management system, with many years of experience in software protection and license management.</p>
+<p><a href="http://www.BitAnswer.cn/" target="_blank" rel="noopener noreferrer">北京比特安索</a>
+: founded in 2009, providing industry-leading Internet-based software protection and licensing solutions.</p>
+<p><a href="http://www.safenet-inc.com/" target="_blank" rel="noopener noreferrer">SafeNet</a>
+: An internationally leading provider of hardware dongles, owning the Sentinel, HASP and dongle brands, but its products for software licensing are not yet mature.</p>
+<p>Dongles: There are many domestic companies making dongles, well-known ones such as SenseLock and Feitian. SafeNet&rsquo;s dongles hold a monopoly position in the international market, but in China, products from vendors such as SenseLock and Feitian have captured most of the market thanks to their low prices, rapid market response and localization advantages.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/encryption.html" rel="tag">Encryption</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2415.html"><span>← Newer</span>Kingsoft Antivirus: Burning One&#39;s Boats</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2417.html"><span>Older →</span>Starting from China Unicom&#39;s sarcasm about an iPhone with a China Mobile SIM card</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6364.html">Rumor: RSA Encryption System Has Been Cracked by a Cryptography Expert</a><span>→</span></li>
+    <li><a href="../archives/4390.html">Dongle and &#34;Internet Plus&#34; Are Drifting Further Apart</a><span>→</span></li>
+    <li><a href="../archives/4327.html">Use Windows EFS for File Encryption</a><span>→</span></li>
+    <li><a href="../archives/4296.html">Use Windows BitLocker for Secure Disk Encryption</a><span>→</span></li>
+    <li><a href="../archives/1161.html">Software Encryption Dongle Product Introduction Meeting</a><span>→</span></li>
+    <li><a href="../archives/4346.html">HTTP uses the RSA public-key encryption algorithm to encrypt plaintext.</a><span>→</span></li>
+    <li><a href="../archives/3784.html">Methods for Self-Protecting the Copyright of Digital Resources Such as Articles and Photos</a><span>→</span></li>
+    <li><a href="../archives/3439.html">A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures</a><span>→</span></li>
+    <li><a href="../archives/3241.html">Continued: Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3229.html">Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3214.html">Current State and Development Trends of the Software Encryption Industry</a><span>→</span></li>
+    <li><a href="../archives/2944.html">The Security of the MD5 Algorithm</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

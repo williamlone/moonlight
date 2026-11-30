@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Looking back to early March, the second game in which Lee Sedol lost to AlphaGo had just ended. Wired reporter Edward Monaghan rose from the front row of the …">
+  <meta name="author" content="William Long">
+  <title>How AlphaGo Taught Go Players to Be Humble Again | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4626.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How AlphaGo Taught Go Players to Be Humble Again | Moonlight Blog">
+  <meta property="og:description" content="Looking back to early March, the second game in which Lee Sedol lost to AlphaGo had just ended. Wired reporter Edward Monaghan rose from the front row of the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4626.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How AlphaGo Taught Go Players to Be Humble Again</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>How AlphaGo Taught Go Players to Be Humble Again</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2016-06-02">June 2, 2016</time>
+      <span aria-hidden="true">·</span>
+      22 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Looking back to early March, the second game in which Lee Sedol lost to AlphaGo had just ended. Wired reporter Edward Monaghan rose from the front row of the observation room, grabbed his laptop, and strode toward the door. As I stepped forward to interview the on-site commentator, 9-dan Michael Redmond, I ran into him face to face and told him that after watching the match, I felt very sad.</p>
+<p>Sadness was probably the general feeling among the media on site. After the second game ended, the Four Seasons Hotel in Seoul, where the match was held, was dead silent, with only the sound of keyboards as surrounding media reporters rushed to file their stories. When Lee Sedol announced his resignation the day before, the reaction in the observation room had been the exact opposite—an explosion of excitement. Although from my personal perspective AlphaGo does not mean the end of Go, you can feel the oppression on site from our reporting at the time.</p>
+<p>This week, in Wired magazine&rsquo;s cover story &ldquo;The End of Code,&rdquo; Monaghan once again recreated that week in early March that shocked the entire world. Monaghan&rsquo;s perspective is more in-depth: he followed the Google DeepMind team and recorded and recreated the most critical second and fourth games in the human-machine match. Beyond that, what kind of future will artificial intelligence bring us? Perhaps you can find the answer in the story of Lee Sedol and the DeepMind team.</p>
+<p>The following is the main content of the article:</p>
+<p><img src="https://static.williamlong.org/upload/4626_1.jpg" alt="Revisiting the Man-Machine Go Match: How AlphaGo Taught Us to Be Human" loading="lazy">
+</p>
+<p>Aja Huang reached into a wooden bowl filled with polished black stone Go pieces, picked one out between his middle and index fingers, and kept his eyes fixed on the board through his metal-framed glasses. He placed the stone in a nearly empty area of the board, just to the lower left of a lone white stone. In Go, this is called a “shoulder hit”—an attack launched from the side, far from most of the playing area.</p>
+<p>Sitting across the table, Lee Sedol——the finest Go player of the past decade——froze. He looked at the 37 stones arranged on the board, then stood up and left.</p>
+<p>Fifty feet away in the observation room, Michael Redmond was watching the match via closed-circuit broadcast. He is the only Western player to have reached Go’s highest rank——9-dan. He was just as astonished as Lee Sedol. “I don’t know whether this move is good or bad,” Redmond said to the nearly two million viewers watching online.</p>
+<p>“I thought it was a mistake,” said Chris, another English-language commentator——</p>
+<p>Chris Garlock, vice president of communications for the American Go Association, said this.A few minutes later, Lee Sedol returned to the playing room. He sat down, but did not reach for a stone. One minute passed, then another —— a full 15 minutes went by. The basic time limit for a go player in a game is two hours, so this took up a substantial portion. Finally, Lee Sedol picked up a stone and placed it on the board, directly above the black stone Aja Huang had just placed.</p>
+<p>Aja Huang&rsquo;s move was only the 37th move of the entire game, yet it left Lee Sedol unable to recover. Four hours and 20 minutes later, Lee Sedol chose to resign.</p>
+<p>But Aja Huang was not the winner of this match. He was merely playing moves according to instructions —— to his left was a tablet display connected to a control room in the nearby Four Seasons Hotel Seoul, and also connected to hundreds of computers across Google data centers around the world. Aja Huang was merely the hand placing the stones, and the thing controlling that hand was an artificial intelligence called AlphaGo —— it defeated one of the world&rsquo;s best go players, and go may be the most complex game humanity has ever created.</p>
+<p>Also in that observation room was a go expert watching the match: Fan Hui, three-time European Go champion. At first, move 37 also confused him. But he had played against AlphaGo. Compared with others, he could be considered AlphaGo&rsquo;s sparring partner. Over five months, Fan Hui played hundreds upon hundreds of games against this machine, letting its creators understand where it went wrong.Fan Hui often lost to AlphaGo, but he gradually came to understand it better than anyone else. In his eyes, that move—the &ldquo;shoulder hit&rdquo;—did not look like something a human would play. But after thinking for ten seconds, he suddenly understood. &ldquo;It&rsquo;s beautiful,&rdquo; he said. &ldquo;Beautiful.&rdquo;</p>
+<p>Under the best-of-five format, AlphaGo led Lee Sedol—and indeed all of humanity—by two games to zero. Move 37 reflected that AlphaGo was not merely repeating established moves churned out by programs over the years, nor mechanically placing stones through brute-force predictive algorithms. In that moment, AlphaGo proved that it could think, or at least mimic thought in a way indistinguishable to onlookers. In Lee Sedol&rsquo;s eyes, AlphaGo displayed what Go players call &ldquo;intuition&rdquo;—an ability to play beautiful games in a way that resembles, or even surpasses, human play.</p>
+<p>But do not mourn Lee Sedol&rsquo;s defeat, or humanity&rsquo;s. Lee Sedol is no martyr, and move 37 is not the beginning of machines ruthlessly surpassing humans. On the contrary: this move marks the beginning of machines and humans advancing together.</p>
+<p><strong>*  *  *</strong></p>
+<p><img src="https://static.williamlong.org/upload/4626_2.jpg" alt="David ·Silva led the team that created AlphaGo. " loading="lazy">
+David Silva led the team that created AlphaGo. (Photo: Geordie Wood; Image source: Wired)When David Silva was a 15-year-old chess tournament player from Suffolk, a city on the east coast of England, Demis Hassabis was already an invincible chess prodigy, a veritable wonder. His mother is of Chinese and Singaporean mixed heritage, and his father is of Greek and Cypriot mixed heritage; the family lived in London. He was once the second-highest-ranked child under 14 in the world. He often took part in local tournaments to keep his mind flexible while earning a little extra money. &ldquo;I knew about Demis when he didn&rsquo;t know me,&rdquo; said Silva, leader of the AlphaGo team. &ldquo;I once saw him appear in our town, win the tournament, and then leave.&rdquo;</p>
+<p>The two formally met as undergraduates at Cambridge. To understand the human mind and study whether machines can also become intelligent, both majored in computational neuroscience. But what truly connected the two was games, including board and card games and computer games.</p>
+<p>That was 1998. After graduation, the two naturally started an electronic game company together. Hassabis often played Go with a colleague, and under his influence, Silva also began teaching himself Go. &ldquo;If you can beat Demis at anything, it&rsquo;s like earning a medal of honor,&rdquo; Silva said, &ldquo;and I also knew that Demis had only just begun to take an interest in Go.&rdquo;</p>
+<p>They joined a local Go club and played against two- and three-dan players (equivalent to a black belt in karate). Their ambitions went further still: they couldn&rsquo;t help wondering why machines had never cracked this game of intellect. In 1995, a computer program called Chinook defeated the world&rsquo;s best checkers players. Two years later, IBM&rsquo;s Deep Blue supercomputer beat world chess champion Garry Kasparov. The following year, machines also won at Scrabble, Othello, and even the TV quiz show <em>Jeopardy!</em> In game theory terms, Go, like chess and checkers, is a game of perfect information——no luck involved, with all information fully open. Normally, computers should be able to master it with ease, yet they simply could not conquer Go.</p>
+<p>The problem is that Go only appears simple. Invented in China more than 3,000 years ago, Go is played by two players on a board crisscrossed by 19 vertical and horizontal lines. Players take turns placing black and white stones on the intersections of the lines, striving to surround the opponent&rsquo;s stones or to cut off stones of the opponent&rsquo;s color.People liken chess to war, but it is actually more like a single battle. Go is more like the entire battlefield, or a geopolitical contest. A ripple in one corner of the board can spread across the whole game, and the situation changes unpredictably. In chess, a player usually has about 35 possible moves to choose from in a turn, but in Go that number is close to 200. Over the course of a full game, the level of complexity is on another order entirely. As Hassabis and Silver often say, the number of possible positions on a Go board exceeds the number of atoms in the entire universe.</p>
+<p>So, unlike chess, Go players——whether human or machine——cannot see through to the final outcome of each move. Top players rely on intuition rather than brute-force calculation. “A good shape simply looks beautiful,” Hassabis said. “It follows a certain aesthetic. That is why Go has fascinated people for thousands of years.”</p>
+<p>In 2005, Hassabis and Silver’s gaming company folded, and the two went their separate ways. At the University of Alberta, Silver studied a rudimentary form of artificial intelligence——reinforcement learning. Through this method, a machine can repeat the same task, identify the decisions that work best, and thereby learn on its own. Hassabis, meanwhile, went to University College London in the United Kingdom and earned a PhD in neuroscience.In 2010, they came together again. Hassabis founded an artificial intelligence company in London called DeepMind, and Silver joined him. They were ambitious, aiming to create a true general artificial intelligence capable of thinking.But they had to find a starting point.</p>
+<p>That starting point was naturally games, because they really are a good way to test artificial intelligence. By definition, games are finite. They are different from real life, more like small universes contained in a bottle, where you can objectively judge success or failure, victory or defeat. DeepMind combined reinforcement learning with deep learning, and this new method was able to find patterns in massive data sets. To verify whether this method was feasible, the researchers taught their newly formed artificial intelligence to play <em>Space Invaders</em> and <em>Breakout</em>.</p>
+<p>It achieved remarkable results on <em>Breakout</em>. This game is basically similar to <em>Pong</em>, except that instead of using a pixel ball to hit back and forth against an opponent, you use a pixel ball to hit colored bricks. When a brick is hit, it disappears; if you miss the ball or hit it off the screen, you lose. After playing 500 games, DeepMind&rsquo;s system learned to hit the ball at a certain angle behind the bricks, thereby ensuring that the ball kept hitting bricks from behind the wall. This is a classic <em>Breakout</em> strategy, but DeepMind&rsquo;s computer could use this method precisely every time, at a speed no human could surpass.</p>
+<p>In order to find investors, Hassabis pestered Peter Thiel—co-founder of PayPal and an investor in Facebook—at a dinner. Hassabis had only a few minutes to attract his attention. He knew that Thiel was passionate about chess, so he boldly said that chess had endured for so long because of the creative interplay between the strengths and weaknesses of bishops and knights.Thiel proposed that Hassabis play a formal match against him the next day.</p>
+<p>Once a Silicon Valley billionaire has heard of you, other billionaires will know about you too. Through Thiel, Hassabis met Elon Musk, who in turn mentioned DeepMind to Google CEO Larry Page. Soon reports emerged that Google had acquired the company for $650 million.</p>
+<p>After joining the search giant, Hassabis gave a demonstration with an Atari console at a conference attended by Google co-founder Sergey Brin. They discovered a shared passion. While pursuing his master&rsquo;s at Stanford, Brin had been so absorbed in Go that Page worried whether Google could even be built.</p>
+<p>So when Brin met Hassabis, they talked about many things related to Go. &ldquo;You know, within a few years, DeepMind might be able to beat the world Go champion,&rdquo; Hassabis said. &ldquo;As long as we devote ourselves to the research.&rdquo;</p>
+<p>&ldquo;I don&rsquo;t think that&rsquo;s possible,&rdquo; Brin replied.</p>
+<p>Hassabis was waiting for exactly that. As they say, the game had begun.</p>
+<p><strong>*  *  *</strong></p>
+<p>![David·Silva leads the team that created AlphaGo. Due to his superb Go skills, Lee Sedol enjoys hero-like treatment in South Korea. (Photograph: Geordie Wood; Image source: Wired)</p>
+<p>After the second game ended, Silva entered AlphaGo&rsquo;s control room. Its brain is not here, nor anywhere else, but exists in hundreds or thousands of computers around the world. But facing these monitors, Silva can peer into AlphaGo&rsquo;s thoughts, monitor whether its operations are normal, and track how its predictions for the outcome of each game change.</p>
+<p>With a few keystrokes, Silva pulled up the record of decisions AlphaGo made during the game. He zoomed in to see what happened the moment before AlphaGo played move 37.</p>
+<p>Before DeepMind and AlphaGo appeared, AI researchers tried to use machines to conquer Go, having the system predict the outcome each move would lead to during play——that is, using the computer&rsquo;s brute-force calculation to solve the problem. In 1997, IBM&rsquo;s Deep Blue used this method to defeat Kasparov at chess. At that time, as a trainee reporter for PC Magazine, I covered that match. Just as people today see Lee Sedol playing against AlphaGo, people back then also regarded it as a landmark moment for artificial intelligence.Strangely, just as in the second game against Lee Sedol, Deep Blue also made a move in the second game that a human would never make. Kasparov was as baffled as Lee Sedol, but he did not have Lee Sedol&rsquo;s fighting spirit; he conceded almost immediately, surrendering under immense pressure.</p><p>But this kind of brute-force calculation had never conquered Go. Go has too many possibilities, so many that even computers struggle to handle them. Silva&rsquo;s team took a different approach, building a machine that could learn to play good moves and then letting it play.</p><p>In the DeepMind office near King&rsquo;s Cross Station in London, the team fed 30 million human Go moves into a deep neural network, whose hardware and software roughly simulate the neural networks in the human brain. Neural networks are actually quite common—Facebook uses them to tag faces in photos, and Google uses them to recognize voice commands received by Android phones. If you feed a neural network enough photos of your mother, it can memorize her face. Feed it enough speech, and it can recognize what you say. Feed it 30 million Go moves, and it can learn to play Go.</p><p>But there is still a gap between knowing the rules and reaching first-class level. Move 37 was not among those 30 million moves. So how did AlphaGo learn to make this move?</p>&lt;div class=]()AlphaGo knew—if it could be said to &ldquo;know&rdquo;—that this move was a long line to catch a big fish. &ldquo;It knows that professional Go players would not choose to play this way, but when it keeps exploring deeper, it can overturn the guiding moves originally input, &quot; Silva said. In a sense, AlphaGo began to think for itself. Its decisions were not based on the rules its creators had programmed into its digital DNA, but on algorithms it had learned on its own. &ldquo;Through reflection and analysis, it explored this on its own. &ldquo;In fact, the machine also calculated that a human professional Go player had only a one-in-ten-thousand chance of making the same move. But AlphaGo still played it.</p>
+<p>After it learned how to play Go through these human moves, Silva had the machine play against itself—continuously playing against a version (slightly) different from its neural network. During play, it recorded which moves could secure the most territory on the board and bring the greatest gain—a reinforcement learning technique Silva had studied during his master&rsquo;s degree. AlphaGo began to develop a set of non-human instructions of its own.</p>
+<p>But this was only part of the trick. Later, Silva&rsquo;s team fed these non-human Go moves into a second neural network, teaching it to predict Go positions the way Kasparov (or Deep Blue) predicted chess positions. It could not predict all possible moves as in chess—that approach has not yet been achieved. But after feeding in all the information collected from playing many games against itself, AlphaGo began to be able to predict how a game of Go might unfold.</p>
+<p>Can you predict the outcome from starting conditions you have never seen before? If you can, that is intuition. In the second game, AlphaGo played move 37 precisely by intuition, and even the best human players could not fathom it. It even exceeded the predictions of its own creative team. &ldquo;Watching these games, I cannot describe how nervous I was,&rdquo; Silva told me after returning to the control room. &ldquo;I really did not know what would happen.&rdquo;</p>
+<p><strong>*  *  *</strong></p>
+<p><img src="https://static.williamlong.org/upload/4626_4.jpg" alt="David Silva leads the team that created AlphaGo." loading="lazy">
+As the creator of AlphaGo, Hassabis felt proud, even elated. But he hoped Lee Sedol could win one game. (Photograph: Geordie Wood; Image source: Wired)If you spend $650 million to buy a company, you certainly are not doing it because it can develop a computer that can play board and card games.</p>
+<p>Deep learning and neural networks underpin more than a dozen services offered by Google, including its all-powerful search engine. AlphaGo&rsquo;s other, less secret weapon—reinforcement learning—is already teaching the company&rsquo;s lab robots to pick up and move objects. So you can see how important this match is to Google employees. Eric Schmidt, Google&rsquo;s former CEO and current chairman, flew in before the first game. Jeff Dean, the company&rsquo;s most famous engineer, was also on hand to watch the first game. Sergey Brin flew in to watch the third and fourth games, following along on his own wooden board.But business concerns were not the most important thing. During the match, Hasabis and I took a walk together in Jongno District, Seoul&rsquo;s cultural and political center with a 600-year history. As we chatted, a young woman&rsquo;s eyes widened as she recognized Hasabis—his face had appeared on major Korean television stations and newspapers. Then, as if she had seen Taylor Swift or Justin Bieber, she looked so excited she seemed about to faint.</p>
+<p>&ldquo;Did you see her reaction?&rdquo; I said.</p>
+<p>&ldquo;I did,&rdquo; he replied expressionlessly. &ldquo;I&rsquo;m used to it by now.&rdquo;</p>
+<p>He may not have been joking. Computer engineers usually don&rsquo;t have fans, but in Korea, eight million people play Go, and they regard Lee Sedol as a national hero.In China, more than 280 million viewers watched the live broadcast of the match.</p>
+<p>So when Lee Sedol lost the first and second games, it was understandable that the audience&rsquo;s enthusiasm and excitement were replaced by some darker emotions. At the end of the second game, a Chinese journalist named Zhou Feng stopped me in the observation room and happily struck up a conversation with someone like me who regarded AlphaGo as a technological miracle rather than a Go killer.</p>
+<p>But when I asked him how he felt about seeing Lee Sedol lose, he pointed to his heart and said: “I am very sad.”</p>
+<p>I could feel that sadness too. Something that had once belonged only to humans was no longer exclusively ours. Many people watching this match realized that machines had crossed a threshold. They had surpassed human limits. Of course, machines today still cannot hold a substantive conversation with humans or come up with a funny joke; they cannot play charades, nor can they make judgments based on long-standing common sense the way we do. But AlphaGo&rsquo;s ruthless surpassing of us showed that today&rsquo;s machines can already imitate——and even exceed——the human intuition that guides the world&rsquo;s best Go players.</p>
+<p>Lee Sedol then lost the third game, and AlphaGo won the best-of-five match. At the subsequent press conference, Lee Sedol sat next to Hassabis and apologized for disappointing people. “I could have achieved a better result and brought about a better ending,” he said.</p>
+<p>As Lee Sedol spoke, an unexpected feeling began to gnaw at Hassabis&rsquo;s heart.As one of AlphaGo&rsquo;s creators, he felt proud—even giddy—watching the machine achieve what people said it couldn&rsquo;t. But even he felt a pang of reluctance at being a member of the human race. He began to hope Lee Sedol could win a game.</p>
+<p>Two hours into the fourth game, Lee Sedol had run into another kind of trouble. He was playing aggressively this game, launching fierce attacks on specific areas of the board. But AlphaGo adopted an even more magnanimous style, weighing the overall situation with a holistic approach. On move 37, AlphaGo placed a black stone in a spot where there was only one white stone nearby, far from the main battlefield. Once again, in the fourth game, the machine used a mysterious method to control the match.AlphaGo had already won the entire match. Lee Sedol was no longer playing for victory, but for humanity. After move 77, he seemed hesitant. He propped his chin with his right hand, rocked his body back and forth, fidgeted in his chair, and reached up to scratch the back of his neck. Two minutes passed, four minutes passed, six minutes passed.</p>
+<p>Then, with his left hand clutching the back of his neck, he struck back. He picked up a white stone with the first two fingers of his right hand and placed it right next to the center of the board. It was move 78 of the game, a &ldquo;wedge&rdquo; move—inserting a stone between two large, tightly packed areas. Then the machine blinked. Not literally, of course, but its next move was spine-chilling. Lee Sedol shot a sharp glance at Aja Huang, as if Huang were his opponent rather than those billion circuits.</p>
+<p>In AlphaGo&rsquo;s control room, the people running the machine all stopped what they were doing and stared at their screens. Before Lee Sedol played that brilliant 78th move, AlphaGo calculated its own odds of winning at 70 percent. Eight moves later, that number became meaningless. Suddenly, AlphaGo was not the next Deep Blue but the next Kasparov. It could not believe a human would play that move——the probability was close to one in ten thousand.</p>
+<p><img src="https://static.williamlong.org/upload/4626_5.jpg" alt="David Silver leads the team that created AlphaGo." loading="lazy">
+The man-versus-machine match between Lee Sedol and AlphaGo became a major news event in South Korea. (Photograph: Geordie Wood; Image source: Wired)Like humans, AlphaGo can be stunned by surprise. At 4 hours and 45 minutes into the game, AlphaGo resigned. Like us, it can lose.</p>
+<p>“All the thinking AlphaGo had done up to this point was rendered useless,” Hassabis said, “and it had to start over from scratch.”</p>
+<p>The final game began. I was supposed to watch the match with Hassabis and his team. But just before I went to find them, a Google employee came to the press room to find me. &ldquo;I&rsquo;m very sorry,&rdquo; she said, &ldquo;the team has changed their minds. They don&rsquo;t want reporters present during the final game.&rdquo;</p>
+<p>After she left, I said to Wired photographer Geordie Wood: &ldquo;Do you know what that means? AlphaGo thinks it&rsquo;s going to lose.&rdquo;</p>
+<p>And so it was. Early in the game, AlphaGo made a mistake only a novice would make. In the crowded area on the lower half of the board, it placed a white stone too close to Lee Sedol&rsquo;s first-line black stones, losing the entire area. AlphaGo&rsquo;s intuition was wrong; like humans, this machine has blind spots too.</p>
+<p>But as the game entered its third hour, AlphaGo began to recover. By the three-and-a-half-hour mark, Lee Sedol&rsquo;s time limit was reached. According to the rules, from now on he could use at most one minute per move, or it would count as a foul. But on the board above his right hand, there was still a large empty area. Once again, he waited until the last second to place his stone.</p>
+<p>Then AlphaGo&rsquo;s time limit was also reached. Both players were playing at what seemed an impossible speed. The board was full of stones. For the first time in the entire match, the game looked like it would go to the end—neither side conceding, proceeding to final scoring. But by the fifth hour, the gap between Lee Sedol and AlphaGo was too large, and Lee Sedol chose to resign.AlphaGo can fail too, but it still won the final victory.</p>
+<p><strong>*  *  *</strong></p>
+<p><img src="https://static.williamlong.org/upload/4626_6.jpg" alt="David Silver leads the team that created AlphaGo." loading="lazy">
+Only Fan Hui in the whole world can truly understand Lee Sedol. When commenting on the match, he said, “Be kind to Lee Sedol, be kind.” (Photo: Geordie Wood; Image source: Wired)Only one person in the whole world can truly understand how Lee Sedol feels, and that is Fan Hui, three-time European Go champion and AlphaGo&rsquo;s true trainer. Last October, in order to prepare for this larger match held in Seoul, he played a private game against AlphaGo and lost five to zero to the machine. After that, Fan Hui joined DeepMind as a hired player, losing again and again to the machine.</p>
+<p>But as Fan Hui lost to AlphaGo more and more times, something interesting happened——He began to see Go in a new light. Against other humans, he won more and more games—including four wins by resignation against top opponents. His ranking soared. AlphaGo was training him, too.</p>
+<p>So I asked Fan Hui, during the tournament, how should we think about Lee Sedol versus the machine?</p>
+<p>“Be kind to Lee Sedol,” he replied, “Be kind.”</p>
+<p>These days, the world’s largest and richest companies are using the technology behind AlphaGo to seek competitive advantage. Which app can recognize photos better? Which can respond to voice commands? Soon, these similar systems will help robots interact with the real environment in a way closer to humans.</p>
+<p>But compared with AlphaGo’s non-human human-likeness, these practical uses seem mediocre. A subculture has already developed around AlphaGo in unprecedented ways, such as Google Photo. In Düsseldorf, Germany, J. Martin, a professor of game design, media and communication, runs a Twitter account called “Move 37.” A 45-year-old programmer from Florida named Jordi Ensign, after reading an article I wrote online about the Seoul match, emailed me to say that she has a tattoo of AlphaGo’s Move 37 on the inside of her right arm, and a tattoo of Lee Sedol’s Move 78 on the inside of her left arm—a move the Go world has already called “&ldquo;the hand of God&rdquo;.</p>
+<p>In the hours after the end of the fourth game, Lee Sedol and Hassabis sat together. The former Go prodigy told Lee Sedol that he understood his pressure, his creativity and his fighting spirit. &ldquo;I was once a Go player too,&rdquo; Hassabis said. &ldquo;If my life&rsquo;s trajectory had changed&hellip; I understand how much effort and how much sacrifice it takes to reach a height like yours.&rdquo;</p>
+<p>Lee Sedol replied that playing against AlphaGo had rekindled his love for Go. Just as Fan Hui had experienced, AlphaGo also made him examine Go from a different perspective. &ldquo;I have improved,&rdquo; Lee Sedol said. &ldquo;It gave me new ideas.&rdquo; Since then, he has never lost.</p>
+<p>Before this match, Hassabis told the whole world that AlphaGo&rsquo;s artificial intelligence technology had already sparked a new round of scientific research. In this round of research, machines would point humanity toward the direction of the next major breakthrough. At the time, without evidence to support it, these words seemed a bit hollow—nothing more than a typical tech gimmick. But now the situation has changed. This machine made moves very similar to those of humans, and even surpassed humans. But in the process, it also made humans improve. Yes. You can regard Move 37 as a harbinger of machines surpassing their human creators. But you can also regard it as a seed: without Move 37, how could there have been Move 78.</p>
+<p>Source: &ldquo;Wired&rdquo;, translated by Sina Tech&rsquo;s Liu Yue</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/go.html" rel="tag">GO</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4625.html"><span>← Newer</span>Reshaping Social E-commerce: The Scenario Revolution Gives Birth to New Opportunities</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4627.html"><span>Older →</span>Chinese Go Association: Ke Jie May Play Google AlphaGo Within the Year</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7554.html">Shin Jinseo 9-dan defeats KataGo in a handicap game.</a><span>→</span></li>
+    <li><a href="../archives/7552.html">Shin Jinseo 9-dan challenges KataGo with a two-stone handicap</a><span>→</span></li>
+    <li><a href="../archives/7360.html">Playing Go Well with AI: A Curated Selection of Go Software for Desktop and Mobile</a><span>→</span></li>
+    <li><a href="../archives/5226.html">Ke Jie loses to Go AI in a handicap game</a><span>→</span></li>
+    <li><a href="../archives/5185.html">AlphaGo launches a Go teaching tool</a><span>→</span></li>
+    <li><a href="../archives/4985.html">Pair Go and Team Go: Teaming Up to Take On AlphaGo</a><span>→</span></li>
+    <li><a href="../archives/4984.html">Man vs. Machine Match Game 2: Ke Jie resigns in the middlegame, AlphaGo wins</a><span>→</span></li>
+    <li><a href="../archives/4982.html">In the first game of the man-versus-machine match, AlphaGo defeated Ke Jie.</a><span>→</span></li>
+    <li><a href="../archives/4980.html">AlphaGo&#39;s Innovation</a><span>→</span></li>
+    <li><a href="../archives/4965.html">Ke Jie vs. AlphaGo: The Second Human-Machine Battle</a><span>→</span></li>
+    <li><a href="../archives/4917.html">Why is AlphaGo absent from the computer Go tournament?</a><span>→</span></li>
+    <li><a href="../archives/4843.html">Master&#39;s true identity revealed: from Google&#39;s AlphaGo</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

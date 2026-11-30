@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons everyone clearly understands, I cautiously chose Baidu Maps. …">
+  <meta name="author" content="William Long">
+  <title>Issues to Note When Using Map APIs in Program Development | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3627.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Issues to Note When Using Map APIs in Program Development | Moonlight Blog">
+  <meta property="og:description" content="Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons everyone clearly understands, I cautiously chose Baidu Maps. …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3627.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Issues to Note When Using Map APIs in Program Development</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Issues to Note When Using Map APIs in Program Development</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-10-13">October 13, 2013</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons everyone clearly understands, I cautiously chose Baidu Maps. Looking back now, it really wasn&rsquo;t necessary at all—a good app knows no borders, and in the end I&rsquo;ll probably have to switch back to Google Maps. After all, Google Maps completely beats Baidu Maps in terms of technology and maturity. Of course, Baidu is slowly catching up, and I hope that one day we can all use our own good map services.</p>
+<p>Now let me list the problems I encountered and their solutions:</p>
+<ul>
+<li>Copyright: If it&rsquo;s for large-scale commercial use, you&rsquo;d better pay attention to copyright awareness in advance, otherwise you&rsquo;ll be in a passive position later. Neither of the free versions allows commercial use; for details see here <a href="https://developers.google.com/maps/licensing" target="_blank" rel="noopener noreferrer">Google Maps API</a>
+, <a href="http://dev.baidu.com/wiki/map/index.php?title=%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98" target="_blank" rel="noopener noreferrer">Baidu API FAQ</a>
+. However, in the almighty country, there are other solutions <a href="http://www.cnblogs.com/jony413/archive/2011/10/13/2208906.html" target="_blank" rel="noopener noreferrer">Solutions to IP restrictions encountered when scraping Google Maps</a>
+; for the rest you can google it yourselves.</li>
+<li>GPS deviation (limited to mainland China): When I first read the API documentation, I didn&rsquo;t pay much attention to this sentence [<em>The coordinate systems used by Baidu&rsquo;s external interfaces have all been encrypted by the National Administration of Surveying, Mapping and Geoinformation, meeting its geographic information confidentiality requirements</em>]. How unfortunate. This is the Chinese characteristic (<a href="http://www.cnblogs.com/foxracle/admin/%e7%bd%91%e7%bb%9c%e5%9c%b0%e5%9b%be%e5%9b%bd%e5%ae%b6%e9%98%9f%e8%bf%9b%e5%9c%ba%e6%8a%a2%e9%92%b1" target="_blank" rel="noopener noreferrer">see this Moonlight Blog post on the national team entering the online map market to grab money</a>
+). Our requirement is: compare the coordinates obtained from the phone&rsquo;s GPS with the coordinates the user selects on the map, and then decide whether to alert the user when they enter or leave that area. Since the coordinate system Baidu provides externally is Baidu&rsquo;s own coordinate system, while the phone&rsquo;s GPS obtains raw coordinates, the two are not in the same coordinate system, so there is a huge error. We tested it, and the error was over a kilometer. So the two must be converted to a unified coordinate system. Converting to raw GPS coordinates is in principle illegal in China, so the only option is to unify to each map provider&rsquo;s own coordinate system, such as the Baidu coordinate system or the Google coordinate system.</li>
+<li>API performance comparison, please refer to: <a href="http://www.cnblogs.com/milkmap/archive/2011/02/09/1950142.html" target="_blank" rel="noopener noreferrer">Comparative memory consumption test of multiple map APIs</a>
+</li>
+<li>How to convert to the Baidu coordinate system: The official documentation says: <em>The coordinate conversion interface is not public.</em>
+Please send your company name, project name, project description, contact person, and contact information via email to <a href="mailto:mapapi@baidu.com">mapapi@baidu.com</a>
+ for consultation. There are dedicated staff to answer your questions. To put it bluntly, it&rsquo;s about collecting money, but someone online has revealed this. I tried it and it works pretty well.</li>
+<li><a href="http://api.map.baidu.com/ag/coord/convert?from=0&amp;to=4&amp;x=longitude&amp;y=latitude" target="_blank" rel="noopener noreferrer">http://api.map.baidu.com/ag/coord/convert?from=0&to=4&x=longitude&y=latitude</a>
+</li>
+</ul>
+<p>Where:</p>
+<p>from: Source coordinate system (0 represents raw GPS coordinates, 2 represents Google coordinates)</p>
+<p>to: Converted coordinates (4 is Baidu itself; it seems this must be 4)</p>
+<p>x: Longitude</p>
+<p>y: Latitude</p>
+<p>The returned result is a JSON string:</p>
+<p>{&ldquo;error&rdquo;:0,&ldquo;x&rdquo;:&ldquo;MTIxLjUwMDIyODIxNDk2&rdquo;,&ldquo;y&rdquo;:&ldquo;MzEuMjM1ODUwMjYwMTE3&rdquo;}</p>
+<p>error: A flag indicating whether the result is an error, &ldquo;0&quot;Indicates OK</p>
+<p>x: The precision of the Baidu coordinate system (Base64 encrypted)</p>
+<p>y: The latitude of the Baidu coordinate system (Base64 encrypted)</p>
+<ul>
+<li>
+<p>Baidu also provides a JS conversion tool; refer to the official link: <a href="http://dev.baidu.com/wiki/static/map/API/examples/?v=1.3&amp;0_6#0&amp;6" target="_blank" rel="noopener noreferrer">Common Coordinate Conversion</a>
+</p>
+</li>
+<li>
+<p>How to convert to the Google coordinate system:</p>
+<ul>
+<li>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></li>
+</ul>
+<p>ttp://ditu.google.cn/maps/vp?spn=0.0,0.0&amp;z=18&amp;vp=latitude,longitude</p>
+<p>注意，google的参数里经纬度是反过来的。</p>
+<p>相关详细见
+<a href="http://blog.sina.com.cn/s/blog_65bd7eef0100hu5o.html" target="_blank" rel="noopener noreferrer">http://blog.sina.com.cn/s/blog_65bd7eef0100hu5o.html</a>
+</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></li>
+<li>
+<p>Other</p>
+<ul>
+<li>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></li>
+</ul>
+<p>使用地图的时候也需要注意：
+1：使用BMapManager一定要最后调用stop和destroy
+2：使用MyLocationOverlay的时候，如果enableMyLocation之后一定接的disable掉
+3：其实就一个原则，记得及时安全的资源释放，特别是这种全局资源（用户很care的）</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>- LocationManager.addProximityAlert() can be tried, but it is hard to control; in particular, its startup interval cannot be controlled. It is better to implement the relevant functionality yourself and then find a good balance between accuracy and power consumption according to the application.
+</span></span><span style="display:flex;"><span>- How to get the user&#39;s best current location via LocationManager =&gt; [Good way of getting the user&#39;s location in Android](http://stackoverflow.com/questions/6181704/good-way-of-getting-the-users-location-in-android)
+</span></span></code></pre></div></li>
+</ul>
+<p>Author: foxracle, <a href="http://www.cnblogs.com/foxracle/archive/2012/03/22/2411402.html" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3626.html"><span>← Newer</span>Google Changes Policy to Display User Information in Ads</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3628.html"><span>Older →</span>Patent Shows iPhone Will Have Drop Protection</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Andi Gutmans, one of the main language developers of PHP and one of the founders of Zend, recently spoke out in criticismof the Java language in his blog. He …">
+  <meta name="author" content="William Long">
+  <title>Java Lost to PHP in Web Development Languages | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1314.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Java Lost to PHP in Web Development Languages | Moonlight Blog">
+  <meta property="og:description" content="Andi Gutmans, one of the main language developers of PHP and one of the founders of Zend, recently spoke out in criticismof the Java language in his blog. He …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1314.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Java Lost to PHP in Web Development Languages</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Java Lost to PHP in Web Development Languages</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2008-04-21">April 21, 2008</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Andi Gutmans, one of the main language developers of PHP and one of the founders of Zend, recently <a href="http://andigutmans.blogspot.com/2008/03/java-is-losing-battle-for-modern-web.html" target="_blank" rel="noopener noreferrer">spoke out in criticism</a>
+ of the Java language in his blog. He pointed out that the current path of Java vendors trying to provide dynamic language implementations on the JVM is simply wrong; Java has lost the war of web development languages, and PHP is the de facto standard and the winner.</p>
+<p>Gutmans&rsquo;s article sparked intense controversy in the tech community, and many people have different opinions about it. Here I will explain my views on the two languages PHP and Java.</p>
+<p>I previously compared the similarities and differences between PHP and Java in the article 《<a href="https://www.williamlong.info/archives/460.html" target="_blank" rel="noopener noreferrer">Perl, PHP, ASP, JSP Technology Comparison</a>
+》. In short, PHP is an interpreted scripting language with syntax similar to C, easy to learn and use; even non-professionals who know nothing about computers can use PHP after a little study. Java, on the other hand, must first be compiled into Class files and then executed on the Java Virtual Machine. Java development requires familiarity with Java syntax and some core architectures in order to create reusable, cross-platform software, so Java is much harder to learn than PHP.</p>
+<p>In fact, in terms of technical architecture, the Java language has obvious advantages over PHP. Java uses an object-oriented system design approach, while PHP still uses a process-oriented development approach. PHP can only implement simple distributed two-tier or three-tier architectures, while JAVA can implement multi-tier architectures. The database layer (persistence layer), application (business) logic layer, and presentation logic layer are separated from each other, and nowadays different layers all have support from mature development frameworks. For example, Struts implements the MVC design pattern using Java&rsquo;s web development technology, the business logic layer has the Spring framework, and the database persistence layer has frameworks such as Hibernate. These frameworks allow developers to efficiently, reasonably and scientifically architect multi-tier commercial applications. In terms of mathematical computation and database access speed, Java&rsquo;s performance is also superior to PHP&rsquo;s. In fact, for large cross-platform enterprise application systems, Java has almost become the only choice (Microsoft .NET does not support cross-platform). But when it comes to web website application development, Java faces the danger of being marginalized by PHP: almost all virtual hosting supports PHP+MySQL while support for Java is few and far between; in terms of resources, there are countless PHP resources online, and many famous large websites (such as Facebook, Mediawiki, etc.) are based on PHP, while successful Java websites are few and far between. What is the reason for this?</p>
+<p>Java&rsquo;s philosophy is “write once, run anywhere”; Java&rsquo;s architecture beneath its application frameworks is incomparable, far surpassing any other language. Java&rsquo;s frameworks facilitate large-scale collaborative programming development, with systems that are easy to maintain and have good reusability. PHP, on the other hand, is easy to self-teach, allowing people to write code quickly and concisely; it suits rapid development and small-to-medium application systems with low development costs. In debugging and deployment, PHP is also simpler than Java.</p>
+<p>The difference in philosophy has led to different results for Java and PHP in web application development. Although Java has advantages in mathematical computation and database access, and its architecture is quite perfect, PHP can easily support high-intensity web access, enable rapid application development, and there are countless hosts supporting PHP, making developing a website with PHP much faster and easier than with Java. Java&rsquo;s strengths are only suited to traditional software-project-centric development models, while PHP is better suited to a customer-centric SaaS development model. Therefore, PHP&rsquo;s current advantage in web website development is entirely due to the particular nature of web website development, not determined by the characteristics of the programming language.</p>
+<p>Therefore, PHP has gradually left Java behind in the war of web website development languages. If Java wants to catch up in web website development, it should indeed listen more to Andi Gutmans&rsquo;s opinion and completely change its way of thinking, otherwise the gap between the two can only grow wider.</p>
+<p>In addition, although internationally the LAMP (Linux+Apache+Mysql+Php) architecture has achieved dominance, in China there is another oddity: the architecture based on Microsoft&rsquo;s Windows Server+IIS+SqlServer+ASP/ASP.NET. Theoretically, Microsoft&rsquo;s architecture can also deliver decent performance, but unfortunately Windows and SqlServer are expensive, and in performance the whole architecture not only has no advantage over LAMP but actually has quite a few disadvantages, so Microsoft&rsquo;s stuff doesn&rsquo;t sell well in the international market. Domestically, using pirated Microsoft software means cost can be ignored, and ASP is no less easy to learn and use than PHP — even IT outsiders can use it — so it also has a considerable market in China. However, as China&rsquo;s protection of intellectual property rights continues to improve, free LAMP will remain the trend of the future.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1313.html"><span>← Newer</span>Uploading Photos to Flickr for Free via Mobile Phone</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1315.html"><span>Older →</span>Active Response Technology of Network Intrusion Detection Systems</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

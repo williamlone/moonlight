@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Domestic platforms such as Sina Weibo have been exploring the business model of microblogging. As China&rsquo;s hottest social networking product, Weibo has …">
+  <meta name="author" content="William Long">
+  <title>Analysis of Weibo&#39;s Search Bid Advertising Model | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3158.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Analysis of Weibo&#39;s Search Bid Advertising Model | Moonlight Blog">
+  <meta property="og:description" content="Domestic platforms such as Sina Weibo have been exploring the business model of microblogging. As China&rsquo;s hottest social networking product, Weibo has …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3158.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Analysis of Weibo&#39;s Search Bid Advertising Model</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Analysis of Weibo&#39;s Search Bid Advertising Model</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-07-15">July 15, 2012</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Domestic platforms such as Sina Weibo have been exploring the business model of microblogging. As China&rsquo;s hottest social networking product, Weibo has gathered a large number of users, but how to profit from Weibo is a puzzling matter.</p>
+<p>Sina Weibo, this social network, is widely popular, but so far it has not achieved profitability. In the cost structure of Sina Weibo, apart from marketing expenses, most are fixed costs. As the number of users continues to grow, Sina is still continuously increasing investment in infrastructure, network equipment, and so on. Therefore, Sina&rsquo;s ability to make money through Weibo services is crucial to the company&rsquo;s future. In its early days, Sina developed paid services such as micro-accounts and Weibo membership by imitating Tencent QQ, but the response among users was mediocre. This article explores the business model of Weibo implementing search bidding advertising by imitating Google.</p>
+<p>Google&rsquo;s main profit model is the AdWords keyword advertising service. Merchants obtain traffic from web search users by placing ads on the Google search platform. For precise advertising, some search users will purchase the merchant&rsquo;s products or services, thereby giving merchants more demand to place ads.</p>
+<p><strong>The search bidding advertising format of Weibo</strong></p>
+<p>If Weibo were to replicate Google keyword advertising, the interface I envision should be as shown in the figure below.</p>
+<p><img src="https://static.williamlong.org/upload/3158_1.jpg" alt="微博的搜索竞价广告模式分析" loading="lazy">
+</p>
+<p>At the top of Weibo search results, based on the keywords users search for, advertisements from merchants are placed. Behind the ads are normal search results. The display format of merchant ads is similar to Google Adwords, identified using different colors.</p>
+<p>For Weibo operators, providing more reference information to Weibo search users helps improve the user search experience. For Weibo users, ads can be seen during searches, while under normal circumstances when viewing personal timelines there are no ads, so it will not affect the usage experience too much.</p>
+<p>For merchants, when a Weibo user performs a certain search action, it indicates that the user has a strong interest in certain keywords. If the merchant happens to offer similar paid services, then the likelihood of the user purchasing the merchant&rsquo;s product will increase greatly. Compared with ads like ad networks, the conversion rate of search ads is usually much higher.</p>
+<p><strong>The challenge of bidding ads</strong></p>
+<p>However, Weibo is not a search engine after all, and the search behavior of Weibo users also differs considerably from search engines like Google and Baidu. Usually, after users search on Google or Baidu, their attention is placed on the first few pieces of information at the top left, and relatively few users turn the page.Weibo users&rsquo; searches are not concentrated only on the information at the beginning of the search results; there is also considerable pagination behavior. Therefore, to improve ad conversion rates, Weibo search results need some optimization—displaying the Weibo information users most want to see up front and reducing pagination behavior—so that search bidding ads can achieve better results.</p>
+<p><strong>Weibo sidebar display ads</strong></p>
+<p>In addition to search bidding ads, Weibo can also provide display ads in an area of its sidebar. Such display ads can obtain users&rsquo; earlier search behavior through cookies. Taking Tencent Weibo as an example, if a user searches for a certain keyword on SOSO, then when the user visits Tencent Weibo, the system can obtain the content the user searched for earlier through cookies, then match ads based on this keyword and display relevant ads to the user. Although such display ads are unrelated to Weibo content, they reflect the content users truly need, and their ad click-through rate will also have a greater advantage than ordinary banner ads.</p>
+<p>Overall, Weibo needs a successful profit model to operate over the long term. Since Tencent QQ can successfully profit by virtue of its huge number of users, Weibo, which likewise has a huge number of users, can also consider its own business model. A service that can be profitable is a good thing for both users and operators.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/weibo.html" rel="tag">Weibo</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3157.html"><span>← Newer</span>Google Explores Personalized Web Advertising</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3159.html"><span>Older →</span>The Application of Data Analysis in Weibo Marketing</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4280.html">The Importance of Weibo Verification: The Real and Fake Kai-Fu Lee</a><span>→</span></li>
+    <li><a href="../archives/3880.html">Analysis of the Promotion Effectiveness of Sina Weibo Fans Headline</a><span>→</span></li>
+    <li><a href="../archives/3485.html">Sina Weibo: The Next Douban</a><span>→</span></li>
+    <li><a href="../archives/3483.html">Weibo Urgently Needs a New Business Model to Achieve Profitability</a><span>→</span></li>
+    <li><a href="../archives/3249.html">What is the value of Weibo in corporate marketing strategy?</a><span>→</span></li>
+    <li><a href="../archives/3242.html">I hope Sina Weibo does not follow Facebook&#39;s update model.</a><span>→</span></li>
+    <li><a href="../archives/3216.html">Weibo soft-placement marketing case study</a><span>→</span></li>
+    <li><a href="../archives/3212.html">Diagnosing Weibo</a><span>→</span></li>
+    <li><a href="../archives/3189.html">How to Guide Topics on Weibo</a><span>→</span></li>
+    <li><a href="../archives/3159.html">The Application of Data Analysis in Weibo Marketing</a><span>→</span></li>
+    <li><a href="../archives/3113.html">Weibo Accelerates Karma</a><span>→</span></li>
+    <li><a href="../archives/3093.html">Why Can&#39;t Tencent Weibo Beat Sina?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

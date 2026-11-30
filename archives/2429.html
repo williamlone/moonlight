@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In 软件保护技术, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented entirely in software, …">
+  <meta name="author" content="William Long">
+  <title>Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2429.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection | Moonlight Blog">
+  <meta property="og:description" content="In 软件保护技术, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented entirely in software, …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2429.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-11-29">November 29, 2010</time>
+      <span aria-hidden="true">·</span>
+      10 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In <a href="https://www.williamlong.info/archives/2416.html" target="_blank" rel="noopener noreferrer">软件保护技术</a>
+, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented entirely in software, and the method that uses a hardware dongle. The former is often called the &ldquo;<a href="https://www.williamlong.info/archives/719.html" target="_blank" rel="noopener noreferrer">软加密</a>
+&rdquo; method, while the latter is called the &ldquo;<a href="https://www.williamlong.info/archives/705.html" target="_blank" rel="noopener noreferrer">硬加密</a>
+&rdquo; method. It is generally believed that the security strength of hardware encryption is greater than that of software encryption.</p>
+<p>But is that really the case?</p>
+<p><strong>一 软件解密方法</strong></p>
+<p>Just as software encryption methods vary widely, software decryption methods are also diverse. But fundamentally, there are no more than three main approaches:</p>
+<p>1. Reverse engineering</p>
+<p>Using software code analysis and tracing methods, find the code in the software that calls encryption verification or judges the verification result, and modify or replace it to bypass protection.</p>
+<p>2. Communication spoofing</p>
+<p>Intercept and analyze communication instructions on the channel where the software code calls the verification mechanism, and deceive the software by modifying or replaying them, causing it to make an incorrect judgment.</p>
+<p>3. Fingerprint copying</p>
+<p>duplicating the hardware information used by the software for encryption identification, or the hardware itself.</p>
+<p>Among these, reverse engineering cracking methods have little to do with which underlying encryption mechanism is used; the difficulty of cracking is mainly determined by the complexity of the software code and the protection mechanisms of the core security library. The following mainly analyzes how difficult the cracking methods of communication spoofing and fingerprint copying are for soft encryption and hard encryption.</p>
+<p><strong>通讯欺骗</strong></p>
+<p>Communication spoofing is often implemented by monitoring, modifying, and copying the results of system function calls. It requires the cracker to be able to intercept and modify system calls related to software protection without affecting the normal operation of the software. To implement communication spoofing normally, the following conditions must be met:</p>
+<p>1. The ability to find all system calls related to software protection.</p>
+<p>This is very easy for hard encryption——all IO operations on the dongle hardware; but it is not so easy for soft encryption, since any system call, including calls to files, the registry, system information, and time, may be related to software protection operations.</p>
+<p>2. The ability to analyze and understand the meaning represented by the input and output parameters of system calls, and to forge the return results.</p>
+<p>3. It is possible to modify the returned results without affecting the normal operation of the system and applications.</p>
+<p>A well-designed hardware encryption product can build a so-called &ldquo;secure channel&rdquo; between the software code and the hardware dongle, so that although a cracker can intercept communication commands, they cannot analyze and obtain the original data within them, nor can they forge communication commands, thereby making communication spoofing essentially impossible.</p>
+<p>For software encryption, a cracker can always obtain the original data of system calls, but it is not easy to modify the system call results without affecting the system and application functions. On the one hand, the cracker must be able to understand which system calls are related to the software protection mechanism; on the other hand, the results of system calls are not always easy to intercept—many commands for obtaining hardware fingerprints are based on system interrupt calls; finally, modifying system call results will in many cases affect the operation of the system and software, making the cracking process unable to proceed normally.</p>
+<p>Theoretically speaking, unless a cracker can create an independent environment capable of arbitrarily monitoring and rewriting all system call results, communication spoofing cannot be fully achieved, and the work required to do so is even more complex than reverse engineering, which renders the cracking method of communication spoofing against software encryption meaningless.</p>
+<p>In essence, software encryption is based on system function calls, while hardware encryption is based on calls to the hardware&rsquo;s own functions. Therefore, the degree of integration between the implementation of software encryption and the system itself is much higher than that of hardware encryption.</p>
+<p><strong>指纹复制</strong></p>
+<p>The security fingerprint for soft encryption is obtained from the software and hardware environment in which it runs, whereas the fingerprint for hard encryption is the dongle itself. Contrary to common belief, copying a computer&rsquo;s runtime environment fingerprint is far more difficult than imagined, while copying dongle hardware is easier and more dangerous than imagined.</p>
+<p>Why computer runtime environments are hard to copy:</p>
+<ol>
+<li>
+<p>Some computer hardware devices contain unique IDs, such as the CPU or certain hard drive models, and these unique IDs cannot be copied.</p>
+</li>
+<li>
+<p>Features such as hard drive partition serial numbers and network card MIDs also have excellent uniqueness.</p>
+</li>
+<li>
+<p>IP addresses have excellent uniqueness, and forging them will cause abnormal system network communication.</p>
+</li>
+<li>
+<p>Within a local area network, the machine name, user name, and internal network IP address are all excellent unique characteristics.</p>
+</li>
+<li>
+<p>Based on the operating system and hard drive files, very good unique characteristics can be generated.</p>
+</li>
+<li>
+<p>Most importantly, copying all of the above hardware and software characteristics requires considerable investment. Therefore, large-scale copying is not feasible.</p>
+</li>
+</ol>
+<p>Regarding the copying of hardware dongles:</p>
+<ol>
+<li>
+<p>The main dongle chips, including smart card chips, can all have their contents read out through hardware decapping, thereby enabling copying. The cost of this process is lower than commonly imagined, because crackers often rent professional equipment rather than purchasing it themselves.</p>
+</li>
+<li>
+<p>Crackers can always purchase the vendor&rsquo;s dongle and analyze and modify it.</p>
+</li>
+<li>
+<p>Crackers may obtain algorithm-related data from inside the dongle through dongle agents or people within the developer&rsquo;s organization, thereby copying the dongle without any need for hardware analysis.</p>
+</li>
+<li>
+<p>It should be noted that the upfront cost of dongle copying is relatively high, but once a copying capability has been established, the average cost of subsequent copies is very low.</p>
+</li>
+</ol>
+<p><strong>结论</strong></p>
+<p>A carefully designed software encryption implementation can provide sufficiently high security at the cracking stages of communication spoofing and fingerprint copying, causing crackers to turn to reverse engineering to crack the software. In this case, the software&rsquo;s anti-analysis and anti-tracing capabilities, along with the encryption techniques inside the code, become the core of the security system, and whether the underlying layer is based on hardware or software encryption no longer affects the actual security of the system.</p>
+<p><strong>二 软加密的新技术及四大优势</strong></p>
+<p>By leveraging network communication and server authentication, software-based encryption can achieve much better security results in practical applications than the above analysis suggests.</p>
+<p>Server authentication refers to the process in which the software security system, when run for the first time, &ldquo;registers&rdquo; on the server side, stores the client&rsquo;s hardware characteristics, and obtains authorization from the developer. In addition to the activation process on first run, server authentication can also be performed again in the future to verify and upgrade the authorization content.</p>
+<p>The Bit platform developed by Beijing BitAnsol not only supports server authentication technology, but also provides a &ldquo;cloud authorization&rdquo; protection scheme that runs authorization on the server system. Cloud authorization adopts a verification scheme in which the client connects to the server in real time, and the security system fingerprint always resides on the server, thus offering higher security. It differs markedly from traditional software-based encryption, so it is not analyzed here.</p>
+<p>Software-based encryption schemes integrated with server authentication have four major advantages that hardware-based encryption lacks.</p>
+<p><strong>双因素验证</strong></p>
+<p>Whether traditional hardware-based or software-based encryption, security verification is single-factor, i.e., based on the dongle or the local hardware fingerprint. After integrating server authentication, the encryption scheme itself is two-factor: it is related both to the local hardware fingerprint and to the server.</p>
+<p>Two-factor verification greatly strengthens the overall security of the system, and crackers cannot achieve complete piracy by cracking just one of the factors. It makes it a reality that the security of the new generation of soft encryption technology substantially exceeds that of traditional hard encryption.</p>
+<p><strong>破解追踪</strong></p>
+<p>There is no absolutely reliable protection technology in the world, and software code running in the customer&rsquo;s environment can always be traced and analyzed. Unlike hard encryption, soft encryption schemes that implement two-factor verification make it easy to track cracking applications.</p>
+<p>Unless all code related to server communication is completely replaced through reverse engineering——a task even more difficult than cracking the software itself——the server will potentially be able to track cracked copies of the software. Taking the Bit platform as an example, by setting the &ldquo;mandatory authentication&rdquo; or &ldquo;smart connection&rdquo; attributes of the authorization template, the client software will periodically or irregularly attempt to connect to the server for verification. The server can therefore detect whether authorization theft has occurred, and can locate the source of the theft based on the corresponding authorization code, and then block it.</p>
+<p>In other words, the new generation of soft encryption technology itself, through the server verification mechanism, is no longer a purely local security technology. It is a comprehensive system architecture that includes both local security and network security.</p>
+<p><strong>补救措施</strong></p>
+<p>An obvious advantage of software-based encryption is that remedial measures for cracked versions can be rolled out conveniently.</p>
+<p>When an application based on hardware-based encryption is cracked, generally speaking, to ensure that the upgraded application is incompatible with the dongle used by the old version, the software developer must simultaneously upgrade the application code and provide new dongles when upgrading the application. Such upgrade measures require significant cost, and developers often find them practically impossible to implement.</p>
+<p>In contrast, remedial measures for software-based encryption cost nothing.</p>
+<p>Taking the Bit platform as an example again, when a developer discovers that the current version has been cracked, it can add new feature items (i.e., functional modules) to the existing product on the platform, or upgrade the existing feature algorithms; the developer accordingly upgrades the application code, creates an upgrade patch, and sends it to legitimate users.</p>
+<p>After legitimate users receive the upgrade patch and upgrade the application, the application can automatically connect to the authorization server to update the algorithms and upgrade the local authorization file, thereby completing the upgrade. Pirated users, however, cannot use the upgraded content because they cannot pass server verification. Crackers must crack it again in order to use the new features.</p>
+<p><strong>破解风险</strong></p>
+<p>As mentioned earlier, the degree of integration between soft encryption and the system and usage environment is much higher than that of hard encryption. For users of cracked versions of hard encryption, apart from potential issues with the software itself due to incomplete cracking, there are no other usage risks, and the cost of using pirated copies is very low.</p>
+<p>For soft encryption, pirated users often need to change system settings in order to use the software, such as the NIC MAC address or system time, and these changes will affect the entire system and other applications, thereby increasing the difficulty of using pirated copies and raising the cost of use. These system settings and negative effects make it impossible for pirated use to spread on a large scale.</p>
+<p><strong>三 效果为王</strong></p>
+<p>The goal of using software protection technology or products is to achieve the best anti-piracy effect at the lowest cost. It is itself a systematic undertaking. The overall security of software is constrained by the weakest part of the system and is closely related to implementation difficulty, application risk, degree of harm, and so on.</p>
+<p>The new generation of soft encryption technology is based on server verification. Its overall security has surpassed pure local security technologies, including traditional hard encryption, and it significantly reduces the spread of pirated use, delivering better practical security results.</p>
+<p>In addition, the unique features of software-based encryption—such as no physical logistics, easy management, and flexible licensing schemes—make it the best software protection solution for the Internet era.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/encryption.html" rel="tag">Encryption</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2428.html"><span>← Newer</span>Baidu Wenku Sends Users to Prison</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2430.html"><span>Older →</span>Symbian Open Source Website Shuts Down</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3784.html">Methods for Self-Protecting the Copyright of Digital Resources Such as Articles and Photos</a><span>→</span></li>
+    <li><a href="../archives/3439.html">A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures</a><span>→</span></li>
+    <li><a href="../archives/3241.html">Continued: Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3229.html">Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3214.html">Current State and Development Trends of the Software Encryption Industry</a><span>→</span></li>
+    <li><a href="../archives/2944.html">The Security of the MD5 Algorithm</a><span>→</span></li>
+    <li><a href="../archives/2611.html">Dongles and Cloud Licensing</a><span>→</span></li>
+    <li><a href="../archives/1922.html">UCenter password algorithm rules and generation method</a><span>→</span></li>
+    <li><a href="../archives/1895.html">Discussion on the Security of Passwords After MD5 Encryption</a><span>→</span></li>
+    <li><a href="../archives/1882.html">Is your password still secure?</a><span>→</span></li>
+    <li><a href="../archives/1832.html">Methods for Using a USB Flash Drive for Software Encryption</a><span>→</span></li>
+    <li><a href="../archives/1544.html">Software Encryption and Registration Technology Based on Hardware Fingerprints</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

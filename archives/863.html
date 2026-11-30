@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This article was commissioned by CCIDNet’s “China Informatization” channel under the title “CIOs, Do Not Be Misled by SaaS Vendors’ Tempting Quotes”. Please do …">
+  <meta name="author" content="William Long">
+  <title>The Application Risks and Price Traps of SaaS | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/863.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The Application Risks and Price Traps of SaaS | Moonlight Blog">
+  <meta property="og:description" content="This article was commissioned by CCIDNet’s “China Informatization” channel under the title “CIOs, Do Not Be Misled by SaaS Vendors’ Tempting Quotes”. Please do …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/863.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The Application Risks and Price Traps of SaaS</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>The Application Risks and Price Traps of SaaS</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-04-16">April 16, 2007</time>
+      <span aria-hidden="true">·</span>
+      8 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p><strong>This article was commissioned by CCIDNet’s “China Informatization” channel under the title “CIOs, Do Not Be Misled by SaaS Vendors’ Tempting Quotes”. Please do not repost it in other media or on other websites.</strong></p>
+<p>SaaS (Software as a Service, software as a service) is a way of selling application software, where customers pay by usage time or usage volume. Such applications are usually in the field of enterprise management software and are used over the Internet. SaaS software, as commonly understood, is mainly applied to enterprise management software such as CRM (customer relationship management), HRM (human resource management), SCM (supply chain) and ERP. Because SaaS is generally much cheaper than traditional enterprise management software, it is only natural that some confusion arises when companies purchase similar software. This article mainly examines possible problems and solutions in the procurement, implementation and service of enterprise-class SaaS applications.</p>
+<p><strong>Vendor Selection</strong></p>
+<p>Know yourself and know your enemy, and you will win every battle. To procure a SaaS ERP system, an enterprise must first know which SaaS vendors exist and understand the competitive and cooperative relationships among them. Because SaaS is still a relatively new concept, most software vendors proceed with great caution and do not dare adopt it rashly. Many ERP vendors are unwilling to accept the SaaS model of paying monthly, because it would reduce their current sales and work against their own interests. What is more, the lesson of the past is a painful one: China’s ASP model ended in total failure in the early twenty-first century, and most software developers that tried it paid a hefty “tuition fee” for the experience. Therefore, faced with SaaS, which is so similar to ASP, Chinese software developers cannot help but feel an additional measure of doubt. Of course, some large international software companies, with ample human, material and financial resources, face little risk in developing SaaS. In China, however, there is no shortage of small companies that hype the SaaS concept to disrupt the legitimate enterprise software market and fish in troubled waters.</p>
+<p><strong>Price Traps</strong></p>
+<p>Admittedly, the quotes SaaS vendors give for ERP systems can be extremely attractive, but in reality this is very likely a pricing trap. A company’s upfront investment is low, but as implementation and use deepen, the costs invested may keep rising.</p>
+<p>Typically, the SaaS software a company buys may include only the most basic application services. To deploy it successfully within the enterprise, further investment in implementation and services is required. SaaS vendors’ labor costs for ERP implementation, service and technical support are not much lower than those of traditional ERP software vendors.</p>
+<p>SaaS vendors usually follow a strategy of small margins and high volume, because developers must make substantial upfront investments in servers, network hardware and ERP software R&amp;D. Only when the customer base reaches a certain scale can they become profitable. Otherwise, later maintenance costs will keep climbing, causing SaaS developers to spend more than they earn and eventually go out of business—an outcome that would harm both the software vendor and its enterprise customers.</p>
+<p><strong>Implementation Challenges</strong></p>
+<p>For a SaaS vendor to successfully implement ERP in a large enterprise, a great deal of preparatory work is required: understanding the needs of enterprise users, and helping the company increase revenue, reduce costs, optimize asset allocation and improve financial performance along the two dimensions of effectiveness and efficiency. Only in this way can ERP be successfully applied within the enterprise.</p>
+<p>Even with traditional ERP vendors, numerous uncertainties affect the success or failure of implementation, and SaaS implementation is even more troublesome. Since the ERP application is hosted on remote servers, if the SaaS software must be integrated with the enterprise customer’s other systems—with its existing business systems and desktop systems—the related development work becomes extremely difficult. For even slightly complex internal enterprise application systems, integrating them with SaaS software is almost an impossible task.</p>
+<p>The exact opposite is true of traditional ERP systems: because they are deployed within the enterprise environment, appropriate secondary development may be all that is needed to integrate them with the company’s existing business systems. If the ERP system provides API development interfaces or Web Service interfaces, it may even be possible to achieve integration at the underlying data level, thereby perfectly integrating ERP into the enterprise’s internal applications.</p>
+<p><strong>Do Not Overestimate Users’ Skill Level</strong></p>
+<p>SaaS is a web-based application, and SaaS vendors tend to be optimistic about enterprise users’ skill levels and network conditions. In reality, most Chinese users’ application skills are extremely low, and many people simply do not know how to use the Internet.</p>
+<p>According to surveys by some financial software developers, for security reasons at least 70% of finance computers are not connected to the Internet.</p>
+<p>At a time when online Trojans and viruses are rampant, if a computer used for finance were taken over by a Trojan or virus, the consequences would be absolutely unthinkable. I believe most corporate decision-makers would not connect such an important computer to the network, let alone use a web-based application such as SaaS.</p>
+<p>In that case, implementing SaaS software becomes entirely empty talk. Corporate decision-makers must decide whether to implement SaaS at the cost of compromising network security, and whether doing so is worthwhile.</p>
+<p><strong>Risks to Business-System Operations</strong></p>
+<p>Even if a SaaS developer goes to great lengths and successfully implements SaaS in an enterprise, plenty of problems remain, the most important of which is operation of the SaaS system.</p>
+<p>How to ensure the stability of the application system, how to keep the network running smoothly, how to handle large numbers of concurrent users and massive volumes of data, and how to perform data backups are all key concerns for the developer.</p>
+<p>Clearly, meeting all these requirements calls for substantial maintenance costs, and the key question is who will pay them. For a SaaS developer to guarantee 99.999% reliability for every critical business application, it is virtually impossible to rely on ordinary network hardware. Therefore, SaaS service prices will have to be higher than traditional ERP software service prices, and enterprises will have almost no alternative but to accept such price increases.</p>
+<p>Once an enterprise’s SaaS business system is fully operational, the company’s fate lies in the hands of the SaaS vendor. The enterprise must keep paying fees to receive continuous, stable service from the SaaS provider. If the SaaS provider runs into any trouble or risk, the enterprise’s own system operations are directly affected, and the enterprise is forced to accept the SssS vendor’s quotes. Therefore, when selecting SaaS software in the early stage, a company should take into account possible future risks and changes in pricing factors.</p>
+<p><strong>Data Security and Privacy Protection</strong></p>
+<p>The security and importance of data in an enterprise ERP system are often critical, especially financial data and customer information. Such data is often the core secret of a software company’s sales department, and placing these vital core data on a third party’s servers would be unacceptable to most enterprises at the time.</p>
+<p>In particular, servers and networks sometimes encounter unpredictable failures, and if such failures occur while a company is conducting critical business, that service will be called into question.</p>
+<p>Capable enterprises will consider the traditional ERP application model: buy the software, buy the servers, and buy implementation and services. Even if the price may be higher, the stability of certain sensitive business operations can be guaranteed.</p>
+<p>In other countries, even some large Internet companies cannot guarantee that their enterprise systems will be absolutely reliable. One example is <a href="https://www.williamlong.info/archives/805.html" target="_blank" rel="noopener noreferrer">the web software suite recently launched by international Internet giant Google based on the SaaS model</a>
+, which offers email, word processing and spreadsheets, and is intended to challenge Microsoft’s desktop office software, Office. Although it was launched with great fanfare, it certainly would not sell in the Chinese market. Hosting corporate email, documents and the like on overseas servers reveals an enormous risk that even ordinary users can see: what if you cannot get into your mailbox? At present, accessing the Gmail mail system from China often gets disconnected (of course, the company is not entirely to blame; there are other complex factors as well). If one of our enterprise managers has an important email to send but finds Gmail inaccessible, who would dare use such SaaS?</p>
+<p><strong>Conclusion</strong></p>
+<p>As an application approach, SaaS may be somewhat novel for certain enterprises, but this model is not suitable for all companies; huge risks exist in implementation, service and operation. Perhaps SaaS is only a dream when it comes to ERP implementation in enterprises: there are far too many interfering factors, so current SaaS cannot perfectly solve enterprises’ real-world applications.</p>
+<p>Therefore, the problems SaaS faces are far more complex than usually imagined, and SaaS software cannot solve today’s problems merely through a few tweaks to software architecture or the interface. This also means the current SaaS application market is destined to target small businesses and individual users; implementing SaaS software in medium-sized and large enterprises will inevitably involve all kinds of difficult problems and troubles. Moreover, SaaS vendors in China today are far from mature, and it remains doubtful whether large software developers need to get involved. Many current SaaS vendors are started by individual entrepreneurs who have no resources and no channels, but do have technology and enthusiasm. They can produce SaaS software best suited to small businesses at the lowest possible cost (some add the empty label of ERP or CRM), expand their influence through the virtual Internet, and attract companies’ attention through media hype. Yet we should note that even in developed countries such as the United States, SaaS is only at the stage of research and exploration; mature applications in the domestic market are unrealistic in the short term. What is more, traditional domestic ERP developers are already competing fiercely in the low-end market. If SaaS vendors try to gain share of this low-end market relying solely on low prices, I feel that <a href="https://www.williamlong.info/archives/693.html" target="_blank" rel="noopener noreferrer">this SaaS experiment is likely to repeat the failed fate of ASP back then</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/saas.html" rel="tag">SaaS</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/862.html"><span>← Newer</span>Software for Sending and Receiving Email on Mobile Phones</a>
+  <a class="post-nav-link post-nav-right" href="../archives/864.html"><span>Older →</span>A Comparison of Google Adsense and Baidu Union</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5991.html">Weimob: SaaS Business Data Suffers &#34;Man-Made Sabotage&#34; by an Employee</a><span>→</span></li>
+    <li><a href="../archives/4531.html">What sparks fly when e-commerce meets SaaS?</a><span>→</span></li>
+    <li><a href="../archives/4377.html">Three Common Encryption Methods Used in Enterprise SaaS</a><span>→</span></li>
+    <li><a href="../archives/4283.html">Throw a Bucket of Cold Water on SaaS Entrepreneurs</a><span>→</span></li>
+    <li><a href="../archives/4218.html">What is the difference between SaaS that doesn&#39;t charge on demand and a rogue vendor?</a><span>→</span></li>
+    <li><a href="../archives/4147.html">Six Types of SaaS Applications Worth Watching in the Future</a><span>→</span></li>
+    <li><a href="../archives/3630.html">Can SaaS Stage a &#34;Chinese Acrobatics&#34; Performance?</a><span>→</span></li>
+    <li><a href="../archives/1798.html">&#34;How Can Software Application Developers Transition to SaaS&#34; Online Seminar</a><span>→</span></li>
+    <li><a href="../archives/1714.html">SaaS Service Risks Seen from the Gmail Outage</a><span>→</span></li>
+    <li><a href="../archives/1372.html">Cloud Computing, SaaS, and Enterprise 2.0</a><span>→</span></li>
+    <li><a href="../archives/1371.html">The Opportunities Cloud Computing Brings to SaaS</a><span>→</span></li>
+    <li><a href="../archives/1092.html">The Development of Software Business Models and SaaS</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

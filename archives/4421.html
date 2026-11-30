@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recently, the Alibaba YunOS service shutdown incident has caused a huge uproar in the TV box industry. A large number of users discovered that the software …">
+  <meta name="author" content="William Long">
+  <title>An In-Depth Analysis of Alibaba YunOS Service Termination | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4421.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="An In-Depth Analysis of Alibaba YunOS Service Termination | Moonlight Blog">
+  <meta property="og:description" content="Recently, the Alibaba YunOS service shutdown incident has caused a huge uproar in the TV box industry. A large number of users discovered that the software …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4421.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">An In-Depth Analysis of Alibaba YunOS Service Termination</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>An In-Depth Analysis of Alibaba YunOS Service Termination</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-11-16">November 16, 2015</time>
+      <span aria-hidden="true">·</span>
+      14 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Recently, the Alibaba YunOS service shutdown incident has caused a huge uproar in the TV box industry. A large number of users discovered that the software installed in their boxes suddenly disappeared overnight, and no matter how they reinstalled it, they could not get it back. Here, I would like to offer my personal perspective and analyze this Alibaba YunOS shutdown controversy and its past and present.</p>
+<h3 id="how-was-alibaba-yunos-born-exploring-the-mystery-of-yunos"><strong>How was Alibaba YunOS born? Exploring the mystery of YunOS&rsquo;s origins!</strong></h3>
+<p>Before discussing Alibaba YunOS, let me first explain a piece of knowledge about operating systems: namely, that a large number of current TV box systems are based on Android as the underlying operating system. Among them, some systems are deeply customized versions built on top of Android, such as TVOS used by broadcasting operators, Taixin&rsquo;s DTVOS, and Alibaba&rsquo;s YunOS.</p>
+<p>On July 28, 2011, Alibaba Cloud Computing Co., Ltd., a subsidiary of Alibaba Group, held a press conference in Beijing and officially launched Alibaba YunOS. At the same time, in partnership with Tianyu Langtong, it released the first YunOS-based smartphone, the K-Touch W700, which used the NVIDIA Tegra 2 hardware platform. Alibaba YunOS was officially born as &ldquo;Aliyun OS&rdquo; and entered the mobile phone market.</p>
+<p>Alibaba YunOS was officially launched in 2011 as a strategic-level product of Alibaba Group. In 2013, Aliyun OS was renamed &ldquo;Alibaba YunOS&rdquo; (hereinafter referred to as YunOS).</p>
+<p>At the time of its release, as mentioned above, it was mainly used for mobile phones, but since the mobile phone market had already been monopolized by Android and iOS, Alibaba subsequently found that it could not occupy an important position in the mobile phone market. Under such circumstances, Alibaba pushed YunOS to TV boxes and entered the smart home market, clearly hoping to achieve a breakthrough. When entering the living room, Alibaba took a series of measures to successfully occupy half or even more of the TV box and smart TV market, and under the step-by-step pressure from YunOS, the “primitive” Android system existed only in some “knockoff” boxes. So what exactly is the difference between Alibaba&rsquo;s YunOS and the Android system? What measures did Alibaba take to make more than half of TV boxes use YunOS? How can you identify a YunOS TV box versus an Android TV box at a glance! Let me explain it to you in detail!</p>
+<h3 id="what-exactly-is-the-relationship-between-alibaba-yunos-and-android-what-are-the-differences"><strong>What exactly is the relationship between Alibaba YunOS and Android? What are the differences?</strong></h3>
+<p>As I mentioned above, YunOS is a deeply customized version of the Android system. To put it plainly, YunOS is an Android-compatible system, or rather a “Android-like” or “knockoff Android” system. Speaking of this may involve more specialized knowledge to infer why YunOS should be called a knockoff Android system, but in this article I will not conduct an in-depth professional analysis, and will only use a passage in which netizens joke about YunOS to explain their relationship:</p>
+<p>“Why did Alibaba&rsquo;s YunOS turn into a knockoff Android system? That&rsquo;s a long story. Back when Alibaba Cloud was first founded, it acquired a domestic Java virtual machine company called &ldquo;Mammoth Technology,&rdquo; and also brought in a bunch of people from MOTO who worked on the Linux kernel, wanting to build its own operating system—how ambitious! Alibaba Cloud&rsquo;s CEO was Wang Jian, who, like Kai-Fu Lee, came from Microsoft Research, but he rather looked down on the &ldquo;Dianxin OS&rdquo; that Kai-Fu Lee was working on, thinking that Kai-Fu Lee just took Android, modified it a bit, and called it &ldquo;Dianxin OS&rdquo;—how tacky! If we&rsquo;re going to build one, we should build our own operating system! So the Alibaba Cloud team set out to build &ldquo;their own operating system.&rdquo; And the result? You can guess—building an operating system from scratch was never going to be easy. After half a year of work, it still wasn&rsquo;t done, and there was no way to report back to Jack Ma. So they stopped worrying about whether it was tacky or not and just modified Android. The virtual machine was ready-made, so they swapped out Android&rsquo;s virtual machine—at least that could count as their own work. But just swapping the virtual machine didn&rsquo;t mean much, and the concepts of HTML5 and WebOS were pretty trendy at the time, so they added a &ldquo;cloud service&rdquo; concept on top, which also made them an advocate of HTML5 in China. HTML5 runs through a browser engine, so its performance definitely can&rsquo;t match native apps. Then how do you ensure smooth operation (especially the desktop Launcher, which is used every day—if it&rsquo;s too laggy, users would go crazy)? Better to implement it with native apps after all&hellip; And so, in the end, Alibaba Cloud OS grew into what it is today.&ldquo;After reading this plain and straightforward passage, do you instantly understand the relationship between YunOS and the Android system? You can even see a tiny bit of the difference between these two systems! Of course, <a href="https://www.williamlong.info/archives/3221.html" target="_blank" rel="noopener noreferrer">when YunOS first came out, it even went to court with Android</a>
+, and in the end it miraculously won! When it comes to who&rsquo;s the best at lawsuits, it&rsquo;s none other than Alibaba Cloud.</p>
+<p><img src="https://static.williamlong.org/upload/4421_1.jpg" alt="In-depth Analysis of the Alibaba YunOS Box Service Shutdown Incident" loading="lazy">
+</p>
+<ol>
+<li>
+<p>System structure: The image above perfectly explains the difference between the Android system and the YunOS system. From the image, it&rsquo;s not hard to see that YunOS integrates two systems, namely cloud system + Android system = YunOS, but if the Android-compatible part of YunOS is removed, there won&rsquo;t be many applications left, and the app market would be almost zero. Seen this way, it seems YunOS cannot pose a threat to the Android system, so why was there talk of a lawsuit back then? This brings us to the second difference between YunOS and Android.</p>
+</li>
+<li>
+<p>In terms of presentation: YunOS initially wanted to break into the mobile phone market, and from the very beginning of its release, &ldquo;applications in the cloud&rdquo; served as YunOS&rsquo;s breakthrough point. Applications in the true Alibaba Cloud system run entirely in the cloud.This is precisely the reason why Android is targeting YunOS. However, this time the author is discussing YunOS&rsquo;s TV system. The concept of &ldquo;cloud applications&rdquo; is not particularly evident in TVs and TV boxes, so where does the fundamental difference between these two systems lie as TV systems?</p>
+</li>
+</ol>
+<p>Third, on TV systems: As is well known, Alibaba Cloud belongs to Alibaba, and Alibaba YunOS serves Alibaba. Its largest service target is naturally Alibaba&rsquo;s e-commerce website Taobao. On TV boxes and smart TVs, the biggest difference between YunOS and Android is the shopping function and ad push function. If you see built-in Tmall or Taobao shopping APKs on a TV box or smart TV, have no doubt—it is definitely the YunOS system.</p>
+<h3 id="why-do-more-than-half-of-tv-boxes-use-alibaba-yunos"><strong>Why do more than half of TV boxes use Alibaba YunOS?</strong></h3>
+<p>As mentioned earlier, YunOS shifted its focus to the living room and captured half the territory—perhaps even more. So why do more than half of TV boxes use Alibaba YunOS? Why, besides Alibaba&rsquo;s own Tmall Magic Box, do &ldquo;Shenzhen brands&rdquo; such as Infinik, Kaiboer, and Tianmin also use YunOS? In the end, it all comes down to one word: &ldquo;profit&rdquo;!</p>
+<p>Having failed to smoothly enter the mobile phone market, Alibaba shifted to the living room. With lofty ambitions, Alibaba&rsquo;s living room ecosystem strategy has been advancing methodically. The hardware terminal subsidy policy set earlier has not stopped to this day. Its content is: manufacturers that install the YunOS system in TV boxes can receive a subsidy ranging from 20 to 60 yuan per unit.Although the subsidy for a single TV box may not seem like much, for a manufacturer, TV boxes are not counted one by one; manufacturers that win through volume ultimately receive quite considerable subsidies.</p>
+<p>Therefore, when it comes to subsidies, two types of TV manufacturers have emerged: one type knows that Alibaba will run them into the ground and is unwilling to be absorbed by Alibaba, so it still uses the Android system; the other type, although it also knows that Alibaba will run them into the ground, is tempted by the considerable subsidy fees into believing it can take the subsidies with one hand while seeking a new way out with the other. It is precisely because this second type of manufacturer exists that Alibaba, over the past two years, through its subsidy policy for TV box manufacturers, brought 70% of the OTT terminals on the market under the YunOS banner—note, 70%. At this point, Alibaba, the deep-pocketed patron, had firmly grasped in its own hands all the users that originally belonged to the manufacturers, and the only value the manufacturers seemed to have in this arrangement was troublesome after-sales service!</p>
+<p>Manufacturers have been more frustrated than words can describe over these two years. In Alibaba&rsquo;s subsidy policy, there were requirements for manufacturers&rsquo; box sales volume; only by selling enough units could they receive the corresponding subsidies. To maintain volume and obtain subsidies, manufacturers began cutting prices and competing on price, only to find in the end that it would have been better not to take the subsidies at all. Moreover, because everyone was using the YunOS system, each company&rsquo;s products were basically identical, with no highlights to attract users!</p>
+<h3 id="the-alibaba-yunos-service-shutdown-turmoil-what-exactly-did-it-do"><strong>The Alibaba YunOS service shutdown turmoil: what exactly did it do?</strong></h3>
+<p>The No. 229 document, jointly issued by four major authorities—the Supreme People&rsquo;s Court, the Supreme People&rsquo;s Procuratorate, the Ministry of Public Security, and the State Administration of Press, Publication, Radio, Film and Television—was released at the end of October 2015. This document cracks down hard, from a legal perspective, on illegal criminal activities involving illegal TV network receiving equipment.</p>
+<p>Judging from the definition of illegal TV network equipment in the No. 229 document, even a legitimate OTT box or TV that has software installed via USB or other means capable of receiving illegal content counts as illegal equipment. In fact, the No. 229 document did not attract much attention among users—less than the earlier No. 181 document—and its enforcement intensity was ambiguous. Users&rsquo; focus remained merely on TV software such as VST and Taijie successively &ldquo;cleaning up their act.&rdquo; But on Double 11 the picture changed dramatically: on November 10, Alibaba Cloud, so that the vast number of TV box users could seriously watch the &ldquo;Double Eleven Shopping Carnival Night,&rdquo; temporarily force-uninstalled third-party TV applications not approved by Alibaba in the background. When users used their devices that day, they found that TV applications would automatically uninstall themselves. When the same situation still occurred the next day, a large number of users could no longer stay calm, and developers of major software could not stay calm either! Users angrily declared: YunOS is a rogue system that force-uninstalls software installed by users—can&rsquo;t I even have a say over something I paid for myself?</p>
+<p>Due to the intense user backlash, Alibaba Cloud probably felt that the matter might have blown up, so it began issuing notices, roughly as follows:</p>
+<p>The SARFT issued Document No. 229 to rectify the OTT market, prohibiting the installation of illegal and non-compliant software. We resolutely implement and carry out the SARFT&rsquo;s administrative orders and delete non-compliant third-party TV applications from users&rsquo; TV boxes.</p>
+<p>Is that really the case? Document No. 229 was issued at the end of October, and Alibaba Cloud only enforced it half a month later, and chose such a clever time to implement the document&rsquo;s orders. In the author&rsquo;s personal view, this is Alibaba Cloud taking a further step toward monopolizing the market under the banner of complying with SARFT requirements. This is Alibaba gradually beginning to harvest in the matter of subsidizing alliance manufacturers. This time it is not only about consolidating users, but also about incorporating software providers. If software providers continue to release software on TV boxes and smart TVs, they must obtain Alibaba Cloud&rsquo;s consent, and Alibaba Cloud can then obtain platform hosting fees or other greater benefits from the software providers. And if manufacturers and solution providers want to continue surviving in the OTT industry, they either continue to be controlled by Alibaba Cloud or can only get a share of the 30% outside Alibaba YunOS&rsquo;s 70% of OTT terminals? But is that 30% so easy to divide? When major manufacturers fight bloody battles over the 30% share, Alibaba Cloud will also keep encroaching, and in the end it is very likely that Alibaba Cloud will completely occupy the OTT terminal market.</p>
+<h3 id="is-this-the-first-time-alibaba-yunos-forcibly-deleted-user-content"><strong>Is this the first time Alibaba YunOS forcibly deleted user content?</strong></h3>
+<p>On November 10, 2015, YunOS forcibly deleted third-party TV applications from users&rsquo; TV boxes, claiming it was so that YunOS could seriously watch the &ldquo;Double Eleven Carnival Night&rdquo;</p>
+<p>, and opened up the function for users to install third-party TV applications one day after the forced deletion.
+On November 14, 2015, YunOS once again stopped serving user applications and issued a notice: in order to strictly comply with the laws and regulations of the State Administration of Press, Publication, Radio, Film and Television and other relevant departments, and to actively cooperate with the relevant leading units, including the State Administration of Press, Publication, Radio, Film and Television, in their management of the set-top box industry. Tmall Magic Box decided to carry out a system upgrade before November 15, 2015. After the upgrade, the first batch of 81 illegal and non-compliant third-party applications announced by the State Administration of Press, Publication, Radio, Film and Television would all be blocked.</p>
+<p>Is this the entire history of YunOS forced deletions? In fact, this was far from the first time YunOS had done such a thing.</p>
+<p>At 24:00 on August 6, 2014, Alibaba, during a hardware system upgrade of Tmall Magic Box, issued a notice whose general meaning was exactly the same as now: still to further strictly implement the Internet TV-related management regulations of the State Administration of Press, Publication, Radio, Film and Television and remove third-party TV applications. This upgrade involved Kaleidoscope Video, Yue Video, Maofan TV, Kuaishou Kanpian, Feiwa Film and Television, Kanke Film and Television TV, Tudou TV, Xunlei Kankan, PPTV Network TV, Baidu TV Cloud, Youpeng Film and Television, PPS, Phoenix Video, Fengxing Film and Television, Pudding TV, Qiumi TV, VST Quanjuhe, Dianshijia, Dianshimao, iQIYI, Sohu Video TV, Taijie Video, Youku, Tuzi Video, 8dian TV, UC Browser, Dianshijia TV Browser, Qipo Application Market, Aijia Market, 360 TV Guard, Shafa Guanjia, Dangbei Market, 360 TV Assistant, Ali Live, and Xiaoying Live, involving a total of 36 related mainstream products.</p>
+<p>Without a doubt, every time YunOS forcibly deleted user content, it invoked the tiger-skin banner of the SARFT. It seems this tiger-skin banner of the SARFT really is useful!</p>
+<h3 id="identifying-alibaba-yunos-boxes-vs-android-boxes-at-a-glance"><strong>Identifying Alibaba YunOS Boxes vs. Android Boxes at a Glance</strong></h3>
+<p>Nowadays, with YunOS terminals holding such a large market share, many users have YunOS TV boxes in their hands. How can you tell at a glance whether your TV box runs YunOS or Android?</p>
+<ol>
+<li>
+<p>All TV boxes under the Tmall Magic Box brand run the Alibaba Cloud system, including Tmall Magic Box 1, Tmall Magic Box 1s, Tmall Magic Box 1S+, Tmall Magic Box 2, Tmall Magic Box M13, and all other Tmall Magic Boxes.</p>
+</li>
+<li>
+<p>Any TV box whose license holder is Wasu runs the YunOS system.</p>
+</li>
+<li>
+<p>As mentioned above, some manufacturers use the YunOS system in exchange for Alibaba&rsquo;s subsidies. Here is a list of these manufacturers; the list below shows those that have used YunOS. Note that for some of the manufacturers below, the machines and models sold on the JD platform may not run the Alibaba Cloud system. Ordinary Android TV boxes can still install Dangbei Market and watch live-streaming apps.</p>
+</li>
+</ol>
+<p>(1) Alibaba YunOS system box brands: Tmall Magic Box, Kugan, Jiashili, Fengying, etc.</p>
+<p>(2) Brands with both YunOS and non-YunOS system boxes: Yidian, Infik, Huaguang, Tianmin, Tianshang, Topset, Egreat, Kaiboer, Jike, Lingyun, etc.</p>
+<h3 id="conclusion"><strong>Conclusion</strong></h3>
+<p>TV boxes, smart TVs, and other smart hardware, as typical products of the Internet of Things era, after experiencing the 2012—</p>
+<p>After the budding, exploration and development during 2015, the heat of the entire market is gradually rising, and market share is growing exponentially. Thousands upon thousands of new products, tens of millions in crowdfunding amounts, and the active participation of BAT giants fill people with confidence in the future of the smart TV industry. Yet we should also calmly recognize the fierce competition in development, the many existing shortcomings, and the light and the dark. I sincerely hope that policymakers and manufacturers can start from the consumer&rsquo;s perspective, base themselves on actual needs, improve the industrial chain and systems, and give users a spring and true prosperity.
+Source: Smart TV Industry Leader, Author: Smart TV Industry Leader, <a href="http://mt.sohu.com/20151116/n426605773.shtml" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/alibaba.html" rel="tag">Alibaba</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4420.html"><span>← Newer</span>How can startups use SEO to build a Baidu Brand Zone?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4422.html"><span>Older →</span>Google Earth Finds Missing Elderly Man Who Drowned Nine Years Ago</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7468.html">Investigation results of the &#34;Jiang Ping incident&#34; announced</a><span>→</span></li>
+    <li><a href="../archives/7392.html">Taobao&#39;s new &#34;refund-only&#34; rule has taken effect</a><span>→</span></li>
+    <li><a href="../archives/7366.html">China&#39;s top e-commerce stock changes hands as Pinduoduo&#39;s market cap surpasses Alibaba&#39;s.</a><span>→</span></li>
+    <li><a href="../archives/7364.html">Pinduoduo&#39;s US stock market value briefly surpassed Alibaba during intraday trading.</a><span>→</span></li>
+    <li><a href="../archives/7359.html">Taobao Cancels Double 12</a><span>→</span></li>
+    <li><a href="../archives/7346.html">Alibaba and JD.com Release Double 11 Results</a><span>→</span></li>
+    <li><a href="../archives/7311.html">Alibaba is reportedly going to shut down the Luohan Academy, which was established on its initiative in 2018.</a><span>→</span></li>
+    <li><a href="../archives/7300.html">Cainiao officially submits listing application to the Hong Kong Stock Exchange.</a><span>→</span></li>
+    <li><a href="../archives/7285.html">Li Jiaqi apologizes late at night.</a><span>→</span></li>
+    <li><a href="../archives/7210.html">Cainiao Launches Its Self-Operated Express Delivery Service &#34;Cainiao Express&#34;</a><span>→</span></li>
+    <li><a href="../archives/7202.html">Daniel Zhang to step down as Alibaba&#39;s chairman and CEO</a><span>→</span></li>
+    <li><a href="../archives/7198.html">Jack Ma&#39;s Recent Situation: Teaching in Tokyo</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

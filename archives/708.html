@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Baidu&rsquo;s web bookmarking service “Baidu Souchang” has been released, and I tried it out as soon as I could. I feel it&rsquo;s regrettable that Baidu …">
+  <meta name="author" content="William Long">
+  <title>The Functional Shortcomings of Baidu Souchang | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/708.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The Functional Shortcomings of Baidu Souchang | Moonlight Blog">
+  <meta property="og:description" content="Baidu&rsquo;s web bookmarking service “Baidu Souchang” has been released, and I tried it out as soon as I could. I feel it&rsquo;s regrettable that Baidu …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/708.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/seo.html">seo</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The Functional Shortcomings of Baidu Souchang</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/seo.html">seo</a></p>
+    <h1>The Functional Shortcomings of Baidu Souchang</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-11-30">November 30, 2006</time>
+      <span aria-hidden="true">·</span>
+      2 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Baidu&rsquo;s web bookmarking service “<a href="https://www.williamlong.info/archives/700.html" target="_blank" rel="noopener noreferrer">Baidu Souchang</a>
+” has been released, and I tried it out as soon as I could. I feel it&rsquo;s regrettable that Baidu Souchang has quite a few functional deficiencies: its social features are very weak and it isn&rsquo;t especially fast, though its search function really is well done. Below I&rsquo;ll describe some of the functional flaws I personally found in Baidu Souchang.</p>
+<p><strong>I. Where Is the Sharing Address?</strong></p>
+<p>When using the foreign del.icio.us social bookmarking service, you can clearly know anyone&rsquo;s bookmark address; for example, mine is <code>http://del.icio.us/williamlong</code> , and you can even know the address for a category (tags), for example here is <a href="http://del.icio.us/williamlong/baidu" target="_blank" rel="noopener noreferrer">the address of my Baidu bookmarks</a>
+. However, when using Baidu Souchang, I couldn&rsquo;t find my address—or perhaps Baidu simply doesn&rsquo;t have this feature at all, since only you can see your own bookmarks.</p>
+<p><a href="http://del.icio.us/williamlong" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/708_1.jpg" alt="Where is the sharing address" loading="lazy">
+</a>
+</p>
+<p>Update: <strong>Baidu has already fixed this flaw</strong>; we can use an address like <code>http://cang.baidu.com/williamlong</code>  to access our own Souchang address.</p>
+<p><strong>II. Can My tags Be Categorized?</strong></p>
+<p>Baidu Souchang translates tags as “categories”, but when we have many categories, we need bundle tags (category bundles). I should be able to categorize my semantically similar categories one more level, so that our categories look very clear.</p>
+<p><a href="http://del.icio.us/williamlong" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/708_2.jpg" alt="Can my tags be categorized" loading="lazy">
+</a>
+</p>
+<p><strong>III. Import Only, No Export?</strong></p>
+<p>I tried Baidu Souchang&rsquo;s import feature, and it really is quite good. The bookmarks in my del.icio.us account, including their summaries and categories, could all be imported without a single mistake. You can tell Baidu put considerable effort into the import function. Sadly, though, I couldn&rsquo;t find an export function in Baidu Souchang. Why is it that other web bookmarking systems all offer export, but Baidu Souchang alone does not?</p>
+<p><a href="http://del.icio.us/williamlong" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/708_3.jpg" alt="Import only, no export" loading="lazy">
+</a>
+</p>
+<p><strong>IV. Where Is the Output?</strong></p>
+<p>I couldn&rsquo;t find <a href="http://del.icio.us/rss/williamlong" target="_blank" rel="noopener noreferrer">RSS output</a>
+ in Baidu Souchang, which is understandable, since not many people use RSS. I also couldn&rsquo;t find <a href="http://del.icio.us/feeds/json/williamlong" target="_blank" rel="noopener noreferrer">JavaScript output</a>
+—surely there aren&rsquo;t that few people writing Blog posts, are there? And <a href="http://del.icio.us/html/williamlong" target="_blank" rel="noopener noreferrer">HTML output</a>
+? An API? None of them at all. I wonder whether these features are useless, or whether Baidu thinks no one will use them?</p>
+<p><a href="http://del.icio.us/williamlong" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/708_4.jpg" alt="Where is the output" loading="lazy">
+</a>
+</p>
+<p>In short, after trying Baidu Souchang, I think I&rsquo;ll keep using my <a href="http://del.icio.us/williamlong" target="_blank" rel="noopener noreferrer">del.icio.us</a>
+. Baidu has some good ideas, but unfortunately what it has built has far too many flaws.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/baidu.html" rel="tag">Baidu</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/707.html"><span>← Newer</span>Software Encryption Lock Programming Techniques</a>
+  <a class="post-nav-link post-nav-right" href="../archives/709.html"><span>Older →</span>PayPal Supports Wire Transfer Withdrawals</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6885.html">Baidu Search Discontinues Its Snapshot Feature</a><span>→</span></li>
+    <li><a href="../archives/6280.html">Li Yanhong criticizes recommendation algorithms</a><span>→</span></li>
+    <li><a href="../archives/6037.html">Cyberspace Administration of China: Some channels of Baidu App severely violated regulations</a><span>→</span></li>
+    <li><a href="../archives/5969.html">Li Yanhong&#39;s All-Hands Letter: From Executives to Employees, Everyone Must Focus and Commit to Their Work</a><span>→</span></li>
+    <li><a href="../archives/5733.html">The Cyberspace Administration of China orders Baidu to immediately rectify its feed ads.</a><span>→</span></li>
+    <li><a href="../archives/5653.html">Li Yanhong: China Changes Technology</a><span>→</span></li>
+    <li><a href="../archives/5634.html">Baidu&#39;s Robin Li responds to falling behind among BAT</a><span>→</span></li>
+    <li><a href="../archives/5399.html">Sogou Refuses to Comply with Court Judgment After Losing Case Over Hijacking Baidu Traffic</a><span>→</span></li>
+    <li><a href="../archives/5382.html">Baidu Index price increase</a><span>→</span></li>
+    <li><a href="../archives/4919.html">Baidu cancels the news source database</a><span>→</span></li>
+    <li><a href="../archives/4720.html">Li Yanhong: We cut 2 billion yuan in revenue in a single quarter because of the medical incident</a><span>→</span></li>
+    <li><a href="../archives/4717.html">Baidu &#34;Promotion&#34; label changed to &#34;Advertisement&#34;</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

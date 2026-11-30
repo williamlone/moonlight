@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preface: First, let us observe a 10-minute silence for the intelligent vehicle runaway accident in Chaozhou, Guangdong, which caused 2 deaths and multiple …">
+  <meta name="author" content="William Long">
+  <title>A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/6998.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint | Moonlight Blog">
+  <meta property="og:description" content="Preface: First, let us observe a 10-minute silence for the intelligent vehicle runaway accident in Chaozhou, Guangdong, which caused 2 deaths and multiple …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/6998.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2022-11-28">November 28, 2022</time>
+      <span aria-hidden="true">·</span>
+      19 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Preface: First, let us observe a 10-minute silence for the intelligent vehicle runaway accident in Chaozhou, Guangdong, which caused 2 deaths and multiple injuries.</p>
+<p>Why write this article? Because after reading many analyses in online comments, they all remain at the superficial level of discussing rudimentary questions such as whether the brake was pressed.</p>
+<p>As a former &ldquo;Skynet&rdquo; security architect and project lead who came out of a certain &ldquo;large&rdquo; Antarctic animal&rsquo;s factory, I feel it is necessary to conduct an in-depth analysis of the various factors that led to the accident from a cybersecurity perspective, so as to arrive at an analysis that is beneficial to public safety and genuinely responsible for the long term.</p>
+<p>First, we know that complex systems are inevitably unreliable, no matter who builds them.</p>
+<p>Let us take the former high-speed rail accident as an example: complex electrical signals and network systems will always, due to human or non-human causes, lead to system-level loss of control or accidents.</p>
+<p>Simply put: for security, all systems have vulnerabilities. More professionally: Turing-complete software systems cannot be proven absolutely correct. And intelligent vehicles and intelligent electrical systems certainly contain Turing-complete software systems: including intelligent systems used by astronauts like SpaceX—there was once a space shuttle worth billions of dollars that crashed because a single equals sign was omitted in a calculation expression, and 7 astronauts died. That&rsquo;s right, it happened in the United States.</p>
+<p>After the Wenzhou high-speed rail accident occurred, as a programmer without a work permit, I felt very uneasy inside. It was said that the cause was a signal system failure caused by BUGs (program errors) in systems developed by certain programmers without permits.</p>
+<p>Of course, there&rsquo;s no need now for all this &ldquo;allegedly&rdquo; or &ldquo;reportedly&rdquo; — &ldquo;reportedly&rdquo; usually just means &ldquo;rumor.&rdquo; What I want to say here is that whenever various accidents happen, all kinds of statements always come out as analysis. They aren&rsquo;t necessarily correct, but they represent certain people&rsquo;s views.</p>
+<p>A certain B-brand airplane&rsquo;s software system went out of control due to a sensor problem, and here the pilot&rsquo;s authority was inferior to that of the software system. Then everyone knows what happened: quite a few people died, and that model of aircraft was grounded for a long time.</p>
+<p>So I think: if software is so important, why not pay more attention to safety? Investing more in cybersecurity, software security, and system security will always bring greater reliability and brand praise.</p>
+<p>Having given so many examples and told so many stories of accidents, how then should we analyze the cause of this smart-car accident?</p>
+<p>An intelligent system is bound to be a complex system — even a distributed, networked, enormous system. This is certain and beyond doubt.</p>
+<p>So when an accident happens, there will always be hearsay saying that the smart car&rsquo;s official personnel showed from backend data: there was no braking record at all, the accelerator was floored the whole time. That was the case with the Chaozhou accident, and also with the smart-car loss-of-control incident in Jiangsu and Zhejiang a few days ago, where the car only stopped by scraping against the roadside guardrail.</p>
+<p>What I want to say is: the server&rsquo;s backend data is not necessarily credible, and there are many reasons why it isn&rsquo;t credible.</p>
+<ol>
+<li>
+<p>It is not to say that official programmers are untrustworthy.</p>
+</li>
+<li>
+<p>It is not to say that official network service programs are untrustworthy.</p>
+</li>
+<li>
+<p>It is not to say that the intelligent operating system and autonomous driving system of official smart cars are untrustworthy.</p>
+</li>
+<li>
+<p>It is not to say that official intelligent systems will definitely be attacked by hackers.</p>
+</li>
+<li>
+<p>It is not to say that official intelligent systems will definitely be interfered with by certain signals (I mean sensor and non-sensor signals).</p>
+</li>
+<li>
+<p>It is not to say that the braking system of official smart cars is not intelligent enough.</p>
+</li>
+<li>
+<p>It is not to say that mechanical devices are necessarily trustworthy (sensors are also mechanical systems).</p>
+</li>
+<li>
+<p>It is not to say that smart cars lack black technology similar to an aircraft black box.</p>
+</li>
+</ol>
+<p>What I want to say is: only with black technology similar to a “black box” can it possibly be more trustworthy.</p>
+<p>So, when a certain B-brand aircraft crashes, doesn&rsquo;t the investigation of the cause have to rely entirely on the black box?</p>
+<p>Is backend data untrustworthy? Not necessarily untrustworthy, but it cannot be fully trusted. Because backend data is obtained through insecure wireless network channels.</p>
+<p>There are many reasons. For example, in the Russia-Ukraine conflict, it is said that a certain country&rsquo;s drone technology was copied from the United States. The reason is that the radio signals of U.S. military reconnaissance drones were interfered with and then completely captured by a certain country&rsquo;s military.</p>
+<p>Although the safety level of a certain Tesla&rsquo;s smart cars is not necessarily lower than that of the U.S. military, they will also be, and can also be, interfered with by electrical signals. This is absolute and certain.</p>
+<p>So the chairman of 360 once said to the founder of a certain &ldquo;La&rdquo; company face to face: your smart car system is not secure, our programmers have already hacked into it. Well then: hacked in. And after that, the founder of that &ldquo;La&rdquo; company never paid attention to the 360 chairman again!!!
+Their conflict is a small matter.</p>
+<p>When it comes to security, someone always has to step up and point out, oh, so it turns out you&rsquo;re not wearing the clothes of us ordinary people—you&rsquo;re wearing an invisible, transparent, stainless-steel-alloy suit!</p>
+<p>The untrustworthiness of wireless network channels is a big problem. It is a potential cause capable of making smart cars lose control.</p>
+<p>But that&rsquo;s not all—problems can also arise in the smart system itself.</p>
+<p>A smart system is bound to be complex, especially one with remote network control. So Google&rsquo;s Android system is capable of doing evil. The domestic HarmonyOS system recently added 20 million lines of code—what does that mean? Take a Word document as an example: it can only hold 50 pages, and if you print it all out, that&rsquo;s 400,000 pages. A relatively thick ordinary book of ours is about 1,000 pages, which means that printed out, it would fill roughly 4 million books of 1,000 pages each. If each person writes 10 books of 1,000 pages a year, it would take about 400,000 people a year to write 20 million lines of code.</p>
+<p>Writing code is simple, but finding code vulnerabilities is not easy. First of all, to read through all 20 million lines of code completely—I think most people couldn&rsquo;t do it in 100 lifetimes. Let alone find vulnerabilities.</p>
+<p>Someone will surely argue here: a 20-million-line smart system is rare, isn&rsquo;t it?</p>
+<p>The world-popular Linux system (Google&rsquo;s Android system is built on top of it) is estimated to have accumulated 1 billion lines of code. Linux is installed on everyone&rsquo;s smartphone (Apple phones are modified Unix-like systems, and their line count is not low either).</p>
+<p>So most intelligent systems are complex systems.</p>
+<p>Complex systems are not necessarily insecure—they just have vulnerabilities. And indeed, 0day vulnerabilities—as cloud server operators, Amazon and the various domestic clouds must be patching the operations of intelligent systems all day long.   Why? Because there are quite a few vulnerabilities.</p>
+<p>Since intelligent systems are insecure, can we just not use them? That&rsquo;s a good question. What I want to say is: if you can avoid using them, then don&rsquo;t.</p>
+<p>So the contradiction between Russia and Ukraine lies in: &ldquo;Russia uses vacuum-tube weapons, with no intelligent systems&rdquo; (rumors stop with the wise). Ukraine uses Western-style weapons systems, with a large number of complex networked, intelligent, distributed, APP-based, decentralized intelligent systems for reporting enemy movements.  As for the current state of the war, I estimate many people have been following it: Russia has increased its troops, and the fighting is fierce.</p>
+<p>Intelligent systems can be used both for smart cars and for war—this is the lesson of the Russia-Ukraine war.</p>
+<p>Not only that, civilian electronic chips (such as MCUs—a certain D-brand manufacturer claims it can independently produce most automotive-grade chips—which is a feat) can also be used in complex intelligent weapons such as missiles. That&rsquo;s why when Russia retreated, what they carried off were refrigerators, because refrigerators contain MCU chips that can be used to manufacture precision-guided weapons equipped with intelligent systems.</p>
+<p>As for what the security guru dressed in red said—that a certain &ldquo;Tesla&rdquo; smart car has vulnerabilities and can be hacked—I believe it. After all, no intelligent system exists without vulnerabilities.</p>
+<p>That being the case, it&rsquo;s hardly surprising that intelligent systems are riddled with vulnerabilities and that the braking system could be affected.</p>
+<p>Today&rsquo;s smart cars all run autonomous driving systems with neural networks far more complex than Linux or Android. This is 10,000 times more complex than a certain &ldquo;Boeing&rdquo; aircraft&rsquo;s autonomous flight system: in the sky there are no roadblocks, no traffic lights, no pedestrians jaywalking, no electric bikes weaving left and right, no potholed roads that might collapse, and no various barriers set up for road construction—and the pilot still earns millions a year.</p>
+<p>Even complex mechanical aircraft costing hundreds of millions of dollars can lose control and suffer autonomous system accidents, let alone smart electric cars costing only a few hundred thousand yuan and equipped with complex autonomous driving systems.</p>
+<p>Having said all this, network servers and communication channels may be attacked, and the intelligent systems of smart cars are also full of potential vulnerabilities. So how can safety be ensured?</p>
+<p>I am not a mechanical engineer and cannot offer mechanical safety advice. But when it comes to intelligent systems, cybersecurity, and smart host security, I can still offer some advice that is a bit more professional than that of an ordinary person.</p>
+<p>First, make sure there are logs.</p>
+<p>Indeed, the official staff of a certain &ldquo;Tesla&rdquo; said there is backend data, and the backend data shows there was no braking—the accelerator was pressed to the floor.</p>
+<p>Right—a professional truck driver could mistake the accelerator for the brake and keep pressing it without ever letting go.</p>
+<p>If it doesn&rsquo;t get released, there&rsquo;s a problem. Whoever brakes and finds no response would keep pressing it all the way down and never let go (it&rsquo;s very hard to keep pressing it to the floor for several minutes without releasing), unless they&rsquo;ve lost their mind. But the police said the driver was not on drugs or drunk.</p>
+<p>This logically rules out the possibility that a normally behaving experienced driver would have kept the accelerator pressed to the floor without ever releasing it.</p>
+<p>If it wasn&rsquo;t a person holding down the accelerator, what could the possible cause be?</p>
+<p>Simple: the accelerator doesn&rsquo;t necessarily need a person pressing it for the behavior of &ldquo;accelerator pressed to the floor&rdquo; to occur.</p>
+<p>Because besides a person, there&rsquo;s also the autonomous driving system. Even if the autonomous driving system never issued such a command, it could also be caused by electrical signal interference. There are too many possible causes. Although an electric smart car may appear to have fewer components than a mechanical gasoline car, the complex distributed system modules that build the intelligent system are definitely far more numerous than those of an ordinary car.</p>
+<p>If Tesla&rsquo;s backend data is correct, the smart car&rsquo;s intelligent system is also correct, and the driver is fine too, then what is the problem?</p>
+<p>That&rsquo;s why the police said it was a loss-of-control accident. I think this definition of &ldquo;loss of control&rdquo; is very clear—it means it was not caused by a human.</p>
+<p>The &ldquo;human&rdquo; mentioned here means both that the driver would not have caused the accident intentionally, and that Tesla would not deliberately make the smart car have an accident.</p>
+<p>If it&rsquo;s not human-caused, then it&rsquo;s non-human-caused.</p>
+<p>Regarding smart cars&rsquo; neural-network autonomous driving systems, I told the founder and CEO of a well-known industry media consulting firm long ago that autonomous driving would become popular within 5 years.</p>
+<p>Sure enough, in 2022, today&rsquo;s smart cars cannot do without autonomous driving.</p>
+<p>Intelligent autonomous driving—as an algorithm engineer who is also a security architect and a coder (the &ldquo;coder&rdquo; as in migrant worker)—I drive this kind of smart autonomous car every day. And the moment I leave the parking lot, I always turn on L2-level autonomous driving. No other reason—it saves worry and hassle.</p>
+<p>Driving tens of kilometers, nearly a hundred kilometers, to and from work every day, it saves a lot of energy.</p>
+<p>But ever since a small autonomous driving accident happened less than a month after I bought the car, my hands have never left the steering wheel again, and my eyes are always fixed on the road conditions, never distracted in the slightest—even when I&rsquo;m listening to Q-version high-definition music on the Dynaudio sound system with fairly decent sound quality.</p>
+<p>The cause of the accident was simple: at a speed of less than 10 km/h, the autonomous car drove straight into a slowly moving taxi that suddenly popped out. I still feel apologetic toward that taxi driver. It was my excessive trust in autonomous driving that led to the scrape. Fortunately, no one was hurt—it only cost the other party half a day of repair time and ruined their mood for a day.</p>
+<p>Because of this accident, although I turn on autonomous driving every day the moment I leave, I absolutely dare not completely hand the steering wheel over to the L2-level autonomous driving smart system without watching the road conditions.</p>
+<p>No other reason—I use it to save the effort of pressing the brake, pressing the accelerator pedal, pressing the throttle (well, I&rsquo;ll expose it then: it&rsquo;s the strongest hybrid system in history, a certain D-brand, certain H-model, certain M-suffix 4.7s 0-100km/h plug-in hybrid smart car that can get a green plate everywhere except Shanghai).</p>
+<p>Autonomous driving in smart cars really is a godsend—it saves worry, saves effort, and is safe and reliable.</p>
+<p>Of course, this only applies when your attention is not distracted, there are no ghost jaywalkers, and you are only following a car——and when following a car, maintain a safe distance, leaving enough time and distance for the intelligent system to brake automatically——in short, people who understand a bit about computer program algorithms will probably find it easier to operate such intelligent autonomous vehicles. Unreasonable and irrational people are not advised to use autonomous driving mode, because it is currently not intelligent enough. If you lose your temper at or ignore a car that is not intelligent enough, problems can easily arise.
+Let me tell everyone a fact based on my own experience driving an intelligent autonomous vehicle:</p>
+<p>In a car with intelligent autonomous driving, the accelerator and brakes can be controlled by an intelligent system with a neural network. Otherwise, it would be impossible to brake automatically or press the accelerator automatically.</p>
+<p>Judging from this accident involving an intelligent vehicle in Chaozhou, regardless of the cause, after the car went out of control, in all likelihood the &ldquo;autonomous driving&rdquo; program logic was &ldquo;passively&rdquo; activated.</p>
+<p>Whether that is the case must be checked against the logs!</p>
+<p>Furthermore, although there is backend data (network logs——transmitted over wireless networks, through a distributed decentralized network system involving wireless communication base stations, satellites, optical fibers, broadband, routers, cloud service providers, servers, and so on), it is not necessarily completely trustworthy.</p>
+<p>Based on my past work experience in security at a major domestic factory, network logs may also be incomplete, have omissions, be missing, contain errors, be modified, be mishandled, or be cleaned up.</p>
+<p>Of course, incomplete network logs may fail to record certain events, which means the network logs may not be able to faithfully reconstruct what actually happened.</p>
+<p>Some will surely ask: since the logs are incomplete, is it still possible to obtain the full set of logs?</p>
+<p>The reason the logs are incomplete is simple: it comes down to cost.</p>
+<p>Whether it is the wireless network communication of smart cars or the network logs stored on servers, both transmission and storage require substantial costs. If the network logs were made complete (especially the real-time road-condition sensor data—including the image-recognition-based autonomous driving algorithms adopted by a certain Tesla; can the network speed keep up, and even if it can, who pays the bandwidth fees and network storage fees? Whether they can afford it, and whether it is expensive, are all practical issues that must be considered).</p>
+<p>Therefore, from an economic perspective, for this accident or future accidents involving smart cars, it is impossible to obtain the full set of smart car operation log data.</p>
+<p>Having said that, I think there is no need to get hung up on the conclusion from the backend data (network logs) on a certain Tesla&rsquo;s servers that the accelerator was floored and the brake was never pressed. What matters more is how to &ldquo;use limited logs to reflect the truth&rdquo;—that is the important thing.</p>
+<p>If the truth reflected by the backend data is incorrect, then is there any better approach?</p>
+<p>The approach is simple: we still have to look at the logs.</p>
+<p>Since the backend data (network logs) may not be trustworthy (or rather, only represents a truth with missing information), then it&rsquo;s simple. Don&rsquo;t look at the network logs—look at the host logs—That is the smart host logs retained in the intelligent vehicle.</p>
+<p>That is why the police statement said: a third-party testing agency will be invited to conduct inspections and verify the true cause of the accident.</p>
+<p>At this point, you should understand my view: logs are certainly an effective means of reflecting the truth, but for various reasons, logs are not always complete, so it is necessary to combine log data from multiple sources for organization and analysis.</p>
+<p>At present, the police are already doing this.</p>
+<p>For example, the surveillance videos and photos seen in various reports online are all methods of cross-analyzing the cause of the accident. However, these are only supporting evidence. The best approach is still to obtain the logs from the host and then conduct further objective third-party analysis.</p>
+<p>Here I give a thumbs-up to the aviation industry, which has recently been struggling to survive because of the pandemic. They established the black box mechanism based on flight logs very early on, and it is certainly governed by high-level international safety norms and safety standards.</p>
+<p>By comparison, intelligent vehicles with complex autonomous driving capabilities are still somewhat far from truly professional, safety-compliant, international-standard safety. I believe that in order to better enable ordinary people to obtain affordable, high-performance, safe and reliable intelligent autonomous vehicles, the manufacturers involved in production and design going forward should not evade problems and should establish industry norms that are more credible, safe and reliable. Only in this way can consumers be better protected and a safety barrier be established for brands to operate safely over the long term.</p>
+<p>So what is the conclusion: safety depends on logs?</p>
+<p>Well, investigating accidents really does depend on operation logs capable of restoring the truth. Although these operation logs may not necessarily be comprehensive or accurate.But you can&rsquo;t just leave it at that—you can&rsquo;t guess blindly like an ordinary person.</p>
+<p>As it happens, with logs, even an ordinary person can transform into a professional detective. Isn&rsquo;t that the premise of many cop-and-robber movies—that the police crack cases mainly by relying on the surveillance video logs at intersections?</p>
+<p>There are many types of logs: host (local machine) logs, network logs, and third-party monitoring logs (such as surveillance cameras).</p>
+<p>It&rsquo;s also possible for both host logs and network logs to be untrustworthy. That&rsquo;s because the logs weren&rsquo;t fully recorded (for economic reasons or due to insufficient storage space).</p>
+<p>In such cases, you must rely on third-party monitoring logs for cross-comparison.</p>
+<p>Take a simple example: the national Cybersecurity Law stipulates that all entities providing network services must deploy their servers domestically. This is a regulatory measure for the sake of consumers and national security.</p>
+<p>If a certain &ldquo;La&rdquo;&rsquo;s cloud servers are deployed domestically, then it&rsquo;s simple. Checking whether database logs have been deleted is easy—regulators can have the cloud service provider cooperate, examine the data backups in the database logs, and by comparing the data, determine whether a human-caused deletion or tampering of backend log data has occurred (certain SaaS cloud software vendors like a certain &ldquo;Meng,&rdquo; including the poorly reputed a certain &ldquo;Du,&rdquo; have all had incidents of programmers deleting or altering databases—this is a criminal offense under criminal law, so programmers from an agricultural background must absolutely never do such things).</p>
+<p>In addition to comparing server backup data, there&rsquo;s also cross-comparison of host logs: the reason the police need third-party testing agencies here is to ensure credibility—the brand involved in the incident must not be allowed to participate.</p>
+<p>There are many types of host logs, and the logs from neural network-based autonomous driving are the hardest to understand. It would be best if the programmers who developed the system did this work, because with most current autonomous driving neural network algorithms, even the programmers who developed the algorithms sometimes cannot understand the algorithm results.</p>
+<p>This leads to many problems. The parameter networks generated by algorithm modeling may also be large tables with millions or tens of millions of parameters, making them very difficult to understand, let alone interpret the logs.</p>
+<p>Nine times out of ten, I think the logs on the host are also incomplete. This is precisely because the in-vehicle system is too complex——the operating system, intelligent driving system, and sensor system are all complex and may not necessarily be able to produce comprehensive full-volume logs that can be analyzed.</p>
+<p>Since we cannot rely entirely on network logs, and host logs are also incomplete, what should we do?</p>
+<p>The wisdom of the masses is inexhaustible. I think the most valuable difficult point is this: a green-plate new energy vehicle produced by a certain D placed a camera similar to a dashcam at the brake and accelerator positions. Since then, a certain D&rsquo;s in-vehicle system has been very safe.</p>
+<p>This brings out the importance of third-party security logs!</p>
+<p>A dashcam, as a third-party-like system that, apart from power supply, does not have deep associations with the complex host system, can provide credibility similar to that of a third-party testing institution in accident reconstruction and in revealing the true causes and facts in brake-to-accelerator incidents.</p>
+<p>Third-party log recorders and third-party testing bring the truth and bring credibility to accident handling results!</p>
+<p>This has already been proven in the application of black boxes in the aviation industry.</p>
+<p>Furthermore, in a certain Tesla runaway incident where the vehicle reached a speed of over 190 km/h, the driver ultimately survived, though the front of the car was severely damaged. I believe that if there were host/vehicle infotainment logs, an automotive black box, and third-party logs (similar to industry recorders), and these were read and the truth reconstructed by a third-party inspection agency according to standard security industry logging specifications, then determining the cause of the accident would be simple and clear.</p>
+<p>No wild guesses, no logical analysis involving incomplete information, distorted information, or rumors—only rough but universally credible conclusions derived from data log analysis.</p>
+<p>Once again, I wish all those unfortunate in accidents well, and a speedy recovery! May there be no more accidents in this world!</p>
+<p>Written in China, November 14, 2022</p>
+<p>Source: Contributed by Guyuanying</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/6997.html"><span>← Newer</span>Twitter restores Trump&#39;s account.</a>
+  <a class="post-nav-link post-nav-right" href="../archives/6999.html"><span>Older →</span>Liu Qiangdong issues a letter to all employees: JD.com executives take a 10%–20% pay cut.</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6853.html">Hackers Peddle Massive Amounts of Chinese Citizen Data Online</a><span>→</span></li>
+    <li><a href="../archives/6021.html">Microsoft GitHub Suspected of Man-in-the-Middle Attack</a><span>→</span></li>
+    <li><a href="../archives/5413.html">Comparison of Two-Step Verification and SMS Verification Code Security</a><span>→</span></li>
+    <li><a href="../archives/4974.html">How to Prevent the New Ransomware &#34;EternalBlue&#34;</a><span>→</span></li>
+    <li><a href="../archives/4973.html">Experts advise against paying ransomware</a><span>→</span></li>
+    <li><a href="../archives/4946.html">Detection and Defense Methods for Botnets</a><span>→</span></li>
+    <li><a href="../archives/4923.html">What are the black-market industrial chains in China&#39;s Internet?</a><span>→</span></li>
+    <li><a href="../archives/4732.html">What to do with Alipay and WeChat after your phone is lost</a><span>→</span></li>
+    <li><a href="../archives/4577.html">The past and present of &#34;Dark Ghost&#34; (alias DCM)</a><span>→</span></li>
+    <li><a href="../archives/4576.html">A Case of SIM Swap Attack on WeChat Bank Cards</a><span>→</span></li>
+    <li><a href="../archives/4403.html">An In-Depth Analysis of Data Loss Prevention (DLP) Technology</a><span>→</span></li>
+    <li><a href="../archives/4368.html">Analysis and Protection of a New Cisco Router Backdoor</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

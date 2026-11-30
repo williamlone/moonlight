@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In the era of cloud computing, cloud hosts are popular among enterprises and developers for their scalability, low price, and security and reliability. All the …">
+  <meta name="author" content="William Long">
+  <title>The difference between cloud servers and VPS | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/5429.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The difference between cloud servers and VPS | Moonlight Blog">
+  <meta property="og:description" content="In the era of cloud computing, cloud hosts are popular among enterprises and developers for their scalability, low price, and security and reliability. All the …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/5429.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The difference between cloud servers and VPS</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>The difference between cloud servers and VPS</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2018-08-13">August 13, 2018</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In the era of cloud computing, cloud hosts are popular among enterprises and developers for their scalability, low price, and security and reliability. All the major IDC companies have launched cloud server (cloud host) products, some even cheaper than VPS hosts, which leaves many webmasters confused and lost in the clouds. Some enterprises, when building their websites, see that VPS hosts are expensive and assume that cloud servers (cloud hosts) are inferior to VPS hosts—but that is wrong. Still, basically all individual webmasters know and understand the benefits and advantages of cloud servers (cloud hosts). The difference between cloud servers (cloud hosts) and VPS hosts is not that great, and many people have not figured out the essential difference. Simply put, a cloud server (cloud host) is similar to a more advanced VPS host product, because a cloud server (cloud host) is built on a server cluster; a cloud host supports online upgrades, and in theory, as long as the resource pool is sufficient, the performance of the cloud host itself can be scaled infinitely.</p>
+<p>The initial construction cost of cloud hosts (cloud servers) is higher: IDC companies need to invest several million yuan or more to build a cloud host platform. However, once the cloud computing platform is set up, the cost of provisioning cloud hosts also drops—this is why cloud hosts (cloud servers) are cheaper than VPS hosts. Idle resources are idle anyway; with so much redundant capacity, provisioning a cloud host (cloud server) takes only a few minutes, and online upgrades and maintenance can be done at any time. To help users better identify and choose cloud hosts (cloud servers), the following sections explain VPS and cloud hosts (cloud servers) in detail.</p>
+<p>I. Introduction to VPS:</p>
+<p>VPS (Virtual Private Server) uses operating system virtualization technology to partition a single server into multiple virtual dedicated servers. This high-quality service is essentially a flexible allocation of server resources in different ways, enabling each virtualized server to have different resources and meet the needs of various high-end users. The technologies for implementing VPS fall into container technology and virtualization technology. In a container or virtual machine, each VPS can be assigned an independent public IP address and an independent operating system, achieving isolation of disk space, memory, CPU resources, processes and system configurations among different VPSs, and simulating for users and applications the experience of &ldquo;exclusively&rdquo; using computing resources. A VPS can, like a dedicated server, reinstall the operating system, install programs, and restart the server independently. VPS provides users with the freedom to manage configurations, and can be used for enterprise virtualization as well as for IDC resource leasing.</p>
+<p>VPS does not provide true Root access, nor does it offer physical isolation, so it cannot satisfy more demanding applications. It is better suited to providing website space for small and medium-sized enterprises, small portal websites, personal studios, and SOHO users. VPS costs are relatively low, but service quality often lacks guarantees. When a user&rsquo;s website or host application has requirements for performance and reliability, VPS is usually unable to satisfy them well.</p>
+<p>II. Introduction to Cloud Servers (Cloud Hosts):</p>
+<p>Cloud computing servers (also known as cloud servers or cloud hosts) adopt hardware virtualization technology within a server cluster. Each user exclusively occupies host resources, so resource contention between users does not occur, and cloud hosts have good isolation features, meaning all users&rsquo; hosts will not affect one another. Cloud hosts provide independent operating systems, underlying RAID protection, built-in protection against ARP spoofing and IP spoofing, and distributed deployment that can mitigate DDoS attacks. Users can flexibly choose their operating system and software and update patches at any time; a built-in KVM (Console) allows cloud hosts to be managed through a web page.</p>
+<p>In addition, elasticity and a reasonable billing method are the two major characteristics of cloud hosts. Elasticity means you can increase or decrease configurations at any time according to your needs, and for cost calculation, users can also choose billing by traffic or by bandwidth, allowing them to establish the most economical payment plan based on their own website.</p>
+<p>In terms of cost, the initial platform construction cost of cloud hosts is relatively large, while the later provisioning, upgrading and maintenance of cloud hosts are very convenient and cost-effective. IDC companies need to invest several million or more in funds to build a cloud host platform. Once the cloud computing platform is set up, the cost of provisioning cloud hosts will decrease, which is why cloud hosts are cheaper than VPS hosts. Provisioning a cloud host takes only a few minutes, and online upgrades and maintenance can be performed at any time.</p>
+<p>III. Analysis: For example, suppose you want to back up files from your local machine to the Internet. You can use shared hosting and upload the files to a certain server; you can also use a cloud host and, through some form of interface, upload them to the cloud.</p>
+<p>In other words, shared hosting users directly face a specific server, while cloud hosting users directly face a network interface and cannot see the inside of the server.
+A simple analogy is that you can rent a safe deposit box numbered &ldquo;8888&rdquo; from a bank (shared hosting), or you can hand your valuables directly to a safekeeping company (cloud hosting) and let them keep them. Products such as Google Gmail, FaceBook, Twitter, Flickr, Pinterest, and Instagram can all be regarded as services based on &ldquo;cloud hosting.&rdquo;</p>
+<p>IV. Conclusion: Since it is concluded that the difference between cloud hosting (cloud servers) and VPS is basically not very significant and their functions are basically the same, it can be simply understood that cloud hosting (cloud servers) is similar to a more advanced VPS hosting product, because cloud hosting is built on server clusters and supports online upgrades. Theoretically, as long as the resource pool is sufficient, the performance of the cloud hosting itself can be scaled infinitely.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/hosting.html" rel="tag">Hosting</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/5428.html"><span>← Newer</span>Tencent WeGame stops selling &#34;Monster Hunter: World&#34;</a>
+  <a class="post-nav-link post-nav-right" href="../archives/5430.html"><span>Older →</span>Ele.me CEO Wang Lei personally delivers takeout</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4324.html">Free Tools for Accelerating Overseas Websites and Defending Against Attacks</a><span>→</span></li>
+    <li><a href="../archives/4163.html">A Guide to Choosing a Website on a Dedicated Server</a><span>→</span></li>
+    <li><a href="../archives/4162.html">Website backup methods on virtual hosting</a><span>→</span></li>
+    <li><a href="../archives/4106.html">Cloud Host Environment Setup Tutorial: Building an All-in-One Host</a><span>→</span></li>
+    <li><a href="../archives/4017.html">What are the advantages of cloud hosting?</a><span>→</span></li>
+    <li><a href="../archives/3929.html">Comparison of Domestic and Foreign Virtual Hosting</a><span>→</span></li>
+    <li><a href="../archives/2377.html">Free hosting: is it really free?</a><span>→</span></li>
+    <li><a href="../archives/1323.html">A Trick for Lowering DreamHost CPU Minutes</a><span>→</span></li>
+    <li><a href="../archives/1317.html">Resolving DreamHost&#39;s CPU Resource Limits</a><span>→</span></li>
+    <li><a href="../archives/1312.html">A Guide to Buying Foreign Virtual Hosting</a><span>→</span></li>
+    <li><a href="../archives/1301.html">Overselling of Overseas Web Hosting</a><span>→</span></li>
+    <li><a href="../archives/1279.html">Five Tips for Remotely Managing Windows Servers</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

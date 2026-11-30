@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Today, I finally got a look at a “super thug” in China&rsquo;s internet sector.
+It started when I discovered this morning that all my RSS readers were unable to …">
+  <meta name="author" content="William Long">
+  <title>Telecom Caught Tampering with Website Content via Routers | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/591.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Telecom Caught Tampering with Website Content via Routers | Moonlight Blog">
+  <meta property="og:description" content="Today, I finally got a look at a “super thug” in China&rsquo;s internet sector.
+It started when I discovered this morning that all my RSS readers were unable to …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/591.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Telecom Caught Tampering with Website Content via Routers</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Telecom Caught Tampering with Website Content via Routers</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-08-11">August 11, 2006</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Today, I finally got a look at a “super thug” in China&rsquo;s internet sector.</p>
+<p>It started when I discovered this morning that <a href="https://www.williamlong.info/weibo/archives/13.html" target="_blank" rel="noopener noreferrer">all my RSS readers were unable to get the Feed content for my blog</a>
+, yet browsing the site myself I noticed nothing unusual. To find the cause, I used the RSS validation tool recommended by Feedburner, <a href="http://feedvalidator.org/check.cgi?url=http%3A%2F%2Fwilliamlong.info%2Frss.xml" target="_blank" rel="noopener noreferrer">Feed Validator</a>
+, to check my Feed link. To my surprise, I found that my file had actually been tampered with. The file actually read as follows:</p>
+<html><body><script language=javascript>document.cookie = "\_\_fwsignature\_\_=jdfw5cac9ac2";window.location = "/rss.xml";</script></body></html>
+<p>How can this be explained? I checked the content on my own server myself, and there was absolutely nothing wrong. After testing with some other programs, I found that when browsing any page of my site, the content read out was all code similar to the above, yet checking the files on the server showed nothing unusual. This code had been forcibly added. When I set IE&rsquo;s “Internet security level” to High and disabled JavaScript, I found I could not browse my blog at all; viewing the source showed the code above. Because JavaScript was disabled, no redirect took place. To confirm the problem was not with my site, I logged into the server and accessed it with IE—no problem at all; I also opened a new site on port 8080, and again there was no problem. It seemed the problem lay with port 80. Some router had modified my page code. I suspect telecom may have installed a hijacking device on a router, hijacked our HTTP sessions, and sent the code above back as a response packet to clients, causing the malicious code modification.</p>
+<p>This code is extremely malicious. First, it rendered all Feeds on my site invalid because of syntax errors, so no RSS reader could update their content. Second, it prevented search engines from continuing to index and include my site. Third, it secretly wrote a Cookie onto users&rsquo; clients, very likely with malicious functionality. Finally, the whole point of tampering with my site&rsquo;s code was presumably to add malicious pop-up ads or even Trojan viruses to my site. I spend several thousand yuan every year to colocate my server in your telecom data center—is this the kind of thing telecom wants to do for us? You thug bosses at the telecom bureau, if you want to run ads, you don&rsquo;t have to behave like such thugs, do you?</p>
+<p><img src="https://static.williamlong.org/upload/591_3.jpg" alt="Google Index Cleared—A Bolt from the Blue" loading="lazy">
+</p>
+<p>The image above shows that the home page of my Google Maps blog had been deleted from Google&rsquo;s index on August 9, leaving it empty. What a bolt from the blue.</p>
+<p>For now I have been forced to move all websites from my Shanghai server to my Guangdong server, and then go and negotiate with them. When I called the Shanghai data center in the afternoon, they actually told me that routers were not under their management but under the management of “higher-ups”. Can routers managed by “higher-ups” just have malicious code added to them at will? What kind of damn logic is that?</p>
+<p>At present, in order to preserve evidence, I have migrated <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+ to the Guangdong server, while williamlong.info remains in Shanghai. By checking the RSS content on both sides through the Feed validity verification page, one can obtain damning evidence of the telecom bureau&rsquo;s wrongdoing.</p>
+<p><code>http://feedvalidator.org/check.cgi?url=http://williamlong.info/rss.xml</code></p>
+<p>The image below is evidence of the thuggish telecom tampering with my website via a router. Because they changed my rss.xml file into a piece of potentially threatening code, my rss.xml could not pass feed validity verification, so all RSS readers were unable to fetch my Feed content, forcing me to move my blog to another server.</p>
+<p><img src="https://static.williamlong.org/upload/591_1.jpg" alt="Evidence of Telecom&rsquo;s Misconduct" loading="lazy">
+</p>
+<p><code>http://feedvalidator.org/check.cgi?url=https://www.williamlong.info/rss.xml</code></p>
+<p>Here are the results obtained after my migration using the verification above. We can see that feedvalidator can obtain the correct contents of the rss.xml page. This proves that the routers on the Guangdong side have not yet been equipped with this kind of malicious code.</p>
+<p><img src="https://static.williamlong.org/upload/591_2.jpg" alt="Evidence of Telecom&rsquo;s Misconduct" loading="lazy">
+</p>
+<p>What I don&rsquo;t understand is this: I paid thousands of yuan to host my own server, so why do unscrupulous telecom profiteers still have to use such despicable and dirty methods to add advertising code to my website, seriously affecting how it runs? When I called to complain, they actually said the routers weren&rsquo;t under their control. So shameless—have dogs eaten their consciences?</p>
+<p>In the past, when <a href="https://www.williamlong.info/archives/439.html" target="_blank" rel="noopener noreferrer">the telecom bureau tampered with IE clients via routers to make ads pop up indiscriminately</a>
+, we could still put up with it; after all, telecom pop-ups didn&rsquo;t appear every time. But now telecom is directly and brazenly tampering with the code on servers. Is there no law left at all? This is truly a monk under an umbrella—no law and no heaven above. Isn&rsquo;t our country now advocating “civilized internet operation”? Why does a super thug like China Telecom still dare to offend in defiance of the campaign?</p>
+<p>Below is the list of routers my tracert passed through. That “thug” router should be one of these.</p>
+<p>tracert williamlong.info</p>
+<p>Tracing route to williamlong.info [61.151.239.212] over a maximum of 30 hops:</p>
+<p>  1     *        *        *     Request timed out.<br>
+  2    69 ms    65 ms    65 ms  58.60.19.81<br>
+  3    36 ms    35 ms    35 ms  59.40.49.110<br>
+  4    36 ms    35 ms    35 ms  58.60.24.49<br>
+  5    36 ms    35 ms    35 ms  202.97.64.18<br>
+  6    54 ms    53 ms    53 ms  202.97.41.233<br>
+  7    59 ms    57 ms    57 ms  202.97.35.29<br>
+  8    64 ms    63 ms    65 ms  61.152.81.46<br>
+  9    141 ms   159 ms   183 ms  61.152.81.102<br>
+ 10   144 ms   145 ms   143 ms  218.1.0.201<br>
+ 11   138 ms   139 ms   141 ms  218.1.1.33<br>
+ 12   147 ms   147 ms   149 ms  218.1.6.2<br>
+ 13   147 ms   149 ms   143 ms  218.1.6.70<br>
+ 14   147 ms   145 ms   145 ms  218.1.26.170<br>
+ 15   139 ms   139 ms   139 ms  61.151.239.212</p>
+<p>Update: After I stood my ground and argued my case forcefully, telecom finally corrected the routing error toward evening. I checked just now and the malicious code is gone from the website. I&rsquo;ll keep observing for a few more days; if it really is stable, I&rsquo;ll move the site back.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/telecom.html" rel="tag">Telecom</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/590.html"><span>← Newer</span>Tips for Using Google Blogsearch (Blog Search)</a>
+  <a class="post-nav-link post-nav-right" href="../archives/592.html"><span>Older →</span>A Handy Encoding Tip for Google Blogger</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6842.html">Use Shenzhen Telecom DNS with Caution</a><span>→</span></li>
+    <li><a href="../archives/5314.html">The Warnings and Lessons of the ZTE Incident</a><span>→</span></li>
+    <li><a href="../archives/4232.html">Why do broadband operators limit upstream bandwidth for home networks?</a><span>→</span></li>
+    <li><a href="../archives/4229.html">&#34;Traffic Monetization&#34; Has Great Potential</a><span>→</span></li>
+    <li><a href="../archives/4181.html">The ultimate technical means to prevent ISP HTTP hijacking</a><span>→</span></li>
+    <li><a href="../archives/4005.html">Comparison of 4G Applications from the Three Major Operators</a><span>→</span></li>
+    <li><a href="../archives/3737.html">Large-scale DNS resolution failure occurs in China</a><span>→</span></li>
+    <li><a href="../archives/3059.html">Large-scale network outage occurs in China</a><span>→</span></li>
+    <li><a href="../archives/2031.html">China Telecom Blocks Port 80 for ADSL Users</a><span>→</span></li>
+    <li><a href="../archives/1901.html">Methods to Solve China Telecom ADSL Shared Internet Access Restrictions</a><span>→</span></li>
+    <li><a href="../archives/1802.html">Large-scale network outage occurs in China</a><span>→</span></li>
+    <li><a href="../archives/1788.html">How to Deal with &#34;One-Ring&#34; Phone Scams</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

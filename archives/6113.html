@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ordinary phone users often have this need: to have their phone automatically turn on airplane mode while they sleep at night. First, it prevents them from being …">
+  <meta name="author" content="William Long">
+  <title>How to Set a Scheduled &#34;Auto Airplane Mode&#34; on iPhone | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/6113.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How to Set a Scheduled &#34;Auto Airplane Mode&#34; on iPhone | Moonlight Blog">
+  <meta property="og:description" content="Ordinary phone users often have this need: to have their phone automatically turn on airplane mode while they sleep at night. First, it prevents them from being …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/6113.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to Set a Scheduled &#34;Auto Airplane Mode&#34; on iPhone</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>How to Set a Scheduled &#34;Auto Airplane Mode&#34; on iPhone</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2020-06-26">June 26, 2020</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Ordinary phone users often have this need: to have their phone automatically turn on airplane mode while they sleep at night. First, it prevents them from being disturbed by incoming calls or messages during sleep; second, it prevents apps from secretly using data and running automatically at night; third, it prevents the phone from being attacked by hackers at night; and fourth, it saves phone battery power.</p>
+<p>Airplane mode refers to turning off the phone&rsquo;s communication module, which can disable the SIM card&rsquo;s signal transmitting and receiving device, making it impossible to make calls or send text messages, with no signal connection to base stations. It gets its name because the phone can still be used while on an airplane in this state. The phone&rsquo;s communication functions are suspended, with no connection to base stations, thereby avoiding interference with the normal operation of electronic equipment on aircraft caused by the transmission and reception of phone signals.</p>
+<p>For Android phones, this can generally be set in the system settings to automatically turn airplane mode on/off at specific times. But for iPhone, there is no direct way to set this, so here is an introduction to how to set up &ldquo;automatic airplane mode&rdquo; on an iPhone.</p>
+<p>Method 1: Automatically enable airplane mode at specific times</p>
+<p>Open the built-in &ldquo;Shortcuts&rdquo; app, tap &ldquo;Automation,&rdquo; tap &ldquo;Create Personal Automation,&rdquo; and create two automations.</p>
+<p>First automation: Select the &ldquo;Time of Day&rdquo; option, set a time to turn on airplane mode every day, tap &ldquo;Next,&rdquo; select &ldquo;Add Action,&rdquo; and search for &ldquo;Airplane Mode&rdquo;</p>
+<p>, select &ldquo;Set Airplane Mode,&rdquo; and choose to turn Airplane Mode &ldquo;On.&rdquo; Turn off the &ldquo;Ask Before Running&rdquo; option.
+Second automation: Select the &ldquo;Time of Day&rdquo; option, set a time each day to turn off Airplane Mode, tap &ldquo;Next,&rdquo; select &ldquo;Add Action,&rdquo; search for &ldquo;Airplane Mode,&rdquo; select &ldquo;Set Airplane Mode,&rdquo; and choose to turn Airplane Mode &ldquo;Off.&rdquo; Turn off the &ldquo;Ask Before Running&rdquo; option.</p>
+<p><img src="https://static.williamlong.org/upload/6113_4.jpg" alt="How to Set a Scheduled &lsquo;Auto Airplane Mode&rsquo; on iPhone" loading="lazy">
+</p>
+<p>With these two automations set up, your phone will automatically turn Airplane Mode on and off at specific times each day.</p>
+<p>Method 2: Automatic Airplane Mode via Do Not Disturb</p>
+<p>Open the built-in &ldquo;Shortcuts&rdquo; app, tap &ldquo;Automation,&rdquo; tap &ldquo;Create Personal Automation,&rdquo; and create two automations.</p>
+<p><img src="https://static.williamlong.org/upload/6113_1.jpg" alt="How to Set a Scheduled &lsquo;Auto Airplane Mode&rsquo; on iPhone" loading="lazy">
+</p>
+<p>First automation: Select the &ldquo;Do Not Disturb&rdquo; option, then set it so that when &ldquo;Do Not Disturb&rdquo; is turned on, add an &ldquo;Action,&rdquo; select &ldquo;Script,&rdquo; select &ldquo;Network&rdquo; - &ldquo;Set Airplane Mode,&rdquo; and choose to turn Airplane Mode &ldquo;on/off.&rdquo;</p>
+<p>Second automation: Select the &ldquo;Do Not Disturb&rdquo; option, then set it so that when &ldquo;Do Not Disturb&rdquo; is turned off, add an &ldquo;Action,&rdquo; select &ldquo;Script,&rdquo; select &ldquo;Network&rdquo; - &ldquo;Set Airplane Mode,&rdquo; and choose to turn Airplane Mode &ldquo;on/off.&rdquo;</p>
+<p><img src="https://static.williamlong.org/upload/6113_2.jpg" alt="How to Set a Scheduled &lsquo;Auto Airplane Mode&rsquo; on iPhone" loading="lazy">
+</p>
+<p>Finally, in &ldquo;Settings&rdquo; - &ldquo;Do Not Disturb,&rdquo; set the &quot;</p>
+<p>Set the &ldquo;Do Not Disturb&rdquo; time, for example 23:00-7:30. This way, the iPhone can automatically enable Airplane Mode at 23:00 and automatically disable Airplane Mode at 7:30.
+<img src="https://static.williamlong.org/upload/6113_3.jpg" alt="How to Set a Scheduled &lsquo;Automatic Airplane Mode&rsquo; on iPhone" loading="lazy">
+</p>
+<p>In addition to enabling Airplane Mode during this time period, Do Not Disturb will also be enabled. Note that after setting this up, if you manually enable &ldquo;Do Not Disturb&rdquo; as usual, &ldquo;Airplane Mode&rdquo; will also be automatically enabled, so you will need to manually turn off &ldquo;Airplane Mode&rdquo; as well. When turning off &ldquo;Do Not Disturb,&rdquo; you will also need to manually turn off &ldquo;Airplane Mode.&rdquo;</p>
+<p>The main benefits of enabling Airplane Mode on your phone are:</p>
+<ol>
+<li>Avoiding information interruptions</li>
+</ol>
+<p>As we all know, once Airplane Mode is enabled, WeChat messages, SMS, emails, and calls all fly away, and everything is instantly quiet~</p>
+<ol start="2">
+<li>Preventing unexpected charges</li>
+</ol>
+<p>Overseas roaming data can easily be used up in an instant. Alternatively, you can purchase a local data card or sign up for an international roaming plan.</p>
+<ol start="3">
+<li>Reducing radiation</li>
+</ol>
+<p>For friends who like to keep their phone nearby while sleeping, there is a sense of security, but radiation comes along with it.Either put your phone far away, or just turn on Airplane Mode.</p>
+<ol start="4">
+<li>Save battery power</li>
+</ol>
+<p>We usually assume that turning off the phone saves more power than standby mode, but in fact, turning it off consumes more power, because when you turn it back on, the data has to be activated all over again, which naturally uses more battery. By comparison, simply leaving it on standby consumes only a tiny bit of power.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/iphone.html" rel="tag">Iphone</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/6112.html"><span>← Newer</span>Airbnb denies &#34;almost losing all business&#34;</a>
+  <a class="post-nav-link post-nav-right" href="../archives/6114.html"><span>Older →</span>Facebook to Ban Hate Speech in Ads</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7005.html">Security Tips for Using iPhone Apps</a><span>→</span></li>
+    <li><a href="../archives/6472.html">A string of characters can crash an iPhone&#39;s WiFi</a><span>→</span></li>
+    <li><a href="../archives/5579.html">iPhone Battery Drains Fast: Because Rogue Apps Are Stealing Power</a><span>→</span></li>
+    <li><a href="../archives/5139.html">Tips for Quickly Sending Computer URLs and Text to an iPhone</a><span>→</span></li>
+    <li><a href="../archives/4908.html">How to disable in-app purchases on Apple iPhone</a><span>→</span></li>
+    <li><a href="../archives/4716.html">How to Prevent Spam Message Harassment on iPhone</a><span>→</span></li>
+    <li><a href="../archives/4513.html">iPhone Time Change Bricks Device</a><span>→</span></li>
+    <li><a href="../archives/4492.html">Four Features on Apple iPhone That Must Be Turned Off</a><span>→</span></li>
+    <li><a href="../archives/4425.html">Ten Tips for iPhone Buttons</a><span>→</span></li>
+    <li><a href="../archives/4412.html">Apple ID Setup Tutorial Guide</a><span>→</span></li>
+    <li><a href="../archives/4405.html">A Guide to Buying an iPhone in Hong Kong</a><span>→</span></li>
+    <li><a href="../archives/4385.html">iPhone Security Guide</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

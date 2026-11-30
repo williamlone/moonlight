@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Software developers typically use some form of encryption technology to protect their software from unauthorized use. In addition, software encryption is needed …">
+  <meta name="author" content="William Long">
+  <title>Current State and Development Trends of the Software Encryption Industry | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3214.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Current State and Development Trends of the Software Encryption Industry | Moonlight Blog">
+  <meta property="og:description" content="Software developers typically use some form of encryption technology to protect their software from unauthorized use. In addition, software encryption is needed …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3214.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Current State and Development Trends of the Software Encryption Industry</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Current State and Development Trends of the Software Encryption Industry</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-09-08">September 8, 2012</time>
+      <span aria-hidden="true">·</span>
+      10 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Software developers typically use some form of encryption technology to protect their software from unauthorized use. In addition, software encryption is needed to implement licensing based on purchased content, thereby maximizing sales profits.</p>
+<p>Software encryption technologies fall into hardware-based encryption and software-based encryption, depending on whether dedicated hardware devices are used. Hardware-based encryption means the encryption must be bound to a dedicated hardware device; currently the main hardware encryption method is the hardware key, commonly known as a dongle. Software-based encryption means encryption that does not require dedicated hardware devices, generally using a digital license bound to the software and hardware information of the terminal device, also known as an electronic authorization form.</p>
+<p>It is incorrect to simply assume that hardware-based encryption is more secure than software-based encryption, because software security involves many aspects, including the security of the encryption product, the design of the encryption policy, the application software itself, the operating system, drivers, hardware, data communications, and so on. It is a comprehensive technical domain, and whether it is secure cannot be judged simply from any single aspect.</p>
+<p>In foreign countries, electronic authorization and hardware keys have roughly equal market shares. Due to usage habits and historical reasons, hardware keys still hold a certain market share. However, the hardware key is a product of the era when networks were underdeveloped; it is a purely client-side technology lacking management and statistics functions, and the existence of the hardware also brings many inconveniences in production, logistics, driver installation, and other areas. Not only is the cost high, but it also cannot achieve networked distribution and sales of software, and it is gradually declining.</p>
+<p>Meanwhile, the development of electronic licensing can be said to be in full swing. Electronic license protection methods are increasingly integrating Internet technology, cloud computing technology, and SaaS concepts, making them not only more convenient to use and manage but also capable of achieving electronic software distribution, while aligning with today&rsquo;s green, low-carbon development philosophy. They show a strong tendency to replace dongles and monopolize the software encryption market. Well-known companies around the world, such as Microsoft, IBM, Autodesk, SIEMENS, and Adobe, all use electronic license software protection methods.</p>
+<p>In China, software developers have a relatively high rate of using dongles. Besides the same usage habits and historical continuity as abroad, there are two additional reasons:</p>
+<ol>
+<li>
+<p>Domestic vendors generally believe that dongles are more secure than electronic licenses.</p>
+</li>
+<li>
+<p>There are no available electronic license products in China, and foreign electronic license products are too expensive.</p>
+</li>
+</ol>
+<p>In fact, with the increasing improvement of the network environment, online activation is no longer a problem for most domestic users. Moreover, as mentioned earlier, the view that dongles are more secure than electronic licenses is one-sided and incorrect. From a practical perspective, dongles are more easily cracked through hardware copying, and a complete piracy industry chain has already formed. In contrast, electronic licensing methods cannot be copied because there is no hardware, and they require online activation and verification, so they actually provide very good protection.In addition, some domestic companies providing electronic licensing products have also emerged, and 2-3 of them will certainly grow and expand with the development of China&rsquo;s software industry.</p>
+<p>Therefore, the development trend of the software encryption industry is hardware-free, networked, and information-based. Below, starting with software encryption methods, we will elaborate in detail on the current state and development trends of the software encryption industry.</p>
+<p><strong>I. Software Encryption Methods</strong></p>
+<p>As mentioned earlier, software encryption technologies are divided into hardware-based encryption methods and software-based encryption methods.</p>
+<ol>
+<li>Hardware-Based Encryption Methods</li>
+</ol>
+<p>Hardware-based encryption methods mainly use dongles. Some important information, such as encryption keys, sensitive data, license files, and custom algorithms, can all be stored in the dongle.</p>
+<p>Dongles are divided by interface type into parallel port and USB port. The parallel port was the form used in the early days, but because it is inconvenient to plug and unplug and conflicts with printers, it is now rarely used. Currently, most developers use USB interface dongles.</p>
+<p>Dongles are divided into two types by CPU type: one uses a microcontroller as the CPU, and the other uses a smart card chip as the CPU. Microcontroller hardware itself is easily cracked or copied, so more and more mid-to-high-end dongles use smart card chips as the CPU to prevent hardware from being cracked.However, smart card dongles are increasingly being cracked. First, chip analysis techniques and instruments are becoming more and more advanced; second, after the smart card program is written, it must be handed over to a chip manufacturer for production, and the program may be leaked during this stage; third, for dongles of the same brand, the CPU program is the same, and only the developer data and keys differ. If these files are circulated, they can be copied very easily.</p>
+<p>Although dongles offer a certain level of security strength, they also have quite a few drawbacks:</p>
+<ol>
+<li>
+<p>They are suitable for traditional one-time permanent authorization and cannot conveniently implement trial versions and on-demand purchasing.</p>
+</li>
+<li>
+<p>The existence of hardware brings production, logistics, installation, and maintenance costs.</p>
+</li>
+<li>
+<p>They cannot achieve Internet-based electronic distribution, upgrades, tracking, and management.</p>
+</li>
+<li>
+<p>Once cracked, they can be copied in large quantities, making remediation difficult.</p>
+</li>
+</ol>
+<ol start="2">
+<li>Software-based encryption methods</li>
+</ol>
+<p>Software-based encryption methods are mainly electronic authorization technologies, which are further divided into two types: registration codes and license files.</p>
+<p>A registration code, also called a serial number or authorization code, is obtained through some transformation of information about the software user&rsquo;s computer software and hardware. Usable software and hardware information includes: CPU serial number, BIOS serial number, network card number, hard disk serial number, computer name, etc. The transformation algorithms used include custom algorithms or standard encryption algorithms, etc.During software installation or before first use, users need to enter a registration code for verification. Once verification passes, the software can be used normally. The advantage of the registration code protection method is that it is simple to use; the disadvantage is that its security is not high and it cannot implement complex licensing requirements.</p>
+<p>A license file is bound to the same computer hardware and software information as a registration code, except that a registration code, due to length limitations, can use only one or two pieces of hardware and software information, whereas a license file can use multiple pieces of hardware and software information. Moreover, a license file can contain more information, so it can implement complex licensing requirements and can even store some user information. A typical implementation method for license files is to use the private key of an asymmetric algorithm to sign the license file, with the public key embedded in the software code. Because the encryption and decryption process is asymmetric and the private key is stored on the licensing server, it is very difficult to crack by analyzing the license file.</p>
+<p>The advantage of the electronic licensing protection method is that it does not require additional hardware devices, and therefore does not require installing drivers or client components, enabling electronic distribution of software. The disadvantage of the electronic licensing protection method is that for users who cannot connect to the Internet, computer information must be manually extracted, and the registration code or license must be obtained and then manually imported, which is not very convenient to use. In addition, very few domestic developers provide electronic licensing products, which also limits the popularization and promotion of electronic licensing protection technology.</p>
+<p><strong>II. Current State of the Software Encryption Industry</strong></p>
+<ol>
+<li>Dongles</li>
+</ol>
+<p>The main foreign dongle providers are SafeNet of the United States and Wibu of Germany.</p>
+<p>The main domestic dongle providers are SenseLock and Feitian. These two companies have secured a certain market share in China thanks to low product prices, being the first to launch smart card dongles, and strong localization.</p>
+<ol start="2">
+<li>Electronic Licensing</li>
+</ol>
+<p>Foreign companies offering electronic licensing products include Flexera Software and SafeNet. Among them, Flexera Software focuses on the electronic licensing field, and its products are relatively good in ease of use and functionality, but their prices are also very high.</p>
+<p>Domestic companies offering electronic licensing products include Beijing BitAnswer, Shenzhen Euse, and Safengine.</p>
+<p>A very small number of companies also develop their own electronic licensing solutions, but solutions developed in-house by software vendors typically suffer from the following problems:</p>
+<ol>
+<li>
+<p>They are developed by non-professionals and contain significant security vulnerabilities.</p>
+</li>
+<li>
+<p>Flexible licensing control is difficult to achieve, and management and statistical functions are very simple or nonexistent.</p>
+</li>
+<li>
+<p>They are likely to be short-term solutions rolled out to solve an immediate problem, and later, due to issues such as security, stability and scalability, they generate ongoing investment far exceeding expectations.</p>
+</li>
+<li>
+<p>They cannot adapt to the new demands on software licensing models brought about by rapid market changes.</p>
+</li>
+</ol>
+<p><strong>III. Development Trends in the Software Encryption Industry</strong></p>
+<p>The development trends of the software encryption industry are closely related to those of the software industry. With the popularity of cloud computing and SaaS, the way software products are delivered is shifting toward networking and platformization. For the vast majority of software vendors, using SaaS products not only saves substantial hardware and software purchase and maintenance costs but also enables on-demand purchasing; while reducing usage risk, it also forces platform providers to continuously improve their products and services in order to retain customers.</p>
+<p>Moving toward networking and platformization is also the development trend of software encryption technology.Judging from the current development trend, dongle technology has already become very mature, and the market is close to saturation with slow growth. Because of the existence of hardware and usage habits, dongles cannot keep pace with the development of the Internet era and will inevitably be replaced by electronic licensing methods.</p>
+<p>Electronic licensing technology is undergoing a transition from the early registration code form to the feature-rich license file form, and the verification method has also developed from offline manual verification to automatic network verification. In particular, the introduction of the concept of license management has enabled electronic licensing technology to develop from single software license authentication into a combination of multiple functions such as license authentication, license management, and information statistics, greatly improving the level of licensing informatization for software developers.</p>
+<p>It can be predicted that future electronic licensing products should have the following main characteristics:</p>
+<ol>
+<li>
+<p>A unified license management platform: a one-stop software protection and license management platform based on the Internet provided by professional third-party security software developers, requiring no installation or maintenance, with low cost and ease of use.</p>
+</li>
+<li>
+<p>Flexible licensing methods: support licensing for traditional client software and licensing for cloud computing model software; licensing can be based on time, number of uses, or function modules; licenses can be bound to computer software and hardware information, dongles, or authorized through username and password verification.</p>
+</li>
+<li>
+<p>Simple and friendly user experience: WEB-based, accessible anytime and anywhere; users can self-service purchase, activate, and update software, and can learn relevant information about the software they have purchased at any time;Software developers can access software activation information and user information, and can collaborate through organizing members to complete tasks such as software authorization design, implementation, management, and maintenance.</p>
+</li>
+<li>
+<p>Cloud authorization model: This is a software authorization model based on the cloud computing model. Traditional software is implemented purely on the client side, and authorization also resides on the client. Although cloud computing is the general trend, due to the difficulty of transformation, applying a certain degree of cloud computing transformation to traditional software is a good approach. The specific implementation idea is to move only the software authorization from the client to a cloud authorization server. This requires very little change to the software, yet allows it to immediately enjoy the benefits brought by cloud computing: high security strength, on-demand purchasing, and cloud storage.</p>
+</li>
+</ol>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/encryption.html" rel="tag">Encryption</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3213.html"><span>← Newer</span>Some Thoughts on Products</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3215.html"><span>Older →</span>360 Search Engine Is Not a Savior</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3784.html">Methods for Self-Protecting the Copyright of Digital Resources Such as Articles and Photos</a><span>→</span></li>
+    <li><a href="../archives/3439.html">A Tutorial on Using GnuPG (PGP) to Encrypt Information and Create Digital Signatures</a><span>→</span></li>
+    <li><a href="../archives/3241.html">Continued: Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/3229.html">Why You Should Abandon or Reduce the Use of MD5</a><span>→</span></li>
+    <li><a href="../archives/2944.html">The Security of the MD5 Algorithm</a><span>→</span></li>
+    <li><a href="../archives/2611.html">Dongles and Cloud Licensing</a><span>→</span></li>
+    <li><a href="../archives/2429.html">Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection</a><span>→</span></li>
+    <li><a href="../archives/1922.html">UCenter password algorithm rules and generation method</a><span>→</span></li>
+    <li><a href="../archives/1895.html">Discussion on the Security of Passwords After MD5 Encryption</a><span>→</span></li>
+    <li><a href="../archives/1882.html">Is your password still secure?</a><span>→</span></li>
+    <li><a href="../archives/1832.html">Methods for Using a USB Flash Drive for Software Encryption</a><span>→</span></li>
+    <li><a href="../archives/1544.html">Software Encryption and Registration Technology Based on Hardware Fingerprints</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

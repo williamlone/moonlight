@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="For many users in China, online encyclopedias are an important way to learn knowledge. Currently, the globally recognized high-quality online encyclopedia is …">
+  <meta name="author" content="William Long">
+  <title>Available Hosts File for Wikipedia | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4456.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Available Hosts File for Wikipedia | Moonlight Blog">
+  <meta property="og:description" content="For many users in China, online encyclopedias are an important way to learn knowledge. Currently, the globally recognized high-quality online encyclopedia is …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4456.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Available Hosts File for Wikipedia</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Available Hosts File for Wikipedia</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-12-21">December 21, 2015</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>For many users in China, online encyclopedias are an important way to learn knowledge. Currently, the globally recognized high-quality online encyclopedia is Wikipedia. However, due to various reasons, Chinese Wikipedia cannot be accessed directly from mainland China. Here is a simple method to access the Chinese Wikipedia website by modifying the Hosts file.</p>
+<p>First, you need to find the Hosts file. The location of the Hosts file differs across operating systems. For Windows, most people already know where it is, but changing the Hosts file on Mac systems is somewhat more difficult. Below are the methods for editing the Hosts file on common systems.</p>
+<p>Windows</p>
+<p>Open File Explorer and navigate to C:\windows\system32\drivers\etc, find the hosts file, obtain read and write permissions, open it with Notepad, and modify it.</p>
+<p>Mac OS X</p>
+<p>Open Terminal from Applications, type sudo vi /etc/hosts, and then use the vi editor to modify and save the file.</p>
+<p>Linux, e.g. Ubuntu</p>
+<p>Navigate to /etc, obtain read and write permissions for hosts, then modify and save.</p>
+<p>After modifying the Hosts file, Wikipedia can only be accessed via https, not via http. The access address is <code>https://zh.wikipedia.org</code>. The Chrome browser can be configured to automatically use https for Wikipedia; for the method, <a href="https://www.williamlong.info/archives/3270.html" target="_blank" rel="noopener noreferrer">see here</a>
+.</p>
+<p><img src="https://static.williamlong.org/upload/4456_1.jpg" alt="Chinese Wikipedia" loading="lazy">
+</p>
+<p>Below is a complete, working Hosts file for Wikipedia.</p>
+<h1 id="wikipedia-start">Wikipedia Start</h1>
+<p>208.80.154.224 www.wikipedia.org<br>
+198.35.26.112 upload.wikimedia.org<br>
+208.80.154.224 bits.wikimedia.org<br>
+208.80.154.224 ab.wikipedia.org<br>
+208.80.154.224 ace.wikipedia.org<br>
+208.80.154.224 af.wikipedia.org<br>
+208.80.154.224 ak.wikipedia.org<br>
+208.80.154.224 als.wikipedia.org<br>
+208.80.154.224 am.wikipedia.org<br>
+208.80.154.224 an.wikipedia.org<br>
+208.80.154.224 ang.wikipedia.org<br>
+208.80.154.224 ar.wikipedia.org<br>
+208.80.154.224 arc.wikipedia.org<br>
+208.80.154.224 arz.wikipedia.org<br>
+208.80.154.224 as.wikipedia.org<br>
+208.80.154.224 ast.wikipedia.org<br>
+208.80.154.224 av.wikipedia.org<br>
+208.80.154.224 ay.wikipedia.org<br>
+208.80.154.224 az.wikipedia.org<br>
+208.80.154.224 ba.wikipedia.org<br>
+208.80.154.224 bar.wikipedia.org<br>
+208.80.154.224 bat-smg.wikipedia.org<br>
+208.80.154.224 bcl.wikipedia.org<br>
+208.80.154.224 bg.wikipedia.org<br>
+208.80.154.224 bh.wikipedia.org<br>
+208.80.154.224 bi.wikipedia.org<br>
+208.80.154.224 bjn.wikipedia.org<br>
+208.80.154.224 bm.wikipedia.org<br>
+208.80.154.224 bn.wikipedia.org<br>
+208.80.154.224 bo.wikipedia.org<br>
+208.80.154.224 bpy.wikipedia.org<br>
+208.80.154.224 br.wikipedia.org<br>
+208.80.154.224 bs.wikipedia.org<br>
+208.80.154.224 bug.wikipedia.org<br>
+208.80.154.224 bxr.wikipedia.org<br>
+208.80.154.224 ca.wikipedia.org<br>
+208.80.154.224 cbk-zam.wikipedia.org<br>
+208.80.154.224 cdo.wikipedia.org<br>
+208.80.154.224 ce.wikipedia.org<br>
+208.80.154.224 ceb.wikipedia.org<br>
+208.80.154.224 ch.wikipedia.org<br>
+208.80.154.224 chr.wikipedia.org<br>
+208.80.154.224 chy.wikipedia.org<br>
+208.80.154.224 ckb.wikipedia.org<br>
+208.80.154.224 co.wikipedia.org<br>
+208.80.154.224 cr.wikipedia.org<br>
+208.80.154.224 crh.wikipedia.org<br>
+208.80.154.224 cs.wikipedia.org<br>
+208.80.154.224 csb.wikipedia.org<br>
+208.80.154.224 cu.wikipedia.org<br>
+208.80.154.224 cv.wikipedia.org<br>
+208.80.154.224 cy.wikipedia.org<br>
+208.80.154.224 da.wikipedia.org<br>
+208.80.154.224 de.wikipedia.org<br>
+208.80.154.224 diq.wikipedia.org<br>
+208.80.154.224 dsb.wikipedia.org<br>
+208.80.154.224 dv.wikipedia.org<br>
+208.80.154.224 dz.wikipedia.org<br>
+208.80.154.224 ee.wikipedia.org<br>
+208.80.154.224 el.wikipedia.org<br>
+208.80.154.224 eml.wikipedia.org<br>
+208.80.154.224 en.wikipedia.org<br>
+208.80.154.224 eo.wikipedia.org<br>
+208.80.154.224 es.wikipedia.org<br>
+208.80.154.224 et.wikipedia.org<br>
+208.80.154.224 eu.wikipedia.org<br>
+208.80.154.224 ext.wikipedia.org<br>
+208.80.154.224 fa.wikipedia.org<br>
+208.80.154.224 ff.wikipedia.org<br>
+208.80.154.224 fi.wikipedia.org<br>
+208.80.154.224 fiu-vro.wikipedia.org<br>
+208.80.154.224 fj.wikipedia.org<br>
+208.80.154.224 fo.wikipedia.org<br>
+208.80.154.224 fr.wikipedia.org<br>
+208.80.154.224 frp.wikipedia.org<br>
+208.80.154.224 frr.wikipedia.org<br>
+208.80.154.224 fur.wikipedia.org<br>
+208.80.154.224 fy.wikipedia.org<br>
+208.80.154.224 ga.wikipedia.org<br>
+208.80.154.224 gag.wikipedia.org<br>
+208.80.154.224 gan.wikipedia.org<br>
+208.80.154.224 gd.wikipedia.org<br>
+208.80.154.224 gl.wikipedia.org<br>
+208.80.154.224 glk.wikipedia.org<br>
+208.80.154.224 gn.wikipedia.org<br>
+208.80.154.224 got.wikipedia.org<br>
+208.80.154.224 gu.wikipedia.org<br>
+208.80.154.224 gv.wikipedia.org<br>
+208.80.154.224 ha.wikipedia.org<br>
+208.80.154.224 hak.wikipedia.org<br>
+208.80.154.224 haw.wikipedia.org<br>
+208.80.154.224 he.wikipedia.org<br>
+208.80.154.224 hi.wikipedia.org<br>
+208.80.154.224 hif.wikipedia.org<br>
+208.80.154.224 hr.wikipedia.org<br>
+208.80.154.224 hsb.wikipedia.org<br>
+208.80.154.224 ht.wikipedia.org<br>
+208.80.154.224 hu.wikipedia.org<br>
+208.80.154.224 hy.wikipedia.org<br>
+208.80.154.224 ia.wikipedia.org<br>
+208.80.154.224 id.wikipedia.org<br>
+208.80.154.224 ie.wikipedia.org<br>
+208.80.154.224 ig.wikipedia.org<br>
+208.80.154.224 ik.wikipedia.org<br>
+208.80.154.224 ilo.wikipedia.org<br>
+208.80.154.224 io.wikipedia.org<br>
+208.80.154.224 is.wikipedia.org<br>
+208.80.154.224 it.wikipedia.org<br>
+208.80.154.224 iu.wikipedia.org<br>
+208.80.154.224 ja.wikipedia.org<br>
+208.80.154.224 ja.wikipedia.org<br>
+208.80.154.224 jbo.wikipedia.org<br>
+208.80.154.224 jv.wikipedia.org<br>
+208.80.154.224 ka.wikipedia.org<br>
+208.80.154.224 kaa.wikipedia.org<br>
+208.80.154.224 kab.wikipedia.org<br>
+208.80.154.224 kbd.wikipedia.org<br>
+208.80.154.224 kg.wikipedia.org<br>
+208.80.154.224 ki.wikipedia.org<br>
+208.80.154.224 kk.wikipedia.org<br>
+208.80.154.224 kl.wikipedia.org<br>
+208.80.154.224 km.wikipedia.org<br>
+208.80.154.224 kn.wikipedia.org<br>
+208.80.154.224 ko.wikipedia.org<br>
+208.80.154.224 koi.wikipedia.org<br>
+208.80.154.224 krc.wikipedia.org<br>
+208.80.154.224 ks.wikipedia.org<br>
+208.80.154.224 ksh.wikipedia.org<br>
+208.80.154.224 ku.wikipedia.org<br>
+208.80.154.224 kv.wikipedia.org<br>
+208.80.154.224 kw.wikipedia.org<br>
+208.80.154.224 ky.wikipedia.org<br>
+208.80.154.224 la.wikipedia.org<br>
+208.80.154.224 lad.wikipedia.org<br>
+208.80.154.224 lb.wikipedia.org<br>
+208.80.154.224 lbe.wikipedia.org<br>
+208.80.154.224 lez.wikipedia.org<br>
+208.80.154.224 lg.wikipedia.org<br>
+208.80.154.224 li.wikipedia.org<br>
+208.80.154.224 lij.wikipedia.org<br>
+208.80.154.224 lmo.wikipedia.org<br>
+208.80.154.224 ln.wikipedia.org<br>
+208.80.154.224 lo.wikipedia.org<br>
+208.80.154.224 lt.wikipedia.org<br>
+208.80.154.224 ltg.wikipedia.org<br>
+208.80.154.224 lv.wikipedia.org<br>
+208.80.154.224 map-bms.wikipedia.org<br>
+208.80.154.224 mdf.wikipedia.org<br>
+208.80.154.224 mg.wikipedia.org<br>
+208.80.154.224 mhr.wikipedia.org<br>
+208.80.154.224 mi.wikipedia.org<br>
+208.80.154.224 mk.wikipedia.org<br>
+208.80.154.224 ml.wikipedia.org<br>
+208.80.154.224 mn.wikipedia.org<br>
+208.80.154.224 mo.wikipedia.org<br>
+208.80.154.224 mr.wikipedia.org<br>
+208.80.154.224 mrj.wikipedia.org<br>
+208.80.154.224 ms.wikipedia.org<br>
+208.80.154.224 mt.wikipedia.org<br>
+208.80.154.224 mwl.wikipedia.org<br>
+208.80.154.224 my.wikipedia.org<br>
+208.80.154.224 myv.wikipedia.org<br>
+208.80.154.224 mzn.wikipedia.org<br>
+208.80.154.224 na.wikipedia.org<br>
+208.80.154.224 nah.wikipedia.org<br>
+208.80.154.224 nap.wikipedia.org<br>
+208.80.154.224 nds-nl.wikipedia.org<br>
+208.80.154.224 nds.wikipedia.org<br>
+208.80.154.224 ne.wikipedia.org<br>
+208.80.154.224 new.wikipedia.org<br>
+208.80.154.224 nov.wikipedia.org<br>
+208.80.154.224 nrm.wikipedia.org<br>
+208.80.154.224 nso.wikipedia.org<br>
+208.80.154.224 nv.wikipedia.org<br>
+208.80.154.224 ny.wikipedia.org<br>
+208.80.154.224 oc.wikipedia.org<br>
+208.80.154.224 om.wikipedia.org<br>
+208.80.154.224 or.wikipedia.org<br>
+208.80.154.224 os.wikipedia.org<br>
+208.80.154.224 pa.wikipedia.org<br>
+208.80.154.224 pag.wikipedia.org<br>
+208.80.154.224 pam.wikipedia.org<br>
+208.80.154.224 pap.wikipedia.org<br>
+208.80.154.224 pcd.wikipedia.org<br>
+208.80.154.224 pdc.wikipedia.org<br>
+208.80.154.224 pfl.wikipedia.org<br>
+208.80.154.224 pi.wikipedia.org<br>
+208.80.154.224 pih.wikipedia.org<br>
+208.80.154.224 pl.wikipedia.org<br>
+208.80.154.224 pl.wikipedia.org<br>
+208.80.154.224 pms.wikipedia.org<br>
+208.80.154.224 pnb.wikipedia.org<br>
+208.80.154.224 pnt.wikipedia.org<br>
+208.80.154.224 ps.wikipedia.org<br>
+208.80.154.224 pt.wikipedia.org<br>
+208.80.154.224 pt.wikipedia.org<br>
+208.80.154.224 qu.wikipedia.org<br>
+208.80.154.224 rm.wikipedia.org<br>
+208.80.154.224 rmy.wikipedia.org<br>
+208.80.154.224 rn.wikipedia.org<br>
+208.80.154.224 ro.wikipedia.org<br>
+208.80.154.224 roa-rup.wikipedia.org<br>
+208.80.154.224 roa-tara.wikipedia.org<br>
+208.80.154.224 ru.wikipedia.org<br>
+208.80.154.224 rue.wikipedia.org<br>
+208.80.154.224 rw.wikipedia.org<br>
+208.80.154.224 sa.wikipedia.org<br>
+208.80.154.224 sah.wikipedia.org<br>
+208.80.154.224 sc.wikipedia.org<br>
+208.80.154.224 scn.wikipedia.org<br>
+208.80.154.224 sco.wikipedia.org<br>
+208.80.154.224 sd.wikipedia.org<br>
+208.80.154.224 se.wikipedia.org<br>
+208.80.154.224 sg.wikipedia.org<br>
+208.80.154.224 sh.wikipedia.org<br>
+208.80.154.224 si.wikipedia.org<br>
+208.80.154.224 simple.wikipedia.org<br>
+208.80.154.224 sk.wikipedia.org<br>
+208.80.154.224 sl.wikipedia.org<br>
+208.80.154.224 sm.wikipedia.org<br>
+208.80.154.224 sn.wikipedia.org<br>
+208.80.154.224 so.wikipedia.org<br>
+208.80.154.224 sq.wikipedia.org<br>
+208.80.154.224 sr.wikipedia.org<br>
+208.80.154.224 srn.wikipedia.org<br>
+208.80.154.224 ss.wikipedia.org<br>
+208.80.154.224 st.wikipedia.org<br>
+208.80.154.224 stq.wikipedia.org<br>
+208.80.154.224 su.wikipedia.org<br>
+208.80.154.224 sv.wikipedia.org<br>
+208.80.154.224 sw.wikipedia.org<br>
+208.80.154.224 szl.wikipedia.org<br>
+208.80.154.224 ta.wikipedia.org<br>
+208.80.154.224 te.wikipedia.org<br>
+208.80.154.224 tet.wikipedia.org<br>
+208.80.154.224 tg.wikipedia.org<br>
+208.80.154.224 th.wikipedia.org<br>
+208.80.154.224 ti.wikipedia.org<br>
+208.80.154.224 tk.wikipedia.org<br>
+208.80.154.224 tl.wikipedia.org<br>
+208.80.154.224 tn.wikipedia.org<br>
+208.80.154.224 to.wikipedia.org<br>
+208.80.154.224 tpi.wikipedia.org<br>
+208.80.154.224 tr.wikipedia.org<br>
+208.80.154.224 ts.wikipedia.org<br>
+208.80.154.224 tt.wikipedia.org<br>
+208.80.154.224 tum.wikipedia.org<br>
+208.80.154.224 tw.wikipedia.org<br>
+208.80.154.224 ty.wikipedia.org<br>
+208.80.154.224 udm.wikipedia.org<br>
+208.80.154.224 ug.wikipedia.org<br>
+208.80.154.224 uk.wikipedia.org<br>
+208.80.154.224 ur.wikipedia.org<br>
+208.80.154.224 uz.wikipedia.org<br>
+208.80.154.224 ve.wikipedia.org<br>
+208.80.154.224 vec.wikipedia.org<br>
+208.80.154.224 vep.wikipedia.org<br>
+208.80.154.224 vi.wikipedia.org<br>
+208.80.154.224 vls.wikipedia.org<br>
+208.80.154.224 vo.wikipedia.org<br>
+208.80.154.224 wa.wikipedia.org<br>
+208.80.154.224 war.wikipedia.org<br>
+208.80.154.224 wo.wikipedia.org<br>
+208.80.154.224 wuu.wikipedia.org<br>
+208.80.154.224 xal.wikipedia.org<br>
+208.80.154.224 xh.wikipedia.org<br>
+208.80.154.224 xmf.wikipedia.org<br>
+208.80.154.224 yi.wikipedia.org<br>
+208.80.154.224 yo.wikipedia.org<br>
+208.80.154.224 za.wikipedia.org<br>
+208.80.154.224 zea.wikipedia.org<br>
+208.80.154.224 zh-classical.wikipedia.org<br>
+208.80.154.224 zh-min-nan.wikipedia.org<br>
+208.80.154.224 zh-yue.wikipedia.org<br>
+208.80.154.224 zh.wikipedia.org<br>
+208.80.154.224 zu.wikipedia.org<br>
+198.35.26.108 zh.m.wikipedia.org<br>
+208.80.154.224 www.mediawiki.org<br>
+208.80.154.224 www.wikibooks.org<br>
+208.80.154.224 www.wikidata.org<br>
+208.80.154.224 www.wikimedia.org<br>
+208.80.154.224 www.wikimediafoundation.org<br>
+208.80.154.224 www.wikinews.org<br>
+208.80.154.224 www.wikipedia.org<br>
+208.80.154.224 www.wikiquote.org<br>
+208.80.154.224 www.wikisource.org<br>
+208.80.154.224 www.wikiversity.org<br>
+208.80.154.224 www.wikivoyage.org<br>
+208.80.154.224 www.wiktionary.org<br>
+208.80.154.224 m.mediawiki.org<br>
+208.80.154.224 m.wikibooks.org<br>
+208.80.154.224 m.wikidata.org<br>
+208.80.154.224 m.wikimedia.org<br>
+208.80.154.224 m.wikimediafoundation.org<br>
+208.80.154.224 m.wikinews.org<br>
+208.80.154.224 m.wikipedia.org<br>
+208.80.154.224 m.wikiquote.org<br>
+208.80.154.224 m.wikisource.org<br>
+208.80.154.224 m.wikiversity.org<br>
+208.80.154.224 m.wikivoyage.org<br>
+208.80.154.224 m.wiktionary.org<br>
+208.80.154.224 mediawiki.org<br>
+208.80.154.224 wikibooks.org<br>
+208.80.154.224 wikidata.org<br>
+208.80.154.224 wikimedia.org<br>
+208.80.154.224 wikimediafoundation.org<br>
+208.80.154.224 wikinews.org<br>
+208.80.154.224 wikipedia.org<br>
+208.80.154.224 wikiquote.org<br>
+208.80.154.224 wikisource.org<br>
+208.80.154.224 wikiversity.org<br>
+208.80.154.224 wikivoyage.org<br>
+208.80.154.224 wiktionary.org<br>
+91.198.174.192 wikibooks.org<br>
+91.198.174.192 www.wikibooks.org<br>
+91.198.174.192 en.wikibooks.org<br>
+91.198.174.192 es.wikibooks.org<br>
+91.198.174.192 zh.wikibooks.org<br>
+91.198.174.192 fr.wikibooks.org<br>
+91.198.174.192 de.wikibooks.org<br>
+91.198.174.192 it.wikibooks.org<br>
+91.198.174.192 ja.wikibooks.org<br>
+91.198.174.192 wikinews.org<br>
+91.198.174.192 www.wikinews.org<br>
+91.198.174.192 en.wikinews.org<br>
+91.198.174.192 zh.wikinews.org<br>
+91.198.174.192 fr.wikinews.org<br>
+91.198.174.192 de.wikinews.org<br>
+91.198.174.192 es.wikinews.org<br>
+91.198.174.192 it.wikinews.org<br>
+91.198.174.192 ja.wikinews.org<br>
+91.198.174.192 wikiquote.org<br>
+91.198.174.192 www.wikiquote.org<br>
+91.198.174.192 en.wikiquote.org<br>
+91.198.174.192 zh.wikiquote.org<br>
+91.198.174.192 fr.wikiquote.org<br>
+91.198.174.192 de.wikiquote.org<br>
+91.198.174.192 es.wikiquote.org<br>
+91.198.174.192 it.wikiquote.org<br>
+91.198.174.192 ja.wikiquote.org<br>
+91.198.174.192 zh.wikisource.org<br>
+91.198.174.192 fr.wikisource.org<br>
+91.198.174.192 de.wikisource.org<br>
+91.198.174.192 en.wikisource.org<br>
+91.198.174.192 it.wikisource.org<br>
+91.198.174.192 ja.wikisource.org<br>
+91.198.174.192 es.wikisource.org<br>
+91.198.174.192 wiktionary.org<br>
+91.198.174.192 www.wiktionary.org<br>
+91.198.174.192 en.wiktionary.org<br>
+91.198.174.192 zh.wiktionary.org<br>
+91.198.174.192 fr.wiktionary.org<br>
+91.198.174.192 de.wiktionary.org<br>
+91.198.174.192 it.wiktionary.org<br>
+91.198.174.192 es.wiktionary.org<br>
+91.198.174.192 ja.wiktionary.org<br>
+91.198.174.192 wikimedia.org<br>
+91.198.174.192 www.wikimedia.org<br>
+91.198.174.192 commons.wikimedia.org<br>
+91.198.174.192 mail.wikimedia.org<br>
+91.198.174.192 meta.wikimedia.org<br>
+91.198.174.192 wikimediafoundation.org<br>
+91.198.174.192 www.wikimediafoundation.org<br>
+91.198.174.192 mediawiki.org<br>
+91.198.174.192 www.mediawiki.org<br>
+208.80.154.241 bugs.wikimedia.org<br>
+208.80.154.241 bugzilla.wikimedia.org<br>
+208.80.154.241 noc.wikimedia.org<br>
+208.80.154.241 stats.wikimedia.org<br>
+208.80.154.11 dumps.wikimedia.org<br>
+208.80.154.11 download.wikimedia.org<br>
+208.80.154.146 ticket.wikimedia.org<br>
+91.198.174.208 upload.wikimedia.org<br>
+208.80.154.160 irc.wikimedia.org<br>
+208.80.154.53 ganglia.wikimedia.org</p>
+<h1 id="wikipedia-end">Wikipedia End</h1>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/wiki.html" rel="tag">Wiki</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4455.html"><span>← Newer</span>Methods for Accessing Gmail via Client Software</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4457.html"><span>Older →</span>People&#39;s Daily&#39;s Facebook Fans Grow at an Astonishing Rate</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3564.html">Wikipedia: Rather Give Up Than Accept Censorship</a><span>→</span></li>
+    <li><a href="../archives/2312.html">Secrecy and Leaks: Lessons from WikiLeaks</a><span>→</span></li>
+    <li><a href="../archives/1295.html">Chinese and English Wikipedia Are Now Accessible</a><span>→</span></li>
+    <li><a href="../archives/695.html">The Great Firewall Really Is a Deity</a><span>→</span></li>
+    <li><a href="../archives/688.html">Chinese Wikipedia Unblocked</a><span>→</span></li>
+    <li><a href="../archives/6560.html">Wikipedia Bans Multiple Mainland Editors: They Want to Carry Out &#34;Infiltration&#34;</a><span>→</span></li>
+    <li><a href="../archives/4240.html">Chinese Wikipedia is inaccessible.</a><span>→</span></li>
+    <li><a href="../archives/3945.html">Wikipedia Refuses to Delete Monkey Selfie, Says Copyright Belongs to the Monkey</a><span>→</span></li>
+    <li><a href="../archives/2967.html">English Wikipedia to shut down for a day to protest anti-piracy law</a><span>→</span></li>
+    <li><a href="../archives/2636.html">Stand with Wikipedia</a><span>→</span></li>
+    <li><a href="../archives/2634.html">Chinese Wikipedia accuses Baidu Baike of infringement</a><span>→</span></li>
+    <li><a href="../archives/1440.html">Chinese Wikipedia is accessible now.</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

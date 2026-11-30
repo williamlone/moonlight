@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In the previous article &ldquo;网络访问攻防战&rdquo;, it was mentioned that in many large enterprises and some countries, access restrictions are usually imposed to …">
+  <meta name="author" content="William Long">
+  <title>Proxy Servers in the Battle of Network Access | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2283.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Proxy Servers in the Battle of Network Access | Moonlight Blog">
+  <meta property="og:description" content="In the previous article &ldquo;网络访问攻防战&rdquo;, it was mentioned that in many large enterprises and some countries, access restrictions are usually imposed to …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2283.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Proxy Servers in the Battle of Network Access</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Proxy Servers in the Battle of Network Access</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-08-09">August 9, 2010</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In the previous article &ldquo;<a href="https://www.williamlong.info/archives/2232.html" target="_blank" rel="noopener noreferrer">网络访问攻防战</a>
+&rdquo;, it was mentioned that in many large enterprises and some countries, access restrictions are usually imposed to limit employees or citizens from visiting certain websites or using certain network applications. The restriction methods typically include router IP filtering and forced use of proxy servers, among others. This article mainly discusses the offense and defense battle during network access when using a proxy server.</p>
+<p>In many cases, network access through a proxy server is very similar to direct network access. A proxy server can implement all the filtering methods used when not using a proxy server; these filtering methods were explained in detail in the previous article. The only difference is that the offense and defense of network access all take place on the proxy server. That is to say, if you want to apply the offense and defense techniques for direct network access to a proxy server, you must first make the browser or network application set up the proxy server.</p>
+<p>However, finding the address of a proxy server for accessing the external network is another field of knowledge. In some network environments, the proxy server address and port are set directly in the browser, making it very easy to obtain the address; while in other network environments, the &ldquo;automatic proxy configuration script&rdquo; feature is used to achieve the function of using different proxy servers for accessing different networks, and the well-known <a href="http://autoproxy.org/" target="_blank" rel="noopener noreferrer">AutoProxy</a>
+ plugin also uses this technology; some network environments even use the &ldquo;automatically detect network proxy settings&rdquo; feature so that the computer can automatically configure the proxy in different network environments.However, finding a proxy server address for accessing the external network in the latter two network configuration scenarios requires knowledge of these technologies; for details, refer to <a href="http://en.wikipedia.org/wiki/Proxy_auto-config" target="_blank" rel="noopener noreferrer">Proxy auto-config</a>
+ and <a href="http://en.wikipedia.org/wiki/Web_Proxy_Autodiscovery_Protocol" target="_blank" rel="noopener noreferrer">Web Proxy Autodiscovery Protocol</a>
+. If you are not familiar with these technologies, you can also use the netstat tool or a sniffer tool to find the proxy server address for accessing the external network. These technologies and tools will not be discussed in detail in this article.</p>
+<p>If you have successfully found the proxy server address, then we can next analyze exactly what restrictions the proxy server can impose, and how to break through these restrictions.</p>
+<p>We will skip the attack and defense in the case of direct network access already explained in detail in the previous article, and look at what further filtering the proxy server can perform. Here is a list of filtering methods commonly encountered:</p>
+<ol>
+<li>
+<p>Domain name filtering. When using a proxy server to access the network, you may encounter a situation where all web pages under a certain domain name are denied access; this is domain name filtering. However, usually the proxy server&rsquo;s filtering of domain names is only filtering by analyzing the domain name in the access address, rather than filtering through the Host field in <a href="https://www.williamlong.info/archives/2210.html" target="_blank" rel="noopener noreferrer">HTTP代理协议</a>
+. So we can solve this problem by replacing the domain name in the access address with the IP address corresponding to the domain name.</p>
+</li>
+<li>
+<p>IP address filtering. When accessing the network, sometimes all web pages under a certain IP address are denied access.Just like domain filtering, in many cases this filtering method only filters the IP in the access address, so we can replace the IP address with the corresponding domain name to solve the problem. If the IP address has no domain name or no corresponding domain name can be found for the time being, you can also register a free second-level domain for the IP, after which you can replace the IP with the domain name.</p>
+</li>
+<li>
+<p>Port filtering. Since web browsing uses the HTTP and HTTPS protocols, whose default ports are 80 and 443 respectively, to prevent people from using other protocols, proxy servers often also restrict external access to ports 80 and 443 only. When encountering this kind of filtering, the only option is to use software that supports proxy server cascading to access other ports. However, because the HTTP protocol transmits in plaintext, many proxy servers do not filter ports for the HTTP protocol and only restrict the HTTPS protocol to port 443. If you need to use other protocols and the port used by those protocols happens to be 443, then we can take advantage of the encrypted transmission characteristics of HTTPS to connect to port 443 of the target server, and the proxy server cannot tell whether we are using HTTPS or another protocol. If unluckily the other protocol does not use port 443, then we still need to use software that supports proxy server cascading to access other ports.</p>
+</li>
+<li>
+<p>Detecting the HTTPS protocol header. Since the initial handshake of the HTTPS protocol is still in plaintext, the proxy server can inspect the protocol header of connections to external port 443. If it is not the HTTPS protocol, then the connection is disconnected.When encountering this kind of filtering, we can first sniff the normal HTTPS protocol header, add it to both communicating parties, and then carry out communication using other protocols, which solves the problem.</p>
+</li>
+<li>
+<p>NTLM password authentication. Some proxy servers use NTLM password authentication, so IE users will not notice any problem, but when using browsers with other cores or other applications, they will be prompted to enter the password for accessing the proxy server. Since many proxy cascading software programs do not support proxy servers that require password authentication, this causes some trouble. A piece of software called <a href="http://ntlmaps.sourceforge.net/" target="_blank" rel="noopener noreferrer">NTLM Authorization Proxy Server</a>
+ can be used to solve the problem.</p>
+</li>
+<li>
+<p>URL filtering. Sometimes, to prevent users from accessing a certain type of specific application——for example, BBS——a proxy server will filter all access requests whose URLs contain &ldquo;bbs&rdquo;. When encountering this kind of filtering, we can only use proxy cascading software.</p>
+</li>
+</ol>
+<p>The above roughly describes the proxy server filtering methods that are often encountered. However, because proxy server filtering methods are bizarre and varied, this article cannot list all of them. Moreover, except for proxy cascading software, which is ready-made, the other ways of solving the problem all require proxy server users to write network programs themselves, so the other methods are mainly provided for everyone to study.</p>
+<p>Finally, I provide the source code of the software that uses the HTTP protocol for cascading (<a href="https://www.williamlong.info/download/TunnelClientSourceCode.zip" target="_blank" rel="noopener noreferrer">下载</a>
+). Its usage is java -Dhttp.proxyHost=proxy server address -Dhttp.proxyPort=proxy server port net.tools.web.TunnelClient local proxy server port cascaded proxy server URL, and then you can use the local proxy server for network access. For example, if we must access the external network through the proxy server 192.168.0.200:8080, we can run the command java -Dhttp.proxyHost=192.168.0.200 -Dhttp.proxyPort=8080 net.tools.web.TunnelClient 7890 cascaded proxy server URL, and then set the browser&rsquo;s proxy server to 127.0.0.1:7890 to use it. I will also provide a cascaded proxy server URL as <a href="http://jinshan.isysjs.com.cn/tunnel/" target="_blank" rel="noopener noreferrer">http://jinshan.isysjs.com.cn/tunnel/</a>
+。此URL只供测试使用，请勿滥用。如果碰到NTLM密码认证的情况，请参考上述第5种代理服务器的过滤方式。</p>
+<p>. If you are interested in continuing to discuss with me the network access offense and defense surrounding proxy servers, you can find me at <a href="https://groups.google.com/group/nogfw" target="_blank" rel="noopener noreferrer">论坛</a>
+ (which requires a foreign IP to access), or just give me <a href="mailto:lehui99@gmail.com">发Email</a>
+.</p>
+<p>The author&rsquo;s Twitter: @<a href="https://twitter.com/davidsky2012" target="_blank" rel="noopener noreferrer">davidsky2012</a>
+, the author&rsquo;s Google Reader: <code>https://www.google.com/reader/shared/lehui99</code>.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/proxy.html" rel="tag">Proxy</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2282.html"><span>← Newer</span>Google Launches Multi-Account Login Feature</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2284.html"><span>Older →</span>Five Major Open Trends in Chinese Internet Accounts</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4121.html">Tutorial on Installing Internet Access Software on a Server</a><span>→</span></li>
+    <li><a href="../archives/3882.html">Security Risks of GoAgent</a><span>→</span></li>
+    <li><a href="../archives/2764.html">Intranet Users Can Easily Traverse the External Network</a><span>→</span></li>
+    <li><a href="../archives/2696.html">An Incomplete Guide to Using I2P</a><span>→</span></li>
+    <li><a href="../archives/2232.html">The Battle of Network Access: Attack and Defense</a><span>→</span></li>
+    <li><a href="../archives/2210.html">A Brief Review of the Security of Using HTTP Proxy Servers</a><span>→</span></li>
+    <li><a href="../archives/2057.html">How to Use a Proxy Server to Access the Internet</a><span>→</span></li>
+    <li><a href="../archives/2024.html">SocksCap Proxy Usage Tutorial</a><span>→</span></li>
+    <li><a href="../archives/1952.html">SSH encrypted tunnel configuration</a><span>→</span></li>
+    <li><a href="../archives/1697.html">Open-source proxy software GAppProxy</a><span>→</span></li>
+    <li><a href="../archives/760.html">FireFox Proxy Server Extensions</a><span>→</span></li>
+    <li><a href="../archives/739.html">How to Configure and Use a Free Proxy Server</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

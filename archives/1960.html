@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="From an architect&rsquo;s perspective, architecture is a set of guidelines for building a system. Through these guidelines, we can divide a complex system into …">
+  <meta name="author" content="William Long">
+  <title>My Views on Platform Website Architecture Design | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1960.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="My Views on Platform Website Architecture Design | Moonlight Blog">
+  <meta property="og:description" content="From an architect&rsquo;s perspective, architecture is a set of guidelines for building a system. Through these guidelines, we can divide a complex system into …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1960.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">My Views on Platform Website Architecture Design</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>My Views on Platform Website Architecture Design</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-10-18">October 18, 2009</time>
+      <span aria-hidden="true">·</span>
+      12 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>From an architect&rsquo;s perspective, architecture is a set of guidelines for building a system. Through these guidelines, we can divide a complex system into a set of simpler subsystems that should remain independent of one another while staying consistent with the entire system. Moreover, each subsystem can be further subdivided, thereby forming a complex enterprise-level architecture.</p>
+<p><strong>一 选择技术方案和物理架构</strong></p>
+<p>How to choose a technical solution and physical architecture may be a headache for many people who have just started developing platform websites. The root of these problems is simply whether development efficiency can be improved and whether the platform can achieve high performance and high load capacity. The common questions I have encountered are these:</p>
+<p>a) Development language and database</p>
+<p>When it comes to development languages and databases, many people start comparing languages. The most common debates include: &ldquo;Which is better, asp.net or java,&rdquo; &ldquo;Which is better, interpreted languages or compiled languages,&rdquo; and so on. Personally, I think the key is which development language and database you and your team are best at. As an old saying goes: &ldquo;To do a good job, one must first sharpen one&rsquo;s tools!&rdquo; A handy development language and database help achieve twice the result with half the effort. Imagine that you choose a language you are not very familiar with. Perhaps this language and database are indeed better in basic performance than the one you have mastered, but the learning curve during development will certainly be long.Moreover, when problems arise, because you are unfamiliar with the technology, you waste even more time searching for solutions, and the solutions you find may not be the best—they might even be slower than solving the problem yourself with a language you know well.</p>
+<p>Some friends might say, &ldquo;I&rsquo;m familiar with all these development languages and databases.&rdquo; In that case, it depends on how familiar you are with them. The deeper your understanding of the features of various development languages and databases, the more it helps improve development efficiency. Moreover, current mainstream development languages and databases all offer performance tuning. Only by deeply understanding the features and principles of development languages and databases can performance tuning become easy.</p>
+<p>Personally, I think only these two points matter: development efficiency and performance.</p>
+<p>b) Mature frameworks versus building your own</p>
+<p>Among users of current mainstream development languages, many predecessors have provided frameworks they have summarized and implemented themselves, such as the &ldquo;S-S-H&rdquo; combination in JAVA, DJANGO in PYTHON, and so on. Based on my personal experience, try to use mature open-source frameworks whenever possible, because using mature open-source frameworks in the early stages of platform development can improve development efficiency and guarantee quality. I once took over a platform redesign where the framework had been written by the previous developer. Some of the design ideas in it were not very mature, which caused the platform&rsquo;s performance to be very poor after the load increased. Rectifying it was very troublesome; it could only be separated out bit by bit, consuming time and effort.</p>
+<p>Some friends might ask what constitutes a mature framework. Here are a few points from my personal summary:</p>
+<ol>
+<li>
+<p>It should provide usage guides, such as a COOKBOOK, USE GUIDE, etc. With these available, getting started becomes easier, maintenance is more convenient, and they help you gain a deeper understanding of its features and principles.</p>
+</li>
+<li>
+<p>It should have official support, such as an official discussion community, mailing lists, etc., along with a bug collection and handling mechanism. As the saying goes, &ldquo;It&rsquo;s cool under the big tree&rdquo; — with official support, when you run into problems during use, you can solve them directly by looking up others&rsquo; experiences and issues; when you encounter bugs, you can submit them and find solutions.</p>
+</li>
+<li>
+<p>The official team should continuously release stable versions. This point is very important. If the official team promptly helps you fix known or unknown bugs, then users have nothing to worry about. If the official team stops updating, then I suggest switching to another option early, because if the framework is good, it will surely get better and better, and the official team will keep updating it. Also, stability always comes first, and seamless upgrade updates should be possible without affecting the production environment.</p>
+</li>
+<li>
+<p>There should be many users around you, and you should often see related discussions or summaries. Currently, many mature frameworks are released by overseas developers, and if your English isn&rsquo;t good, that can be a nuisance. So if there are many fellow users around you and plenty of discussions, that&rsquo;s a blessing for users — you can explore and learn together.</p>
+</li>
+</ol>
+<p>Besides that, it is best to use open-source frameworks. In the early stage, the platform does not have a large volume of traffic, so performance requirements are not high, and using mature frameworks will not cause any problems. When traffic increases sharply, performance requirements also become higher, and some hidden problems in the frameworks then emerge. At this point, if it is an open-source framework, users can gain an in-depth understanding of its source code, comprehend its implementation mechanism, and tune it according to their actual situation. If it is not open source, users can only change direction to solve the problem—all roads lead to Rome.</p>
+<p>c) web server/db server/cache server related</p>
+<p>In architecture design, web server/db server/cache server is a very important point. I personally think that this part must use products that are forward-looking, easy to configure, and capable of monitoring and maintenance. To summarize a few points:</p>
+<p>1 Rich and in-depth configuration options. If rich and in-depth configuration options can be provided, then security and performance tuning can be carried out conveniently without interrupting the actual production environment.</p>
+<p>2 Based on a high-concurrency model. For example, nginx, which has been popular in recent years and is based on epoll, can effectively reduce connection processing time and increase the number of simultaneous connections.</p>
+<p>3 Support load balancing and request distribution.When the traffic to a platform increases, a single server will certainly struggle to cope, and at that point more servers need to be added to share the load. This is where server load balancing and request distribution become very important.</p>
+<ol start="4">
+<li>
+<p>Efficient caching mechanisms. Efficient caching mechanisms can help a platform improve its load capacity and reduce the time spent reading and processing duplicate resources. Examples include SQUID and VARNISH for small-file caching, and memcached for database caching.</p>
+</li>
+<li>
+<p>Real-time status monitoring mechanisms. Real-time status monitoring reports can help platform maintenance personnel quickly understand the platform&rsquo;s performance and operating conditions, and make adjustments accordingly.</p>
+</li>
+</ol>
+<p>It would be even better if it were open source, as one could gain an in-depth understanding of its source code and configure and customize it according to one&rsquo;s actual needs.</p>
+<p>d) Operating system</p>
+<p>When choosing an operating system, I personally think the most important things are stability and security, ease of management and maintenance, and ease of monitoring. A stable and secure operating system will generally have official continuous releases of patches and new versions that fix bugs and vulnerabilities. In addition, the official vendor or third parties will continuously provide new management, maintenance and monitoring tools, and enable management and maintenance personnel to maintain and manage it by writing scripts. Moreover, a suitable operating system allows developers to make full use of its features and bring out the platform&rsquo;s maximum performance.</p>
+<p>f) Physical architecture</p>
+<p>The physical architecture here refers to the way servers are set up. Some friends may have limited resources and only one server, while others may have ample resources with a dozen or more servers. Personally, I don&rsquo;t think either is a problem. In the early stages of a platform, most of the traffic is probably not high, so it&rsquo;s fine to put the web server, db server, and cache server on a single machine. However, it&rsquo;s best to estimate in your own mind what scale this platform will grow to. When designing the architecture, decide how to build the physical architecture based on that estimate, and prepare for future architecture upgrades. Speaking of this, I&rsquo;m reminded of something Lei Ming, a former Baidu architect, once said: when your membership reaches 5 or 10 times the current number, the architecture needs to be upgraded.</p>
+<p><strong>二 平台研发</strong></p>
+<p>Once the technical plan is ready in the early stage, you move into the actual R&amp;D process. Personally, I feel that R&amp;D for platform websites is different from traditional IT project R&amp;D, because in the past it was just interactions among the client, requirements analysts, and visual designers, whereas now platform website R&amp;D involves one more role called the product manager. The product manager determines what the final platform website looks like, what features it has, and what the flow and use cases of each feature are—that is, the prototype design. And after the developers implement it, testers still need to test it. For more on prototype design, please see my other article, &ldquo;<a href="http://www.iisol.cn/?p=860" target="_blank" rel="noopener noreferrer">项目需求原型设计</a>
+.&rdquo;</p>
+<p>In the above process, product managers often ask R&amp;D staff: &ldquo;This feature should work like this—hurry up and implement and fix it. This feature is wrong and needs to be changed. That feature has a problem and needs to be changed.&rdquo; Meanwhile, R&amp;D staff may be busy implementing other features, so conflicts easily arise. Here I recommend using agile development, setting up short release cycles for iterative development, resolving all issues raised by product within a single cycle, releasing them together at the end of the cycle, and then moving on to the next cycle&rsquo;s feature improvements and bug fixes. Use a mature project management system like JIRA to manage this, keep a history of past changes, and summarize lessons learned.</p>
+<p>So in the normal R&amp;D process, especially team development, I personally think the following points deserve attention:</p>
+<ol>
+<li>
+<p>Suitable development tools. As the saying goes, &ldquo;To do a good job, one must first sharpen one&rsquo;s tools!&rdquo; Using suitable development tools and plugins can improve development efficiency and save development costs. When the team uses unified development tools, it can reduce the probability of errors and prevent version conflicts.</p>
+</li>
+<li>
+<p>How to control code quality. Because team members&rsquo; skill levels vary, during team development it is necessary to establish fixed development standards, such as &ldquo;naming conventions&rdquo; and &ldquo;code package reference conventions.&ldquo;When someone implements a feature, to ensure code quality and reduce the chance of errors, it is best to draw a flowchart and provide a design intent explanation for discussion and confirmation, which can also help newcomers grow quickly.</p>
+</li>
+<li>
+<p>A new framework needs to be introduced. Sometimes a member may feel that a new feature of a certain framework is very handy or very suitable for the problem at hand, and then wants to introduce this new framework. My suggestion is to decide on the basis of fully understanding it. You should not introduce a bunch of unused features just because of one feature, as that will make the project code look redundant.</p>
+</li>
+<li>
+<p>Knowledge summary and training. When a member encounters a problem and solves it, or learns something new, it is a good idea to bring it up for everyone to discuss. It may help improve the platform&rsquo;s performance and provide everyone with better design ideas.</p>
+</li>
+</ol>
+<p><strong>三 架构优化</strong></p>
+<p>“Premature optimization is the root of all evil,” so I will discuss architecture optimization after development is completed and the system goes live. Personally, I think there is no architecture that is 100% usable; you have to optimize based on your actual business processes and operating conditions. After running for a period of time and collecting certain data, identify performance weaknesses and then make targeted adjustments and optimizations. When the platform&rsquo;s load intensity reaches a certain level, you must immediately start architecture upgrades.</p>
+<p>Some friends may ask, sometimes a website inexplicably slows down, but they do not know where to start, or they rely on experience to change this option and that option, and it gets a little better but not completely better.My experience is to start from the data, draw circles from the outermost periphery, and find the source. Start by collecting logs from the periphery, such as access_log access logs or sql_log database operation logs, find the top 10 most-accessed log entries and the top 10 log entries with the longest execution time, then trace back through the logs to determine what exactly is causing the operations, and solve them one by one. If they cannot be solved, then consider refactoring. The solutions to other problems are similar to this, so I will not elaborate further. From my own experience, it is often the deterioration of just a few functional points that causes overall performance to degrade.</p>
+<p>Therefore, during development, the implementation of functional points must be carefully considered: on the front end, the size and effective caching of pages, images, etc.; on the back end, the efficient use of local data and global data caching; at the database layer, trying to avoid cross-table queries in SQL statements, the use of database indexes, etc.</p>
+<p><strong>四 其他相关</strong></p>
+<p>Storage</p>
+<p>As the traffic of a platform website continues to grow, data will also continue to grow, so it is very important to have a good data storage plan early on.</p>
+<p>A relatively common approach now is HASH URL, selecting different directories for storage based on the hash of the file name. For example, 20091014131213_abc.xxx would be stored under a directory like 2009/10/14/a/20091014131213_abc.xxx, making it convenient to divide servers by directory later.</p>
+<p>Search</p>
+<p>As a platform website&rsquo;s traffic keeps growing, data search also becomes a problem. Surely some friends will say, what&rsquo;s the problem with direct fuzzy queries on the database? Just imagine when your data table has millions of records and you use select * from table where title like &lsquo;%key%&rsquo; — you can&rsquo;t use an index, so it&rsquo;s a full table scan. How much time would that take? One person querying is no problem, but what about hundreds? Then your platform is done for. Fortunately, mature solutions already exist <a href="http://lucene.apache.org/" target="_blank" rel="noopener noreferrer">Lucene</a>
+; you just need to implement according to the interfaces it provides, and you can use it.</p>
+<p><strong>五 相关资料</strong></p>
+<p>Architecture Example</p>
+<p><a href="http://www.tech-q.cn/thread-1216-1-1.html" target="_blank" rel="noopener noreferrer">新型的大型bbs架构（squid+nginx）</a>
+</p>
+<p><a href="http://www.tech-q.cn/thread-1301-1-1.html" target="_blank" rel="noopener noreferrer">nginx图片服务器的架构方案</a>
+</p>
+<p>Source: Reader submission <a href="http://www.tech-q.cn/thread-1348-1-1.html" target="_blank" rel="noopener noreferrer">欧拉</a>
+ QQ: 4465618</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/webdesign.html" rel="tag">WebDesign</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1959.html"><span>← Newer</span>An Analysis of Microblogging Systems</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1961.html"><span>Older →</span>Customize sync services via Custom URL</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4246.html">Reflections on the Transformation of the DT Era</a><span>→</span></li>
+    <li><a href="../archives/3716.html">The Ultimate Methodology for Product Managers</a><span>→</span></li>
+    <li><a href="../archives/3478.html">Self-Cultivation for Product Managers: Methodology</a><span>→</span></li>
+    <li><a href="../archives/3467.html">Product Manager&#39;s Self-Cultivation: Cognitive Models</a><span>→</span></li>
+    <li><a href="../archives/3279.html">A Brief Analysis of the Strategic Possibilities of Renren&#39;s Product Line</a><span>→</span></li>
+    <li><a href="../archives/2293.html">How Companies Should Deal with Negative Speech Online</a><span>→</span></li>
+    <li><a href="../archives/2090.html">2010 User Experience Calendar</a><span>→</span></li>
+    <li><a href="../archives/1526.html">How to Deal with Online Trolls</a><span>→</span></li>
+    <li><a href="../archives/1521.html">Does making money online rely on deception?</a><span>→</span></li>
+    <li><a href="../archives/168.html">The Use of Beauty Pictures on Websites</a><span>→</span></li>
+    <li><a href="../archives/4661.html">Data Analysis Tells You: Conversion Is King</a><span>→</span></li>
+    <li><a href="../archives/4643.html">About to enter university and wanting to do website operations in the future, how can I avoid taking detours?</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

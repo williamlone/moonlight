@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In many projects, there is a need to display data charts on the front end, and during development, developers often use some JavaScript libraries to achieve …">
+  <meta name="author" content="William Long">
+  <title>50 JavaScript Libraries for Displaying Charts | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3372.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="50 JavaScript Libraries for Displaying Charts | Moonlight Blog">
+  <meta property="og:description" content="In many projects, there is a need to display data charts on the front end, and during development, developers often use some JavaScript libraries to achieve …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3372.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">50 JavaScript Libraries for Displaying Charts</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>50 JavaScript Libraries for Displaying Charts</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-02-09">February 9, 2013</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>In many projects, there is a need to display data charts on the front end, and during development, developers often use some JavaScript libraries to achieve their goals more effectively. Recently, an article on <a href="http://techslides.com/" target="_blank" rel="noopener noreferrer">TechSlide</a>
+ summarized 50 JavaScript libraries for displaying charts and provided a brief description of each library. This is very useful as a reference for developers who want to choose a suitable JavaScript library.</p>
+<p>The library most recommended by the article&rsquo;s author is <a href="http://d3js.org/" target="_blank" rel="noopener noreferrer">D3</a>
+, and he said:</p>
+<blockquote>
+<p>It is very impressive, and I really like its simplicity. Its documentation is very complete, its source code is hosted on GitHub, and new examples are constantly being added. There is a tool called <a href="http://tributary.io/" target="_blank" rel="noopener noreferrer">Tributary</a>
+ for creating D3 prototypes, and it contains many excellent examples. This library is so good that xcharts, nvd3, Rickshaw, Cubism.js, dc.js, and xkcd are all built on top of it. If you want to create excellent custom data visualizations, then D3 may be your best choice, or for simpler charts, you can choose the D3-based libraries mentioned above.Finally, I highly recommend reading Scott Murray&rsquo;s free books on D3, <a href="http://ofps.oreilly.com/titles/9781449339739/" target="_blank" rel="noopener noreferrer">Interactive Data Visualization for the Web</a>
+ and the <a href="http://www.dashingd3js.com/" target="_blank" rel="noopener noreferrer">Dashing D3 tutorials</a>
+.</p>
+</blockquote>
+<p>Next, he lists and briefly describes other JavaScript libraries for presenting data and creating tables and charts; the top 20 are as follows:</p>
+<ul>
+<li><a href="http://www.highcharts.com/" target="_blank" rel="noopener noreferrer">HighCharts</a>
+——It is very powerful, and you can view and edit a large number of examples in <a href="http://www.highcharts.com/demo/" target="_blank" rel="noopener noreferrer">JSFiddle</a>
+. It is not free, but it has many customers (IBM, NASA, MasterCard, etc.). It is also backward compatible with IE 8.</li>
+<li><a href="http://www.jqplot.com/" target="_blank" rel="noopener noreferrer">jqPlot</a>
+——If you are already using jQuery, do not want to pay for HighCharts, and the situation is simple enough that you do not need a complex library like D3, then jqPlot is a good choice.</li>
+<li><a href="http://dygraphs.com/" target="_blank" rel="noopener noreferrer">dygraphs</a>
+——An open-source JavaScript library that can create interactive, zoomable timeline charts. Very suitable for large data sets.</li>
+<li><a href="http://mbostock.github.com/protovis/" target="_blank" rel="noopener noreferrer">Protovis</a>
+——Created by the same team behind D3, it is a free open-source library. You can check this <a href="http://stackoverflow.com/questions/6212104/protovis-vs-d3-js" target="_blank" rel="noopener noreferrer">stackoveflow page</a>
+ to learn about the differences between it and D3.</li>
+<li><a href="http://www.flotcharts.org/" target="_blank" rel="noopener noreferrer">Flot Charts</a>
+——Like jqPlot, Flot is a pure JavaScript library for jQuery, focusing on simple usage, eye-catching appearance, and interactive features.</li>
+<li><a href="https://developers.google.com/chart/" target="_blank" rel="noopener noreferrer">Google Chart Tools</a>
+——Powerful, free, and easy to use. Rich in content, ranging from the simplest line charts to complex hierarchical tree diagrams, with a large number of well-designed chart types provided in the showcase pages.</li>
+<li><a href="http://nickqizhu.github.com/dc.js/" target="_blank" rel="noopener noreferrer">dc.js</a>
+——A D3-based JavaScript charting library with native crossfilter support that lets you browse large multidimensional datasets with high efficiency.</li>
+<li><a href="http://tenxer.github.com/xcharts/" target="_blank" rel="noopener noreferrer">xcharts</a>
+——A D3-based library for building custom charts.</li>
+<li><a href="http://nvd3.com/" target="_blank" rel="noopener noreferrer">nvd3</a>
+——Lets you build reusable charts and chart components while retaining the power of d3.js.</li>
+<li><a href="http://code.shutterstock.com/rickshaw/" target="_blank" rel="noopener noreferrer">rickshaw</a>
+——A JavaScript tool for creating interactive timeline charts.</li>
+<li><a href="http://square.github.com/cubism/" target="_blank" rel="noopener noreferrer">Cubism.js</a>
+——A D3 plugin for visualizing timelines. Use Cubism to build better real-time dashboards that pull data from Graphite, Cube and other sources.</li>
+<li><a href="http://dan.iel.fm/xkcd/" target="_blank" rel="noopener noreferrer">xkcd</a>
+——Lets you create XKCD-style charts in JavaScript with D3.</li>
+<li><a href="http://www.omnipotent.net/jquery.sparkline/" target="_blank" rel="noopener noreferrer">jQuery Sparklines</a>
+—— a jQuery plugin that creates small inline charts directly in the browser.</li>
+<li><a href="http://benpickles.github.com/peity/" target="_blank" rel="noopener noreferrer">peity</a>
+—— a simple jQuery plugin that converts the content of an element into simple pie, line and bar charts.</li>
+<li><a href="http://bonsaijs.org/" target="_blank" rel="noopener noreferrer">BonsaiJS</a>
+—— a lightweight graphics library with an intuitive graphics API and an SVG renderer.</li>
+<li><a href="http://code.google.com/p/flotr/" target="_blank" rel="noopener noreferrer">Flotr</a>
+—— a JavaScript charting library for Prototype.js. It has many features, such as support for negative values, mouse tracking, selection support, zoom support, event hooks, CSS styling support, text inside the canvas, rotated labels, gradient colors, chart titles and subtitles, spreadsheets, CSV data download, and more.</li>
+<li><a href="http://code.google.com/p/protochart/" target="_blank" rel="noopener noreferrer">ProtoChart</a>
+——As the name suggests, ProtoChart lets you create beautiful charts using JavaScript and Prototype. It is an open-source library.</li>
+<li><a href="http://humblesoftware.com/flotr2/" target="_blank" rel="noopener noreferrer">Flotr2</a>
+——the project currently being worked on by HumbleSoftware, lets you create charts using Canvas and JavaScript.</li>
+<li><a href="https://github.com/filamentgroup/jQuery-Visualize" target="_blank" rel="noopener noreferrer">jQuery-Visualize</a>
+——HTML5 canvas charts driven by the HTML table element. It is also a chart plugin for jQuery.</li>
+<li><a href="http://www.jscharts.com/" target="_blank" rel="noopener noreferrer">JS Charts</a>
+——a JavaScript-based chart generator that requires little to no coding. The free version has a watermark, which can be removed by paying.</li>
+<li>……</li>
+</ul>
+<p>The article also lists the following JavaScript libraries: <a href="http://www.liquidx.net/plotkit/" target="_blank" rel="noopener noreferrer">PlotKit</a>
+, <a href="http://mootools.net/forge/p/milkchart" target="_blank" rel="noopener noreferrer">MilkChart</a>
+, <a href="http://moochart.coneri.se/" target="_blank" rel="noopener noreferrer">moochart</a>
+, <a href="http://www.labs.unwieldy.net/moowheel/" target="_blank" rel="noopener noreferrer">moowheel</a>
+, <a href="http://mootools.net/forge/p/table2chart" target="_blank" rel="noopener noreferrer">table2chart</a>
+, <a href="http://dragan.yourtree.org/code/canvas-3d-graph/" target="_blank" rel="noopener noreferrer">Canvas 3D Graph</a>
+, <a href="http://xaviershay.github.com/tufte-graph/" target="_blank" rel="noopener noreferrer">TufteGraph</a>
+, <a href="http://arborjs.org/" target="_blank" rel="noopener noreferrer">ArborJS</a>
+, <a href="http://www.simile-widgets.org/timeplot/" target="_blank" rel="noopener noreferrer">TimePlot</a>
+, <a href="http://g.raphaeljs.com/" target="_blank" rel="noopener noreferrer">gRaphael</a>
+, <a href="https://github.com/uiteoi/ico" target="_blank" rel="noopener noreferrer">ICO</a>
+, <a href="http://elycharts.com/" target="_blank" rel="noopener noreferrer">Elycharts</a>
+, <a href="http://www.zingchart.com/" target="_blank" rel="noopener noreferrer">ZingChart</a>
+, <a href="http://www.rgraph.net/" target="_blank" rel="noopener noreferrer">RGraph</a>
+, <a href="http://dojotoolkit.org/documentation/tutorials/1.8/charting/" target="_blank" rel="noopener noreferrer">Dojo Charting</a>
+,<a href="http://bluff.jcoglan.com/" target="_blank" rel="noopener noreferrer">Bluff</a>
+, <a href="http://canvasxpress.org/" target="_blank" rel="noopener noreferrer">canvasXpress</a>
+, <a href="http://jsgt.org/c/test/ws.htm" target="_blank" rel="noopener noreferrer">ccchart</a>
+, <a href="http://philogb.github.com/jit/" target="_blank" rel="noopener noreferrer">JIT</a>
+, <a href="http://jsxgraph.uni-bayreuth.de/wp/" target="_blank" rel="noopener noreferrer">JSXGraph</a>
+, <a href="http://smoothiecharts.org/" target="_blank" rel="noopener noreferrer">Smoothie Charts</a>
+, <a href="http://yuilibrary.com/yui/docs/charts/" target="_blank" rel="noopener noreferrer">YUI Charts</a>
+, <a href="http://www.amcharts.com/javascript-charts/" target="_blank" rel="noopener noreferrer">amcharts</a>
+, <a href="http://www.ejschart.com/" target="_blank" rel="noopener noreferrer">Emprise JavaScript Charts</a>
+, <a href="http://www.fusioncharts.com/" target="_blank" rel="noopener noreferrer">FusionCharts</a>
+, <a href="http://www.lutanho.net/diagram/" target="_blank" rel="noopener noreferrer">JavaScript Diagram Builder</a>
+, <a href="http://www.jgraph.com/index.html" target="_blank" rel="noopener noreferrer">jGraph</a>
+, <a href="http://www.sencha.com/products/touch/charts/" target="_blank" rel="noopener noreferrer">Sencha Touch Charts</a>
+, <a href="http://chart.inetsoft.com/" target="_blank" rel="noopener noreferrer">Style Chart</a>
+, <a href="http://cyberpython.github.com/AwesomeChartJS/" target="_blank" rel="noopener noreferrer">AwesomeChartJS</a>
+, and so on—each has its own merits. If you are interested in these librariesIf interested, you can visit the corresponding links or read the <a href="http://techslides.com/50-javascript-charting-and-graphics-libraries/" target="_blank" rel="noopener noreferrer">original article</a>
+.</p>
+<p>This list is highly valuable for developers who want to use JavaScript technology to create charts and visualize data. You can choose the most suitable library from it to complete the task efficiently and with high quality.</p>
+<p>Source: Contributed by InfoQ, <a href="http://www.infoq.com/cn/news/2013/01/50-javascript-chart-lib" target="_blank" rel="noopener noreferrer">Original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3371.html"><span>← Newer</span>12306&#39;s Browser Countermeasures Criticized as &#34;Crude and Heavy-Handed&#34;</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3373.html"><span>Older →</span>Preventing Web Application Vulnerabilities</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

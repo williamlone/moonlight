@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="As Microsoft tightens the screws step by step—including the earlier Windows黑屏计划, 实施, 逮捕番茄花园作者and 判刑—all the signs indicate that the days of Chinese users …">
+  <meta name="author" content="William Long">
+  <title>Ubuntu Operating System Installation and Usage Tutorial | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1905.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Ubuntu Operating System Installation and Usage Tutorial | Moonlight Blog">
+  <meta property="og:description" content="As Microsoft tightens the screws step by step—including the earlier Windows黑屏计划, 实施, 逮捕番茄花园作者and 判刑—all the signs indicate that the days of Chinese users …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1905.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Ubuntu Operating System Installation and Usage Tutorial</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>Ubuntu Operating System Installation and Usage Tutorial</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2009-08-25">August 25, 2009</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>As Microsoft tightens the screws step by step—including the earlier <a href="https://www.williamlong.info/archives/1532.html" target="_blank" rel="noopener noreferrer">Windows黑屏计划</a>
+, <a href="https://www.williamlong.info/archives/1538.html" target="_blank" rel="noopener noreferrer">实施</a>
+, <a href="https://www.williamlong.info/archives/1468.html" target="_blank" rel="noopener noreferrer">逮捕番茄花园作者</a>
+ and <a href="https://www.williamlong.info/archives/1904.html" target="_blank" rel="noopener noreferrer">判刑</a>
+—all the signs indicate that the days of Chinese users freely using pirated Windows will not last much longer. So is there an operating system in this world that is both free and easy to use? The answer is yes: the Ubuntu operating system.</p>
+<p>Ubuntu is a popular Linux operating system, based on the Debian distribution and the GNOME desktop environment. Compared with other Linux distributions, Ubuntu is very easy to use and has excellent compatibility with Windows, making it very suitable for Windows users to migrate to. It comes preinstalled with a large number of commonly used applications, and the Chinese version is also fairly complete in functionality, supporting Pinyin input methods and preinstalling most common software such as Firefox, Open Office, multimedia playback, and image processing. It generally installs drivers for devices such as network cards and sound cards automatically. For users who do not play games or use online banking, it basically has all the functions they need. Under the Windows operating system, it can be installed and used without partitioning, as easily as installing an application; the entire Ubuntu operating system is like a large file under Windows and is very easy to uninstall. Below I will introduce how to install and use the Ubuntu operating system, for the reference of Ubuntu beginners, in the hope that it can play a role in Linux literacy.</p>
+<p><strong>下载Ubuntu</strong></p>
+<p>Ubuntu comes in three editions: Desktop Edition, Server Edition, and Netbook Remix. For an ordinary desktop computer, the Desktop Edition is sufficient; the download address is <a href="http://www.ubuntu.com/getubuntu/download" target="_blank" rel="noopener noreferrer">请点这里</a>
+. For 32-bit CPUs, please choose the 32bit version, while netbook users can download Netbook Remix. At present, Ubuntu has already captured one third of the netbook market, second only to Windows XP. Google&rsquo;s Chrome operating system faces a strong rival in Ubuntu Netbook Remix.</p>
+<p>The latest version is 9.04, and the downloaded file is named ubuntu-9.04-desktop-i386.iso, with a size of 698M. Downloading via Thunder is very fast, and it can be completed in about half an hour.</p>
+<p><strong>安装Ubuntu</strong></p>
+<p>In Windows, you don&rsquo;t need to repartition; you can install Ubuntu directly just like installing an application. The installation method is: first use a virtual drive (<a href="https://www.williamlong.info/archives/991.html" target="_blank" rel="noopener noreferrer">例如微软的Windows虚拟光驱</a>
+) to mount the ubuntu-9.04-desktop-i386.iso file, then run wubi.exe in the root directory. Before running it, you need to <strong>将本地磁盘的名字都修改为英文名</strong>, otherwise an error message &ldquo;UnicodeEncodeError: &lsquo;ascii&rsquo; codec can&rsquo;t encode characters in position 0-3: ordinal not in range(128)&rdquo; will appear and it won&rsquo;t run.</p>
+<p>After running, the following interface will appear; select &ldquo;Install inside Windows&rdquo; to install directly under Windows without partitioning.</p>
+<p><img src="https://static.williamlong.org/upload/1905_1.jpg" alt="Ubuntu Wubi" loading="lazy">
+</p>
+<p>Next, the installation interface below appears; select a disk, then set the language to &ldquo;Chinese (Simplified) 简体中文&rdquo;, the Installation size is the total disk size of the Ubuntu environment, then there is the login username and password; once these are set, click Install to continue.</p>
+<p><img src="https://static.williamlong.org/upload/1905_2.jpg" alt="Ubuntu Wubi" loading="lazy">
+</p>
+<p>The subsequent installation operations are very simple; the entire operating system can be installed directly without manual intervention, and most hardware drivers can be installed automatically. After the prompt indicating that installation is complete, restart the system and Ubuntu will be ready to use.</p>
+<p><strong>自动登录Ubuntu</strong></p>
+<p>By default, Ubuntu requires a username and password at every login, which is for security reasons; however, for the desktop edition, everyone is accustomed to their computer logging in automatically, similar to Windows XP. Through some settings, Ubuntu automatic login can be achieved. The method is: click &ldquo;System&rdquo; — &ldquo;System Administration&rdquo; — &ldquo;Login Window&rdquo; (administrator password required), then on the &ldquo;Security&rdquo; tab — check (Enable Automatic Login), and then select your username from the drop-down list. After that, Ubuntu will be able to log in automatically.</p>
+<p><strong>开机自动运行程序</strong></p>
+<p>Similar to the Windows startup menu, Linux can also run certain commands automatically at boot. A relatively simple method is to modify the /etc/rc.local file and add the commands you need to execute into it.</p>
+<p><strong>桌面设置</strong></p>
+<p>The Ubuntu desktop has two taskbars by default, one at the top and one at the bottom. Users accustomed to Windows usually prefer to move the top one to the bottom. Ubuntu&rsquo;s panels cannot be dragged; after right-clicking on one, you can make it display at the bottom of the screen.</p>
+<p>Setting the desktop background is very similar to Windows. Right-click on the “desktop” and click Change Desktop Background to modify the settings.</p>
+<p><strong>修改root密码</strong></p>
+<p>The default user in Ubuntu is not root. We can use the root super-administrator account through certain operations to obtain greater privileges.First open a terminal, then execute the following command</p>
+<p>sudo passwd root</p>
+<p>to change the password of the superuser root. After that, you can use the su command to switch to the root user to perform certain operations requiring higher privileges.</p>
+<p><strong>Hosts修改</strong></p>
+<p>In Windows, we need to modify the hosts file to access sites such as Twitter. Linux also has a hosts file, located at /etc/hosts. The root user can edit and modify this file. The format of hostnames and IPs is exactly the same as in Windows, for example:</p>
+<p>127.0.0.1 localhost</p>
+<p><strong>在Ubuntu下安装软件</strong></p>
+<p>There are several ways to install software under Ubuntu, and the most commonly used is installing deb packages. deb is the Linux package management method of the Debian series, and Ubuntu, being a derivative of Debian, also supports this software installation method by default. Once a deb-format package is downloaded, it can be installed directly from the interface.</p>
+<p>Another common installation method is compiling from source code. Many software programs provide source code to end users, who then need to compile and install it themselves. First, use tar to extract the source code into a directory, then enter that directory and run the following three commands:</p>
+<p>./configure</p>
+<p>make</p>
+<p>sudo make install</p>
+<p>Once these commands finish executing, the software compilation and installation are complete.</p>
+<p>There is also the apt-get installation method. APT is the package manager for Debian and its derivative distributions. APT can automatically download, configure, and install software packages in binary or source code format, thereby simplifying the process of managing software on Unix systems.The commonly used installation commands are:</p>
+<p>sudo apt-get install software-name</p>
+<p>sudo apt-get remove software-name</p>
+<p><strong>Firefox浏览器的更新</strong></p>
+<p>After Ubuntu installation is complete, a Firefox browser is installed automatically. Unfortunately, this Firefox version is usually rather old; for example, Ubuntu 9.04 installs Firefox 3.0. However, we can find a way to download the latest Firefox and overwrite the old version. The specific method is: first go to the official Firefox website to download the latest Linux version of Firefox, then extract it to a certain directory, such as the firefox directory, enter the terminal, go to the parent directory of this directory, and execute the following statements:</p>
+<p>sudo cp -r firefox /usr/lib/firefox-3.5.2</p>
+<p>sudo mv /usr/bin/firefox /usr/bin/firefox.old</p>
+<p>sudo ln -s /usr/lib/firefox-3.5.2/firefox /usr/bin/firefox-3.5.2</p>
+<p>After running sudo ln -s /usr/bin/firefox-3.5.2 /usr/bin/firefox</p>
+<p>, you can successfully replace Firefox with the latest Firefox 3.52 version, and future Firefox updates can also use this method.</p>
+<p><strong>Firefox的Flash问题</strong></p>
+<p>Through my actual testing, the Flash plugin swfdec that Ubuntu installs automatically has many problems. In Firefox, Flash on many web pages cannot be displayed, including Google Music and Kaixin001, so it is recommended to use the following two commands to uninstall it.</p>
+<p>sudo apt-get remove swfdec-mozilla</p>
+<p>sudo apt-get remove swfdec-gnome</p>
+<p>After that, you can install the official Adobe Flash Player Linux version. The download address is: <code>http://get.adobe.com/flashplayer/</code></p>
+<p>After installation, you also need to fix the Chinese garbled text issue. The solution is to execute the following commands:</p>
+<p>sudo cp /etc/fonts/conf.d/49-sansserif.conf /etc/fonts/conf.d/49-sansserif.conf.bak</p>
+<p>sudo rm /etc/fonts/conf.d/49-sansserif.conf</p>
+<p>After that, Flash in Firefox works completely normally, and visiting Flash websites such as Kaixin001 in Firefox displays correctly.</p>
+<p><strong>安装常用软件</strong></p>
+<p>Having covered the installation method and Firefox, you can now go to various websites to download and install some commonly used Linux software. Below is a list of commonly used Linux software I have compiled:</p>
+<p>Linux QQ: Visit <a href="http://im.qq.com/qq/linux/" target="_blank" rel="noopener noreferrer">这个地址</a>
+ and download the deb file to install it, so you can use Tencent QQ under Linux.</p>
+<p>Firewall firestarter: Install it using sudo apt-get install firestarter.</p>
+<p>Antivirus software AntiVir: Although there are very few viruses under Linux, it is still necessary for beginners to install antivirus software. Visit <a href="http://www.free-av.com/" target="_blank" rel="noopener noreferrer">这个地址</a>
+ to download the free version of AntiVir antivirus software. I once introduced this software in &ldquo;<a href="https://www.williamlong.info/archives/1373.html" target="_blank" rel="noopener noreferrer">五个最佳的防病毒软件</a>
+&rdquo;.</p>
+<p>Tool for converting rpm to deb: use sudo apt-get install alien to install</p>
+<p>JAVA environment installation: For JRE installation, sudo apt-get install sun-java6-jre; for JDK installation, sudo apt-get install sun-java6-jdk</p>
+<p>eclipse installation: First go to <a href="http://www.eclipse.org/downloads/" target="_blank" rel="noopener noreferrer">这个地址</a>
+ to download the latest eclipse, then use tar xvfz eclipse-php-galileo-linux-gtk.tar.gz -C /opt to extract it, and it is ready to use.</p>
+<p><img src="https://static.williamlong.org/upload/1905_3.jpg" alt="eclipse安装" loading="lazy">
+</p>
+<p>Picasa 3 for Linux installation: Visit <a href="http://picasa.google.com/linux/" target="_blank" rel="noopener noreferrer">这个地址</a>
+, download it, and install it directly.</p>
+<p>Google Earth installation: Download the latest version of Google Earth from <a href="http://earth.google.com/download-earth.html" target="_blank" rel="noopener noreferrer">这里</a>
+. The downloaded file is a BIN file. In the graphical interface, right-click GoogleEarthLinux.bin, and in the &ldquo;Permissions&rdquo; tab, check &ldquo;Allow executing file as program&rdquo;, as shown in the figure below.</p>
+<p><img src="https://static.williamlong.org/upload/1905_4.jpg" alt="Google Earth安装" loading="lazy">
+</p>
+<p>After that, execute ./GoogleEarthLinux.bin in the terminal to install.</p>
+<p><img src="https://static.williamlong.org/upload/1905_5.jpg" alt="Google Earth安装" loading="lazy">
+</p>
+<p><strong>安装LAMP环境</strong></p>
+<p>The Ubuntu desktop edition can also install a <a href="https://www.williamlong.info/archives/1908.html" target="_blank" rel="noopener noreferrer">LAMP</a>
+ (Linux + Apache + MySQL + PHP) environment. Here I&rsquo;ll introduce the simplest method, which is to use XAMPP. I once introduced this project in &ldquo;<a href="https://www.williamlong.info/archives/1281.html" target="_blank" rel="noopener noreferrer">常见的WAMP集成环境</a>
+&rdquo;. XAMPP supports not only Windows but also Linux. After downloading <a href="http://www.apachefriends.org/zh_cn/index.html" target="_blank" rel="noopener noreferrer">在其网站</a>
+, run the following two commands:</p>
+<p>tar xvfz xampp-linux-1.7.2.tar.gz -C /opt</p>
+<p>/opt/lampp/lampp start</p>
+<p>and you can start the <a href="https://www.williamlong.info/archives/1908.html" target="_blank" rel="noopener noreferrer">LAMP</a>
+ environment. XAMPP is a full-featured integrated environment; the software package includes Apache, MySQL, SQLite, PHP, Perl, FileZilla FTP Server, Tomcat, and more, making it very suitable for development environments.</p>
+<p><strong>安装程序添加程序菜单和桌面</strong></p>
+<p>Some programs are installed by direct extraction and therefore do not add an &ldquo;Applications&rdquo; menu item. We can manually add a menu item for them; the specific method is to open &ldquo;System&rdquo; — &ldquo;Preferences&rdquo; — &ldquo;Main Menu&rdquo; and add a new entry.</p>
+<p>To add a desktop shortcut, right-click on the desktop and create a launcher. This &ldquo;launcher&rdquo; is the &ldquo;shortcut&rdquo; in Windows.</p>
+<p>To create a desktop shortcut from an &ldquo;Applications&rdquo; menu item, right-click on the &ldquo;Applications&rdquo; menu item and select &ldquo;Add this launcher to desktop&rdquo; or &ldquo;Add this launcher to panel,&rdquo; and that&rsquo;s it.</p>
+<p>The above is the tutorial I put together while installing and using Ubuntu. If you have not yet installed this operating system, I believe that under the guidance of this tutorial you will be able to easily master this Linux system. If you also have some experience and insights from using Ubuntu, please leave a comment to share them with everyone.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/windows.html" rel="tag">Windows</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1904.html"><span>← Newer</span>Who Did Tomato Garden Take the Blame For?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1906.html"><span>Older →</span>The 50 Best Websites of 2009</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7535.html">Computer Won&#39;t Boot: A Repair Case Study</a><span>→</span></li>
+    <li><a href="../archives/7260.html">How to Watch Videos from a Windows 10 Computer on a Smart TV</a><span>→</span></li>
+    <li><a href="../archives/6772.html">Backing up and restoring NTFS folder permissions</a><span>→</span></li>
+    <li><a href="../archives/6479.html">Windows 11 requires a TPM 2.0 chip</a><span>→</span></li>
+    <li><a href="../archives/6283.html">Turn a Windows PC into a NAS via DLNA</a><span>→</span></li>
+    <li><a href="../archives/6256.html">Windows 10 screenshot shortcut keys</a><span>→</span></li>
+    <li><a href="../archives/5950.html">Windows 7 can still be upgraded to Windows 10 for free</a><span>→</span></li>
+    <li><a href="../archives/5949.html">Microsoft Officially Ends Support for Windows 7</a><span>→</span></li>
+    <li><a href="../archives/5890.html">How to Add the Disk Cleanup Tool in Windows</a><span>→</span></li>
+    <li><a href="../archives/5575.html">Port forwarding via Windows</a><span>→</span></li>
+    <li><a href="../archives/5136.html">Installing a Virtual Private Network on Windows Server</a><span>→</span></li>
+    <li><a href="../archives/5135.html">Install a Socks server on Windows Server</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

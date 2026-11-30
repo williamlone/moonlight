@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recently, I wanted to use Dropbox&rsquo;s multi-person collaboration feature, and I discovered that Dropbox couldn&rsquo;t automatically sync file changes made …">
+  <meta name="author" content="William Long">
+  <title>Solving the Problem of Dropbox Failing to Auto-Sync Promptly in China | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3050.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Solving the Problem of Dropbox Failing to Auto-Sync Promptly in China | Moonlight Blog">
+  <meta property="og:description" content="Recently, I wanted to use Dropbox&rsquo;s multi-person collaboration feature, and I discovered that Dropbox couldn&rsquo;t automatically sync file changes made …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3050.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Solving the Problem of Dropbox Failing to Auto-Sync Promptly in China</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>Solving the Problem of Dropbox Failing to Auto-Sync Promptly in China</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-04-04">April 4, 2012</time>
+      <span aria-hidden="true">·</span>
+      3 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Recently, I wanted to use <a href="https://www.williamlong.info/archives/2044.html" target="_blank" rel="noopener noreferrer">Dropbox</a>
+&rsquo;s multi-person collaboration feature, and I discovered that Dropbox couldn&rsquo;t automatically sync file changes made on other machines. After some searching, I found that the GFW was behind it (we all know the nature and intentions of the GFW and GD, so I won&rsquo;t comment on them here). Moonlight Blog published <a href="https://www.williamlong.info/archives/2585.html" target="_blank" rel="noopener noreferrer">Solving the Problem of Dropbox Not Updating in Real Time</a>
+, which analyzed the cause of this problem and proposed an effective solution. But when using it, I found that I couldn&rsquo;t find a good, stable proxy server, nor did I have the time to learn how to configure and use the privoxy software, and I also needed to provide the solution to my partner, for whom a complicated solution would be unacceptable. After some research, I propose the following relatively simple method.</p>
+<h3 id="analysis">Analysis</h3>
+<p>I found that the request Dropbox sends to notify8 is very simple, and the response is also very simple. There are two kinds in total: <code>{&quot;ret&quot;:&quot;new&quot;}和{&quot;ret&quot;:&quot;punt&quot;}</code></p>
+<p>, which respectively indicate that there are changes and no changes in the cloud, and then the client considers downloading the file list and syncing.</p>
+<p>After a series of painful failures, I discovered that this request is actually a comet request. The server does not respond immediately but hangs; if there is a change, it responds at once, and if there is no change, it times out after about a minute and responds with punt, after which the client reconnects to the server. During my analysis of Dropbox, I was always puzzled: why are all of Dropbox&rsquo;s other requests https, while only this one request is http? Now I have found the answer: because it is a comet request, a long connection, and the connection frequency is very high; using https would be too costly and would affect efficiency. If this request returns new, the client will connect to the server using https.</p>
+<h3 id="solve">Solve</h3>
+<p>This suggests a perfect solution that can solve not only the problem on my own machine but also the problem for friends, as long as friends change their hosts to my IP address:</p>
+<ul>
+<li>Modify hosts to change the IP address corresponding to notify8 to the local machine</li>
+<li>Set up an http service on the local machine to proxy notify8, obtain Dropbox&rsquo;s return value, and then return it unchanged to the local Dropbox client</li>
+</ul>
+<p>The specific method is to use tornado to make a one-step http request, so that only a very small portion of system resources is used. The code is posted below.</p>
+<h3 id="code">Code</h3>
+<p>#!/usr/bin/env python</p>
+<h1 id="---coding-utf-8---">-*- coding: utf-8 -*-</h1>
+<p>import tornado.httpserver<br>
+import tornado.ioloop<br>
+import tornado.options<br>
+import tornado.web<br>
+from tornado.options import define, options<br>
+from tornado import httpclient</p>
+<p>define(&ldquo;port&rdquo;, default=8888, help=&ldquo;run on the given port&rdquo;, type=int)</p>
+<p>class Application(tornado.web.Application):<br>
+   def __init__(self):<br>
+        handlers = [<br>
+            (r&quot;/subscribe&quot;, NotifyHandler),<br>
+            (r&quot;/.*&quot;, HomeHandler),<br>
+        ]<br>
+        settings = dict(<br>
+            debug=True,<br>
+       )<br>
+        self.debug = True<br>
+        tornado.web.Application.__init__(self, handlers, **settings)</p>
+<p>class HomeHandler(tornado.web.RequestHandler):<br>
+    def get(self):<br>
+        self.set_header(&ldquo;Content-Type&rdquo;, &ldquo;text/plain&rdquo;)<br>
+        self.write(&ldquo;Hello from Tornado!&rdquo;)</p>
+<p>class NotifyHandler(tornado.web.RequestHandler):<br>
+    @tornado.web.asynchronous<br>
+    def get(self):<br>
+        self.set_header(&ldquo;Content-Type&rdquo;, &ldquo;text/plain&rdquo;)<br>
+        url = xxxxx #I still won&rsquo;t post the key code; fame brings trouble, and if most people knew how to use this, this method would probably be dead soon!<br>
+        http_client = httpclient.AsyncHTTPClient()<br>
+       http_client.fetch(url, self.handle_response, request_timeout=100.0)</p>
+<p>    def handle_response(self, response):<br>
+        if response.error:<br>
+            print &ldquo;Can not connect.&rdquo;<br>
+            self.write(&quot;{&quot;ret&quot;: &quot;new&quot;}&quot;)<br>
+        else:<br>
+            print &ldquo;Connect Successfull.&rdquo;<br>
+            self.write(response.body)<br>
+        self.finish()</p>
+<p>def main():<br>
+    tornado.options.parse_command_line()<br>
+    http_server = tornado.httpserver.HTTPServer(Application())<br>
+    http_server.listen(options.port)<br>
+   tornado.ioloop.IOLoop.instance().start()</p>
+<p>if __name__ == &ldquo;__main__&rdquo;:<br>
+    main()</p>
+<p>Source: Submission, <a href="http://giveuptech.com/post/the-solution-of-dropbox-syncronize-automatically-in-china" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/software.html" rel="tag">Software</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3049.html"><span>← Newer</span>Why Do Internet Companies Want to Launch Their Own Smartphones?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3051.html"><span>Older →</span>Dell Cloud Phone D43 Review</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
+    <li><a href="../archives/6694.html">Using Regular Expressions for Chinese Typography</a><span>→</span></li>
+    <li><a href="../archives/6676.html">Top 10 Recommended Foreign Online Storage Services</a><span>→</span></li>
+    <li><a href="../archives/6410.html">LiveWebinar Video Conferencing System</a><span>→</span></li>
+    <li><a href="../archives/6144.html">India Bans Another 47 Chinese Apps</a><span>→</span></li>
+    <li><a href="../archives/6116.html">The Indian government bans 59 Chinese software apps.</a><span>→</span></li>
+    <li><a href="../archives/6020.html">Why are more and more Internet users turning to anonymity?</a><span>→</span></li>
+    <li><a href="../archives/5953.html">Follow-up on the CAS &#34;Mulan&#34;: the person involved was demoted and barred from promotion for five years</a><span>→</span></li>
+    <li><a href="../archives/5952.html">The programming language independently developed by the Chinese Academy of Sciences has been accused of being a Python wrapper.</a><span>→</span></li>
+    <li><a href="../archives/5951.html">The Story of Losing a DJI Drone in a Crash</a><span>→</span></li>
+    <li><a href="../archives/5814.html">How was ZAO, the face-swapping app from the Momo family, created?</a><span>→</span></li>
+    <li><a href="../archives/5586.html">Installing the TCP BBR congestion algorithm on CentOS 7</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="There are many technical decisions to make when writing a web application. The author recently came back to writing modern web applications and wanted to …">
+  <meta name="author" content="William Long">
+  <title>The technology stack for building mobile web applications | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3077.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The technology stack for building mobile web applications | Moonlight Blog">
+  <meta property="og:description" content="There are many technical decisions to make when writing a web application. The author recently came back to writing modern web applications and wanted to …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3077.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The technology stack for building mobile web applications</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>The technology stack for building mobile web applications</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-04-30">April 30, 2012</time>
+      <span aria-hidden="true">·</span>
+      8 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>There are many technical decisions to make when writing a web application. The author recently came back to writing modern web applications and wanted to summarize some scattered thoughts that had been recorded during the development cycle. This article is about a set of frameworks that were helpful for the author&rsquo;s recently developed project. The author revisited some of the most important framework types, each of which could be expanded into an article of its own. This is not a broad comparison of existing products, but merely some of the technologies the author recently used.</p>
+<p>Although the author&rsquo;s focus is mobile-first, the author believes this set of technologies can be applied to general web applications. The author&rsquo;s decisions and data support considered several requirements:</p>
+<ul>
+<li>Based on JavaScript (CoffeeScript and Dart are definitely worth a serious look, but I wanted to avoid causing radical choices)</li>
+<li>Must work well in modern browsers (iOS 5, Android 4)</li>
+</ul>
+<p><strong>Choosing an MVC framework</strong></p>
+<p>The model-view-controller pattern has been used for decades in native UI application development. Its basic idea is to separate the presentation layer (user interface, animation, input) from the data layer (storage, communication, data).There are other similar patterns, such as MVVM (Model-View-ViewModel), but the main idea is to have a well-defined separation between the presentation and data layers, for cleaner code and long-term maintenance:</p>
+<p>There are many JavaScript model-view-controller framework products. Some, such as <a href="http://documentcloud.github.com/backbone/" target="_blank" rel="noopener noreferrer">Backbone.js</a>
+ and <a href="http://spinejs.com/" target="_blank" rel="noopener noreferrer">Spine.js</a>
+, are written in pure code, while others, like <a href="http://knockoutjs.com/" target="_blank" rel="noopener noreferrer">Knockout.js</a>
+ and <a href="http://css.dzone.com/articles/building-mobile-web#" target="_blank" rel="noopener noreferrer">Angular</a>
+, rely on DOM data attribute binding. Those MVC systems that rely on HTML5 data DOM attributes to separate views and data are considered incorrect. This excludes the Knockout.js and Angular frameworks. Spine.js is easier than CoffeeScript, and per my initial requirements, CoffeeScript was excluded.</p>
+<p>Backbone.js is more popular than most frameworks (perhaps except JavaScriptMVC, which seems like a dead project), and also has a growing open-source community. For the author&rsquo;s application stack, the author chose Backbone.js. For more information on picking an MVC, check out <a href="http://addyosmani.github.com/todomvc/" target="_blank" rel="noopener noreferrer">TodoMVC</a>
+, which implements the same Todo application using different MVC frameworks.You can also see this <a href="http://codebrief.com/2012/01/the-top-10-javascript-mvc-frameworks-reviewed/" target="_blank" rel="noopener noreferrer">comparison of MVC frameworks</a>
+, which strongly favors <a href="http://emberjs.com/" target="_blank" rel="noopener noreferrer">Ember.js</a>
+, a relatively latecomer. The author has not yet had a chance to use it, but it is on my list.</p>
+<p><strong>Choose a Template Engine</strong></p>
+<p>To build a serious application on the web, you will inevitably have to build large DOM trees. If you use the JavaScript API to manipulate the DOM, it is not as simple and efficient as writing HTML with string-based templates. JS templates have gradually formed a strange convention of embedding template content inside script tags: <script id="my-template" type="text/my-template-language">&hellip; </script>. The basic approach with all template engines is to load the template as a string, build the template parameters, and then run the template and parameters through the template engine.</p>
+<p>backbone.js relies on <a href="http://documentcloud.github.com/underscore/" target="_blank" rel="noopener noreferrer">Underscore.js</a>
+, which has a somewhat limited template engine with detailed syntax.There are other alternatives available, including <a href="http://api.jquery.com/category/plugins/templates/" target="_blank" rel="noopener noreferrer">jQuery Templates</a>
+, <a href="http://handlebarsjs.com/" target="_blank" rel="noopener noreferrer">Handlebars.js</a>
+, <a href="http://mustache.github.com/" target="_blank" rel="noopener noreferrer">Mustache.js</a>
+ and many others. jQuery Templates has been slated for deprecation by the jQuery team, so I did not consider this option. Mustache is a cross-language templating system with a simple and mature decision to support as little logic as possible. In fact, the most complex construct in Mustache is the way it iterates over an array of objects. handlebars.js is built on top of Mustache and adds some nice features such as precompiled templates and template expressions. For the author, these extra features were not needed, and so the author chose Mustache.js as his templating platform.</p>
+<p>In general, the author&rsquo;s impression is that existing templating frameworks have few comparable features, so the decision is largely a matter of personal preference.</p>
+<p><strong>Choosing a CSS Framework</strong></p>
+<p>A CSS framework is an essential tool for extending CSS with convenient feature sets such as variables, ways to create layered CSS selectors, and some more advanced features.This essentially creates a new language: an enhanced version of CSS (let&rsquo;s call it CSS++). To facilitate development, some frameworks implement a JavaScript-based CSS++ interpreter in the browser, while other frameworks let you monitor a CSS++ file and compile it whenever changes occur. All CSS frameworks should provide command-line tools to compile CSS++ into CSS for development.</p>
+<p>Like template languages, there are many choices. The author&rsquo;s choice is based on personal syntax preference; the author prefers <a href="http://sass-lang.com/" target="_blank" rel="noopener noreferrer">SCSS</a>
+ because it avoids odd syntax like @. One drawback of SCSS is that it does not come with a JavaScript interpreter (there is an <a href="https://github.com/bmavity/scss-js" target="_blank" rel="noopener noreferrer">unofficial</a>
+ one, which the author has not tried yet), but a command-line watcher is available. There are other similar CSS frameworks, including <a href="http://lesscss.org/" target="_blank" rel="noopener noreferrer">LESS</a>
+ and <a href="http://learnboost.github.com/stylus/" target="_blank" rel="noopener noreferrer">Stylus</a>
+.</p>
+<p><strong>How to lay out views</strong></p>
+<p>HTML5 provides multiple ways to lay out content. MVC frameworks impose no requirements on the use of these layout techniques, leaving you, the developer, with a bit of difficulty.</p>
+<p>Generally speaking, relative positioning is appropriate for documents, but not for apps. Absolute positioning, like tables, should be avoided. Many web developers have already turned to using the float property to align elements, but this is only the second-best option from an app-building perspective, because it does not resemble an app-like layout and leads to many strange problems and the notorious <a href="http://stackoverflow.com/questions/8554043/what-actually-is-clearfix" target="_blank" rel="noopener noreferrer">clearfix hacks</a>
+.</p>
+<p>After years of experimentation with layouts and various web technologies, the author believes that a model combining fixed positioning and flex box is ideal for mobile internet applications. The author uses fixed positioning for interface elements on the screen (header, sidebar, footer, etc.). The flex box model is great for laying out stacked views on a page (horizontally or vertically). Only the CSS box model is clearly optimized for interface design, very similar to Android&rsquo;s LinearLayout manager. For more information about the flex box model, please read <a href="http://www.html5rocks.com/en/tutorials/flexbox/quick/" target="_blank" rel="noopener noreferrer">Paul</a>
+&rsquo;s article, and note that the specification is being replaced by a new, <a href="http://www.w3.org/TR/css3-flexbox/" target="_blank" rel="noopener noreferrer">non-backward-compatible version</a>
+.</p>
+<p><strong>Adaptive Web Applications</strong></p>
+<p>In the last section, on this issue: the author strongly advocates creating device-specific user interfaces. This means rewriting the view code portion for different screen form factors. Fortunately, the MVC pattern makes it relatively easy to reuse the business logic model for multiple views (such as tablets and phones).</p>
+<p>iOS Flipboard demonstrates this idea well, providing tablet and phone users with an experience highly customized for each device form factor. The phone user interface is specifically optimized for vertical tapping, allowing one-handed use. The tablet UI works well when the device is held with both hands on the back.</p>
+<p><strong>Input Considerations</strong></p>
+<p>The primary way mobile users interact with your application is by touching the screen with their fingers. This is quite different from mouse-based interaction, because there are an additional 9 points being tracked on the screen, which means developers writing mobile applications need to abandon mouse events. In addition, mobile mouse events have a 300ms click delay problem (there is a famous  <a href="http://code.google.com/mobile/articles/fast_buttons.html" target="_blank" rel="noopener noreferrer">touch-style workaround</a>
+ ).For details on using these events in mobile browsers, please refer to my  <a href="http://www.html5rocks.com/en/mobile/touch.html" target="_blank" rel="noopener noreferrer">article on touch events</a>
+ .</p>
+<p>Only having S /mousedown/ touchstart/ event handlers for all events is not enough. There is a whole new set of gestures that users expect on touch devices, such as tapping and navigating through image lists. Although Apple has a little-known  <a href="http://developer.apple.com/library/safari/#documentation/UserExperience/Reference/GestureEventClassReference/GestureEvent/GestureEvent.html#//apple_ref/doc/uid/TP40009353" target="_blank" rel="noopener noreferrer">gesture API</a>
+ , there is no open specification for gesture detection on web pages. We really need a JavaScript gesture detection library to handle some of the  <a href="http://www.lukew.com/touch/TouchGestureGuide.pdf" target="_blank" rel="noopener noreferrer">more common gestures</a>
+ .</p>
+<p><strong>How to make it work offline</strong></p>
+<p>For an application to work offline, you need to ensure two things are true:</p>
+<ul>
+<li>Assets are available (via AppCache, File System API, etc.)</li>
+<li>Data is available (via LocalStorage, WebSQL, IndexedDB, etc.)</li>
+</ul>
+<p>In practice, building an offline application on the web is a tricky problem. Generally speaking, offline functionality should be built into your application from the start. Making an existing web application run offline without significant code rewriting is particularly difficult. In addition, offline technologies have various unknown storage limits, and unknown behavior when those limits are exceeded. Finally, there are still some technical issues in the offline technology stack, most notably AppCache, as I mentioned in <a href="http://smus.com/game-asset-loader" target="_blank" rel="noopener noreferrer">a previous article</a>
+.</p>
+<p>A very interesting approach to writing truly offline-capable applications is “offline first”.In other words, if there is no internet connection, everything is written locally; when an internet connection exists, a data synchronization layer performs the synchronization. In the Backbone.js MVC model, this can be adapted quite well with a custom Backbone.sync adapter.</p>
+<p><strong>Unit Testing</strong></p>
+<p>Unit testing your UI is difficult. However, because you use the MVC model, it is completely isolated from the UI and the data results, and therefore convenient to test. <a href="http://docs.jquery.com/QUnit" target="_blank" rel="noopener noreferrer">QUnit</a>
+ is a fairly good choice, especially because it allows unit testing asynchronous code using its <a href="http://docs.jquery.com/QUnit/start#decrement" target="_blank" rel="noopener noreferrer">start() and stop()</a>
+ methods.</p>
+<p><strong>Summary</strong></p>
+<p>In summary, the author uses Backbone.js as the MVC framework, Mustache.js as the template engine, SCSS as the CSS framework, CSS Flexbox to present the interface views, custom touch events, and the QUnit unit testing tool to write the author&rsquo;s mobile web application.Offline support is something I still try out with various technologies, and I hope to write another article about it in the future. Although I strongly believe it is necessary to list every kind of tool here (such as MVC), I also believe that many of the specific technologies I describe here are interchangeable (such as Handlebars and Mustache).</p>
+<p>One more thing: on January 17, 2012, <a href="http://walmartlabs.github.com/thorax/" target="_blank" rel="noopener noreferrer">Thorax</a>
+ announced its release. It is a development library built on Backbone, very similar to the ideas I describe in this article. I have not yet studied it in any depth, but the name is great :)</p>
+<p>Are you using a similar framework? Do you have a favorite? Do you think I am missing an important framework? Let me know!</p>
+<p>Source: <a href="http://css.dzone.com/articles/building-mobile-web" target="_blank" rel="noopener noreferrer">English original</a>
+, Chinese compilation: IT瘾, <a href="http://itindex.net/blog/2012/04/01/1333250772466.html" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3076.html"><span>← Newer</span>The Best Times for Social Media Marketing</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3078.html"><span>Older →</span>Baidu Lekutian announces closure</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

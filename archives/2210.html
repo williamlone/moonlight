@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="For various reasons, when accessing the Internet in China, it is inevitable to deal with HTTP proxy servers. HTTP proxy servers are divided into encrypted proxy …">
+  <meta name="author" content="William Long">
+  <title>A Brief Review of the Security of Using HTTP Proxy Servers | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/2210.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="A Brief Review of the Security of Using HTTP Proxy Servers | Moonlight Blog">
+  <meta property="og:description" content="For various reasons, when accessing the Internet in China, it is inevitable to deal with HTTP proxy servers. HTTP proxy servers are divided into encrypted proxy …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/2210.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">A Brief Review of the Security of Using HTTP Proxy Servers</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>A Brief Review of the Security of Using HTTP Proxy Servers</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2010-06-14">June 14, 2010</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>For various reasons, when accessing the Internet in China, it is inevitable to deal with HTTP proxy servers. HTTP proxy servers are divided into encrypted proxy servers and ordinary proxy servers. If we can access websites that were previously inaccessible after running certain software on our own computers, then it is very likely an encrypted proxy; if we directly set a proxy server in the browser without running any software, then this type of proxy server is an ordinary proxy. Generally speaking, if the encrypted proxy software has no problems, the security of an encrypted proxy is better than that of an ordinary proxy. Here, this article mainly discusses the security of ordinary proxies.</p>
+<p><strong>1、HTTP代理协议简介</strong></p>
+<p>The browser and the HTTP proxy server communicate through the HTTP proxy protocol. If we do not use an encrypted proxy running on our own computer, but instead directly set the address of a proxy server on the Internet in the browser, then the communication between the browser and the proxy server will be sent to the Internet. Common requests made to proxy servers include GET, POST, and CONNECT, which are introduced separately below:</p>
+<p>1.1. GET</p>
+<p>If we access a webpage of a website using the http protocol through a proxy server, then the browser will send a GET request to the HTTP proxy server.For example, when we access <a href="http://www.microsoft.com/" target="_blank" rel="noopener noreferrer">http://www.microsoft.com/</a>
+ through a proxy server, the browser sends the following data to the HTTP proxy server:</p>
+<p>GET <a href="http://www.microsoft.com/" target="_blank" rel="noopener noreferrer">http://www.microsoft.com/</a>
+ HTTP/1.1<br>
+……</p>
+<p>After the proxy server obtains the data, it returns the webpage to the browser:</p>
+<p>HTTP/1.1 200 OK<br>
+……</p>
+<html>  
+……
+<p>Let us compare this with the case where no proxy server is used. If no proxy server is used, then when we access <a href="http://www.microsoft.com/" target="_blank" rel="noopener noreferrer">http://www.microsoft.com/</a>
+, the browser sends the following request to the server <a href="https://www.microsoft.com" target="_blank" rel="noopener noreferrer">www.microsoft.com</a>
+:</p>
+<p>GET / HTTP/1.1<br>
+……</p>
+<p>The server returns:</p>
+<p>HTTP/1.1 200 OK<br>
+……</p>
+<html>  
+……
+<p>We can see that, after using a proxy server, the format of GET requests and responses remains essentially unchanged, and there is basically no difference in security whether or not a proxy server is used.</p>
+<p>1.2 POST</p>
+<p>When we submit a form on a website that uses the HTTP protocol (for example, a user login form on a website: after filling in the username and password and clicking login, the form is submitted to the server), if the form type is POST (most form types are POST, although search engine search forms seem to all be of the GET type), then the browser will send a POST request to the proxy server. For example, when commenting on <a href="https://www.williamlong.info/archives/2209.html" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/archives/2209.html</a>
+, the data will be submitted to <a href="https://www.williamlong.info/cmd.asp?act=cmt&amp;key=a666b083" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/cmd.asp?act=cmt&key=a666b083</a>
+. If we use an HTTP proxy server, the following request will be sent to the proxy server:</p>
+<p>POST <a href="https://www.williamlong.info/cmd.asp?act=cmt&amp;key=a666b083" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/cmd.asp?act=cmt&key=a666b083</a>
+ HTTP/1.1<br>
+……<br>
+[submitted comment data]</p>
+<p>If no proxy server is used, then the following POST request is sent directly to the <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+ server:</p>
+<p>POST /cmd.asp?act=cmt&amp;key=a666b083 HTTP/1.1<br>
+……<br>
+[Submitted comment data]</p>
+<p>The results returned with and without a proxy server are basically the same. Therefore, POST requests show essentially no difference in security whether or not a proxy server is used.</p>
+<p>1.3. CONNECT</p>
+<p>When we visit a website using the HTTPS protocol, the browser sends a CONNECT request to the proxy server. For example, when we visit <a href="https://mail.google.com/mail/?shva=1#inbox" target="_blank" rel="noopener noreferrer">https://mail.google.com/mail/?shva=1#inbox</a>
+, the browser sends the following request to the proxy server:</p>
+<p>CONNECT mail.google.com:443 HTTP/1.0<br>
+……</p>
+<p>After that, the server returns:</p>
+<p>HTTP/1.1 200 Connection established<br>
+……</p>
+<p>The browser then begins sending encrypted data to the proxy server, using the SSL certificate of mail.google.com.The proxy server returns the encrypted data from mail.google.com to the browser exactly as it is.</p>
+<p>If no proxy server is used, the browser connects directly to mail.google.com:443 and then begins sending and receiving encrypted data.</p>
+<p>As we can see, after using an HTTP proxy server, the content transmitted via the HTTPS protocol remains end-to-end encrypted, and HTTPS still preserves the property that the transmitted content cannot be seen by any device responsible for transmitting the data (including the proxy server). Whether or not a proxy server is used makes no difference to the security of the HTTPS protocol.</p>
+<p><strong>2、深入讨论</strong></p>
+<p>Q: As we can see, after using a proxy server, the domain names of the websites to be accessed (including HTTPS ones) are sent to the proxy server. Thus, if the network is under surveillance, it can be known which websites we are visiting (though HTTPS monitoring cannot see the transmitted content, only that we visited the site). Does this reduce security?<br>
+A: If our network is under surveillance and all network packets are recorded, then without a proxy server, the browser will still first send a DNS request to resolve the domain name to its corresponding IP, and after obtaining the IP, will send a TCP connection request to the website to be accessed. Monitoring network packets can likewise reveal which websites we are visiting.</p>
+<p>Q: Some proxy server products claim to be able to record the content transmitted over HTTPS. How do they do that?<br>
+A: They use SSL hijacking. These proxy server products invariably require the installation of a corresponding client. Once such a client is installed, it can take control of the client computer and then install the proxy server&rsquo;s own certificate to perform SSL hijacking. Some products do not require a client, but when the client browser accesses any HTTPS website, it fails the browser&rsquo;s SSL certificate verification, and the browser will display a warning that the certificate is invalid.</p>
+<p>Q: If we originally could not access a certain website, but after using a proxy server we can access it, and this website uses the HTTP protocol, then all actions in accessing this website will be recorded within the monitored network environment, right?<br>
+A: Yes. Because the proxy server does not change the security of the HTTP protocol, all content transmitted in plaintext can be recorded by the monitoring system. Therefore, when we use a proxy server to submit important information (such as usernames and passwords), we should choose the HTTPS protocol, and when entering usernames and passwords, we need to check whether the browser&rsquo;s address bar starts with https.</p>
+<p>Q: After using a proxy server, the path through which network packets travel is different from when no proxy server is used. What impact does this have on security?<br>
+A: This depends on every node along the path traversed before and after using the proxy server.Even without a proxy server, surfing the Internet in China still faces various <a href="https://www.williamlong.info/archives/2195.html" target="_blank" rel="noopener noreferrer">人为网络故障</a>
+. When using a proxy server, because the route taken is different, you may still have to face these man-made network failures, or you may no longer have to face them (if the proxy server itself specifically solves these failures).</p>
+<p><strong>3、总结</strong></p>
+<p>In summary, the security of using a remote HTTP proxy server is basically no different from not using a proxy server. The man-made network failures we face may still exist after using a proxy server, or they may decrease or even disappear. If someone in China provides a proxy server that solves man-made network failures for people who do not know how to use or cannot use encrypted proxy software, then, combining &ldquo;<a href="https://www.williamlong.info/archives/2057.html" target="_blank" rel="noopener noreferrer">如何使用代理服务器</a>
+&rdquo; and <a href="http://autoproxy.org/" target="_blank" rel="noopener noreferrer">AutoProxy</a>
+, the era of universal proxying may well arrive.</p>
+<p>Source: reader submission, author: Ying, author Twitter: @davidsky2012, author Google Reader:<code>https://www.google.com/reader/shared/lehui99</code></p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/proxy.html" rel="tag">Proxy</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/2209.html"><span>← Newer</span>DigitalGlobe releases satellite maps of the ten major South Africa World Cup stadiums</a>
+  <a class="post-nav-link post-nav-right" href="../archives/2211.html"><span>Older →</span>Firefox bookmark synchronization tool Xmarks</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4121.html">Tutorial on Installing Internet Access Software on a Server</a><span>→</span></li>
+    <li><a href="../archives/3882.html">Security Risks of GoAgent</a><span>→</span></li>
+    <li><a href="../archives/2764.html">Intranet Users Can Easily Traverse the External Network</a><span>→</span></li>
+    <li><a href="../archives/2696.html">An Incomplete Guide to Using I2P</a><span>→</span></li>
+    <li><a href="../archives/2283.html">Proxy Servers in the Battle of Network Access</a><span>→</span></li>
+    <li><a href="../archives/2232.html">The Battle of Network Access: Attack and Defense</a><span>→</span></li>
+    <li><a href="../archives/2057.html">How to Use a Proxy Server to Access the Internet</a><span>→</span></li>
+    <li><a href="../archives/2024.html">SocksCap Proxy Usage Tutorial</a><span>→</span></li>
+    <li><a href="../archives/1952.html">SSH encrypted tunnel configuration</a><span>→</span></li>
+    <li><a href="../archives/1697.html">Open-source proxy software GAppProxy</a><span>→</span></li>
+    <li><a href="../archives/760.html">FireFox Proxy Server Extensions</a><span>→</span></li>
+    <li><a href="../archives/739.html">How to Configure and Use a Free Proxy Server</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

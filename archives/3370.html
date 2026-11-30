@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="As the Spring Festival approaches, the difficulty of booking tickets on 12306 has once again been thrust into the spotlight. This time, various browser vendors …">
+  <meta name="author" content="William Long">
+  <title>The full story of how the 12306 ticket-booking assistant plugin brought down GitHub | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3370.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The full story of how the 12306 ticket-booking assistant plugin brought down GitHub | Moonlight Blog">
+  <meta property="og:description" content="As the Spring Festival approaches, the difficulty of booking tickets on 12306 has once again been thrust into the spotlight. This time, various browser vendors …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3370.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The full story of how the 12306 ticket-booking assistant plugin brought down GitHub</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>The full story of how the 12306 ticket-booking assistant plugin brought down GitHub</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2013-02-07">February 7, 2013</time>
+      <span aria-hidden="true">·</span>
+      7 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>As the Spring Festival approaches, the difficulty of booking tickets on 12306 has once again been thrust into the spotlight. This time, various browser vendors have lost no time in rolling out &ldquo;Spring Festival special editions.&rdquo; The common feature of these assorted browsers is that they integrate a &ldquo;ticket-booking assistant&rdquo; plugin created by a netizen named iFish (Muyu).</p>
+<p>Unfortunately, the early versions of this plugin used GitHub&rsquo;s Raw File service as a CDN and employed a very aggressive 5-second retry for requests returning a 403 error code. As a result, on January 15, when the first small peak of ticket booking arrived, GitHub was indirectly DDoSed.</p>
+<p><img src="https://static.williamlong.org/upload/3370_1.jpg" alt="12306订票助手插件拖垮GitHub" loading="lazy">
+</p>
+<p>After discovering the abnormal server load, GitHub&rsquo;s operations engineer <a href="http://jnewland.github.com/" target="_blank" rel="noopener noreferrer">Jesse Newland</a>
+ had to disable the Raw service for the repo where this code resided, and filed an issue in the repo — he found that 12306 referenced a resource in this repo, and due to the enormous volume of access, this resource was having a negative impact on GitHub&rsquo;s service. He hoped someone could contact the 12306 engineers to remove this reference.</p>
+<p>GitHub engineers on the other side of the ocean, after resolving GitHub&rsquo;s service issues, clearly didn&rsquo;t understand two things about China:</p>
+<ol>
+<li>what Chunyun is, what 12306 is</li>
+<li>it&rsquo;s impossible to get in touch with 12306&rsquo;s engineers</li>
+</ol>
+<p><strong>everyone&rsquo;s questions</strong></p>
+<p>everyone&rsquo;s doubts exist on two points:</p>
+<ol>
+<li>why does a browser plugin need to reference resources from GitHub?</li>
+<li>is GitHub&rsquo;s load capacity really that weak?</li>
+</ol>
+<p><strong>explaining the doubts</strong></p>
+<p>as for the first question, let&rsquo;s have the plugin author Muyu explain it himself:</p>
+<blockquote>
+<p>introducing auto-update.</p>
+<p>Because the 12306 ticket-booking assistant is a very special thing, it exists dependent on the Ministry of Railways website, and its operation relies extremely heavily on the website&rsquo;s own functionality and page structure, so as the Ministry of Railways makes improvements, it can easily stop working (although the look of their front end has barely changed at all from the beginning until now, for over a year&hellip; damn it, why am I using years as the unit of time again, so sad). Therefore, to ensure normal functionality, the ticket-booking assistant introduced an automatic update mechanism starting from a very early version (starting from 1.4). The earliest updates were all placed on my own website, and were separated for Firefox and Chrome.</p>
+<p>The earliest assistant appeared in the form of a UserScript, debugged under Firefox. Under Firefox, Scriptish provided support for the cross-domain GMxmlHttpRequest function, allowing direct ajax access to my website. But under Chrome, there was no such convenience, as cross-domain ajax was not supported, so the method of importing a script was used to check for updates. Later, after the Firefox and Chrome branches were completely merged (they were initially separated for different browsers, but later it was found that syncing was simply too troublesome), some special functions (such as GMxmlHttpRequest) were abandoned, and adaptations were made for some functions (such as desktop notifications), and the update mechanism was carried over.</p>
+<p>But later, at some unknown point, this update mechanism suddenly stopped working. Why? That has to start with another matter.</p>
+<p>That is 12306&rsquo;s HTTPS.</p>
+<p>As a website with 1.4 billion daily hits, Wangsu Science &amp; Technology&rsquo;s CDN is still quite impressive; according to the information I have gathered, it has over a hundred acceleration nodes. However, as a ticket-booking website that also uses a CDN, why it would use the HTTPS protocol and even a self-signed root certificate is truly baffling. Anyone with networking knowledge knows that under the HTTPS protocol, a server&rsquo;s load capacity is much lower than under HTTP, and ticket booking is hardly confidential data. There will always be people who jump up and say booking tickets is so confidential—I have always strongly disagreed. What exactly is confidential about it, the train numbers or the remaining-ticket data?</p>
+<p>This HTTPS has brought great trouble.</p>
+<p>I do not know which version of Chrome introduced the security mechanism whereby, for an HTTPS website, all resources it references (such as Script and StyleSheet) must also be located on HTTPS servers, otherwise they are refused execution. And I do not have an HTTPS server, so under Chrome the auto-update spectacularly failed. Then there is Firefox. Under Firefox, music cannot play. I always thought Firefox did not support it, and only later discovered that it was Firefox&rsquo;s security mechanism at work: HTTPS web pages refuse to play multimedia files from HTTP. These two oddities gave me endless headaches. Then I accidentally noticed that GitHub is actually HTTPS, So……Moving it over there became a matter of course. I begged and pleaded but never managed to get an HTTPS server; although there were free SSL certificates and such, when I went to apply, even the provider&rsquo;s own website had a certificate error.</p>
+<p>And so everything was resolved.</p>
+</blockquote>
+<p>As for the second question—why GitHub&rsquo;s load capacity is so weak—the reason is that GitHub is simply not suited to serve as a CDN. The famous blog <a href="http://bitinn.net/10079" target="_blank" rel="noopener noreferrer">The Renaissance of Bit Inn</a>
+ explained this in detail:</p>
+<blockquote>
+<ol>
+<li>It is not a static file server; in other words, every request must first be processed by a pile of server code, which reduces its response speed.</li>
+<li>The MIME it returns has nothing to do with the file (always text/plain), and some browsers, such as IE, will not execute a JavaScript file with the wrong MIME type.</li>
+<li>The Cache-Control header it returns does not allow browsers to cache files, which amounts to losing the most basic function of a CDN.Precisely because the 12306 booking assistant does not run on IE and does not want its update files to be cached, the latter two disadvantages of Raw file did not manifest. But the remaining disadvantage drastically reduced GitHub&rsquo;s response speed, forcing it to temporarily block Raw file access.</li>
+</ol>
+</blockquote>
+<p>In response to this problem, the original author hit the nail on the head by offering solutions at two levels:</p>
+<ul>
+<li>The correct way to use GitHub as a CDN:</li>
+</ul>
+<blockquote>
+<p>So what is the proper way to use GitHub as a CDN? GitHub Pages. By adding a gh-pages branch, you can modify and publish files in your own repo. It is worth noting that although Pages is free, its resources are not unlimited; see the official <a href="https://help.github.com/articles/what-is-my-disk-quota" target="_blank" rel="noopener noreferrer">Disk Quota</a>
+ description——&ldquo;Although we have not set an upper limit, please use it reasonably.&rdquo;</p>
+<p>GitHub casually says to use it reasonably rather than strictly stipulating rules down to MB and GB, which is actually a subconscious mutual trust.This is something increasingly scarce in China, where the wealth gap is vast and supply and demand are strained, and the existence of the 12306 booking assistant is proof of it: passengers do not trust 12306, and 12306 does not trust passengers, ultimately forcing out a 12306 booking assistant that updates once a day or even once every half day to meet Chinese people&rsquo;s need to book tickets and go home.</p>
+</blockquote>
+<ul>
+<li>How to reference HTTP resources under HTTPS:</li>
+</ul>
+<blockquote>
+<p>May I ask, Google Reader, how does it play non-HTTPS videos such as Youku and Tudou under an HTTPS domain? We discovered the same problem last September, and Google solved it like this: “After Chrome 21, what happens when non-SSL Flash is embedded in an SSL-encrypted page? It gets silently blocked, leaving only a console report. So how does Google Reader bypass this problem to watch Youku and Tudou videos? They iframe a non-SSL page, and then reference the flash inside it (even the domain of the referring page is different)”</p>
+<p>The same applies to Javascript, and this is also the current solution of the 12306 booking assistant (except for Firefox). A CDN under SSL is no longer needed.</p>
+</blockquote>
+<p><strong>It&rsquo;s not over yet</strong></p>
+<p>The author of the ticket-booking assistant, Muyu, could no longer tolerate the stream of curious visitors flocking to his code repository on GitHub, where the booking assistant had been open-sourced, and eventually deleted the project. However, he said he will continue to streamline and improve this booking plugin.</p>
+<p>Because of this plugin, the Ministry of Railways even complained to the Ministry of Industry and Information Technology, demanding that it order browser providers to stop offering downloads of browsers with built-in ticket-grabbing features. However, as of the publication of this article, all browser vendors said they had not yet received any such notice.</p>
+<p>None of this is the end yet.</p>
+<p>Source: InfoQ submission,  <a href="http://www.infoq.com/cn/news/2013/01/12306-plugin-ddos-github" target="_blank" rel="noopener noreferrer">original link</a>
+ .</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3369.html"><span>← Newer</span>Apple Issues Statement Strongly Advising Users Not to Jailbreak</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3371.html"><span>Older →</span>12306&#39;s Browser Countermeasures Criticized as &#34;Crude and Heavy-Handed&#34;</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

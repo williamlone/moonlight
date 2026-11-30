@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Over the past period, numerous websites have suffered leaks of user password databases, including even top-tier internet companies—the NASDAQ-listed business …">
+  <meta name="author" content="William Long">
+  <title>How to Store Passwords Securely | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3224.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="How to Store Passwords Securely | Moonlight Blog">
+  <meta property="og:description" content="Over the past period, numerous websites have suffered leaks of user password databases, including even top-tier internet companies—the NASDAQ-listed business …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3224.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">How to Store Passwords Securely</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>How to Store Passwords Securely</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2012-09-18">September 18, 2012</time>
+      <span aria-hidden="true">·</span>
+      6 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Over the past period, numerous websites have suffered leaks of user password databases, including even top-tier internet companies—the NASDAQ-listed business social network LinkedIn—and domestically there are even more, such as <a href="https://www.williamlong.info/archives/2933.html" target="_blank" rel="noopener noreferrer">CSDN</a>
+ and the like.</p>
+<p>The endless stream of similar incidents can have a huge impact on users, because people tend to use the same password across different websites; when one site is &ldquo;breached,&rdquo; all are affected.</p>
+<p>So when choosing a <a href="https://www.williamlong.info/archives/3100.html" target="_blank" rel="noopener noreferrer">password storage scheme</a>
+, what pitfalls are easy to fall into, and how can these pitfalls be avoided? We record here some insights from practice to share with everyone.</p>
+<p><img src="https://static.williamlong.org/upload/3224_1.jpg" alt="如何安全的存储密码" loading="lazy">
+</p>
+<p><strong>The novice approach</strong>:</p>
+<p>Directly storing user passwords in plaintext or storing passwords encrypted.</p>
+<p>Once, I was resetting my password on a well-known website, and the email actually directly contained the password I had previously set. I asked customer service why they sent the password directly to the user, and the customer service replied: &ldquo;To reduce user steps and improve the user experience&rdquo;;When asked again whether administrators could directly learn my password, the customer service representative retorted confidently: &ldquo;We encrypt it with the XXX algorithm, so there won&rsquo;t be any problem.&rdquo; What they fail to realize is that once a password is encrypted, it can definitely be decrypted to obtain the original password. Therefore, if the website&rsquo;s database is ever leaked, all users&rsquo; passwords themselves will be exposed for all to see.</p>
+<p>When you encounter such websites in the future, it is best to steer clear of them, because if one site&rsquo;s database is breached, everyone suffers.</p>
+<p><strong>Basic approach</strong>:</p>
+<p><img src="https://static.williamlong.org/upload/3224_2.jpg" alt="如何安全的存储密码" loading="lazy">
+</p>
+<p>Store the plaintext password after applying a one-way hash.</p>
+<p>A one-way hash algorithm has one characteristic: it is impossible to recover the original data from the hashed digest, which is also the origin of the word &ldquo;one-way.&rdquo; This point differs from all encryption algorithms. Commonly used one-way hash algorithms include SHA-256, SHA-1, MD5, and others. For example, after applying SHA-256 hashing to the password &ldquo;passwordhunter,&rdquo; the digest is as follows:<br>
+&ldquo;”</p>
+<p>Perhaps the word “one-way” is misleading, or perhaps that string of numbers above is intimidating, but many people mistakenly believe this method is very reliable. In fact, it is not.</p>
+<p>One-way hashing has two characteristics:</p>
+<ol>
+<li>
+<p>Hashing the same password one-way always produces a uniquely determined digest.</p>
+</li>
+<li>
+<p>It is fast to compute. With technological advances, especially the widespread use of graphics cards in high-performance computing, billions of one-way hash computations can be completed per second.</p>
+</li>
+</ol>
+<p>Combining these two characteristics, and considering that most people use common password combinations, an attacker can hash all common password combinations one-way to obtain a set of digests, then compare them against the digests in the database to recover the corresponding passwords. This set of digests is also called a rainbow table.</p>
+<p>Worse still, once an attacker builds the rainbow table described above, it can match every password database. This is still equivalent to one vendor’s database being “breached” and everyone suffering. In the future, if some vendor announces “&ldquo;We store all passwords hashed, so it&rsquo;s absolutely secure&rdquo; — everyone should be especially wary of this claim and treat it with disdain. Interested friends can search and see which vendors have been caught lying.</p>
+<p><strong>Advanced Solution</strong>:</p>
+<p><img src="https://static.williamlong.org/upload/3224_3.jpg" alt="如何安全的存储密码" loading="lazy">
+</p>
+<p>Mix the plaintext password with a &ldquo;random factor,&rdquo; then store it after one-way hashing — this is the so-called &ldquo;Salted Hash.&rdquo;</p>
+<p>Compared with the above solution, the biggest benefit of this approach is that for every password in the database, a complete rainbow table must be built to match it. Because two accounts that both use &ldquo;passwordhunter&rdquo; as their password will have completely different digests stored in the database.</p>
+<p>More than 10 years ago, due to limitations in computing power and memory size, this solution was still sufficiently secure, because attackers did not have enough resources to build so many rainbow tables. But today, thanks to the terrifying parallel computing power of graphics cards, this kind of attack is completely feasible.</p>
+<p><strong>Expert solution</strong>:</p>
+<p><img src="https://static.williamlong.org/upload/3224_4.jpg" alt="如何安全的存储密码" loading="lazy">
+</p>
+<p>Deliberately increase the resources and time required to compute the password, so that no one can obtain enough resources to build the required rainbow table.</p>
+<p>This type of solution has one characteristic: the algorithm always includes a factor that specifies the resources and time required to compute the password digest—that is, the computational strength. The greater the computational strength, the harder it is for an attacker to build a rainbow table, to the point where it becomes impossible to continue.</p>
+<p>There are three commonly used algorithms for this type of solution:</p>
+<p>1)<strong>PBKDF2</strong>(Password-Based Key Derivation Function)</p>
+<p>Simply put, PBKDF2 repeatedly computes the salted hash many times, and the number of iterations is selectable. If one computation takes 1 microsecond, then one million computations take 1 second. If a rainbow table needed to attack one password has 10 million entries, the time required to build the corresponding rainbow table would be 115 days. This cost is enough to deter most attackers.</p>
+<p>The U.S. government agency has already <a href="http://csrc.nist.gov/publications/nistpubs/800-132/nist-sp800-132.pdf" target="_blank" rel="noopener noreferrer">standardized</a>
+ this method and used it in some government and military systems. The biggest advantage of this scheme is its standardization: it is easy to implement and at the same time adopts the time-tested SHA algorithm.</p>
+<ol start="2">
+<li><strong>bcrypt</strong></li>
+</ol>
+<p><a href="http://static.usenix.org/event/usenix99/provos/provos.pdf" target="_blank" rel="noopener noreferrer">bcrypt</a>
+ is an algorithm designed specifically for password storage, derived from a variant of the Blowfish encryption algorithm, and published by Niels Provos and David Mazières at USENIX in 1999.</p>
+<p>The biggest advantage of bcrypt is that it has a parameter (work factor) that can be used to adjust the computational strength, and the work factor is included in the output digest. As attackers&rsquo; computing power increases, users can gradually increase the work factor without affecting existing users&rsquo; logins.</p>
+<p>bcrypt has been carefully analyzed by many security experts and is used in OpenBSD, which is known for its security. It is generally considered to be better able than PBKDF2 to withstand the risks brought by increasing computing power.bcrypt also has broad library support, so <strong>we recommend using this approach to store passwords</strong>.</p>
+<ol start="3">
+<li><strong>scrypt</strong></li>
+</ol>
+<p><a href="http://www.tarsnap.com/scrypt/scrypt.pdf" target="_blank" rel="noopener noreferrer">scrypt</a>
+ was developed by the well-known FreeBSD hacker Colin Percival for his backup service <a href="http://www.tarsnap.com/" target="_blank" rel="noopener noreferrer">Tarsnap</a>
+.</p>
+<p>Unlike the above two schemes, scrypt not only takes a long time to compute but also uses a lot of memory, making it extremely difficult to compute multiple digests in parallel, and therefore making brute-force attacks using rainbow tables even harder. scrypt has not been widely adopted in production environments and lacks careful scrutiny and broad library support. However, as long as there are no flaws at the algorithm level, its security should be higher than that of PBKDF2 and bcrypt.</p>
+<p>Source: contributed by Nutstore, a Dropbox-like cloud storage service that can automatically sync and back up files. <a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">Original link</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3223.html"><span>← Newer</span>It&#39;s E-commerce, Not &#34;E-injury&#34;</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3225.html"><span>Older →</span>Six Milestones in the History of User Experience</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/3899.html">The Ultimate Method to Prevent SSL Hijacking</a><span>→</span></li>
+    <li><a href="../archives/1857.html">Overview of Smart Card Operating System COS</a><span>→</span></li>
+    <li><a href="../archives/878.html">Blog System Security Setup Tips</a><span>→</span></li>
+    <li><a href="../archives/7040.html">How Individuals Can Use Computers Safely</a><span>→</span></li>
+    <li><a href="../archives/7039.html">iPhone Password Manager: A Cross-Platform Password Management Tool</a><span>→</span></li>
+    <li><a href="../archives/7038.html">Password Security Guidelines and Best Practices</a><span>→</span></li>
+    <li><a href="../archives/6998.html">A security architect&#39;s perspective on the security issues of smart cars from a cybersecurity standpoint</a><span>→</span></li>
+    <li><a href="../archives/6975.html">Administrative Measures for the Filing of Network Product Security Vulnerability Collection Platforms</a><span>→</span></li>
+    <li><a href="../archives/6925.html">Macau says health code was attacked more than 3 million times from Europe and the United States</a><span>→</span></li>
+    <li><a href="../archives/6919.html">Several banks have disabled the QR code deposit function on ATMs.</a><span>→</span></li>
+    <li><a href="../archives/6915.html">Foreign Ministry: The United States has been conducting long-term surveillance on Chinese mobile phone users.</a><span>→</span></li>
+    <li><a href="../archives/6853.html">Hackers Peddle Massive Amounts of Chinese Citizen Data Online</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

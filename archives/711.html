@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I have previously described some steps for “developing Web Service programs with Axis”. As a more distinctive application example, this time I will introduce …">
+  <meta name="author" content="William Long">
+  <title>Calling the Google SOAP Search API via Web Service | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/711.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Calling the Google SOAP Search API via Web Service | Moonlight Blog">
+  <meta property="og:description" content="I have previously described some steps for “developing Web Service programs with Axis”. As a more distinctive application example, this time I will introduce …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/711.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/program.html">program</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Calling the Google SOAP Search API via Web Service</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/program.html">program</a></p>
+    <h1>Calling the Google SOAP Search API via Web Service</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2006-12-03">December 3, 2006</time>
+      <span aria-hidden="true">·</span>
+      5 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>I have previously described some steps for “<a href="https://www.williamlong.info/archives/701.html" target="_blank" rel="noopener noreferrer">developing Web Service programs with Axis</a>
+”. As a more distinctive application example, this time I will introduce how to use Axis to call the Google SOAP Search API via Web Service, implementing Google search, Google cached pages, and Google spelling suggestions, including sample source code.</p>
+<p><strong>I. Environment Configuration</strong></p>
+<p>First, if you don&rsquo;t have a Java development environment, you need to install one. Click here to see “<a href="https://www.williamlong.info/archives/461.html" target="_blank" rel="noopener noreferrer">Detailed Configuration Method for the Java Development Environment</a>
+”; in fact, for this example, installing JDK 1.42 and Eclipse 3.2 is enough.</p>
+<p><strong>II. Put the Apache Axis-related Package Files in the WEB-INF\lib Directory</strong></p>
+<p>Download the Axis package files from Apache&rsquo;s home page and copy them into the lib directory.</p>
+<p><strong>III. Apply for a Google SOAP Search API license key</strong></p>
+<p>To use Google&rsquo;s service, you must have a “license key”. If you have a Gmail account, <a href="http://api.google.com/createkey" target="_blank" rel="noopener noreferrer">click here</a>
+ to apply for one. This license key is a very long string, and each key supports 1000 Google searches per day.</p>
+<p><strong>IV. Download the WSDL File and Generate Client Java Code</strong></p>
+<p>For the WSDL file download address, see: <code>http://api.google.com/GoogleSearch.wsdl</code></p>
+<p>The batch file for generating the client code is as follows:</p>
+<p>set Axis_Lib=D:\workspace\test\WEB-INF\lib<br>
+set Java_Cmd=java -Djava.ext.dirs=%Axis_Lib%<br>
+set Output_Path=D:\workspace\test\src<br>
+set Package=com.google.api<br>
+%Java_Cmd% org.apache.axis.wsdl.WSDL2Java -o%Output_Path% -p%Package% GoogleSearch.wsdl</p>
+<p>The following code files will be generated:</p>
+<p>DirectoryCategory.java<br>
+GoogleSearchBindingStub.java<br>
+GoogleSearchPort_PortType.java<br>
+GoogleSearchResult.java<br>
+GoogleSearchService.java<br>
+GoogleSearchServiceLocator.java<br>
+ResultElement.java</p>
+<p><strong>V. Write a Program to Call the Google SOAP Search API</strong></p>
+<p>In the package above, write your own Java program to call the Google SOAP Search API. The Google services currently available are three: web search, cached pages, and spelling check.</p>
+<p>The sample Java code is below; before using it, replace clientKey with your own. After replacing it, simply run it to get the result.</p>
+<p>package com.google.api;</p>
+<p>import java.rmi.RemoteException;<br>
+import javax.xml.rpc.ServiceException;</p>
+<p>public class ClientGoogle {</p>
+<p>  public static void main(String[] args) throws ServiceException,<br>
+    RemoteException {<br>
+    String clientKey = &ldquo;kkkkkkkkkkkkkkkkkkkkkkkkkkey&rdquo;;<br>
+    GoogleSearchServiceLocator service = new GoogleSearchServiceLocator();<br>
+    GoogleSearchPort_PortType gsp = service.getGoogleSearchPort();</p>
+<p>    //Google Search API<br>
+    GoogleSearchResult searchResult = gsp.doGoogleSearch(clientKey,<br>
+        &ldquo;<a href="https://www.williamlong.info" target="_blank" rel="noopener noreferrer">www.williamlong.info</a>
+&rdquo;, 0, 10, false, &ldquo;&rdquo;, false, &ldquo;&rdquo;, &ldquo;latin1&rdquo;,<br>
+        &ldquo;latin1&rdquo;);<br>
+    System.out.println(&ldquo;Google Search Results:&rdquo;);<br>
+    System.out.println(&quot;======================&quot;);<br>
+    ResultElement results[] = searchResult.getResultElements();<br>
+    for (int counter = 0; counter &lt; results.length; ++counter) {<br>
+      ResultElement result = results[counter];<br>
+      String returnResult = &ldquo;(&rsquo;&rdquo; + result.getTitle() + &ldquo;&rsquo;,&rsquo;&rdquo;<br>
+          + result.getURL() + &ldquo;&rsquo;,&rsquo;&rdquo; + result.getSnippet() + &ldquo;&rsquo;)&rdquo;;<br>
+      System.out.println(&ldquo;Return Result&rdquo;);<br>
+      System.out.println(returnResult);<br>
+    }</p>
+<p>    //Google CachedPage<br>
+    byte[] cachedBytes = gsp.doGetCachedPage(clientKey,<br>
+        &ldquo;<a href="https://www.williamlong.info/%22%29;" target="_blank" rel="noopener noreferrer">https://www.williamlong.info/");</a>
+<br>
+    System.out.println(&ldquo;Cached page:&rdquo;);<br>
+    System.out.println(&quot;============&rdquo;);<br>
+    String cachedString = new String(cachedBytes);<br>
+    System.out.println(cachedString);</p>
+<p>    //Google SpellingSuggestion<br>
+    String suggestion = (String) gsp.doSpellingSuggestion(clientKey,<br>
+        &ldquo;williamlong&rdquo;);<br>
+    System.out.println(suggestion);</p>
+<p>  }</p>
+<p>}</p>
+<p>Of course, you don&rsquo;t have to use Apache Axis; Google itself also provides an API package you can use as a client. For the download address, see <a href="http://code.google.com/apis/soapsearch/download.html" target="_blank" rel="noopener noreferrer">here</a>
+.</p>
+<p>Finally, a note: the Google SOAP Search API is an experimental product. Each license allows at most 1000 searches per day, and its license agreement states that it cannot be used on commercial websites. For personal research, 1000 searches a day is more than enough.</p>
+<p>Explanations of Related Technical Terms:</p>
+<p><strong>Web Service</strong> is a revolutionary distributed computing technology. It uses XML-based message processing as its basic data communication method, eliminating differences between systems that use different component models, operating systems, and programming languages, and enabling heterogeneous systems to work together as part of a computing network. Developers can use the same approach they once used to create components when building distributed applications, creating applications composed of Web services from various sources. Because Web services are built on several common protocols—such as HTTP (Hypertext Transfer Protocol, the protocol used by WWW service programs), SOAP (Simple Object Access Protocol), XML, WSDL (Web Services Description Language), and UDDI (Universal Description, Discovery, and Integration), among others—and these protocols take no sides when it comes to the choice of operating system, object model, or programming language, Web services will have strong vitality.</p>
+<p><strong>SOAP</strong>: An abbreviation of “Simple Object Access Protocol”. SOAP is a messaging protocol that specifies how information is passed between Web Services. Simply put, SOAP specifies:</p>
+<ol>
+<li>
+<p>The format for transmitting information is XML. This enables Web Services to be implemented on any platform and in any language.</p>
+</li>
+<li>
+<p>The format for remote object method calls. It specifies how the called object is represented, as well as the name of the called method, parameter types, and so on.</p>
+</li>
+<li>
+<p>The mapping between parameter types and XML formats. This is because the called method sometimes needs to pass a complex parameter, for example, a Person object. How to represent an object parameter in XML is also within the scope defined by SOAP.</p>
+</li>
+</ol>
+<p><strong>WSDL</strong>: An abbreviation of “Web Services Description Language”. WSDL is the definition language for Web Services. When a service has been implemented (such as a stock quote service), in order for other programs to call it you must tell everyone the service interface. For example: the service name, the name of the machine where the service resides, the listening port number, the types, number, and order of parameters passed, the type of returned results, and so on. Only then can other applications call the service. The WSDL protocol defines the standards for describing Web Services.</p>
+<p><strong>UDDI</strong>: An abbreviation of “Universal Description, Discovery, and Integration”. Simply put, UDDI is used to centrally store and look up WSDL description files and acts as a directory server.</p>
+<p><strong>XML</strong>: (eXtensible Markup Language, Extensible Markup Language) is a new standard for data representation and data exchange on the Internet. It is a simplified subset of SGML (Standard for General Markup Language, the general markup language standard) from ISO (the International Organization for Standardization). XML focuses on the information itself and is a standard text format for representing structured information on the Web. Compared with traditional HTML (Hypertext Markup Language, Hypertext Link Markup Language), which focuses on displaying page information, XML, which focuses on content, has the following advantages: good extensibility; a simple and effective language with self-definable tags; separation of content and form, primarily characterizing data content without regard to display effects; strict syntax requirements that make parsing, unification, and conversion with database information easier; easy transmission, since it is pure text and can be transmitted directly over the Http protocol and can cross firewalls; and so on. The emergence and development of XML has had a tremendous impact on the Internet and Intranet.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/programming.html" rel="tag">Programming</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/710.html"><span>← Newer</span>Chinese Interface Enabled for Google Blogger Beta</a>
+  <a class="post-nav-link post-nav-right" href="../archives/712.html"><span>Older →</span>Applying for Google AdSense for Feeds</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7309.html">GitHub CLI Multi-Account Management Guide</a><span>→</span></li>
+    <li><a href="../archives/6984.html">Using Regular Expressions to Match Roman Numerals</a><span>→</span></li>
+    <li><a href="../archives/6627.html">Complete Collection of Common Validation Regular Expressions</a><span>→</span></li>
+    <li><a href="../archives/6597.html">Methods for Loading JS Files Within a JS File</a><span>→</span></li>
+    <li><a href="../archives/6443.html">AutoHotkey Beginner Tutorial</a><span>→</span></li>
+    <li><a href="../archives/6385.html">Douban Top 250 Rating and Ranking Algorithm Mechanism</a><span>→</span></li>
+    <li><a href="../archives/5922.html">Python is the best language in the world.</a><span>→</span></li>
+    <li><a href="../archives/5874.html">How to Register 32-bit OCX Controls on Windows 10</a><span>→</span></li>
+    <li><a href="../archives/5580.html">Google researcher to release mkcert, a testing tool for deploying local HTTPS certificates</a><span>→</span></li>
+    <li><a href="../archives/4448.html">Commonly Used Regular Expressions in EditPlus</a><span>→</span></li>
+    <li><a href="../archives/4432.html">A Role Model for Programmers: A Fully Automated Life</a><span>→</span></li>
+    <li><a href="../archives/4415.html">My Understanding of Big Data Personalized Recommendations</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

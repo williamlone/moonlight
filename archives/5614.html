@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My website used to rely on manual optimization for Google AdSense ads. During a site redesign a while back, I also switched the ad format to AdSense Auto ads. …">
+  <meta name="author" content="William Long">
+  <title>Google AdSense auto ads setup | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/5614.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Google AdSense auto ads setup | Moonlight Blog">
+  <meta property="og:description" content="My website used to rely on manual optimization for Google AdSense ads. During a site redesign a while back, I also switched the ad format to AdSense Auto ads. …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/5614.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Google AdSense auto ads setup</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Google AdSense auto ads setup</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2019-02-14">February 14, 2019</time>
+      <span aria-hidden="true">·</span>
+      4 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>My website used to rely on manual optimization for Google AdSense ads. During a site redesign a while back, I also switched the ad format to AdSense Auto ads. AdSense Auto ads are a new family of ad formats that provide an easy way to monetize a website. Deploying Auto ads is very simple: just place the same piece of ad code at the top of the page, once. After the code is added, Google automatically serves ads that offer a good user experience on the site through artificial intelligence.</p>
+<p>Optimizing AdSense ads used to take a lot of effort, including testing different sizes, verifying click-through rates, evaluating performance, and so on. Different placements also required deploying different code, which was quite a hassle. After testing for a period of time, I found that the display performance of Auto ads is no weaker than that of manually optimized ads—in fact, it can even be somewhat better. It can serve many ad formats that cannot be set manually, such as in-article ads and floating ads. Users can focus their energy on creating content, and Auto ads will automatically place and optimize ads for the website, saving a lot of time.</p>
+<p><strong>How Auto ads work</strong></p>
+<p>AdSense Auto ads use Google&rsquo;s machine learning technology to accomplish the following tasks:</p>
+<ol>
+<li>
+<p>Understand the structure of the user&rsquo;s webpage.</p>
+</li>
+<li>
+<p>Detect all existing Google ads on the page.</p>
+</li>
+<li>
+<p>Automatically place new ads based on various elements such as the website&rsquo;s page layout, the amount of content on the page, and existing Google ads.</p>
+</li>
+</ol>
+<p>If a user makes a change to the website, Google will detect the change and re-analyze the page.</p>
+<p><strong>Formats of Auto Ads</strong></p>
+<p>AdSense Auto Ads include the following ad formats.</p>
+<ol>
+<li>
+<p>Text ads and display ads: Text ads and display ads are banner ads displayed on web pages. These ads can be displayed anywhere on the web page.</p>
+</li>
+<li>
+<p>In-article ads: In-article ads insert ads into articles and can serve native ads between paragraphs of a page. This ad format uses high-quality advertiser assets, can significantly increase click-through rates, and looks attractive. Such ads are only displayed between large blocks of text on web pages containing articles of sufficient length.</p>
+</li>
+<li>
+<p>In-feed ads (mobile devices only): In-feed ads can blend naturally with the content on the website. They are displayed within editorially curated feeds (article or news lists) or product detail feeds (product lists, service lists). In-feed ads are native ads, meaning Google automatically adjusts the style so that it blends seamlessly with the appearance of the website content. When visitors scroll down a web page of the website to view an article or product list and see an in-feed ad, they will find the ad comfortable and natural, not abrupt at all, while not mistaking it for page content.</p>
+</li>
+<li>
+<p>Matched content (mobile devices only): Matched content is a type of mobile native ad that pairs ads with recommended content from the website. By providing visitors with more content relevant to their needs, it increases page impressions.</p>
+</li>
+</ol>
+<p><strong>Some tips and adjustments for placing ads on websites</strong></p>
+<p>AdSense auto ads usually display on websites at appropriate sizes, but there are also cases of abnormal display. For example, on some websites with non-standard code, AdSense auto ads may display at 100% width, resulting in an abnormal ad width that looks very unattractive.</p>
+<p>The way to fix this is:</p>
+<p>Deploy a global CSS on the website and add the following code to the CSS file:</p>
+<blockquote>
+<p>body, html {</p>
+<p>max-width: the maximum width of the website content;</p>
+<p>margin-left: auto;</p>
+<p>margin-right: auto;</p>
+<p>word-break: break-all;</p>
+<p>}</p>
+</blockquote>
+<p>By default, AdSense auto ads usually display ads at a very large ratio, but a very large number of impressions may not bring good results. Click revenue may not increase much, while the browsing experience becomes poor instead. Therefore, the following settings are recommended:</p>
+<p>Ads - Ad balance, reduce the ad fill rate from 100% to about 33%. Ads - Auto ads - Change global settings, do not select matched content, anchor ads, and in-page ads.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/adsense.html" rel="tag">Adsense</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/5613.html"><span>← Newer</span>Douban responds to &#34;changing five stars to one star&#34; for &#34;The Wandering Earth&#34;</a>
+  <a class="post-nav-link post-nav-right" href="../archives/5615.html"><span>Older →</span>Global Social Apps Monthly Active User Ranking</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7475.html">Google AdSense Tax Residence Certificate Application Tutorial</a><span>→</span></li>
+    <li><a href="../archives/5975.html">How to Invoke Google AdSense Ads Using a JS File</a><span>→</span></li>
+    <li><a href="../archives/5635.html">Google AdSense set up ads.txt</a><span>→</span></li>
+    <li><a href="../archives/3766.html">Google AdSense releases a WordPress plugin for site owners.</a><span>→</span></li>
+    <li><a href="../archives/3718.html">Implementing Adaptive Design for Google AdSense Ads</a><span>→</span></li>
+    <li><a href="../archives/2664.html">On the Predicament of Independent Blogs, Starting from Google AdSense</a><span>→</span></li>
+    <li><a href="../archives/2555.html">Overseas Chinese Blogs and Adsense</a><span>→</span></li>
+    <li><a href="../archives/2127.html">Google Sends Email Confirming AdSense Business Is Operating Normally</a><span>→</span></li>
+    <li><a href="../archives/2066.html">Is Google AdSense infected with malware?</a><span>→</span></li>
+    <li><a href="../archives/2001.html">Tips for Improving Google AdSense Ad Relevance</a><span>→</span></li>
+    <li><a href="../archives/1894.html">Google AdSense for Maps map ads</a><span>→</span></li>
+    <li><a href="../archives/1893.html">Google AdSense Conference PPT and Video Sharing</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

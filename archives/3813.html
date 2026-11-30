@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="With the gradual spread of the Internet, network security has become the de facto focus on the INTERNET highway. It bears on the further development and spread …">
+  <meta name="author" content="William Long">
+  <title>Principles and Prevention of DNS Attacks | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3813.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Principles and Prevention of DNS Attacks | Moonlight Blog">
+  <meta property="og:description" content="With the gradual spread of the Internet, network security has become the de facto focus on the INTERNET highway. It bears on the further development and spread …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3813.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/webmaster.html">webmaster</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Principles and Prevention of DNS Attacks</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <h1>Principles and Prevention of DNS Attacks</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2014-04-05">April 5, 2014</time>
+      <span aria-hidden="true">·</span>
+      10 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>With the gradual spread of the Internet, network security has become the de facto focus on the INTERNET highway. It bears on the further development and spread of the INTERNET, and even on the survival of the INTERNET. Fortunately, our Internet experts have not let the vast number of INTERNET users down, and network security technologies keep emerging, giving netizens and enterprises greater peace of mind. Below is a brief introduction to the main technologies in network security, in the hope of providing netizens and enterprises with a reference network security solution.</p>
+<p><strong>How DNS Works</strong></p>
+<p>DNS is divided into Client and Server. The Client plays the role of asking questions, that is, asking the Server for a Domain Name, and the Server must answer with the real IP address of this Domain Name. The local DNS first checks its own database. If its own database does not have the answer, it will query the DNS configured on that DNS, and after obtaining the answer in this way, it stores the received answer and replies to the client.</p>
+<p>The DNS server records the name data under the domain according to different zones of authority (Zone). This data includes the sub-domain names and host names under the domain.</p>
+<p>Every name server has a cache area (Cache). The main purpose of this cache area is to record the names queried by the name server and their corresponding IP addresses in the cache area, so that the next time another client queries the same name on this server, the server does not need to search other hosts and can directly find the name record in the cache area and return it to the client, speeding up the client&rsquo;s name query. For example:</p>
+<p>When a DNS client queries a specified DNS server for the name of a host on the Internet, the DNS server searches its database for the name specified by the user. If it is not found, the server first checks its own cache area to see whether the record exists. If the name record is found, the DNS server directly returns the corresponding IP address to the client. If the name server cannot find it in the data records and it is also not in the cache area, the server will first query another name server for the requested name.For example:The DNS client queries the specified DNS server for the name of a host on the Internet. When the DNS server cannot find the name specified by the user in its data records, it turns to the server&rsquo;s cache to look for the data. When the cache also cannot find it, it asks the closest name server for help in finding the IP address of that name. The same query action is also performed on another server. When the query is resolved, it replies to the server that originally requested the query. After receiving the query result from another DNS server, this DNS server first records the queried host name and corresponding IP address in the cache, and finally returns the queried result to the client.</p>
+<p><strong>Common DNS attacks include:</strong></p>
+<ol>
+<li>Domain hijacking</li>
+</ol>
+<p>By using hacker methods to gain control of the domain management password and domain management email, the domain&rsquo;s NS record is then pointed to a DNS server that the hacker can control, and by adding corresponding domain records on that DNS server, when Internet users visit the domain, they are taken to content designated by the hacker.</p>
+<p>This is clearly the responsibility of the DNS service provider, and users are helpless.</p>
+<ol start="2">
+<li>Cache poisoning</li>
+</ol>
+<p>By controlling a DNS cache server, users who originally intend to visit a certain website are unknowingly taken to other websites designated by the hacker. There are many ways to achieve this, for example, by exploiting vulnerabilities in the DNS cache server on the Internet user&rsquo;s ISP side to attack or control it, thereby changing the response results for domain names accessed by users within that ISP;</p>
+<p>Alternatively, hackers can exploit vulnerabilities in the user&rsquo;s authoritative name server. For example, when the user&rsquo;s authoritative name server can also be used as a cache server, hackers can achieve cache poisoning by inserting incorrect domain records into the cache, causing all users of that cache server to receive incorrect DNS resolution results.The recently discovered major DNS flaw works in this way. It is described as a &ldquo;major&rdquo; flaw because, according to reports, it is caused by a design and implementation problem in the protocol itself, and almost all DNS software has this problem.</p>
+<ol start="3">
+<li>DDOS attacks</li>
+</ol>
+<p>One type of attack targets the DNS server software itself, usually exploiting vulnerabilities in the BIND software program to cause the DNS server to crash or deny service; the other type of attack does not target the DNS server, but uses the DNS server as an intermediate &ldquo;attack amplifier&rdquo; to attack other hosts on the Internet, causing the attacked hosts to deny service.</p>
+<ol start="4">
+<li>DNS spoofing</li>
+</ol>
+<p>DNS spoofing is a deceptive act in which an attacker impersonates a domain name server.</p>
+<p>Principle: If an attacker can impersonate a domain name server and then set the queried IP address to the attacker&rsquo;s IP address, then when users go online they will only see the attacker&rsquo;s homepage instead of the homepage of the website they want to visit. This is the basic principle of DNS spoofing. DNS spoofing does not actually &ldquo;hack&rdquo; the other party&rsquo;s website; it is simply impersonation and fraud.</p>
+<p>Most DNS servers currently on the Internet are set up using BIND, with the main versions in use being BIND 4.9.5+P1 and earlier, and BIND 8.2.2-P5 and earlier. These BIND versions share a common characteristic: BIND caches all previously queried results, and this issue gives rise to the following problems.</p>
+<p>DNS Spoofing</p>
+<p>Before the DNS cache expires, if a record already exists in the DNS cache, the DNS server will directly return the cached record whenever a client queries it.</p>
+<p><strong>Several Preventive Measures Against DNS Attacks</strong></p>
+<p>DNS amplification attacks on the Internet are growing rapidly. This attack is a massive variant of data packets capable of generating a large volume of spurious traffic directed at a single target. How large is this spurious traffic? Several gigabytes per second—enough to prevent anyone from accessing the Internet.</p>
+<p>Much like the old-style “smurf attacks,” DNS amplification attacks use spoofed packets directed at innocent third parties to amplify traffic, with the goal of exhausting the victim&rsquo;s entire bandwidth. However, “smurf attacks” send packets to a network broadcast address to achieve traffic amplification. DNS amplification attacks do not involve broadcast addresses. Instead, this attack sends small, spoofed query messages to a series of innocent third-party DNS servers on the Internet.These DNS servers then send a large number of replies back to the server that ostensibly made the query, amplifying the traffic volume and ultimately overwhelming the attack target. Because DNS is based on stateless UDP packets, this kind of spoofing is commonplace.</p>
+<p>This attack mainly relies on sending DNS queries of about 60 bytes, with replies of up to 512 bytes, thereby amplifying traffic by a factor of 8.5. This is good for attackers, but it still does not reach the level of flooding that attackers desire. Recently, attackers have used some newer techniques to increase the current DNS amplification attack several times over.</p>
+<p>Many DNS servers currently support EDNS. EDNS is a set of extension mechanisms for DNS, described in RFC 2671. Some options allow DNS replies to exceed 512 bytes while still using UDP, if the requester indicates that it can handle such large DNS queries. Attackers have already used this method to generate large amounts of traffic. By sending a 60-byte query to retrieve a record of approximately 4,000 bytes, attackers can amplify traffic by a factor of 66. Some attacks of this nature have generated traffic of many GB per second, and attacks on certain targets have even exceeded 10 GB per second.</p>
+<p>To carry out this attack, attackers must first find several third-party DNS servers that perform recursive query work on behalf of someone on the Internet (most DNS servers have this setting). Because recursive queries are supported, attackers can send a query to one DNS server, which then sends this query (in a recursive manner) to a DNS server chosen by the attacker.Next, the attacker sends a DNS record query to these servers, and this record is one that the attacker controls on his own DNS server. Because these servers are configured to perform recursive queries, these third-party servers send these requests back to the attacker. The attacker has stored a 4000-byte text record on the DNS server for carrying out this DNS amplification attack.</p>
+<p>Now, since the attacker has already inserted a large number of records into the caches of the third-party DNS servers, the attacker next sends DNS query information to these servers (with the EDNS option enabled to allow large responses), and uses spoofing to make those DNS servers believe that this query information originated from the IP address the attacker wishes to attack. These third-party DNS servers then reply with this 4000-byte text record, flooding the victim with a large number of UDP packets. The attacker sends millions of small, spoofed queries to the third-party DNS servers, and these DNS servers flood that victim with a large number of DNS reply packets.</p>
+<p>How can this large-scale attack be defended against? First, ensure that you have enough bandwidth to withstand a small-scale flood-like attack. A single T1 line is not enough for an important Internet connection, because any malicious script kiddie can consume your bandwidth. If your connection is not mission-critical, a single T1 line is sufficient. Otherwise, you need more bandwidth in order to withstand a small-scale flood-like attack. However, almost no one can withstand a DNS amplification attack of several GB per second.</p>
+<p>Therefore, you should ensure that you have an emergency phone number on hand so that you can contact your ISP at any time.This way, once such an attack occurs, you can immediately contact your ISP and have them filter out the attack upstream. To identify this attack, you need to look at the large volume of traffic containing DNS replies (source UDP port 53), and in particular look at the ports that have a large number of DNS records. Some ISPs have already deployed sensors across their entire network to detect various types of early-stage high-volume traffic. As a result, your ISP will likely detect and avoid this attack before you do. You should ask your ISP whether it has this capability.</p>
+<p>Finally, to help prevent malicious parties from using your DNS server as a proxy for carrying out this kind of DNS amplification attack, you should ensure that your externally accessible DNS server performs recursive queries only for your own network, and not for any address on the Internet. Most major DNS servers have the ability to restrict recursive queries, so that they accept queries only from certain networks, such as your own network. By preventing the use of recursive queries to load large harmful DNS records, you can prevent your DNS server from becoming part of this problem.</p>
+<p>Closing remarks: Network attacks are becoming increasingly rampant and pose a great threat to network security. There is a way to defend against any hacker&rsquo;s malicious attack; as long as you understand their attack methods and possess extensive network knowledge, you can withstand the frenzied attacks of hackers. Friends who are new to networks need not worry either, because many network security solutions and various firewalls are now available on the market, and I believe that in the near future the network will surely become a secure medium for information transmission. It is particularly worth emphasizing that network security education should at all times be placed first in the entire security system, with efforts made to improve the security awareness and basic defense skills of all network users.This is of great significance for improving the security of the entire network.</p>
+<p>Source: Submission, author: <a href="http://guanli.iicp.net" target="_blank" rel="noopener noreferrer">Shark Accelerator</a>
+.</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/security.html" rel="tag">Security</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3812.html"><span>← Newer</span>Is JD&#39;s cooperation with Tencent akin to letting a wolf into the house?</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3814.html"><span>Older →</span>Configuration and Use of OpenVPN</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/6775.html">DMARC Protocol Setup Guide</a><span>→</span></li>
+    <li><a href="../archives/6610.html">Using Cloudflare to Defend Against DDoS for Free</a><span>→</span></li>
+    <li><a href="../archives/5339.html">Defense Methods Against DDoS Attacks on Websites</a><span>→</span></li>
+    <li><a href="../archives/4339.html">Methods for Servers to Prevent DDoS Attacks</a><span>→</span></li>
+    <li><a href="../archives/3864.html">Using Chroot to Solve PHP Runtime Security Issues</a><span>→</span></li>
+    <li><a href="../archives/3797.html">Review of Firewall Software for Personal Website Servers</a><span>→</span></li>
+    <li><a href="../archives/3373.html">Preventing Web Application Vulnerabilities</a><span>→</span></li>
+    <li><a href="../archives/1657.html">Cisco Enterprise Network Security Configuration</a><span>→</span></li>
+    <li><a href="../archives/1179.html">Kingsoft ARP Firewall</a><span>→</span></li>
+    <li><a href="../archives/1159.html">CnBeta Temporarily Blocked by Google</a><span>→</span></li>
+    <li><a href="../archives/1090.html">Qihoo Launches a Free ARP Firewall</a><span>→</span></li>
+    <li><a href="../archives/1056.html">On &#34;Chinese Hackers Attacking Foreign Government Websites&#34;</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Some time ago, I analyzed the possible problems in SaaS implementation and applicationfrom the perspective of a CIO (Chief Information Officer), including no …">
+  <meta name="author" content="William Long">
+  <title>The Development of Software Business Models and SaaS | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/1092.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The Development of Software Business Models and SaaS | Moonlight Blog">
+  <meta property="og:description" content="Some time ago, I analyzed the possible problems in SaaS implementation and applicationfrom the perspective of a CIO (Chief Information Officer), including no …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/1092.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/software.html">software</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The Development of Software Business Models and SaaS</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <h1>The Development of Software Business Models and SaaS</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2007-10-14">October 14, 2007</time>
+      <span aria-hidden="true">·</span>
+      14 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>Some time ago, I analyzed <a href="https://www.williamlong.info/archives/863.html" target="_blank" rel="noopener noreferrer">the possible problems in SaaS implementation and application</a>
+ from the perspective of a CIO (Chief Information Officer), including no shortage of <a href="https://www.williamlong.info/archives/741.html" target="_blank" rel="noopener noreferrer">skeptical words about SaaS</a>
+. This article continues the discussion from the perspective of a software developer, exploring SaaS from another angle and discussing the opportunities and challenges SaaS creates for the traditional enterprise management software industry. This article has been published in the 10th issue of this year&rsquo;s Programmer magazine, under the original title The Development of Software Business Models and the 2.0 Era. Below is the full text.</p>
+<h1 id="the-development-of-software-business-models-and-saas">The Development of Software Business Models and SaaS</h1>
+<p><strong>1. The Birth and Development of the Chinese Software Industry</strong></p>
+<p>The software industry is one of the emerging industries with the broadest prospects in this century. As a high-tech industry, software can generate a huge economic scale and raise the national economic efficiency index.</p>
+<p>China&rsquo;s software industry currently has good development momentum, and its scale continues to grow. According to the analysis by the Internet Lab in the China Software Industry Development Strategy Research Report, the development of China&rsquo;s software industry has mainly gone through four stages: germination, start-up, entry, and development.</p>
+<p>Stage 1: Germination (1970s to early 1980s)</p>
+<p>In 1978, marked by the establishment of the Computer Industry Administration, China&rsquo;s computer industry truly began to appear on the historical stage. During this period, related companies such as China Computer Services Company (the predecessor of Zhongsoft), China Computer Software Company, and China Computer System Integration Company were established one after another, which was of great significance to China&rsquo;s software industry.</p>
+<p>Stage 2: Start-up (early 1980s to late 1980s)</p>
+<p>In the early 1980s, Zhongguancun came into view. As the idea that scientific research should face the economy and serve economic development took root, researchers from many research institutes also headed for the market. Many companies providing agency sales, value-added services, and application software development sprang up like mushrooms. The China Software Industry Association and other organizations were established one after another, and China&rsquo;s software industry began to shift toward a market- and customer-oriented approach.</p>
+<p>Stage 3: Entry (early 1990s to early 2000)</p>
+<p>In the early 1990s, in order to leverage clustering advantages, China&rsquo;s software industry began to develop in clusters. At the same time, the establishment of a series of Golden Projects further stimulated the use of software in various areas. In 2000, with the promulgation of the State Council&rsquo;s Document No. 18, the software industry gained a better development environment and greater room for growth, and the development of China&rsquo;s software industry fully accelerated.</p>
+<p>Stage 4: Development (the network software period, 2000 to present)</p>
+<p>After entering 2000, Chinese software companies began entering the network software period. The Internet and software marketing on the Internet arose on a large scale, China&rsquo;s software exports gradually increased, and Chinese software went global. In addition, a number of software and Internet companies rose rapidly. They launched various types of software, gained recognition from large numbers of users, and, driven by venture capital, listed on the U.S. Nasdaq and the Hong Kong Main Board one after another, achieving substantial growth. (Note 1)</p>
+<p><strong>2. The Germination and Development of Software Business Models</strong></p>
+<p>However, as the software industry continued to develop, China&rsquo;s software development gradually split onto several different paths, forming various types of software companies.</p>
+<ol>
+<li>Project-based software</li>
+</ol>
+<p>Software custom-developed for unique projects of enterprise customers, providing only one customized piece of software for one customer at a time, including technical consulting, software programming, and software maintenance. Software sales are one-off and cannot be replicated. This kind of project-based development was the prototype of early enterprise software, characterized by long development cycles, high development costs, and low sales volumes. But basically all Chinese application software companies did this kind of project software in their early years.</p>
+<ol start="2">
+<li>Enterprise management software</li>
+</ol>
+<p>Application software is one of the main categories of computer software, referring to software written for a specific application purpose for users. Application software has developed many categories, which can broadly be divided into office automation systems, multimedia software, analysis software, collaboration software, industry software, and so on. In terms of market size, industry software represented by enterprise management software (ERP) accounts for the majority of the total application software market. Therefore, we will focus on the development of enterprise management software.</p>
+<p>The development of enterprise management software to its present scale has benefited from a natural protective umbrella formed by China&rsquo;s unique system. In the early days of computerized accounting, China implemented a financial and accounting system different from the international one. Chinese accounting standards belonged to a system model, meaning they were formulated and issued by the Ministry of Finance in the form of regulations. Chinese companies could not use foreign accounting and financial systems for their books; they had to use the accounting system formulated by the Ministry of Finance. Because of this unique Chinese financial system, the development of domestic financial software vendors was protected to a great extent, allowing these Chinese software developers to grow smoothly without any international competition. Most of China&rsquo;s current large-scale enterprise management software (ERP) originated from those earlier financial software products.</p>
+<p>China&rsquo;s early financial software consisted of general ledger and report processing software, and only later gradually developed into enterprise management software, occupying an important position in China&rsquo;s software market. These software companies continued to develop and grow, becoming the backbone of China&rsquo;s software industry; typical companies include UFIDA, Kingdee, Suda, and others. Their development also shifted from simply selling software to earning more profit through implementation and services.</p>
+<ol start="3">
+<li>Individual consumer software</li>
+</ol>
+<p>With the popularization of personal computers, packaged software sold specifically to individual users appeared on the market, such as personal antivirus software, office software, dictionaries, games, and so on. Professional software sales organizations such as “Lianbang Software” also emerged. However, due to the public&rsquo;s limited awareness of legitimate software and limited purchasing power, this kind of personal packaged software had a rough time in its early development and encountered many difficulties, among which software piracy was the most serious and intractable problem. With the arrival of the Internet and Web 2.0, this type of software is gradually transforming into network-based personal packaged software, such as online antivirus software and online games.</p>
+<p><strong>3. The Internet&rsquo;s Challenges to and Changes in Software Business Models</strong></p>
+<p>Having developed to the present day, the traditional software industry&rsquo;s business model now faces a new challenge: the challenge and impact of the Internet and Web 2.0 on the software industry. Both in concepts and in operating models, they have a huge impact on traditional software.</p>
+<p>With the intervention of the Internet, the software industry has entered a completely new era. The rapidly developing Internet has brought revolutionary significance to the software industry and provided a brand-new stage for software development. The Internet has had a huge impact on the software industry and has given rise to some new models of software development.</p>
+<p>The traditional software development model is rather similar to Web 1.0 portal sites on the Internet: it is product-centered, with customers moving in a circle around the product rather than being centered on the customer. Web 2.0, by contrast, gradually completes the work of “decentralization,” making the customer the center and having products move in a circle around the customer.</p>
+<p>Below, I will focus on the changes in traditional software during this period.</p>
+<p>Software developers targeting individual users have gradually turned to two paths: one is shareware, and the other is Internet-based software.</p>
+<ol>
+<li>The shareware business model</li>
+</ol>
+<p>Most shareware is developed in an individual workshop style. Before the Internet became widespread, both sales and distribution had serious shortcomings. With the emergence and popularization of the Internet, shareware could be downloaded, distributed, and sold through websites, and the Internet became a lifeline for shareware.</p>
+<p>Most domestic shareware consists of small software aimed at individual consumers, and its development has also formed two different routes:</p>
+<p>(1) Domestic market type</p>
+<p>This type of software is mainly Chinese shareware developed for the Chinese-language market. Due to insufficient public purchasing power and awareness of legitimate software in China, as well as a still-imperfect shareware system, piracy remains a fairly serious problem, and many shareware programs are cracked as soon as they are released. It is difficult for shareware authors to earn income from software registration fees. At this point, some Internet companies began trying to insert rogue software into users&rsquo; computers by bundling their own plug-ins with shareware. These companies rounded up numerous shareware authors, bundled their own products with the shareware, and paid a certain fee. When users installed the shareware, they were also forced to install “rogue software” that could not be uninstalled. As a result, domestic shareware authors began profiting by promoting rogue software, and some shareware even bundled more than ten rogue programs. Later, under pressure from domestic public opinion, some companies gradually gave up promoting “rogue software.”</p>
+<p>(2) International market type</p>
+<p>The international market, especially the U.S. market, is a relatively mature software market. Users&rsquo; purchasing power and awareness of legitimate software are very suitable for the development of shareware. Therefore, many domestic developers have tried to develop English-language shareware for the international market, and many have gained successful experience. Usually, successful English shareware developers earn far more each month from software sales than their domestic shareware counterparts.</p>
+<ol start="2">
+<li>New types of Internet companies</li>
+</ol>
+<p>When computers began to be widely used, software was built on the computer platform. After the Internet appeared, the network gradually became a new platform for software products. Large numbers of network-based software programs continually emerged, greatly prospering the software industry. Many companies seized the opportunity of the Internet&rsquo;s rapid expansion and grew into new types of Internet enterprises in a short time. Representative among them are Tencent, centered on instant messaging (IM) software, and Shanda, centered on online game operations.</p>
+<p>Tencent&rsquo;s success is a model of Internet enterprise success. As a high-tech enterprise founded in Shenzhen, Tencent relied on a unique grasp of the market and combined Internet technology with creative design, becoming China&rsquo;s most profitable Internet company within just a few years, in less than 10 years. Tencent&rsquo;s revenue in 2006 reached 28 hundred million yuan, and its annual profit was 10.6 hundred million yuan, exceeding ERP software vendors such as UFIDA and Kingdee, which had relied on the traditional software market for more than a decade.</p>
+<p>The basis of Tencent&rsquo;s success lies in its huge user base. Through Internet value-added services, it discovered a customer base so large that the traditional software industry could not have imagined it. Traditional software vendors find it hard to imagine that Tencent could actually earn enormous economic returns by directly selling virtual products such as QQ Show and QQ Pet, completing its transformation from a software provider into a value-added service provider. This is well worth deep reflection for China&rsquo;s established software companies.</p>
+<ol start="3">
+<li>The software operations business model</li>
+</ol>
+<p>As mentioned earlier, the success of China&rsquo;s current enterprise management software companies is largely due to the closure of the financial software market. The distinctive nature of early Chinese accounting standards, the Ministry of Finance&rsquo;s market-access policy for certifying financial software, and the relatively low piracy rate in the computerized accounting market together contributed to the healthy growth of the market. However, with the rise of Internet technologies and the entry of large foreign ERP software companies into the Chinese market, traditional enterprise management software companies now face unprecedented challenges and opportunities.</p>
+<p>Traditional software and Internet Web 2.0 differ in philosophy: one is product-centered, while the other is user-centered.</p>
+<p>For a long time, the traditional software industry has driven demand and business growth through product upgrades. This has made the development model of the traditional software industry unsustainable. Now, China&rsquo;s software industry has reached a new historical turning point. IT companies in all sectors of China will not miss this opportunity for transition; they are preparing a wave of change. The traditional software industry should not miss this transformation either. Software companies must adopt new ways of thinking in order to seize this historic opportunity.</p>
+<p><strong>4. The Path to Success for Software Developers: Software as a Service (SaaS)</strong></p>
+<p>Oracle President Charles Phillips pointed out that the core of the transformation brought by the Internet is “servitization.” Under conditions of intense competition, serious product homogenization, diversified customer needs, and a stagnant, hesitant software industry chain, only services can solve the fundamental problem and put China&rsquo;s software industry on a rational path of development. Among the many models and concepts, Software as a Service (SaaS) has received nearly unanimous recognition and support from software vendors. The arrival of the idea of Software as a Service (SaaS) has formally provided a key to this crucial issue, and the rise of SaaS will inevitably create an industry chain completely different from that of the traditional software industry.</p>
+<p>SaaS evolved from ASP (Application Service Provider). Under this model, enterprises do not need to buy hardware servers, software systems, or bandwidth; they only need to pay a rental fee and can use their own mail systems, website systems, sales management systems, video conferencing systems, and so on online. Through the Internet they can enjoy the corresponding hardware, software, and maintenance services, along with the right to use the software and continuously upgraded services.</p>
+<p>There is still no definitive answer as to how to accurately define “Software as a Service” (SaaS). However, most experts would likely agree on certain basic characteristics that distinguish SaaS from traditional packaged software and simple Web sites. In short, SaaS (Software as a Service) has this characteristic: “Software is deployed as a hosted service and accessed via the Internet.”</p>
+<p>SaaS (Software as a Service) is generally considered to have two major categories:</p>
+<ol>
+<li>
+<p>Enterprise-oriented services, provided to enterprises and organizations of all sizes. Enterprise-oriented services are usually large, customizable business solutions used to assist with financial, SCM (Supply Chain Management), CRM (Customer Relationship Management), and other business activities.</p>
+</li>
+<li>
+<p>Individual-consumer-oriented services, a type of service provided to the general public. Individual-consumer services are sometimes sold on a user-purchase basis, but are usually provided to users for free, with revenue earned from advertising. Google&rsquo;s free e-mail service Gmail is an example of individual-oriented SaaS.</p>
+</li>
+</ol>
+<p>In its article Architectural Strategies for Capturing the Long Tail Market, Microsoft argues that, to achieve a shift from providing on-premise software to Software as a Service, software vendors should change their thinking in three interrelated areas: first, the business model; second, the application architecture; and third, the operational structure.</p>
+<p>The shift in the business model will involve: transferring “ownership” of the software from the customer to an external provider; reallocating responsibility for technical infrastructure and management (such as hardware and professional services) from the customer to the provider; reducing the cost of providing software services through specialization and economies of scale; lowering the minimum cost of software sales and working on the long-tail market of small enterprises. (Note 2)</p>
+<p>Application architecture refers to deploying software as a hosted service accessed via the Internet. Well-designed SaaS applications are scalable, efficient for multiple users, and configurable. They ensure that customer applications are easy to configure without requiring additional development or operational costs for each configuration.</p>
+<p>Operational structure refers to lowering marketing and service costs, expanding the user base, and obtaining more service revenue.</p>
+<p><strong>5. The Road Ahead for Future Software Business Models</strong></p>
+<p>How future software developers will adapt to the new Internet model requires changes in two areas of thinking: first, changes in R&amp;D thinking; second, changes in marketing thinking.</p>
+<ol>
+<li>Changes in R&amp;D thinking</li>
+</ol>
+<p>The R&amp;D model of traditional software developers is a product-centered model. Software companies place more emphasis on R&amp;D and marketing, achieving business growth by constantly finding more customers to buy their products.</p>
+<p>Amid the tide of this new model change, the trend of application software evolving toward the Internet is unstoppable. In the future, enterprises may obtain their critical applications via the Internet. Tencent&rsquo;s success offers a lesson for the traditional software industry: shift from a “product-centered” to a “customer-centered” business model, and use technological change and SaaS to serve large numbers of customers at low prices. Whoever can retain customers over the long term will have more revenue. To adapt to this change, traditional software vendors must alter their traditional R&amp;D philosophy so that they can find new profit growth points in the software industry.</p>
+<ol start="2">
+<li>Changes in marketing thinking</li>
+</ol>
+<p>The change in marketing thinking mainly involves changing the traditional marketing model, moving software from a distribution-channel model toward e-commerce.</p>
+<p>An important reason why traditional low-end packaged enterprise management software sells well is the channel. Whether it is UFIDA&rsquo;s Tong series or Kingdee&rsquo;s KIS, they only sell products, do not handle implementation, and provide services through channels. After adopting the SaaS e-commerce model, with sales methods similar to direct sales, the service cost of channel distribution is greatly reduced, customer software installation and implementation become more convenient, and product prices become lower. This will undoubtedly drive substantial profit growth for software in the low- and mid-end markets.</p>
+<p>Conclusion:</p>
+<p>Traditional enterprise management software vendors have advantages in the traditional ERP software field, including strengths in customer resources, proprietary product technology, sales teams and channels, and implementation and service capabilities. These advantages are unmatched by other operators. But their biggest problem is how to balance the conflict between SaaS operations and their traditional businesses. Although SaaS will indeed have a major impact on the software industry, and will also change the way people build, sell, buy, and use software, in order to turn this into reality, software developers need resources and information for developing SaaS applications efficiently. Developing new services and profit models in step with the times is the most urgent need at present.</p>
+<p>References:</p>
+<p>Note 1: See: Internet Lab: China Software Industry Development Strategy Research Report</p>
+<p>Note 2: See: Microsoft: Architectural Strategies for Capturing the Long Tail Market</p>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/saas.html" rel="tag">SaaS</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/1091.html"><span>← Newer</span>Google Mobile Maps</a>
+  <a class="post-nav-link post-nav-right" href="../archives/1093.html"><span>Older →</span>New Version of Mobile Email Gmail Mobile 1.5 Released</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/5991.html">Weimob: SaaS Business Data Suffers &#34;Man-Made Sabotage&#34; by an Employee</a><span>→</span></li>
+    <li><a href="../archives/4531.html">What sparks fly when e-commerce meets SaaS?</a><span>→</span></li>
+    <li><a href="../archives/4377.html">Three Common Encryption Methods Used in Enterprise SaaS</a><span>→</span></li>
+    <li><a href="../archives/4283.html">Throw a Bucket of Cold Water on SaaS Entrepreneurs</a><span>→</span></li>
+    <li><a href="../archives/4218.html">What is the difference between SaaS that doesn&#39;t charge on demand and a rogue vendor?</a><span>→</span></li>
+    <li><a href="../archives/4147.html">Six Types of SaaS Applications Worth Watching in the Future</a><span>→</span></li>
+    <li><a href="../archives/3630.html">Can SaaS Stage a &#34;Chinese Acrobatics&#34; Performance?</a><span>→</span></li>
+    <li><a href="../archives/1798.html">&#34;How Can Software Application Developers Transition to SaaS&#34; Online Seminar</a><span>→</span></li>
+    <li><a href="../archives/1714.html">SaaS Service Risks Seen from the Gmail Outage</a><span>→</span></li>
+    <li><a href="../archives/1372.html">Cloud Computing, SaaS, and Enterprise 2.0</a><span>→</span></li>
+    <li><a href="../archives/1371.html">The Opportunities Cloud Computing Brings to SaaS</a><span>→</span></li>
+    <li><a href="../archives/863.html">The Application Risks and Price Traps of SaaS</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

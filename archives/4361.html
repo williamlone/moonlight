@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="According to a report from the WooYun vulnerability platform, App developers at multiple domestic vendors used Xcode development environments downloaded through …">
+  <meta name="author" content="William Long">
+  <title>The XcodeGhost virus has affected a large number of mainstream iOS apps. | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/4361.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="The XcodeGhost virus has affected a large number of mainstream iOS apps. | Moonlight Blog">
+  <meta property="og:description" content="According to a report from the WooYun vulnerability platform, App developers at multiple domestic vendors used Xcode development environments downloaded through …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/4361.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/tech.html">tech</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">The XcodeGhost virus has affected a large number of mainstream iOS apps.</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/tech.html">tech</a></p>
+    <h1>The XcodeGhost virus has affected a large number of mainstream iOS apps.</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2015-09-18">September 18, 2015</time>
+      <span aria-hidden="true">·</span>
+      9 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>According to a report from the WooYun vulnerability platform, App developers at multiple domestic vendors used Xcode development environments downloaded through third-party channels (rather than Apple&rsquo;s official channels), downloading an iOS app development tool, Xcode, that had been implanted with malicious code. As a result, the apps they compiled became infected with a virus called XcodeGhost, which automatically sends information to a third-party remote server. This virus not only steals user information while the app is running, but may also steal the user&rsquo;s iTunes password.</p>
+<p>Xcode is an integrated development tool that runs on Mac OS X. Developed by Apple, it is currently the most common iOS app development tool. Some iOS developers did not download the Xcode development tool from Apple&rsquo;s official channels, but instead obtained it through third-party channels such as Xunlei and Baidu Netdisk, and the virus developers exploited exactly this. Precisely because a modified version of the Xcode development tool was used, the apps produced naturally carried the virus as well.</p>
+<p>The spread of the XcodeGhost Trojan virus this time may be related to Xunlei. Some developers claim that even when the official address is used, Xcode downloaded via Xunlei can still end up being a modified Xcode carrying the Trojan virus.</p>
+<p><img src="https://static.williamlong.org/upload/4361_1.jpg" alt="XcodeGhost virus affects a large number of mainstream iOS apps" loading="lazy">
+</p>
+<p>According to statistics from 360 Security Bulletin, the iOS apps currently known to have been implanted with the Xcode malicious code include:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>WeChat</td>
+					<td>6.2.5 </td>
+			</tr>
+			<tr>
+					<td>NetEase Cloud Music</td>
+					<td>2.8.1</td>
+			</tr>
+			<tr>
+					<td>NetEase Cloud Music</td>
+					<td>2.8.3</td>
+			</tr>
+			<tr>
+					<td>NetEase Open Course</td>
+					<td>4.2.8</td>
+			</tr>
+			<tr>
+					<td>Pintu</td>
+					<td>7.7.2 </td>
+			</tr>
+			<tr>
+					<td>Tonghuashun</td>
+					<td>9.26.03</td>
+			</tr>
+			<tr>
+					<td>Tonghuashun</td>
+					<td>9.60.01</td>
+			</tr>
+			<tr>
+					<td>Railway 12306</td>
+					<td>2.1</td>
+			</tr>
+			<tr>
+					<td>Tianya Community</td>
+					<td>5.1.0</td>
+			</tr>
+			<tr>
+					<td>Angel Mortgage</td>
+					<td>5.3.0.2 - 5.3.0</td>
+			</tr>
+			<tr>
+					<td>Three Kingdoms Generals</td>
+					<td>4.5.0.1 - 4.5.1 </td>
+			</tr>
+			<tr>
+					<td>Qyer</td>
+					<td>6.4.1 - 6.4 </td>
+			</tr>
+			<tr>
+					<td>Qyer</td>
+					<td>6.4.1</td>
+			</tr>
+			<tr>
+					<td>Reverse Three Kingdoms</td>
+					<td>5.80.5 - 5.80 </td>
+			</tr>
+			<tr>
+					<td>Bank of Nanjing</td>
+					<td>3.6 - 3.0.4</td>
+			</tr>
+			<tr>
+					<td>China Southern Airlines</td>
+					<td>2.6.5.0730 -   2.6.5 </td>
+			</tr>
+			<tr>
+					<td>Mom Circle</td>
+					<td>5.3.0</td>
+			</tr>
+			<tr>
+					<td>China Unicom Mobile Business Hall</td>
+					<td>3.2</td>
+			</tr>
+			<tr>
+					<td>Eyepetizer</td>
+					<td>1.8.0</td>
+			</tr>
+			<tr>
+					<td>Juanpi</td>
+					<td>3.3.1</td>
+			</tr>
+			<tr>
+					<td>Jianshu</td>
+					<td>2.9.1</td>
+			</tr>
+			<tr>
+					<td>Stock Radar</td>
+					<td>5.6.1 - 5.6 </td>
+			</tr>
+			<tr>
+					<td>Amap</td>
+					<td>7.3.8.1040 -   7.3.8 </td>
+			</tr>
+			<tr>
+					<td>Amap</td>
+					<td>7.3.8.2037</td>
+			</tr>
+			<tr>
+					<td>Couples&rsquo; Bedtime Talk</td>
+					<td>2.0.1</td>
+			</tr>
+			<tr>
+					<td>Dongka Space</td>
+					<td>3.4.4.1 - 3.4.4 </td>
+			</tr>
+			<tr>
+					<td>Phone Number Locator Assistant</td>
+					<td>3.6.3 </td>
+			</tr>
+			<tr>
+					<td>Didi Taxi</td>
+					<td>3.9.7.1 - 3.9.7 </td>
+			</tr>
+			<tr>
+					<td>Didi Chuxing</td>
+					<td>4.0.0</td>
+			</tr>
+			<tr>
+					<td>Stock Trading Open Class</td>
+					<td>3.10.02 -   3.10.01 </td>
+			</tr>
+			<tr>
+					<td>Baidu Music</td>
+					<td>5.2.7.3 - 5.2.7 </td>
+			</tr>
+			<tr>
+					<td>Wars of Freedom</td>
+					<td>1.0.9 </td>
+			</tr>
+			<tr>
+					<td>Diagnosis Assistant</td>
+					<td>7.2.3 </td>
+			</tr>
+			<tr>
+					<td>Dream Westward Journey OL</td>
+					<td>4.6.0</td>
+			</tr>
+			<tr>
+					<td>Xiachufang</td>
+					<td>4.3.1</td>
+			</tr>
+			<tr>
+					<td>Xiachufang</td>
+					<td>4.3.2</td>
+			</tr>
+			<tr>
+					<td>I Am MT2</td>
+					<td>1.8.5</td>
+			</tr>
+			<tr>
+					<td>I Am MT</td>
+					<td>4.6.2</td>
+			</tr>
+			<tr>
+					<td>YaYa Pharmacist</td>
+					<td>1.1.1</td>
+			</tr>
+			<tr>
+					<td>YaYa</td>
+					<td>6.4.3 - 6.4 </td>
+			</tr>
+			<tr>
+					<td>WO+Wealth Creation</td>
+					<td>2.0.6 - 2.0.4 </td>
+			</tr>
+			<tr>
+					<td>WallpaperFlip</td>
+					<td>1.8</td>
+			</tr>
+			<tr>
+					<td>VGO Video Message</td>
+					<td>1.6.0 </td>
+			</tr>
+			<tr>
+					<td>UME Movie Tickets</td>
+					<td>2.9.4 </td>
+			</tr>
+			<tr>
+					<td>UA Movie Tickets</td>
+					<td>2.9.2 </td>
+			</tr>
+			<tr>
+					<td>Theme</td>
+					<td>2.4 - 2.4 </td>
+			</tr>
+			<tr>
+					<td>Theme</td>
+					<td>2.4.2 - 2.4 </td>
+			</tr>
+			<tr>
+					<td>Phone+</td>
+					<td>3.3.6 </td>
+			</tr>
+			<tr>
+					<td>Perfect365</td>
+					<td>4.6.16</td>
+			</tr>
+			<tr>
+					<td>OPlayer Lite</td>
+					<td>21051 - 2105</td>
+			</tr>
+			<tr>
+					<td>MTP Management Microlearning</td>
+					<td>1.0.0 - 2.0.1 </td>
+			</tr>
+			<tr>
+					<td>Mail Attach</td>
+					<td>2.3.2 - 2.3 </td>
+			</tr>
+			<tr>
+					<td>Jewels Quest 2</td>
+					<td>3.39</td>
+			</tr>
+			<tr>
+					<td>H3C EasyCheck</td>
+					<td>2.3 - 2.2 </td>
+			</tr>
+			<tr>
+					<td>Digit God</td>
+					<td>2.0.4 - 2.0 </td>
+			</tr>
+			<tr>
+					<td>Cute CUT</td>
+					<td>1.7</td>
+			</tr>
+			<tr>
+					<td>CarrotFantasy</td>
+					<td>1.7.0.1 - 1.7.0 </td>
+			</tr>
+			<tr>
+					<td>CamCard</td>
+					<td>6.3.2.9095 -   6.3.2 </td>
+			</tr>
+			<tr>
+					<td>Albums</td>
+					<td>2.9.2 </td>
+			</tr>
+			<tr>
+					<td>AA Accounting</td>
+					<td>1.8.7 - 1.8 </td>
+			</tr>
+			<tr>
+					<td>51 Card Safe</td>
+					<td>5.0.1</td>
+			</tr>
+			<tr>
+					<td>2345 Browser</td>
+					<td>4.0.1</td>
+			</tr>
+	</tbody>
+</table>
+<p>Regarding the XcodeGhost incident, WeChat&rsquo;s official announcement is as follows:</p>
+<blockquote>
+<p>Regarding the recent claims circulating online that WeChat version 6.2.5 contains a serious vulnerability, the WeChat team explains as follows:</p>
+<ol>
+<li>
+<p>This issue exists only in the iOS 6.2.5 version. The latest version of WeChat has already resolved this issue, and users can upgrade WeChat to fix it themselves. This issue will not cause any direct impact on users.</p>
+</li>
+<li>
+<p>So far, no users have been found to have suffered any direct loss of information or property as a result, but the WeChat team will continue to monitor and track the situation.</p>
+</li>
+<li>
+<p>The WeChat technical team possesses mature &ldquo;anti-hacker&rdquo; technology. Once a hacker attack is detected, we will immediately mount a technical countermeasure and promptly pinpoint the hacker&rsquo;s specific information, cooperating with public security authorities to crack down on related illegal and criminal activities.</p>
+</li>
+<li>
+<p>If users encounter any problems while using WeChat, they can provide feedback to us through the WeChat official account &ldquo;WeChat Team.&rdquo;</p>
+</li>
+</ol>
+<p>WeChat Team</p>
+<p>September 18, 2015 </p>
+</blockquote>
+<p>Xunlei&rsquo;s official response is as follows:</p>
+<blockquote>
+<p>Dear media friends and Xunlei users:</p>
+<p>Regarding the incident exposed today about Xcode being implanted with malicious code, we have noticed speculation that Xunlei&rsquo;s servers were infected, causing users to download Xcode containing malicious code when using Xunlei.</p>
+<p>Xunlei arranged for engineers to conduct testing at the first opportunity. The engineers tested the downloads of the two versions Xcode 6.4 and 7.0 mentioned in the original Wooyun article, checked the file verification information in the index servers, and compared the files on the offline servers. The results were all consistent with the file information from Apple&rsquo;s official download addresses. In other words, Xcode downloaded through Xunlei from the official links will not be implanted with malicious code.</p>
+<p>Thank you all for your support of Xunlei. Please use Xunlei with confidence!</p>
+</blockquote>
+<p>NetEase Cloud Music&rsquo;s response announcement is as follows:</p>
+<blockquote>
+<p>Affected by &ldquo;infection&rdquo; from the unofficial channel development tool XcodeGhost, some iPhone applications will upload some basic information about the product itself (installation time, application id, application name, system version, language, country).</p>
+<p>The information involved in this infection is all system information of the product, and cannot access or leak users&rsquo; personal information. At present, the server of the infection&rsquo;s creator has been shut down and will not pose any threat.</p>
+<p>Once again, thank you all for your continued attention to and support of NetEase Cloud Music.A user reported that the culprit, whose online handle is coderfun, operates mainly from various iOS development forums and Weibo comment sections, providing cloud-storage download links for infected versions of Xcode, including all versions from Xcode 6.1 to Xcode 6.4. Their true identity remains unknown. Analysts point out that the virus author is a veteran and is very careful, leaving few traces in either the code or the servers.</p>
+<p>Some users also claim that the XcodeGhost virus can forge pop-up windows on non-jailbroken iPhones to carry out phishing attacks, and that the dialog windows it generates are highly realistic and very hard to distinguish.</p>
+<p>Therefore, users who have used the above apps should immediately change their iCloud passwords and had better enable &ldquo;two-step verification.&rdquo; A good way to protect an Apple iCloud account is to enable &ldquo;two-step verification.&rdquo; The specific location is: &ldquo;My Apple ID&rdquo; - &ldquo;Manage your Apple ID,&rdquo; then select &ldquo;Password and Account Security.&rdquo; Under &ldquo;Two-Step Verification,&rdquo; select &ldquo;Get Started.&rdquo; If the user has changed their password, then if they apply today, it will only be activated three days later.</p>
+<p>However, the XcodeGhost incident does not indicate that Apple&rsquo;s iOS has any security problems compared to Android. In fact, as far as the development environment is concerned, Android is the same. Apple&rsquo;s development software downloads slowly, while Android&rsquo;s development software cannot be downloaded from the official website at all without bypassing the Great Firewall. A large number of Android developers do not download the development environment from the official website, and many development tools are of unknown origin, so Android very likely has similar problems as well.</p>
+<p>At 4:40 a.m. on September 19, the originator of the XcodeGhost incident posted an <a href="http://weibo.com/u/5704632164" target="_blank" rel="noopener noreferrer">apology statement</a>
+ on Sina Weibo under the identity XcodeGhost-Author, saying that it was merely an experimental project and did not contain any threatening behavior. The source code was also made public. The original statement is as follows:</p>
+<blockquote>
+<p>Clarification regarding the so-called “XcodeGhost”</p>
+<p>First of all, I apologize for the confusion the XcodeGhost incident has caused everyone. XcodeGhost originated from my own experiment and did not involve any threatening behavior. For details, see the source code: <a href="https://github.com/XcodeGhostSource/XcodeGhost" target="_blank" rel="noopener noreferrer">https://github.com/XcodeGhostSource/XcodeGhost</a>
+</p>
+<p>The so-called XcodeGhost was actually an accidental discovery by a miserable iOS developer: by modifying the Xcode compilation configuration text, specified code files can be loaded, so I wrote the code in the attachment above to try it out and uploaded it to my own cloud drive.</p>
+<p>All the data obtained in the code is actually basic app information: app name, app version number, system version number, language, country name, developer symbol, app installation time, device name, and device type. Beyond that, no other data was obtained. It must be solemnly stated that, out of personal motives, I added advertising functionality to the code, hoping to promote my own app in the future (those interested can compare it against the attached source code for verification). But in reality, from the beginning until the final shutdown of the server, I never used the advertising functionality. And 10 days ago, I proactively shut down the server and deleted all data, so it certainly will not affect anyone in any way.</p>
+<p>May rumors stop at the truth. The so-called &ldquo;XcodeGhost&rdquo; was once a mistaken experiment, and hereafter it is nothing but completely dead code.</p>
+<p>It must be emphasized that XcodeGhost will not affect the use of any App, still less obtain private data; it is merely a piece of already-dead code.</p>
+<p>Once again, I sincerely apologize, and wish everyone a happy weekend.</p>
+</blockquote>
+<p> <strong>Follow-up: Timeline of the XcodeGhost Incident</strong></p>
+<p>Xcode is an integrated development environment (IDE) developed by Apple that runs on the Mac OS X operating system. It is the fastest way to develop OS X and iOS applications, featuring a unified user interface design while coding, testing, and debugging are all completed within a single simple window.</p>
+<p>Since September 14, 2015, a case of unofficial Xcode supply chain contamination has attracted widespread attention after the National Internet Emergency Center issued a warning, and most analysts call this incident &ldquo;XcodeGhost.&rdquo; The attackers tampered with Xcode, added malicious modules, and carried out various propagation activities, causing a large number of developers to obtain the relevant versions mentioned above and set up development environments. At this point, App programs compiled with the contaminated Xcode versions would be implanted with malicious logic, including sending certain information back to domains registered by the attackers, and potentially leading to pop-up attacks and the risk of remote control.</p>
+<p>This incident was discovered by a relevant security team from Tencent on September 10 and reported to the National Internet Emergency Center. The National Internet Emergency Center issued a public warning, after which security vendors and teams and institutions such as Palo Alto Network, 360, Pangu, Alibaba, and iChunqiu conducted extensive follow-up analysis, handling, and interpretation of the incident.</p>
+<p>As of September 20, 2015, all parties had cumulatively discovered a total of 692 kinds (858 if counted by version number) of Apps confirmed to be infected. At the same time, some analysis teams believe that the same attackers or teams may have already used the same approach to attempt attacks on the Android development platform. At present, analysis teams have found that the well-known game development tool Unity 3D was also contaminated in the underground supply chain by the same author, and therefore will affect more operating system platforms. Judging from its scope of infection, number of infections, and possible derivative risks, it may be one of the most serious malicious code infection incidents in the history of mobile security.</p>
+</blockquote>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/ios.html" rel="tag">IOS</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/4360.html"><span>← Newer</span>Apple officially releases iOS 9</a>
+  <a class="post-nav-link post-nav-right" href="../archives/4362.html"><span>Older →</span>Apple App Store removes apps infected with XcodeGhost</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/7144.html">iOS 17 will support app sideloading</a><span>→</span></li>
+    <li><a href="../archives/6923.html">Apple releases official version of iOS 16</a><span>→</span></li>
+    <li><a href="../archives/6563.html">Apple releases official version of iOS 15</a><span>→</span></li>
+    <li><a href="../archives/6196.html">iOS 14 supports third-party apps as default email and browser apps</a><span>→</span></li>
+    <li><a href="../archives/6130.html">iOS 14 allows users to disable tracking of user information by all apps with a single tap.</a><span>→</span></li>
+    <li><a href="../archives/5841.html">iOS Exposes &#34;Epic-Level&#34; Security Vulnerability</a><span>→</span></li>
+    <li><a href="../archives/5832.html">Apple pushes out the official release of iOS 13 to users</a><span>→</span></li>
+    <li><a href="../archives/5293.html">Apple pushes new iOS version with support for transit card feature</a><span>→</span></li>
+    <li><a href="../archives/5222.html">Cook: iOS performance limit toggle will be launched</a><span>→</span></li>
+    <li><a href="../archives/5144.html">iOS 11.1 released, 3D Touch multitasking returns</a><span>→</span></li>
+    <li><a href="../archives/5102.html">Apple officially releases iOS 11</a><span>→</span></li>
+    <li><a href="../archives/4713.html">The ins and outs of the massive iOS vulnerability</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>

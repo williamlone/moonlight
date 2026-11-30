@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GoAgent uses Google App Engine (GAE) to enable secure Internet access and is popular among netizens for being free, fast, and stable. However, two serious …">
+  <meta name="author" content="William Long">
+  <title>Security Risks of GoAgent | Moonlight Blog</title>
+  <link rel="canonical" href="https://www.williamlong.org/archives/3882.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
+  <meta property="og:title" content="Security Risks of GoAgent | Moonlight Blog">
+  <meta property="og:description" content="GoAgent uses Google App Engine (GAE) to enable secure Internet access and is popular among netizens for being free, fast, and stable. However, two serious …">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.williamlong.org/archives/3882.html">
+  <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../theme/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('moonlight-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && systemDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Moonlight Blog home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">Moonlight Blog</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html" aria-current="page">Home</a></li>
+        <li><a href="../cat/tech.html">Tech</a></li>
+        <li><a href="../cat/internet.html">Internet</a></li>
+        <li><a href="../cat/software.html">Software</a></li>
+        <li><a href="../cat/webmaster.html">Webmaster</a></li>
+        <li><a href="../cat/seo.html">SEO</a></li>
+        <li><a href="../cat/weblog.html">Weblog</a></li>
+        <li><a href="../cat/maps.html">Maps</a></li>
+        <li><a href="../google/">Earth</a></li>
+        <li><a href="../weibo/">Notes</a></li>
+        <li><a href="../movie/">Film</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="#site-search" aria-label="Search this section" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="page-shell">
+    <main id="main-content" class="content-column">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Moonlight Blog</a>
+  <span aria-hidden="true">/</span>
+    <a href="../cat/internet.html">internet</a>
+    <span aria-hidden="true">/</span>
+  <span aria-current="page">Security Risks of GoAgent</span>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-eyebrow"><a href="../cat/internet.html">internet</a></p>
+    <h1>Security Risks of GoAgent</h1>
+    <p class="post-meta">
+      By William Long
+      <span aria-hidden="true">·</span>
+      <time datetime="2014-06-12">June 12, 2014</time>
+      <span aria-hidden="true">·</span>
+      8 min read
+    </p>
+  </header>
+
+  <div class="post-content"><p>GoAgent uses Google App Engine (GAE) to enable secure Internet access and is popular among netizens for being free, fast, and stable. However, two serious security risks in GoAgent&rsquo;s installation and configuration are little known. Both of these security risks can be exploited by attackers to carry out a &ldquo;man-in-the-middle attack&rdquo; to steal sensitive information such as the online account passwords of GoAgent users. A summary description is as follows:</p>
+<ul>
+<li>When GoAgent starts, it attempts to automatically import a certificate named &ldquo;GoAgent CA&rdquo; into the system&rsquo;s trusted root certificates. Because the private key of this certificate is public, anyone can use this private key to forge certificates for any website and conduct HTTPS man-in-the-middle attacks. Even when GoAgent is not enabled, the risk of this attack still exists. In other words, once this certificate is imported, attackers can use it to bypass the HTTPS protection of almost all websites.</li>
+<li>GoAgent itself has problems with TLS certificate authentication, and by default it does not check certificates, which leads to the risk of HTTPS man-in-the-middle attacks when using GoAgent.</li>
+</ul>
+<p>In fact, a user once pointed out these two security issues in the issue tracking list on the GoAgent homepage (see the link below), but they were neither fixed nor widely disclosed. Most users, especially non-Chinese users, may not be aware of them.</p>
+<p>Below is a detailed explanation of these two issues.</p>
+<blockquote>
+<p><code>https://code.google.com/p/goagent/issues/detail?id=11091</code></p>
+<p><code>https://code.google.com/p/goagent/issues/detail?id=8031</code></p>
+</blockquote>
+<h3 id="the-issue-of-goagent-importing-a-public-private-key-root-certificate">The Issue of GoAgent Importing a Public Private Key Root Certificate</h3>
+<p>When GoAgent starts, it attempts to import a root certificate into the system to avoid certificate warnings when accessing HTTPS websites, but by default the private key of the imported certificate is public. Because the private key is public, anyone can act as the “GoAgent CA” to issue certificates for any website. Even when GoAgent is not running or even uninstalled, this public key remains in the system.</p>
+<p>In some systems, the root certificate imported by GoAgent is not only trusted by the browser used by default by GoAgent, but may also be trusted by other browsers, thereby being affected by this issue.
+The fingerprint of this public-private-key root certificate imported by GoAgent is:</p>
+<blockquote>
+<p>SHA1 Fingerprint=AB:70:2C:DF:18:EB:E8:B4:38:C5:28:69:CD:4A:5D:EF:48:B4:0E:33MD5 Fingerprint=56:B1:20:86:1B:0A:B0:61:38:00:1B:C3:67:CF:0C:CC</p>
+</blockquote>
+<p>Contains this “GoAgent CA”The file URL for the certificate and its private key (at position <code>-----BEGIN RSA PRIVATE KEY-----</code> in the file) is:</p>
+<blockquote>
+<p><code>https://github.com/goagent/goagent/blob/c4386808ea943e2ebed25f1e5264943354e3f9cb/local/CA.crt</code></p>
+</blockquote>
+<p>According to the version information, this certificate and private key have remained unchanged since June 2011 or even earlier.</p>
+<blockquote>
+<p><code>https://github.com/goagent/goagent/blob/fa9959e577395e48a477fd5495afbc2363a51baa/local/CA.key</code></p>
+</blockquote>
+<p>GoAgent mainly consists of two parts: a local proxy program <code>proxy.py</code> running on the user&rsquo;s computer, and a remote proxy program <code>gae.py</code> running on GAE.</p>
+<blockquote>
+<p><code>https://github.com/goagent/goagent/blob/c4386808ea943e2ebed25f1e5264943354e3f9cb/local/proxy.py</code></p>
+<p><code>https://github.com/goagent/goagent/blob/c4386808ea943e2ebed25f1e5264943354e3f9cb/server/gae/gae.py</code></p>
+</blockquote>
+<p>During installation, users need to upload <code>gae.py</code> to GAE.The user&rsquo;s browser forwards HTTP/HTTPS requests to <code>proxy.py</code> by setting up a local proxy, which then communicates via <code>proxy.py</code> and <code>gae.py</code>.</p>
+<p>By default, GoAgent attempts to import the aforementioned GoAgent CA certificate at startup. The specific code is <code>CertUtil.import_ca</code> in <code>proxy.py</code>:</p>
+<blockquote>
+<p><code>https://github.com/goagent/goagent/blob/c4386808ea943e2ebed25f1e5264943354e3f9cb/local/proxy.py#L337</code></p>
+</blockquote>
+<p>This function attempts to import the certificate in different ways depending on the user&rsquo;s operating system, and in some cases requires administrator (root/administrator) privileges. On Windows, this function calls the <code>CertAddEncodedCertificateToStore</code> API.On OS X, it attempts to execute a system command</p>
+<blockquote>
+<p>security find-certificate -a -c &ldquo;GoAgent&rdquo; | grep &ldquo;GoAgent&rdquo; &gt;/dev/null || security add-trusted-cert -d -r trustRoot -k &ldquo;/Library/Keychains/System.keychain&rdquo; &ldquo;<em>pwd</em>/CA.crt&rdquo;</p>
+</blockquote>
+<p>On Ubuntu, it copies the certificate file to <code>/usr/local/share/ca-certificates</code> and then executes <code>update-ca-certificates</code>. On other GNU/Linux distributions, it attempts to execute the following command to modify the NSS database:</p>
+<blockquote>
+<p>certutil -L -d sql:$HOME/.pki/nssdb | grep &ldquo;GoAgent&rdquo; || certutil -d sql:$HOME/.pki/nssdb -A -t &ldquo;C,,&rdquo; -n &ldquo;GoAgent&rdquo; -i &ldquo;<em>pwd</em>/CA.crt&rdquo;
+Because Firefox uses a different method to store certificates, this automatic installation process will not import the GoAgent CA certificate into Firefox. However, GoAgent&rsquo;s installation guide and FAQ explain how to manually import this certificate:</p>
+<blockquote>
+<p><code>https://code.google.com/p/goagent/wiki/InstallGuide</code></p>
+<p><code>https://code.google.com/p/goagent/wiki/FAQ</code></p>
+</blockquote>
+<p>This certificate is then used by <code>proxy.py</code> as an HTTPS man-in-the-middle to prevent the browser from displaying warnings when accessing HTTPS websites.</p>
+<p>GoAgent works as follows: first, <code>proxy.py</code> encodes the browser&rsquo;s HTTP request and forwards it to <code>gae.py</code>; <code>gae.py</code> completes the received request and then encodes the result and returns it to <code>proxy.py</code>; finally, <code>proxy.py</code> forwards the result to the browser to complete the “circumvention” process. Due to GAE limitations (free apps cannot use the socket interface), for HTTPS requests, <code>proxy.py</code> cannot perform transparent forwarding; it can only act as a man-in-the-middle, first completing the connection with the browser, then obtaining the plaintext request within and forwarding it to <code>gae.py</code>. When a <code>CONNECT</code> request is received (which means the browser is visiting an HTTPS website), <code>proxy.py</code> first uses the GoAgent CA to issue a fake certificate to complete the handshake with the browser. From the user&rsquo;s perspective, the certificates of all HTTPS websites are authenticated by the previously imported “GoAgent CA”, so no warning is triggered. Some browsers perform special checks on the certificates of a few websites (Certificate Pinning); in such cases, the certificate issued by &ldquo;GoAgent CA” may trigger an insecure-certificate warning.This way of working means HTTPS is no longer end-to-end secure communication from the browser to the website, but instead becomes two separate HTTPS connections: one from <code>proxy.py</code> to GAE, and one from GAE to the website. GAE can see the plaintext of requests and responses.
+<img src="https://static.williamlong.org/upload/3882_1.jpg" alt="GoAgent的安全风险" loading="lazy">
+</p>
+<p><img src="https://static.williamlong.org/upload/3882_2.jpg" alt="GoAgent的安全风险" loading="lazy">
+</p>
+<h3 id="test-page">Test Page</h3>
+<p>Please visit</p>
+<blockquote>
+<p><code>https://goagent-cert-test.bamsoftware.com/</code></p>
+</blockquote>
+<p>to run the test. This page uses a certificate signed by the GoAgent CA. If your browser has not been affected, it will display a warning message; if you do not see a warning, it indicates that your browser has imported the public GoAgent CA certificate, posing a serious security risk.</p>
+<h3 id="how-to-prevent-the-risk">How to Prevent the Risk</h3>
+<p>GoAgent itself has the functionality to generate the certificate file CA.crt. You only need to delete the local/CA.crt file to ensure that the certificate imported by GoAgent is unique and cannot be exploited by attackers on the network to carry out attacks.</p>
+<p>The following &ldquo;patch&rdquo; file will help you delete the <code>CA.crt</code> file from GoAgent&rsquo;s git repository. Please download the patch file and execute the following command: <code>git am 0001-Remove-static-CA.crt.patch</code>. If you did not obtain GoAgent via git (for example, by downloading it directly from the link at <a href="http://code.google.com/p/goagent/%29" target="_blank" rel="noopener noreferrer">http://code.google.com/p/goagent/)</a>
+, please manually delete the <code>local/CA.crt</code> file.</p>
+<blockquote>
+<p><code>0001-Remove-static-CA.crt.patch</code></p>
+</blockquote>
+<p>If you have used GoAgent before, be sure to check every possible location in your system and delete the &ldquo;GoAgent CA&rdquo; certificate with the SHA-1 fingerprint <code>AB:70:2C:DF:18:EB:E8:B4:38:C5:28:69:CD:4A:5D:EF:48:B4:0E:33</code> (it is recommended to use a browser to visit the test page above for verification).The following explains how to check for and remove the GoAgent CA certificate on common systems.</p>
+<h3 id="how-to-remove-the-goagent-ca-certificate">How to Remove the GoAgent CA Certificate</h3>
+<p>In Firefox, open &ldquo;preferences&rdquo;, &ldquo;Advanced&rdquo;, &ldquo;Certificates&rdquo;, &ldquo;View Certificates&rdquo;, &ldquo;Authorities&rdquo;, then find &ldquo;GoAgent CA&rdquo; in the certificate list, select it and click the &ldquo;Delete or Distrust&hellip;&rdquo; button, then confirm.</p>
+<p><img src="https://static.williamlong.org/upload/3882_3.jpg" alt="GoAgent的安全风险" loading="lazy">
+</p>
+<p>On Ubuntu, delete <code>/usr/local/share/ca-certificates/GoAgent.crt</code> and then run</p>
+<blockquote>
+<p>update-ca-certificates &ndash;fresh</p>
+</blockquote>
+<p>On Windows, please refer to the following link:</p>
+<blockquote>
+<p><code>http://technet.microsoft.com/en-us/library/cc754841.aspx#BKMK_addlocal</code></p>
+</blockquote>
+<p>Follow the steps under &ldquo;Adding certificates to the Trusted Root Certification Authorities store for a local computer&rdquo;, but at step 8, right-click &ldquo;GoAgent CA&rdquo; and select &ldquo;Delete&rdquo;.</p>
+<p>.
+<img src="https://static.williamlong.org/upload/3882_4.jpg" alt="GoAgent security risks" loading="lazy">
+</p>
+<p>On Mac OS X, open the &ldquo;Keychain Access&rdquo; application, click the lock icon and enter your password to unlock it. In the control panel on the side, select &ldquo;System&rdquo; and &ldquo;Certificates&rdquo;, select &ldquo;GoAgent CA&rdquo; and then press the &ldquo;Delete&rdquo; key, click the &ldquo;Delete&rdquo; button and enter your password to confirm.</p>
+<p><img src="https://static.williamlong.org/upload/3882_5.jpg" alt="GoAgent security risks" loading="lazy">
+</p>
+<h3 id="goagent-does-not-perform-proper-tls-verification-posing-a-risk-of-man-in-the-middle-attacks">GoAgent does not perform proper TLS verification, posing a risk of man-in-the-middle attacks</h3>
+<p>By default, GoAgent uses HTTPS to protect communication between the local <code>proxy.py</code> and the <code>gae.py</code> on the GAE server (the relevant setting in the configuration file <code>proxy.ini</code> defaults to <code>gae.mode=https</code>).However, by default, GoAgent does not require verification of the GAE server&rsquo;s certificate (<code>gae.validate=0</code>), which creates a risk of HTTPS man-in-the-middle attacks between the local <code>proxy.py</code> and the App Engine server. In addition, the <code>gae.validate</code> configuration option also controls whether <code>gae.py</code> on App Engine verifies the website server&rsquo;s certificate. Under the default configuration, this option is set to 0, so <code>gae.py</code> also does not verify the website certificate, creating a similar risk of HTTPS man-in-the-middle attacks between <code>gae.py</code> and the website.</p>
+<p>Even if the configuration is modified to enable certificate verification (<code>gae.validate=1</code>), GoAgent&rsquo;s verification of the App Engine server certificate is not strict: in <code>proxy.py</code>, it only performs a rough check of the certificate&rsquo;s organizationName (whether it starts with “Google ”), without matching the hostname.</p>
+<blockquote>
+<p><code>https://github.com/goagent/goagent/blob/c4386808ea943e2ebed25f1e5264943354e3f9cb/local/proxy.py#L1623</code></p>
+</blockquote>
+<p>Changing the configuration to <code>gae.validate=1</code> also enables the verification of the website server certificate in the <code>gae.py</code> section; there is no obvious problem with this part beforehand.</p>
+<blockquote>
+<p><code>https://github.com/goagent/goagent/blob/c4386808ea943e2ebed25f1e5264943354e3f9cb/server/gae/gae.py#L184</code></p>
+</blockquote>
+<p>GoAgent also provides an optional feature that uses RC4 and a shared key to further obfuscate the data between <code>proxy.py</code> and <code>gae.py</code>. Enabling this feature requires setting <code>gae.password</code> and <code>gae.options=rc4</code> in proxy.ini, and setting the <code>__password__</code> variable in <code>gae.py</code>.</p>
+<blockquote>
+<p><code>https://github.com/goagent/goagent/blob/c4386808ea943e2ebed25f1e5264943354e3f9cb/server/gae/gae.py#L5</code></p>
+</blockquote>
+<p>However, the RC4 encryption here can only serve as a simple obfuscation and cannot be used to prevent man-in-the-middle attacks without enabling HTTPS. The RC4 in GoAgent cannot achieve data confidentiality, because the password itself is transmitted in a <code>G-password</code> header between <code>proxy.py</code> and <code>gae.py</code>, and the same keystream is used in both segments of communication, making it easy for an attacker to obtain the XORed plaintext through XOR operations on the ciphertext (see Stream Cipher Key Reuse), and thereby recover the plaintext. Here RC4 can only serve the purpose of preventing other GoAgent users from sharing the server&rsquo;s traffic, and cannot provide any further protection against network attacks.</p>
+<h3 id="how-to-prevent-the-risk-1">How to Prevent the Risk</h3>
+<p>Confirm that <code>proxy.ini</code> is set to <code>gae.mode=https</code> (the default), and that certificate verification <code>gae.validate=1</code> is enabled (not the default). Such a setup can basically prevent HTTPS man-in-the-middle attacks between <code>proxy.py</code> and the GAE server, as well as between the GAE server and the website server. Since <code>proxy.py</code> does not strictly match the hostname of the certificate, the communication between <code>proxy.py</code> and the GAE server still carries a (relatively small) risk: if someone can obtain a certificate whose organizationName field begins with “Google ”, they would still be able to successfully carry out an HTTPS man-in-the-middle attack.</p>
+<p>Source: bamsoftware, <a href="https://www.bamsoftware.com/sec/goagent-advisory.html" target="_blank" rel="noopener noreferrer">original link</a>
+.</p>
+</blockquote>
+
+  </div>
+
+  
+<div class="post-tags">
+  <span class="post-tags-label">Filed under</span>
+  <a class="tag" href="../tag/proxy.html" rel="tag">Proxy</a>
+</div>
+
+</article>
+
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="../archives/3881.html"><span>← Newer</span>Alibaba fully acquires UCWeb</a>
+  <a class="post-nav-link post-nav-right" href="../archives/3883.html"><span>Older →</span>Seven questions to interpret Alibaba&#39;s acquisition of UC</a>
+</nav>
+<section class="card related-posts">
+  <h2 class="card-title">Keep reading</h2>
+  <ul class="link-list">
+    <li><a href="../archives/4121.html">Tutorial on Installing Internet Access Software on a Server</a><span>→</span></li>
+    <li><a href="../archives/2764.html">Intranet Users Can Easily Traverse the External Network</a><span>→</span></li>
+    <li><a href="../archives/2696.html">An Incomplete Guide to Using I2P</a><span>→</span></li>
+    <li><a href="../archives/2283.html">Proxy Servers in the Battle of Network Access</a><span>→</span></li>
+    <li><a href="../archives/2232.html">The Battle of Network Access: Attack and Defense</a><span>→</span></li>
+    <li><a href="../archives/2210.html">A Brief Review of the Security of Using HTTP Proxy Servers</a><span>→</span></li>
+    <li><a href="../archives/2057.html">How to Use a Proxy Server to Access the Internet</a><span>→</span></li>
+    <li><a href="../archives/2024.html">SocksCap Proxy Usage Tutorial</a><span>→</span></li>
+    <li><a href="../archives/1952.html">SSH encrypted tunnel configuration</a><span>→</span></li>
+    <li><a href="../archives/1697.html">Open-source proxy software GAppProxy</a><span>→</span></li>
+    <li><a href="../archives/760.html">FireFox Proxy Server Extensions</a><span>→</span></li>
+    <li><a href="../archives/739.html">How to Configure and Use a Free Proxy Server</a><span>→</span></li>
+  </ul>
+</section>
+
+    </main>
+    <aside class="sidebar" aria-label="Sidebar">
+  <section class="card" id="site-search">
+    <h2 class="card-title">Search</h2>
+    <form class="search-form" method="get" action="https://www.google.com/search" role="search">
+      <label class="sr-only" for="sidebar-search">Search Moonlight Blog</label>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search this section…" autocomplete="off">
+      <button type="submit" aria-label="Submit search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Categories</h2>
+    <ul class="link-list">
+      <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
+      <li><a href="../cat/software.html">software</a><span>935</span></li>
+      <li><a href="../cat/internet.html">internet</a><span>921</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
+      <li><a href="../cat/life.html">life</a><span>529</span></li>
+      <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/program.html">program</a><span>339</span></li>
+      <li><a href="../cat/map.html">map</a><span>279</span></li>
+      <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
+      <li><a href="../cat/maps.html">Maps</a><span>0</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Popular tags</h2>
+    <div class="tag-cloud">
+      <a class="tag" href="../tag/apple.html">Apple</a>
+      <a class="tag" href="../tag/security.html">Security</a>
+      <a class="tag" href="../tag/law.html">Law</a>
+      <a class="tag" href="../tag/baidu.html">Baidu</a>
+      <a class="tag" href="../tag/alibaba.html">Alibaba</a>
+      <a class="tag" href="../tag/twitter.html">Twitter</a>
+      <a class="tag" href="../tag/software.html">Software</a>
+      <a class="tag" href="../tag/google.html">Google</a>
+      <a class="tag" href="../tag/ecommerce.html">Ecommerce</a>
+      <a class="tag" href="../tag/game.html">Game</a>
+      <a class="tag" href="../tag/internet.html">Internet</a>
+      <a class="tag" href="../tag/iphone.html">Iphone</a>
+      <a class="tag" href="../tag/seo.html">Seo</a>
+      <a class="tag" href="../tag/microsoft.html">Microsoft</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">More from Moonlight</h2>
+    <ul class="link-list">
+      <li><a href="../weibo/">Moonlight Notes</a><span>→</span></li>
+      <li><a href="../google/">Maps &amp; Earth</a><span>→</span></li>
+      <li><a href="../movie/">Film Reviews</a><span>→</span></li>
+      <li><a href="../info/">Web &amp; Business</a><span>→</span></li>
+      <li><a href="../apps/">App Watch</a><span>→</span></li>
+    </ul>
+  </section>
+
+  <section class="card subscribe-card">
+    <h2 class="card-title">Stay in the loop</h2>
+    <p>One email when something worth reading is published. No tracking, no noise.</p>
+    <a class="btn btn-primary btn-block" href="../rss.xml">Subscribe by RSS</a>
+  </section>
+</aside>
+
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">◐</span>
+          <span class="brand-text">Moonlight Blog</span>
+        </a>
+        <p>Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.</p>
+        <a class="footer-rss" href="../rss.xml">RSS feed →</a>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links"><li><a href="../index.html">Moonlight Blog</a></li><li><a href="../weibo/">Moonlight Notes</a></li><li><a href="../google/">Maps &amp; Earth</a></li><li><a href="../movie/">Film Reviews</a></li><li><a href="../info/">Web &amp; Business</a></li><li><a href="../apps/">App Watch</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Browse</h3>
+        <ul class="footer-links"><li><a href="../index.html">Home</a></li><li><a href="../cat/tech.html">Tech</a></li><li><a href="../cat/internet.html">Internet</a></li><li><a href="../cat/software.html">Software</a></li><li><a href="../cat/webmaster.html">Webmaster</a></li><li><a href="../cat/seo.html">SEO</a></li><li><a href="../cat/weblog.html">Weblog</a></li><li><a href="../cat/maps.html">Maps</a></li><li><a href="../google/">Earth</a></li><li><a href="../weibo/">Notes</a></li><li><a href="../movie/">Film</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="footer-links">
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="mailto:hello@moonlight.example">Email the author</a></li>
+          <li><a href="../rss.xml">Subscribe by RSS</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moonlight Blog. All rights reserved.</span>
+      <span>Built with Hugo. Written in plain text.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="../theme/app.js" defer></script>
+</body>
+</html>
