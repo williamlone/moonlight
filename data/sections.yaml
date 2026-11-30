@@ -16,14 +16,16 @@ main:
   home: /
   nav:
     - { label: Home, url: / }
-    - { label: Latest, url: /archives/ }
     - { label: Tech, url: /cat/tech.html }
     - { label: Internet, url: /cat/internet.html }
     - { label: Software, url: /cat/software.html }
+    - { label: Webmaster, url: /cat/webmaster.html }
     - { label: SEO, url: /cat/seo.html }
+    - { label: Weblog, url: /cat/weblog.html }
     - { label: Maps, url: /cat/maps.html }
+    - { label: Earth, url: /google/ }
+    - { label: Notes, url: /weibo/ }
     - { label: Film, url: /movie/ }
-    - { label: About, url: /about/ }
 
 weibo:
   name: Moonlight Notes
