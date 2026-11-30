@@ -22,7 +22,7 @@ main:
     - { label: Webmaster, url: /cat/webmaster.html }
     - { label: SEO, url: /cat/seo.html }
     - { label: Weblog, url: /cat/weblog.html }
-    - { label: Maps, url: /cat/maps.html }
+    - { label: Maps, url: /cat/map.html }
     - { label: Earth, url: /google/ }
     - { label: Notes, url: /weibo/ }
     - { label: Film, url: /movie/ }
