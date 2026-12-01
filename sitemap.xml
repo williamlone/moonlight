@@ -43805,9 +43805,6 @@
     <loc>https://www.williamlong.org/google/tag/America/page/5.html</loc>
     <priority>0</priority>
   </url><url>
-    <loc>https://www.williamlong.org/movie/cat/american.html</loc>
-    <priority>0</priority>
-  </url><url>
     <loc>https://www.williamlong.org/google/tag/AmericaRegion.html</loc>
     <priority>0</priority>
   </url><url>
@@ -43938,9 +43935,6 @@
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/google/tag/Asia/page/3.html</loc>
-    <priority>0</priority>
-  </url><url>
-    <loc>https://www.williamlong.org/movie/cat/asian.html</loc>
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/google/tag/AsiaRegion.html</loc>
@@ -44177,9 +44171,6 @@
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/google/cat/collection/page/4.html</loc>
-    <priority>0</priority>
-  </url><url>
-    <loc>https://www.williamlong.org/google/cat/collections.html</loc>
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/movie/tag/Comedy.html</loc>
@@ -44743,9 +44734,6 @@
     <loc>https://www.williamlong.org/google/tag/India.html</loc>
     <priority>0</priority>
   </url><url>
-    <loc>https://www.williamlong.org/movie/cat/indie.html</loc>
-    <priority>0</priority>
-  </url><url>
     <loc>https://www.williamlong.org/cat/internet.html</loc>
     <priority>0</priority>
   </url><url>
@@ -45020,9 +45008,6 @@
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/cat/life/page/9.html</loc>
-    <priority>0</priority>
-  </url><url>
-    <loc>https://www.williamlong.org/weibo/cat/life.html</loc>
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/apps/tag/Lifestyle.html</loc>
@@ -47760,9 +47745,6 @@
     <loc>https://www.williamlong.org/info/cat/reviews.html</loc>
     <priority>0</priority>
   </url><url>
-    <loc>https://www.williamlong.org/weibo/cat/reviews.html</loc>
-    <priority>0</priority>
-  </url><url>
     <loc>https://www.williamlong.org/movie/tag/Romance.html</loc>
     <priority>0</priority>
   </url><url>
@@ -48719,9 +48701,6 @@
     <loc>https://www.williamlong.org/tag/Web.html</loc>
     <priority>0</priority>
   </url><url>
-    <loc>https://www.williamlong.org/weibo/cat/web.html</loc>
-    <priority>0</priority>
-  </url><url>
     <loc>https://www.williamlong.org/info/tag/WebDesign.html</loc>
     <priority>0</priority>
   </url><url>
@@ -48899,9 +48878,6 @@
     <loc>https://www.williamlong.org/weibo/tag/Windows.html</loc>
     <priority>0</priority>
   </url><url>
-    <loc>https://www.williamlong.org/google/cat/wonders.html</loc>
-    <priority>0</priority>
-  </url><url>
     <loc>https://www.williamlong.org/info/tag/WordPress.html</loc>
     <priority>0</priority>
   </url><url>
@@ -48912,9 +48888,6 @@
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/weibo/tag/WordPress.html</loc>
-    <priority>0</priority>
-  </url><url>
-    <loc>https://www.williamlong.org/movie/cat/world-cinema.html</loc>
     <priority>0</priority>
   </url><url>
     <loc>https://www.williamlong.org/tag/Xiaomi.html</loc>
