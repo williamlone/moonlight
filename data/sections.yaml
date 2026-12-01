@@ -34,10 +34,10 @@ weibo:
   nav:
     - { label: Home, url: /weibo/ }
     - { label: News, url: /weibo/cat/news.html }
-    - { label: Reviews, url: /weibo/cat/reviews.html }
-    - { label: Web, url: /weibo/cat/web.html }
+    - { label: Reviews, url: /weibo/cat/review.html }
     - { label: Software, url: /weibo/cat/software.html }
-    - { label: Life, url: /weibo/cat/life.html }
+    - { label: Blog, url: /weibo/cat/blog.html }
+    - { label: Life, url: /weibo/cat/other.html }
 
 google:
   name: Maps & Earth
@@ -47,8 +47,8 @@ google:
   list_tags: true
   nav:
     - { label: Home, url: /google/ }
-    - { label: Wonders, url: /google/cat/wonders.html }
-    - { label: Collections, url: /google/cat/collections.html }
+    - { label: Wonders, url: /google/cat/fun.html }
+    - { label: Collections, url: /google/cat/collection.html }
     - { label: Nature, url: /google/cat/nature.html }
     - { label: Travel, url: /google/cat/travel.html }
     - { label: Culture, url: /google/cat/culture.html }
@@ -61,10 +61,10 @@ movie:
   list_tags: true
   nav:
     - { label: Home, url: /movie/ }
-    - { label: American, url: /movie/cat/american.html }
-    - { label: World Cinema, url: /movie/cat/world-cinema.html }
-    - { label: Asian, url: /movie/cat/asian.html }
-    - { label: Indie, url: /movie/cat/indie.html }
+    - { label: America and Europe, url: /movie/cat/us.html }
+    - { label: Japan and Korea, url: /movie/cat/jp.html }
+    - { label: HongKong and Taiwan, url: /movie/cat/hk.html }
+    - { label: Mainland of China, url: /movie/cat/cn.html }
 
 info:
   name: Web & Business
