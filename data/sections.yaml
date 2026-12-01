@@ -73,12 +73,14 @@ info:
   nav:
     - { label: Home, url: /info/ }
     - { label: News, url: /info/cat/news.html }
-    - { label: Reviews, url: /info/cat/reviews.html }
-    - { label: Planning, url: /info/cat/planning.html }
-    - { label: Design, url: /info/cat/design.html }
-    - { label: Operations, url: /info/cat/operations.html }
+    - { label: Reviews, url: /info/cat/review.html }
+    - { label: Planning, url: /info/cat/plan.html }
     - { label: SEO, url: /info/cat/seo.html }
-    - { label: Hosting, url: /info/cat/hosting.html }
+    - { label: Service, url: /info/cat/service.html }
+    - { label: Program, url: /info/cat/program.html }
+    - { label: Application, url: /info/cat/application.html }
+    - { label: Design, url: /info/cat/design.html }
+    - { label: Hosting, url: /info/cat/server.html }
 
 apps:
   name: App Watch
