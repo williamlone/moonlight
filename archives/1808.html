@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="On May 19, hundreds of millions of Internet users in more than ten provinces and cities across China encountered a rare &ldquo;网络塞车.&rdquo; This was another …">
+  <meta name="description" content="On May 19, hundreds of millions of Internet users in more than ten provinces and cities across China encountered a rare &ldquo;network traffic jam.&rdquo; This …">
   <meta name="author" content="William Long">
   <title>Reflecting on the Storm Player Network Outage Incident | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/1808.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Reflecting on the Storm Player Network Outage Incident | Moonlight Blog">
-  <meta property="og:description" content="On May 19, hundreds of millions of Internet users in more than ten provinces and cities across China encountered a rare &ldquo;网络塞车.&rdquo; This was another …">
+  <meta property="og:description" content="On May 19, hundreds of millions of Internet users in more than ten provinces and cities across China encountered a rare &ldquo;network traffic jam.&rdquo; This …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/1808.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,25 +88,25 @@
     </p>
   </header>
 
-  <div class="post-content"><p>On May 19, hundreds of millions of Internet users in more than ten provinces and cities across China encountered a rare &ldquo;<a href="https://www.williamlong.org/archives/1802.html" target="_blank" rel="noopener noreferrer">网络塞车</a>
-.&rdquo; This was another rare large-scale Internet outage in China following <a href="https://www.williamlong.org/archives/736.html" target="_blank" rel="noopener noreferrer">2006年台湾地震造成海底通信光缆发生中断</a>
+  <div class="post-content"><p>On May 19, hundreds of millions of Internet users in more than ten provinces and cities across China encountered a rare &ldquo;<a href="https://www.williamlong.org/archives/1802.html" target="_blank" rel="noopener noreferrer">network traffic jam</a>
+.&rdquo; This was another rare large-scale Internet outage in China following <a href="https://www.williamlong.org/archives/736.html" target="_blank" rel="noopener noreferrer">the Taiwan earthquake in 2006 caused the interruption of submarine communication cables</a>
 , and the quality of Internet access for most users was affected.</p>
 <p>Unexpectedly, the cause of this outage turned out to be a so-called clash between two private game server plug-ins. A website for a game &ldquo;private server&rdquo; planned to launch an attack on its competitor. When the hacker could not take down the competitor&rsquo;s website, they simply went after the domain name, using botnet machines to attack the servers of the competitor&rsquo;s free DNS service provider DNSpod. The high-volume DDoS attack caused a sharp surge in traffic to DNSpod&rsquo;s servers, so the data center suspended service, which in turn caused DNSpod&rsquo;s DNS service to be suspended. Unfortunately, DNSpod happened to be the domain name resolution service for Baofeng Video, so hundreds of millions of Baofeng users across the country collectively turned to telecom DNS resolution servers to make requests, causing the telecom DNS servers to collapse and forming this large-scale network outage that swept across China.</p>
-<p><strong>暴风影音的责任</strong></p>
+<p><strong>Baofengyingyin’s Responsibility</strong></p>
 <p>In this network incident, although Baofeng Video immediately issued an announcement saying, &ldquo;The cause of the incident was a DNS domain name resolution failure, and Baofeng is also one of the victims,&rdquo; and so on, in fact Baofeng Video bears undeniable responsibility for this matter.</p>
 <p>First: As a well-known Internet company with an enormous user base, Storm Player actually uses a third-party free DNS server for domain name resolution—this is truly indefensible. A large enterprise without its own DNS server not only greatly damages its corporate image, but also significantly undermines service reliability. Moreover, Storm Player is not short of money—can it not even afford a single server? If Storm Player had been using its own DNS server, its software&rsquo;s operation would not have been affected by the private server dispute.</p>
 <p>Second: Storm Player&rsquo;s backdoor program is improperly handled. First, a media player has no need whatsoever to set up a background service for network connectivity, nor does it need to auto-start. However, Storm Player&rsquo;s default background service automatically starts and connects to the network as soon as the computer boots up, consuming excessive system resources. Second, even if Storm Player really does need to connect to the network to download advertisements, it should first write the program code properly, with relatively complete error-handling functionality, so that when it encounters a situation where it cannot connect to the server, it can handle it well, rather than desperately retrying the connection to the server and pointlessly consuming local and network resources—then it would not have caused such a big commotion.</p>
-<p>Storm Player&rsquo;s backdoor program is named stormliv.exe. As long as the user has installed Storm Player, it will run automatically after booting up. To evade deletion by users, this auto-run program uses the &ldquo;<a href="https://www.williamlong.org/archives/1652.html" target="_blank" rel="noopener noreferrer">服务</a>
+<p>Storm Player&rsquo;s backdoor program is named stormliv.exe. As long as the user has installed Storm Player, it will run automatically after booting up. To evade deletion by users, this auto-run program uses the &ldquo;<a href="https://www.williamlong.org/archives/1652.html" target="_blank" rel="noopener noreferrer">Service</a>
 &rdquo; method to start automatically. In &ldquo;Administrative Tools&rdquo; - &ldquo;Services&rdquo;, one finds a service named &ldquo;The &ldquo;Contrl Center of Storm Media&rdquo; project and disable it to stop its automatic startup.</p>
-<p><img src="https://static.williamlong.org/upload/1808_1.jpg" alt="暴风影音" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1808_1.jpg" alt="Baofengyingyin" loading="lazy">
 </p>
-<p><strong>共享软件的反思</strong></p>
-<p>In its early days, Storm Media did not have nearly as many rogue behaviors as it does now, and there were no ads in the interface back then. As the user base expanded, free software inevitably became &ldquo;<a href="https://www.williamlong.org/archives/583.html" target="_blank" rel="noopener noreferrer">流氓化</a>
-&rdquo;, and this has much to do with China&rsquo;s ambiguous attitude toward &ldquo;intellectual property.&rdquo; In Hong Kong, for example, users who use BitTorrent to download pirated movies can go to prison, but in mainland China they do not. The behavior of software developers is driven by nothing more than profit. When making legitimate software brings no legal protection and cannot be sold, they naturally seek other ways to earn revenue. One approach is to use &ldquo;<a href="https://www.williamlong.org/archives/705.html" target="_blank" rel="noopener noreferrer">加密锁</a>
-&rdquo; to protect the software and make it harder to crack, as many financial software vendors do. Another is to offer the software for free and then earn revenue through value-added services or advertising, as <a href="https://www.williamlong.org/archives/1074.html" target="_blank" rel="noopener noreferrer">腾讯QQ</a>
+<p><strong>Reflections on Shareware</strong></p>
+<p>In its early days, Storm Media did not have nearly as many rogue behaviors as it does now, and there were no ads in the interface back then. As the user base expanded, free software inevitably became &ldquo;<a href="https://www.williamlong.org/archives/583.html" target="_blank" rel="noopener noreferrer">rogue</a>
+&rdquo;, and this has much to do with China&rsquo;s ambiguous attitude toward &ldquo;intellectual property.&rdquo; In Hong Kong, for example, users who use BitTorrent to download pirated movies can go to prison, but in mainland China they do not. The behavior of software developers is driven by nothing more than profit. When making legitimate software brings no legal protection and cannot be sold, they naturally seek other ways to earn revenue. One approach is to use &ldquo;<a href="https://www.williamlong.org/archives/705.html" target="_blank" rel="noopener noreferrer">cryptolock</a>
+&rdquo; to protect the software and make it harder to crack, as many financial software vendors do. Another is to offer the software for free and then earn revenue through value-added services or advertising, as <a href="https://www.williamlong.org/archives/1074.html" target="_blank" rel="noopener noreferrer">Tencent QQ</a>
  and Storm Media do. If the vast number of users could show more support for legitimate copies, rogue software probably would not be running rampant.</p>
-<p>An anonymous user on CB <a href="http://www.cnbeta.com/articles/85100.htm" target="_blank" rel="noopener noreferrer">对此评论</a>
- put it quite well: the biggest driver of the rogue-ification of free software is users who have no &ldquo;sense of copyright and take pride in using pirated software.&ldquo;Obviously, those who write software need to make a living from their software, yet those who use the software are unwilling to recognize the value of the other party&rsquo;s labor. The only result is that software writers turn to operating models like ad pushing to survive, and the ultimate victims are none other than those users who &ldquo;take pride in piracy and freebies.&rdquo; Why open-source software can be free is, I believe, the question everyone who has read the previous paragraph will immediately raise. Please remember, many authors of open-source software are relevant developers of large commercial software (the kind that costs money, not free) who write it in their spare time—they have no difficulty making a living! This is the status quo, and it will be the future too, unless people&rsquo;s copyright awareness improves and they accept &ldquo;moderate&rdquo; and &ldquo;affordable&rdquo; support for genuine software—only then can this situation change.</p>
+<p>An anonymous user on CB <a href="http://www.cnbeta.com/articles/85100.htm" target="_blank" rel="noopener noreferrer">Comment on this</a>
+ put it quite well: the biggest driver of the rogue-ification of free software is users who have no &ldquo;sense of copyright and take pride in using pirated software.&rdquo; Obviously, those who write software need to make a living from their software, yet those who use the software are unwilling to recognize the value of the other party&rsquo;s labor. The only result is that software writers turn to operating models like ad pushing to survive, and the ultimate victims are none other than those users who &ldquo;take pride in piracy and freebies.&rdquo; Why open-source software can be free is, I believe, the question who has read the previous paragraph will immediately raise. Please remember, many authors of open-source software are relevant developers of large commercial software (the kind that costs money, not free) who write it in their spare time—they have no difficulty making a living! This is the status quo, and it will be the future too, unless people&rsquo;s copyright awareness improves and they accept &ldquo;moderate&rdquo; and &ldquo;affordable&rdquo; support for genuine software—only then can this situation change.</p>
 <p>Therefore, although Baofeng Storm is certainly a rising star among rogue software, the Chinese internet environment and soil are also important catalysts that turned it from clean freeware into rogue software. Besides Baofeng Storm, many well-known free software programs leave themselves &ldquo;backdoor processes,&rdquo; including Google&rsquo;s software (Pinyin Input, Software Picks, etc.). If the vast number of software users can start with themselves, change their mindset, and support genuine software through practical action, then software developers will have less and less motivation to keep making rogue software, and China&rsquo;s internet environment will gradually improve as a result.</p>
 
   </div>
@@ -127,7 +127,6 @@
   <h2 class="card-title">Keep reading</h2>
   <ul class="link-list">
     <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
-    <li><a href="../archives/6694.html">Using Regular Expressions for Chinese Typography</a><span>→</span></li>
     <li><a href="../archives/6676.html">Top 10 Recommended Foreign Online Storage Services</a><span>→</span></li>
     <li><a href="../archives/6410.html">LiveWebinar Video Conferencing System</a><span>→</span></li>
     <li><a href="../archives/6144.html">India Bans Another 47 Chinese Apps</a><span>→</span></li>
@@ -138,6 +137,7 @@
     <li><a href="../archives/5951.html">The Story of Losing a DJI Drone in a Crash</a><span>→</span></li>
     <li><a href="../archives/5814.html">How was ZAO, the face-swapping app from the Momo family, created?</a><span>→</span></li>
     <li><a href="../archives/5586.html">Installing the TCP BBR congestion algorithm on CentOS 7</a><span>→</span></li>
+    <li><a href="../archives/5415.html">Why haven&#39;t VR products taken off?</a><span>→</span></li>
   </ul>
 </section>
 
@@ -158,11 +158,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -154,7 +154,7 @@ Having introduced SARG, let us now summarize the experience of using SARG and th
 <li>Using the function charindex() has the same execution efficiency as LIKE with a leading wildcard %</li>
 </ol>
 <p>Earlier, we mentioned that if a wildcard % is placed before LIKE, it will cause a full table scan, so its execution efficiency is low. However, some materials claim that using the function charindex() instead of LIKE will greatly improve speed. Through my testing, I found that this claim is also incorrect:</p>
-<p>select gid,title,fariqi,reader from tgongwen where charindex(&lsquo;刑侦支队&rsquo;,reader)&gt;0 and fariqi&gt;&lsquo;2004-5-5&rsquo;</p>
+<p>select gid,title,fariqi,reader from tgongwen where charindex(&lsquo;criminal investigation detachment&rsquo;,reader)&gt;0 and fariqi&gt;&lsquo;2004-5-5&rsquo;</p>
 <p>Time taken: 7 seconds. Additionally: scan count 4, logical reads 7155, physical reads 0, read-ahead reads 0.</p>
 <p>select gid,title,fariqi,reader from tgongwen where reader like &lsquo;%&rsquo; + &lsquo;Criminal Investigation Detachment&rsquo; + &lsquo;%&rsquo; and fariqi&gt;&lsquo;2004-5-5&rsquo;</p>
 <p>Time taken: 7 seconds. Additionally: scan count 4, logical reads 7155, physical reads 0, read-ahead reads 0.</p>
@@ -222,7 +222,7 @@ Having introduced SARG, let us now summarize the experience of using SARG and th
 <p>In fact, when querying and extracting extremely large datasets, the biggest factor affecting database response time is not data lookup, but physical I/O operations. For example:</p>
 <p>select top 10 * from (</p>
 <p>select top 10000 gid,fariqi,title from tgongwen</p>
-<p>where neibuyonghu=&lsquo;办公室&rsquo;</p>
+<p>where neibuyonghu=&lsquo;office&rsquo;</p>
 <p>order by gid desc) as a</p>
 <p>order by gid asc</p>
 <p>Theoretically speaking, the execution time of this entire statement should be longer than that of the subquery, but the opposite is true. This is because the subquery returns 10,000 records after execution, while the entire statement returns only 10 records, so the biggest factor affecting database response time is physical I/O operations. And one of the most effective ways to limit physical I/O operations here is to use the TOP keyword. The TOP keyword is a system-optimized term in SQL SERVER used to extract the first few records or the first few percent of data. Through practical application, the author has found that TOP is indeed very useful and highly efficient.However, this keyword does not exist in another large database, ORACLE, which is certainly a pity, although in ORACLE it can be solved using other methods (such as rownumber). In the later discussion on &ldquo;implementing a stored procedure for paginated display of tens of millions of records,&rdquo; we will use the TOP keyword.</p>

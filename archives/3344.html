@@ -135,14 +135,14 @@
 <p><strong>Download the ga.js file from the Google server to the local server, with an update cycle of once a day.</strong></p>
 <p>It is worth mentioning that the content of the ga.js file is updated irregularly. Using an old version of the ga file may cause tracking problems, so it is necessary to keep the ga.js on the local server up to date. I think updating once a day should be fine.</p>
 <p><strong>When embedding GA code into a webpage</strong></p>
-<p>the local server already has the latest version of the ga.js file, so you only need to modify the tracking code within the page. The main change is to modify ga.src. If your website does not usehttps://，那么可以对代码进行简化，删除网页是http:或https:的判断即可。以下为测试代码，经过验证，GA接收数据正常。</p>
+<p>the local server already has the latest version of the ga.js file, so you only need to modify the tracking code within the page. The main change is to modify ga.src. If your website does not usehttps://，%E9%82%A3%E4%B9%88%E5%8F%AF%E4%BB%A5%E5%AF%B9%E4%BB%A3%E7%A0%81%E8%BF%9B%E8%A1%8C%E7%AE%80%E5%8C%96，%E5%88%A0%E9%99%A4%E7%BD%91%E9%A1%B5%E6%98%AFhttp:%E6%88%96https:%E7%9A%84%E5%88%A4%E6%96%AD%E5%8D%B3%E5%8F%AF。%E4%BB%A5%E4%B8%8B%E4%B8%BA%E6%B5%8B%E8%AF%95%E4%BB%A3%E7%A0%81，%E7%BB%8F%E8%BF%87%E9%AA%8C%E8%AF%81，GA%E6%8E%A5%E6%94%B6%E6%95%B0%E6%8D%AE%E6%AD%A3%E5%B8%B8。</p>
 <script type="text/javascript">  
 var \_gaq = \_gaq || [];  
 \_gaq.push(['\_setAccount', 'UA-232915-7']);  
 \_gaq.push(['\_trackPageview']);  
 (function() {  
 var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;  
-ga.src ='http://www.giigift.com/本地服务器目录/ga.js';  
+ga.src ='http://www.giigift.com/%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9B%AE%E5%BD%95/ga.js';
 // Because there is no need to check whether the page is https:   
  // You can change ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';   
  // to: ga.src = 'the address of your local ga.js';   
@@ -201,11 +201,13 @@ ga.src ='http://www.giigift.com/本地服务器目录/ga.js';
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

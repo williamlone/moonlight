@@ -138,9 +138,9 @@ Because Firefox uses a different method to store certificates, this automatic in
 </blockquote>
 <p>This certificate is then used by <code>proxy.py</code> as an HTTPS man-in-the-middle to prevent the browser from displaying warnings when accessing HTTPS websites.</p>
 <p>GoAgent works as follows: first, <code>proxy.py</code> encodes the browser&rsquo;s HTTP request and forwards it to <code>gae.py</code>; <code>gae.py</code> completes the received request and then encodes the result and returns it to <code>proxy.py</code>; finally, <code>proxy.py</code> forwards the result to the browser to complete the “circumvention” process. Due to GAE limitations (free apps cannot use the socket interface), for HTTPS requests, <code>proxy.py</code> cannot perform transparent forwarding; it can only act as a man-in-the-middle, first completing the connection with the browser, then obtaining the plaintext request within and forwarding it to <code>gae.py</code>. When a <code>CONNECT</code> request is received (which means the browser is visiting an HTTPS website), <code>proxy.py</code> first uses the GoAgent CA to issue a fake certificate to complete the handshake with the browser. From the user&rsquo;s perspective, the certificates of all HTTPS websites are authenticated by the previously imported “GoAgent CA”, so no warning is triggered. Some browsers perform special checks on the certificates of a few websites (Certificate Pinning); in such cases, the certificate issued by &ldquo;GoAgent CA” may trigger an insecure-certificate warning.This way of working means HTTPS is no longer end-to-end secure communication from the browser to the website, but instead becomes two separate HTTPS connections: one from <code>proxy.py</code> to GAE, and one from GAE to the website. GAE can see the plaintext of requests and responses.
-<img src="https://static.williamlong.org/upload/3882_1.jpg" alt="GoAgent的安全风险" loading="lazy">
+<img src="https://static.williamlong.org/upload/3882_1.jpg" alt="Security risks of GoAgent" loading="lazy">
 </p>
-<p><img src="https://static.williamlong.org/upload/3882_2.jpg" alt="GoAgent的安全风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3882_2.jpg" alt="Security risks of GoAgent" loading="lazy">
 </p>
 <h3 id="test-page">Test Page</h3>
 <p>Please visit</p>
@@ -158,7 +158,7 @@ Because Firefox uses a different method to store certificates, this automatic in
 <p>If you have used GoAgent before, be sure to check every possible location in your system and delete the &ldquo;GoAgent CA&rdquo; certificate with the SHA-1 fingerprint <code>AB:70:2C:DF:18:EB:E8:B4:38:C5:28:69:CD:4A:5D:EF:48:B4:0E:33</code> (it is recommended to use a browser to visit the test page above for verification).The following explains how to check for and remove the GoAgent CA certificate on common systems.</p>
 <h3 id="how-to-remove-the-goagent-ca-certificate">How to Remove the GoAgent CA Certificate</h3>
 <p>In Firefox, open &ldquo;preferences&rdquo;, &ldquo;Advanced&rdquo;, &ldquo;Certificates&rdquo;, &ldquo;View Certificates&rdquo;, &ldquo;Authorities&rdquo;, then find &ldquo;GoAgent CA&rdquo; in the certificate list, select it and click the &ldquo;Delete or Distrust&hellip;&rdquo; button, then confirm.</p>
-<p><img src="https://static.williamlong.org/upload/3882_3.jpg" alt="GoAgent的安全风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3882_3.jpg" alt="Security risks of GoAgent" loading="lazy">
 </p>
 <p>On Ubuntu, delete <code>/usr/local/share/ca-certificates/GoAgent.crt</code> and then run</p>
 <blockquote>
@@ -245,11 +245,13 @@ Because Firefox uses a different method to store certificates, this automatic in
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -91,7 +91,7 @@
   <div class="post-content"><p>At around 15:10 this afternoon, netizens noticed that numerous websites in China had become inaccessible. According to analysis, the cause of the inaccessibility was incorrect domain name resolution: the domain names of a large number of websites were being resolved to an inaccessible US IP address (65.49.2.178), rendering many sites unreachable. At present, two-thirds of DNS in China is in a state of paralysis.</p>
 <p>Using some testing tools, I tested my blog&rsquo;s website address from various locations across the country and found that in quite a few regions it resolved to the wrong IP address. I also tested other websites, and many of them likewise resolved to the same IP address.</p>
 <p>Judging from the symptoms, this DNS resolution failure looks very much like DNS contamination targeting all domain names. Normally in mainland China, all domain name queries are conducted over UDP port 53, where the firewall usually performs IDS intrusion detection. As soon as a domain name query matching a blacklisted keyword is detected, a fake IP address is immediately returned to the querier. Since DNS queries generally have no authentication mechanism whatsoever, this method can conveniently prevent users from accessing certain specific websites.</p>
-<p><img src="https://static.williamlong.org/upload/3737_1.jpg" alt="中国DNS解析出现大规模故障" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3737_1.jpg" alt="Large-scale failure in China’s DNS resolution" loading="lazy">
 </p>
 <p>The scope of this network outage is extremely broad, which makes me suspect that the equipment in China responsible for DNS contamination has malfunctioned, applying DNS contamination to all domain names and causing a large number of websites to resolve incorrectly.</p>
 <p>Actually, DNS pollution itself is a highly controversial practice. If you want to block a website, you can simply block its IP address. Resorting to DNS pollution is neither justified nor legitimate, and it is very likely to affect other innocent websites, damaging the internet environment for Chinese netizens and creating a poor international impression. To date, there are 13 root servers worldwide that manage the internet&rsquo;s main directory, 10 of which are located in the United States, with one each in the United Kingdom, Sweden, and Japan—none in China. Therefore, this kind of DNS pollution actually lowers China&rsquo;s standing in the international internet market.To address the current DNS problem, netizens can switch their DNS to Google&rsquo;s 8.8.8.8 and 8.8.4.4. After making the change, they need to run this command: ipconfig /flushdns to refresh the local DNS cache.</p>
@@ -147,11 +147,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The problems with Baidu Tieba have a long history. In the article 破解新浪微薄媒体性优势, the current state of i贴吧has already been mentioned. This time, based on my …">
+  <meta name="description" content="The problems with Baidu Tieba have a long history. In the article Cracking Sina&rsquo;s meager media advantage, the current state of itiebahas already been …">
   <meta name="author" content="William Long">
   <title>Baidu Tieba Optimization Analysis and Design Full Breakdown | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2275.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Baidu Tieba Optimization Analysis and Design Full Breakdown | Moonlight Blog">
-  <meta property="og:description" content="The problems with Baidu Tieba have a long history. In the article 破解新浪微薄媒体性优势, the current state of i贴吧has already been mentioned. This time, based on my …">
+  <meta property="og:description" content="The problems with Baidu Tieba have a long history. In the article Cracking Sina&rsquo;s meager media advantage, the current state of itiebahas already been …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2275.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,10 +88,10 @@
     </p>
   </header>
 
-  <div class="post-content"><p>The problems with Baidu Tieba have a long history. In the article <a href="https://www.williamlong.org/archives/2254.html" target="_blank" rel="noopener noreferrer">破解新浪微薄媒体性优势</a>
-, the current state of <a href="https://www.williamlong.org/archives/1992.html" target="_blank" rel="noopener noreferrer">i贴吧</a>
+  <div class="post-content"><p>The problems with Baidu Tieba have a long history. In the article <a href="https://www.williamlong.org/archives/2254.html" target="_blank" rel="noopener noreferrer">Cracking Sina&rsquo;s meager media advantage</a>
+, the current state of <a href="https://www.williamlong.org/archives/1992.html" target="_blank" rel="noopener noreferrer">itieba</a>
  has already been mentioned. This time, based on my personal understanding, I will provide a full analysis of the optimization design of the Tieba system, including how these errors came about, what it should look like, and what it can be made to look like.</p>
-<p><strong>（一）不稳定状态</strong></p>
+<p><strong>(1) Unstable state</strong></p>
 <p>Shu Xun, general manager of Baidu Tieba, once stated that iTieba is not Weibo, that Baidu has no plans to enter microblogging, and that Baidu Tieba&rsquo;s attitude toward Sina Weibo is one of openness and cooperation rather than competition.</p>
 <p>This is not credible. We only analyze right and wrong and weigh the pros and cons. If the analysis shows that this is detrimental to Baidu, then no matter what has been said, the position will inevitably be reversed.</p>
 <p>In my mind, Baidu Tieba has always been an undeveloped ace capable of building an empire. However, before the launch of iTieba, the Baidu Tieba team only envied others for their flourishing SNS ventures and never realized that what they held in their hands were all the conditions needed to both attack and defend and to contend for dominance. In deeper terms, the detailed reason lies in the fact that they never fully grasped that the essence of SNS lies in connections. To put it even more precisely, they failed to see that Tieba lacked a horizontal connection.</p>
@@ -116,9 +116,9 @@
 <p>The conclusion is: if Baidu does not want to miss a good opportunity, it will soon inevitably consider joining this microblogging war through a spin-off approach.</p>
 <p>————The above is the Baidu part from the February 2 analysis of how the microblogging landscape could be divided into three parts.At that time, Yueshi once believed that Baidu could not possibly remain blind to such an obvious defect forever, and that decisively separating iTieba from Tieba was Baidu&rsquo;s best choice. Unfortunately, today, a full six months later, I have to admit that I was too arbitrary.</p>
 <p>Another problem I failed to see at the time was that iTieba was not only a failure as a Weibo-like product in itself, but also created a certain psychological barrier for new users. The reason Tieba became so popular stems from the appeal of free and fair expression of opinions. However, once i became a white elephant, the large pile of flashy follower counts it left behind would in turn create a certain psychological barrier for users new to Tieba. I have no access to data to prove this, but I believe there must be subtle changes in the relevant internal data of Baidu Tieba.</p>
-<p><img src="https://static.williamlong.org/upload/2275_1.jpg" alt="百度贴吧" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2275_1.jpg" alt="Baidu Tieba" loading="lazy">
 </p>
-<p><strong>（二）个人精髓的沉淀</strong></p>
+<p><strong>(2) Precipitation of personal essence</strong></p>
 <p>Why do I think Tieba should separate i? Another reason is that there are more suitable ways to establish horizontal connections. In fact, as early as a year ago, Yueshi proposed an idea to the Baidu Tieba team: precipitate the personal essence of each ID.</p>
 <p>Problem:</p>
 <ol>
@@ -131,7 +131,7 @@
 </ol>
 <p>A forum that cannot accumulate essence is pitiful; an ID that cannot accumulate essence is tragic. Even if I post thousands of quality threads in the API forum, then move to the RSS forum and post hundreds of quality threads, and finally arrive at the Han Han forum, I am still a blank sheet of paper. What does this show? A lack of association. The six degrees of separation theory is so full of nonsense that it puts people to sleep; in fact, its core is just two words: association. Forums have a quality zone where essence can accumulate, so how can the essence of an individual ID accumulate?</p>
 <p>At the time I thought this was the first by-product that could be launched in the form of a value-added service. We know that a multitude of sockpuppets is a major feature of Baidu Tieba, and this simple idea could incidentally solve this problem—and a non-value-added service could not solve it. In fact, the Tieba Club that the Tieba team subsequently launched was exactly a good idea ruined in this way. If they had adopted the value-added service format at the time, they could not only have controlled pointless diversion of traffic and made it easier to gather popularity, but also incidentally solved the profit model problem.</p>
-<p><strong>（三）话题的扩散及贴吧与贴吧之间的交互</strong></p>
+<p><strong>(3) Diffusion of topics and interaction between Tieba and Tieba</strong></p>
 <p>Physical phenomena represent the laws by which the world operates, and a community is a virtual world, so very often those commonsense physics ideas that seem utterly unrelated can bring remarkably magical design inspirations.</p>
 <p>For instance, the law of conservation of energy and wave energy studies offer illuminating insights for Baidu Tieba and even SNS at large.</p>
 <p>Currently, the Baidu Tieba homepage displays 50 posts, and the forum moderator can set 2 pinned posts. This ratio is quite reasonable, but perhaps it can be further improved: one of them could be entirely reserved for Tieba&rsquo;s own settings, while the other could be put to extensive use to enable interaction between different Tieba forums.</p>
@@ -203,11 +203,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

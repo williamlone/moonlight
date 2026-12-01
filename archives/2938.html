@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="On December 21, a CSDN website user database was 公开online, including more than 6 million registered email accounts and their corresponding plaintext passwords. …">
+  <meta name="description" content="On December 21, a CSDN website user database was publiconline, including more than 6 million registered email accounts and their corresponding plaintext …">
   <meta name="author" content="William Long">
   <title>Analyzing Chinese Netizens&#39; Habits Through the Password Leak Incident | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2938.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Analyzing Chinese Netizens&#39; Habits Through the Password Leak Incident | Moonlight Blog">
-  <meta property="og:description" content="On December 21, a CSDN website user database was 公开online, including more than 6 million registered email accounts and their corresponding plaintext passwords. …">
+  <meta property="og:description" content="On December 21, a CSDN website user database was publiconline, including more than 6 million registered email accounts and their corresponding plaintext …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2938.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,796 +88,1163 @@
     </p>
   </header>
 
-  <div class="post-content"><p>On December 21, a CSDN website user database was <a href="https://www.williamlong.org/archives/2933.html" target="_blank" rel="noopener noreferrer">公开</a>
- online, including more than 6 million registered email accounts and their corresponding plaintext passwords. Although these data leaks pose a great threat to netizens&rsquo; security, they also provide an excellent data sample for studying Chinese netizens&rsquo; online habits. Below, a programmer used Python to write a small script and analyzed the user data circulating on the Internet, with considerable insights.</p>
+  <div class="post-content"><p>On December 21, a CSDN website user database was <a href="https://www.williamlong.org/archives/2933.html" target="_blank" rel="noopener noreferrer">public</a>
+ online, including more than 6 million registered email accounts and their corresponding plaintext passwords. Although these data leaks pose a great threat to netizens&rsquo; security, they also provide an excellent data sample for studying Chinese netizens&rsquo; online habits. Below, a programmer used Python to write a small script and analyze the user data circulating on the Internet, with considerable insights.</p>
 <p>The following data comes from user information leaked by 7K7K, 178, CSDN, Renren, Duduniu, and Duowan. After removing invalid information, there are nearly 38 million records. Because the sample is huge, the statistical results are also quite convincing. Here, on behalf of the vast number of netizens, I would like to &ldquo;thank&rdquo; the above websites for their support of this statistical activity.</p>
 <p>Note: If your statistical results differ slightly from mine, this is very normal, because everyone&rsquo;s way of filtering data is not exactly the same.</p>
 <h3 id="what-email-service-do-chinese-netizens-like-to-use-most">What email service do Chinese netizens like to use most?</h3>
-<p><img src="https://static.williamlong.org/upload/2938_1.jpg" alt="从泄密门分析中国网民习惯" loading="lazy" title="email">
+<p><img src="https://static.williamlong.org/upload/2938_1.jpg" alt="Analysis of the habits of Chinese netizens from the leak gate" loading="lazy" title="email">
 </p>
 <p>Note: Percentages are relative to the top ten, and 163 and 126 have been merged.</p>
 <p>We can see that NetEase and Tencent have almost divided 80% of the market share, and in this statistic the gap between the two is within 100,000.</p>
 <p>Here is the specific data for the top 100:</p>
 <blockquote>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>Rank:0 Domain:qq.com Count:8372484
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:1 Domain:163|126.com Count:8268403
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:2 Domain:sina.com Count:1359467
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:3 Domain:yahoo.com.cn Count:817885
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:4 Domain:tianya.cn Count:712813
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:5 Domain:hotmail.com Count:614338
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:6 Domain:sohu.com Count:492158
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:7 Domain:gmail.com Count:307678
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:8 Domain:tom.com Count:296035
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:9 Domain:yahoo.cn Count:268897
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:10 Domain:21cn.com Count:199049
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:11 Domain:vip.qq.com Count:139040
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:12 Domain:yahoo.com Count:136084
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:13 Domain:yeah.net Count:108444
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:14 Domain:eyou.com Count:91136
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:15 Domain:sina.com.cn Count:72608
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:16 Domain:139.com Count:59475
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:17 Domain:123.com Count:46491
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:18 Domain:163.net Count:46249
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:19 Domain:263.net Count:45742
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:20 Domain:msn.com Count:43155
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:21 Domain:live.cn Count:40004
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:22 Domain:yahoo.com.tw Count:34939
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:23 Domain:pp.com Count:34677
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:24 Domain:foxmail.com Count:27672
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:25 Domain:sina.cn Count:25142
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:26 Domain:vip.sina.com Count:18884
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:27 Domain:citiz.net Count:17865
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:28 Domain:sogou.com Count:17597
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:29 Domain:sian.com Count:16504
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:30 Domain:fda.fff Count:16466
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:31 Domain:yahoo.com.hk Count:16021
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:32 Domain:hainan.net Count:14636
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:33 Domain:mail.china.com Count:14242
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:34 Domain:qq.cn Count:12354
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:35 Domain:qq.con Count:11735
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:36 Domain:chinaren.com Count:11588
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:37 Domain:avl.com.cn Count:11075
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:38 Domain:qq.com.cn Count:11073
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:39 Domain:q.com Count:10439
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:40 Domain:136.com Count:10083
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:41 Domain:163.com.cn Count:9740
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:42 Domain:etang.com Count:9641
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:43 Domain:56.com Count:9082
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:44 Domain:168.com Count:8762
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:45 Domain:.qq.com Count:8481
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:46 Domain:qq163.com Count:8444
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:47 Domain:huiseo.cn Count:8292
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:48 Domain:csoftmail.cn Count:6975
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:49 Domain:263.com Count:6840
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:50 Domain:189.cn Count:6693
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:51 Domain:china.com Count:6594
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:52 Domain:com.cn Count:6531
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:53 Domain:162.com Count:6455
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:54 Domain:63.com Count:6363
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:55 Domain:163.cn Count:6122
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:56 Domain:vip.163.com Count:6047
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:57 Domain:ferrygame.com Count:5686
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:58 Domain:asd.com Count:5630
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:59 Domain:live.com Count:5586
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:60 Domain:163.con Count:5321
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:61 Domain:china.com.cn Count:4347
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:62 Domain:qq.cm Count:3907
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:63 Domain:371.net Count:3734
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:64 Domain:cn.com Count:3721
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:65 Domain:.163.com Count:3680
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:66 Domain:2008.sina.com Count:3580
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:67 Domain:12.com Count:3537
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:68 Domain:qq.om Count:3382
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:69 Domain:msn.cn Count:3353
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:70 Domain:188.com Count:3334
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:71 Domain:ah163.com Count:3328
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:72 Domain:neusoft.com Count:3258
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:73 Domain:qq.co Count:3214
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:74 Domain:sin.com Count:3163
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:75 Domain:16.com Count:2957
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:76 Domain:21.com Count:2860
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:77 Domain:mail.ustc.edu.cn Count:2847
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:78 Domain:souhu.com Count:2836
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:79 Domain:zj.com Count:2781
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:80 Domain:wormsoft.cn Count:2766
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:81 Domain:11.com Count:2719
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:82 Domain:shou.com Count:2675
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:83 Domain:520.com Count:2583
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:84 Domain:bdqnok-cp.com.cn Count:2529
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:85 Domain:netease.com Count:2518
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:86 Domain:mail.com Count:2505
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:87 Domain:1.com Count:2484
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:88 Domain:126.com.cn Count:2474
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:89 Domain:126.cn Count:2460
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:90 Domain:456.com Count:2449
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:91 Domain:qqq.com Count:2436
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:92 Domain:yahu.com Count:2430
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:93 Domain:sjtu.edu.cn Count:2427
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:94 Domain:xyz.com Count:2383
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:95 Domain:tianya.com Count:2342
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:96 Domain:163.cm Count:2322
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:97 Domain:qq.cpm Count:2253
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:98 Domain:51.com Count:2252
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:99 Domain:huawei.com Count:2187
 </span></span></code></pre></div></blockquote>
+<blockquote>
+<p>Rank:1 Domain:163|126.com Count:8268403</p>
+</blockquote>
+<blockquote>
+<p>Rank:2 Domain:sina.com Count:1359467</p>
+</blockquote>
+<blockquote>
+<p>Rank:3 Domain:yahoo.com.cn Count:817885</p>
+</blockquote>
+<blockquote>
+<p>Rank:4 Domain:tianya.cn Count:712813</p>
+</blockquote>
+<blockquote>
+<p>Rank:5 Domain:hotmail.com Count:614338</p>
+</blockquote>
+<blockquote>
+<p>Rank:6 Domain:sohu.com Count:492158</p>
+</blockquote>
+<blockquote>
+<p>Rank:7 Domain:gmail.com Count:307678</p>
+</blockquote>
+<blockquote>
+<p>Rank:8 Domain:tom.com Count:296035</p>
+</blockquote>
+<blockquote>
+<p>Rank:9 Domain:yahoo.cn Count:268897</p>
+</blockquote>
+<blockquote>
+<p>Rank:10 Domain:21cn.com Count:199049</p>
+</blockquote>
+<blockquote>
+<p>Rank:11 Domain:vip.qq.com Count:139040</p>
+</blockquote>
+<blockquote>
+<p>Rank:12 Domain:yahoo.com Count:136084</p>
+</blockquote>
+<blockquote>
+<p>Rank:13 Domain:yeah.net Count:108444</p>
+</blockquote>
+<blockquote>
+<p>Rank:14 Domain:eyou.com Count:91136</p>
+</blockquote>
+<blockquote>
+<p>Rank:15 Domain:sina.com.cn Count:72608</p>
+</blockquote>
+<blockquote>
+<p>Rank:16 Domain:139.com Count:59475</p>
+</blockquote>
+<blockquote>
+<p>Rank:17 Domain:123.com Count:46491</p>
+</blockquote>
+<blockquote>
+<p>Rank:18 Domain:163.net Count:46249</p>
+</blockquote>
+<blockquote>
+<p>Rank:19 Domain:263.net Count:45742</p>
+</blockquote>
+<blockquote>
+<p>Rank:20 Domain:msn.com Count:43155</p>
+</blockquote>
+<blockquote>
+<p>Rank:21 Domain:live.cn Count:40004</p>
+</blockquote>
+<blockquote>
+<p>Rank:22 Domain:yahoo.com.tw Count:34939</p>
+</blockquote>
+<blockquote>
+<p>Rank:23 Domain:pp.com Count:34677</p>
+</blockquote>
+<blockquote>
+<p>Rank:24 Domain:foxmail.com Count:27672</p>
+</blockquote>
+<blockquote>
+<p>Rank:25 Domain:sina.cn Count:25142</p>
+</blockquote>
+<blockquote>
+<p>Rank:26 Domain:vip.sina.com Count:18884</p>
+</blockquote>
+<blockquote>
+<p>Rank:27 Domain:citiz.net Count:17865</p>
+</blockquote>
+<blockquote>
+<p>Rank:28 Domain:sogou.com Count:17597</p>
+</blockquote>
+<blockquote>
+<p>Rank:29 Domain:sian.com Count:16504</p>
+</blockquote>
+<blockquote>
+<p>Rank:30 Domain:fda.fff Count:16466</p>
+</blockquote>
+<blockquote>
+<p>Rank:31 Domain:yahoo.com.hk Count:16021</p>
+</blockquote>
+<blockquote>
+<p>Rank:32 Domain:hainan.net Count:14636</p>
+</blockquote>
+<blockquote>
+<p>Rank:33 Domain:mail.china.com Count:14242</p>
+</blockquote>
+<blockquote>
+<p>Rank:34 Domain:qq.cn Count:12354</p>
+</blockquote>
+<blockquote>
+<p>Rank:35 Domain:qq.con Count:11735</p>
+</blockquote>
+<blockquote>
+<p>Rank:36 Domain:chinaren.com Count:11588</p>
+</blockquote>
+<blockquote>
+<p>Rank:37 Domain:avl.com.cn Count:11075</p>
+</blockquote>
+<blockquote>
+<p>Rank:38 Domain:qq.com.cn Count:11073</p>
+</blockquote>
+<blockquote>
+<p>Rank:39 Domain:q.com Count:10439</p>
+</blockquote>
+<blockquote>
+<p>Rank:40 Domain:136.com Count:10083</p>
+</blockquote>
+<blockquote>
+<p>Rank:41 Domain:163.com.cn Count:9740</p>
+</blockquote>
+<blockquote>
+<p>Rank:42 Domain:etang.com Count:9641</p>
+</blockquote>
+<blockquote>
+<p>Rank:43 Domain:56.com Count:9082</p>
+</blockquote>
+<blockquote>
+<p>Rank:44 Domain:168.com Count:8762</p>
+</blockquote>
+<blockquote>
+<p>Rank:45 Domain:.qq.com Count:8481</p>
+</blockquote>
+<blockquote>
+<p>Rank:46 Domain:qq163.com Count:8444</p>
+</blockquote>
+<blockquote>
+<p>Rank:47 Domain:huiseo.cn Count:8292</p>
+</blockquote>
+<blockquote>
+<p>Rank:48 Domain:csoftmail.cn Count:6975</p>
+</blockquote>
+<blockquote>
+<p>Rank:49 Domain:263.com Count:6840</p>
+</blockquote>
+<blockquote>
+<p>Rank:50 Domain:189.cn Count:6693</p>
+</blockquote>
+<blockquote>
+<p>Rank:51 Domain:china.com Count:6594</p>
+</blockquote>
+<blockquote>
+<p>Rank:52 Domain:com.cn Count:6531</p>
+</blockquote>
+<blockquote>
+<p>Rank:53 Domain:162.com Count:6455</p>
+</blockquote>
+<blockquote>
+<p>Rank:54 Domain:63.com Count:6363</p>
+</blockquote>
+<blockquote>
+<p>Rank:55 Domain:163.cn Count:6122</p>
+</blockquote>
+<blockquote>
+<p>Rank:56 Domain:vip.163.com Count:6047</p>
+</blockquote>
+<blockquote>
+<p>Rank:57 Domain:ferrygame.com Count:5686</p>
+</blockquote>
+<blockquote>
+<p>Rank:58 Domain:asd.com Count:5630</p>
+</blockquote>
+<blockquote>
+<p>Rank:59 Domain:live.com Count:5586</p>
+</blockquote>
+<blockquote>
+<p>Rank:60 Domain:163.con Count:5321</p>
+</blockquote>
+<blockquote>
+<p>Rank:61 Domain:china.com.cn Count:4347</p>
+</blockquote>
+<blockquote>
+<p>Rank:62 Domain:qq.cm Count:3907</p>
+</blockquote>
+<blockquote>
+<p>Rank:63 Domain:371.net Count:3734</p>
+</blockquote>
+<blockquote>
+<p>Rank:64 Domain:cn.com Count:3721</p>
+</blockquote>
+<blockquote>
+<p>Rank:65 Domain:.163.com Count:3680</p>
+</blockquote>
+<blockquote>
+<p>Rank:66 Domain:2008.sina.com Count:3580</p>
+</blockquote>
+<blockquote>
+<p>Rank:67 Domain:12.com Count:3537</p>
+</blockquote>
+<blockquote>
+<p>Rank:68 Domain:qq.om Count:3382</p>
+</blockquote>
+<blockquote>
+<p>Rank:69 Domain:msn.cn Count:3353</p>
+</blockquote>
+<blockquote>
+<p>Rank:70 Domain:188.com Count:3334</p>
+</blockquote>
+<blockquote>
+<p>Rank:71 Domain:ah163.com Count:3328</p>
+</blockquote>
+<blockquote>
+<p>Rank:72 Domain:neusoft.com Count:3258</p>
+</blockquote>
+<blockquote>
+<p>Rank:73 Domain:qq.co Count:3214</p>
+</blockquote>
+<blockquote>
+<p>Rank:74 Domain:sin.com Count:3163</p>
+</blockquote>
+<blockquote>
+<p>Rank:75 Domain:16.com Count:2957</p>
+</blockquote>
+<blockquote>
+<p>Rank:76 Domain:21.com Count:2860</p>
+</blockquote>
+<blockquote>
+<p>Rank:77 Domain:mail.ustc.edu.cn Count:2847</p>
+</blockquote>
+<blockquote>
+<p>Rank:78 Domain:souhu.com Count:2836</p>
+</blockquote>
+<blockquote>
+<p>Rank:79 Domain:zj.com Count:2781</p>
+</blockquote>
+<blockquote>
+<p>Rank:80 Domain:wormsoft.cn Count:2766</p>
+</blockquote>
+<blockquote>
+<p>Rank:81 Domain:11.com Count:2719</p>
+</blockquote>
+<blockquote>
+<p>Rank:82 Domain:shou.com Count:2675</p>
+</blockquote>
+<blockquote>
+<p>Rank:83 Domain:520.com Count:2583</p>
+</blockquote>
+<blockquote>
+<p>Rank:84 Domain:bdqnok-cp.com.cn Count:2529</p>
+</blockquote>
+<blockquote>
+<p>Rank:85 Domain:netease.com Count:2518</p>
+</blockquote>
+<blockquote>
+<p>Rank:86 Domain:mail.com Count:2505</p>
+</blockquote>
+<blockquote>
+<p>Rank:87 Domain:1.com Count:2484</p>
+</blockquote>
+<blockquote>
+<p>Rank:88 Domain:126.com.cn Count:2474</p>
+</blockquote>
+<blockquote>
+<p>Rank:89 Domain:126.cn Count:2460</p>
+</blockquote>
+<blockquote>
+<p>Rank:90 Domain:456.com Count:2449</p>
+</blockquote>
+<blockquote>
+<p>Rank:91 Domain:qqq.com Count:2436</p>
+</blockquote>
+<blockquote>
+<p>Rank:92 Domain:yahu.com Count:2430</p>
+</blockquote>
+<blockquote>
+<p>Rank:93 Domain:sjtu.edu.cn Count:2427</p>
+</blockquote>
+<blockquote>
+<p>Rank:94 Domain:xyz.com Count:2383</p>
+</blockquote>
+<blockquote>
+<p>Rank:95 Domain:tianya.com Count:2342</p>
+</blockquote>
+<blockquote>
+<p>Rank:96 Domain:163.cm Count:2322</p>
+</blockquote>
+<blockquote>
+<p>Rank:97 Domain:qq.cpm Count:2253</p>
+</blockquote>
+<blockquote>
+<p>Rank:98 Domain:51.com Count:2252</p>
+</blockquote>
+<blockquote>
+<p>Rank:99 Domain:huawei.com Count:2187</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <h3 id="what-passwords-do-chinese-netizens-like-to-use">What passwords do Chinese netizens like to use?</h3>
-<p><img src="https://static.williamlong.org/upload/2938_2.jpg" alt="从泄密门分析中国网民习惯" loading="lazy" title="pass">
+<p><img src="https://static.williamlong.org/upload/2938_2.jpg" alt="Analysis of the habits of Chinese netizens from the leak gate" loading="lazy" title="pass">
 </p>
 <p>Note: Percentages are relative to the top eleven, and all were converted to lowercase before counting.</p>
 <p>The reason all passwords here were converted to lowercase is simply that my old machine&rsquo;s memory couldn&rsquo;t handle too large a data scale. In fact, when CSDN was breached, the top 100 were all lowercase passwords, and because the sample was huge, this can be considered to have no effect on the results.</p>
 <p>Here is the specific data for the top 100:</p>
 <blockquote>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>Rank:0 Password:123456 Count:838056
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:1 Password:123456789 Count:360729
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:2 Password:111111 Count:256270
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:3 Password:12345678 Count:239870
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:4 Password:123123 Count:120385
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:5 Password:a123456 Count:111852
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:6 Password:11111111 Count:95536
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:7 Password:0 Count:91167
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:8 Password:zz12369 Count:81064
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:9 Password:5201314 Count:62975
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:10 Password:123456aa Count:61738
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:11 Password:qiulaobai Count:57964
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:12 Password:000000 Count:54474
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:13 Password:wmsxie123 Count:49163
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:14 Password:dearbook Count:46054
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:15 Password:q123456 Count:43633
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:16 Password:123456a Count:39375
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:17 Password:qq66666 Count:38565
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:18 Password:00000000 Count:37527
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:19 Password:w2w2w2 Count:35784
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:20 Password:aa123456 Count:35016
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:21 Password:a12369 Count:34783
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:22 Password:123123123 Count:33417
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:23 Password:123321 Count:32773
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:24 Password:wolf8637 Count:31934
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:25 Password:1234567890 Count:30137
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:26 Password:qq123456 Count:29790
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:27 Password:qq123123 Count:29182
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:28 Password:123 Count:28757
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:29 Password:88888888 Count:27376
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:30 Password:a321654 Count:27369
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:31 Password:7758521 Count:26560
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:32 Password:665544 Count:26456
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:33 Password:5508386 Count:25716
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:34 Password:112233 Count:24934
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:35 Password:asd123 Count:23971
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:36 Password:1qaz2wsx Count:23780
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:37 Password:1314520 Count:23084
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:38 Password:wpc000821 Count:22735
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:39 Password:666666 Count:21229
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:40 Password:100200 Count:20169
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:41 Password:1234567 Count:20143
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:42 Password:aaaaaa Count:20051
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:43 Password:sunliu66 Count:20015
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:44 Password:5897037 Count:19266
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:45 Password:a111111 Count:19105
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:46 Password:js77777 Count:18839
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:47 Password:xiaohe Count:18117
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:48 Password:woaini Count:17723
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:49 Password:qqqqqq Count:17676
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:50 Password:13e4e5sd Count:17265
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:51 Password:qq666666 Count:17135
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:52 Password:a520520 Count:16612
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:53 Password:q1w2e3r4 Count:16361
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:54 Password:zz123456 Count:16354
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:55 Password:a123456789 Count:16234
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:56 Password:147258369 Count:16031
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:57 Password:qwe123 Count:15797
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:58 Password:888888 Count:15538
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:59 Password:qqq111 Count:15310
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:60 Password:54545454 Count:14744
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:61 Password:123654 Count:14621
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:62 Password:huyiming Count:13976
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:63 Password:anglang Count:13508
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:64 Password:112233abc Count:13494
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:65 Password:456456 Count:13257
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:66 Password:654321 Count:13141
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:67 Password:woaini1314 Count:13097
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:68 Password:121212 Count:12990
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:69 Password:5211314 Count:12923
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:70 Password:g227w212 Count:12889
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:71 Password:123qwe Count:12548
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:72 Password:abc123456 Count:12236
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:73 Password:520520 Count:11974
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:74 Password:a123123 Count:11885
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:75 Password:147258 Count:11873
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:76 Password:25991314 Count:11644
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:77 Password:asdasd Count:11630
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:78 Password:a1234567 Count:11417
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:79 Password:a636654 Count:11319
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:80 Password:ningbo Count:11200
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:81 Password:123abc Count:10731
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:82 Password:12345 Count:10731
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:83 Password:dircls128 Count:10646
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:84 Password:asdasdasd Count:10622
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:85 Password:110110 Count:10443
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:86 Password:xiao801013 Count:10259
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:87 Password:987654321 Count:10220
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:88 Password:7758258 Count:10214
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:89 Password:111111111 Count:9966
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:90 Password:aili1314 Count:9774
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:91 Password:1q2w3e4r Count:9773
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:92 Password:111333 Count:9491
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:93 Password:zxcvbnm Count:9384
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:94 Password:123456789a Count:9250
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:95 Password:qq111111 Count:9235
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:96 Password:1111111 Count:9170
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:97 Password:iloveyou Count:9014
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:98 Password:999999 Count:8936
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:99 Password:z123456 Count:8817
 </span></span></code></pre></div></blockquote>
+<blockquote>
+<p>Rank:1 Password:123456789 Count:360729</p>
+</blockquote>
+<blockquote>
+<p>Rank:2 Password:111111 Count:256270</p>
+</blockquote>
+<blockquote>
+<p>Rank:3 Password:12345678 Count:239870</p>
+</blockquote>
+<blockquote>
+<p>Rank:4 Password:123123 Count:120385</p>
+</blockquote>
+<blockquote>
+<p>Rank:5 Password:a123456 Count:111852</p>
+</blockquote>
+<blockquote>
+<p>Rank:6 Password:11111111 Count:95536</p>
+</blockquote>
+<blockquote>
+<p>Rank:7 Password:0 Count:91167</p>
+</blockquote>
+<blockquote>
+<p>Rank:8 Password:zz12369 Count:81064</p>
+</blockquote>
+<blockquote>
+<p>Rank:9 Password:5201314 Count:62975</p>
+</blockquote>
+<blockquote>
+<p>Rank:10 Password:123456aa Count:61738</p>
+</blockquote>
+<blockquote>
+<p>Rank:11 Password:qiulaobai Count:57964</p>
+</blockquote>
+<blockquote>
+<p>Rank:12 Password:000000 Count:54474</p>
+</blockquote>
+<blockquote>
+<p>Rank:13 Password:wmsxie123 Count:49163</p>
+</blockquote>
+<blockquote>
+<p>Rank:14 Password:dearbook Count:46054</p>
+</blockquote>
+<blockquote>
+<p>Rank:15 Password:q123456 Count:43633</p>
+</blockquote>
+<blockquote>
+<p>Rank:16 Password:123456a Count:39375</p>
+</blockquote>
+<blockquote>
+<p>Rank:17 Password:qq66666 Count:38565</p>
+</blockquote>
+<blockquote>
+<p>Rank:18 Password:00000000 Count:37527</p>
+</blockquote>
+<blockquote>
+<p>Rank:19 Password:w2w2w2 Count:35784</p>
+</blockquote>
+<blockquote>
+<p>Rank:20 Password:aa123456 Count:35016</p>
+</blockquote>
+<blockquote>
+<p>Rank:21 Password:a12369 Count:34783</p>
+</blockquote>
+<blockquote>
+<p>Rank:22 Password:123123123 Count:33417</p>
+</blockquote>
+<blockquote>
+<p>Rank:23 Password:123321 Count:32773</p>
+</blockquote>
+<blockquote>
+<p>Rank:24 Password:wolf8637 Count:31934</p>
+</blockquote>
+<blockquote>
+<p>Rank:25 Password:1234567890 Count:30137</p>
+</blockquote>
+<blockquote>
+<p>Rank:26 Password:qq123456 Count:29790</p>
+</blockquote>
+<blockquote>
+<p>Rank:27 Password:qq123123 Count:29182</p>
+</blockquote>
+<blockquote>
+<p>Rank:28 Password:123 Count:28757</p>
+</blockquote>
+<blockquote>
+<p>Rank:29 Password:88888888 Count:27376</p>
+</blockquote>
+<blockquote>
+<p>Rank:30 Password:a321654 Count:27369</p>
+</blockquote>
+<blockquote>
+<p>Rank:31 Password:7758521 Count:26560</p>
+</blockquote>
+<blockquote>
+<p>Rank:32 Password:665544 Count:26456</p>
+</blockquote>
+<blockquote>
+<p>Rank:33 Password:5508386 Count:25716</p>
+</blockquote>
+<blockquote>
+<p>Rank:34 Password:112233 Count:24934</p>
+</blockquote>
+<blockquote>
+<p>Rank:35 Password:asd123 Count:23971</p>
+</blockquote>
+<blockquote>
+<p>Rank:36 Password:1qaz2wsx Count:23780</p>
+</blockquote>
+<blockquote>
+<p>Rank:37 Password:1314520 Count:23084</p>
+</blockquote>
+<blockquote>
+<p>Rank:38 Password:wpc000821 Count:22735</p>
+</blockquote>
+<blockquote>
+<p>Rank:39 Password:666666 Count:21229</p>
+</blockquote>
+<blockquote>
+<p>Rank:40 Password:100200 Count:20169</p>
+</blockquote>
+<blockquote>
+<p>Rank:41 Password:1234567 Count:20143</p>
+</blockquote>
+<blockquote>
+<p>Rank:42 Password:aaaaaa Count:20051</p>
+</blockquote>
+<blockquote>
+<p>Rank:43 Password:sunliu66 Count:20015</p>
+</blockquote>
+<blockquote>
+<p>Rank:44 Password:5897037 Count:19266</p>
+</blockquote>
+<blockquote>
+<p>Rank:45 Password:a111111 Count:19105</p>
+</blockquote>
+<blockquote>
+<p>Rank:46 Password:js77777 Count:18839</p>
+</blockquote>
+<blockquote>
+<p>Rank:47 Password:xiaohe Count:18117</p>
+</blockquote>
+<blockquote>
+<p>Rank:48 Password:woaini Count:17723</p>
+</blockquote>
+<blockquote>
+<p>Rank:49 Password:qqqqqq Count:17676</p>
+</blockquote>
+<blockquote>
+<p>Rank:50 Password:13e4e5sd Count:17265</p>
+</blockquote>
+<blockquote>
+<p>Rank:51 Password:qq666666 Count:17135</p>
+</blockquote>
+<blockquote>
+<p>Rank:52 Password:a520520 Count:16612</p>
+</blockquote>
+<blockquote>
+<p>Rank:53 Password:q1w2e3r4 Count:16361</p>
+</blockquote>
+<blockquote>
+<p>Rank:54 Password:zz123456 Count:16354</p>
+</blockquote>
+<blockquote>
+<p>Rank:55 Password:a123456789 Count:16234</p>
+</blockquote>
+<blockquote>
+<p>Rank:56 Password:147258369 Count:16031</p>
+</blockquote>
+<blockquote>
+<p>Rank:57 Password:qwe123 Count:15797</p>
+</blockquote>
+<blockquote>
+<p>Rank:58 Password:888888 Count:15538</p>
+</blockquote>
+<blockquote>
+<p>Rank:59 Password:qqq111 Count:15310</p>
+</blockquote>
+<blockquote>
+<p>Rank:60 Password:54545454 Count:14744</p>
+</blockquote>
+<blockquote>
+<p>Rank:61 Password:123654 Count:14621</p>
+</blockquote>
+<blockquote>
+<p>Rank:62 Password:huyiming Count:13976</p>
+</blockquote>
+<blockquote>
+<p>Rank:63 Password:anglang Count:13508</p>
+</blockquote>
+<blockquote>
+<p>Rank:64 Password:112233abc Count:13494</p>
+</blockquote>
+<blockquote>
+<p>Rank:65 Password:456456 Count:13257</p>
+</blockquote>
+<blockquote>
+<p>Rank:66 Password:654321 Count:13141</p>
+</blockquote>
+<blockquote>
+<p>Rank:67 Password:woaini1314 Count:13097</p>
+</blockquote>
+<blockquote>
+<p>Rank:68 Password:121212 Count:12990</p>
+</blockquote>
+<blockquote>
+<p>Rank:69 Password:5211314 Count:12923</p>
+</blockquote>
+<blockquote>
+<p>Rank:70 Password:g227w212 Count:12889</p>
+</blockquote>
+<blockquote>
+<p>Rank:71 Password:123qwe Count:12548</p>
+</blockquote>
+<blockquote>
+<p>Rank:72 Password:abc123456 Count:12236</p>
+</blockquote>
+<blockquote>
+<p>Rank:73 Password:520520 Count:11974</p>
+</blockquote>
+<blockquote>
+<p>Rank:74 Password:a123123 Count:11885</p>
+</blockquote>
+<blockquote>
+<p>Rank:75 Password:147258 Count:11873</p>
+</blockquote>
+<blockquote>
+<p>Rank:76 Password:25991314 Count:11644</p>
+</blockquote>
+<blockquote>
+<p>Rank:77 Password:asdasd Count:11630</p>
+</blockquote>
+<blockquote>
+<p>Rank:78 Password:a1234567 Count:11417</p>
+</blockquote>
+<blockquote>
+<p>Rank:79 Password:a636654 Count:11319</p>
+</blockquote>
+<blockquote>
+<p>Rank:80 Password:ningbo Count:11200</p>
+</blockquote>
+<blockquote>
+<p>Rank:81 Password:123abc Count:10731</p>
+</blockquote>
+<blockquote>
+<p>Rank:82 Password:12345 Count:10731</p>
+</blockquote>
+<blockquote>
+<p>Rank:83 Password:dircls128 Count:10646</p>
+</blockquote>
+<blockquote>
+<p>Rank:84 Password:asdasdasd Count:10622</p>
+</blockquote>
+<blockquote>
+<p>Rank:85 Password:110110 Count:10443</p>
+</blockquote>
+<blockquote>
+<p>Rank:86 Password:xiao801013 Count:10259</p>
+</blockquote>
+<blockquote>
+<p>Rank:87 Password:987654321 Count:10220</p>
+</blockquote>
+<blockquote>
+<p>Rank:88 Password:7758258 Count:10214</p>
+</blockquote>
+<blockquote>
+<p>Rank:89 Password:111111111 Count:9966</p>
+</blockquote>
+<blockquote>
+<p>Rank:90 Password:aili1314 Count:9774</p>
+</blockquote>
+<blockquote>
+<p>Rank:91 Password:1q2w3e4r Count:9773</p>
+</blockquote>
+<blockquote>
+<p>Rank:92 Password:111333 Count:9491</p>
+</blockquote>
+<blockquote>
+<p>Rank:93 Password:zxcvbnm Count:9384</p>
+</blockquote>
+<blockquote>
+<p>Rank:94 Password:123456789a Count:9250</p>
+</blockquote>
+<blockquote>
+<p>Rank:95 Password:qq111111 Count:9235</p>
+</blockquote>
+<blockquote>
+<p>Rank:96 Password:1111111 Count:9170</p>
+</blockquote>
+<blockquote>
+<p>Rank:97 Password:iloveyou Count:9014</p>
+</blockquote>
+<blockquote>
+<p>Rank:98 Password:999999 Count:8936</p>
+</blockquote>
+<blockquote>
+<p>Rank:99 Password:z123456 Count:8817</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <h3 id="what-password-length-do-chinese-netizens-like-to-use-most">What password length do Chinese netizens like to use most?</h3>
-<p><img src="https://static.williamlong.org/upload/2938_3.jpg" alt="从泄密门分析中国网民习惯" loading="lazy" title="length">
+<p><img src="https://static.williamlong.org/upload/2938_3.jpg" alt="Analysis of the habits of Chinese netizens from the leak gate" loading="lazy" title="length">
 </p>
 <p>Note: Percentages are relative to the top ten</p>
 <p>As can be seen, 8-character passwords are the favorite of most people, followed by 9, 6, 10 and 11 characters</p>
 <p>The specific data is as follows:</p>
 <blockquote>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>Rank:0 Length:8 Count:9017123
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:1 Length:9 Count:7174259
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:2 Length:6 Count:5840499
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:3 Length:10 Count:5705824
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:4 Length:7 Count:5509937
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:5 Length:11 Count:2266449
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:6 Length:12 Count:858513
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:7 Length:13 Count:405979
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:8 Length:14 Count:326208
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:9 Length:5 Count:201232
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:10 Length:15 Count:163402
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:11 Length:1 Count:102660
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:12 Length:4 Count:89929
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:13 Length:16 Count:80526
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:14 Length:3 Count:62273
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:15 Length:32 Count:29765
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:16 Length:18 Count:9291
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:17 Length:17 Count:9137
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:18 Length:20 Count:7030
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:19 Length:2 Count:6149
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:20 Length:19 Count:2757
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:21 Length:30 Count:715
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:22 Length:22 Count:156
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:23 Length:21 Count:141
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:24 Length:26 Count:60
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:25 Length:23 Count:59
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:26 Length:24 Count:54
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:27 Length:25 Count:53
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:28 Length:28 Count:38
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:29 Length:27 Count:37
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:30 Length:29 Count:36
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:31 Length:31 Count:12
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:32 Length:40 Count:6
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:33 Length:34 Count:2
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:34 Length:35 Count:2
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:35 Length:36 Count:2
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:36 Length:37 Count:2
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:37 Length:38 Count:2
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:38 Length:39 Count:1
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:39 Length:60 Count:1
 </span></span></code></pre></div></blockquote>
+<blockquote>
+<p>Rank:1 Length:9 Count:7174259</p>
+</blockquote>
+<blockquote>
+<p>Rank:2 Length:6 Count:5840499</p>
+</blockquote>
+<blockquote>
+<p>Rank:3 Length:10 Count:5705824</p>
+</blockquote>
+<blockquote>
+<p>Rank:4 Length:7 Count:5509937</p>
+</blockquote>
+<blockquote>
+<p>Rank:5 Length:11 Count:2266449</p>
+</blockquote>
+<blockquote>
+<p>Rank:6 Length:12 Count:858513</p>
+</blockquote>
+<blockquote>
+<p>Rank:7 Length:13 Count:405979</p>
+</blockquote>
+<blockquote>
+<p>Rank:8 Length:14 Count:326208</p>
+</blockquote>
+<blockquote>
+<p>Rank:9 Length:5 Count:201232</p>
+</blockquote>
+<blockquote>
+<p>Rank:10 Length:15 Count:163402</p>
+</blockquote>
+<blockquote>
+<p>Rank:11 Length:1 Count:102660</p>
+</blockquote>
+<blockquote>
+<p>Rank:12 Length:4 Count:89929</p>
+</blockquote>
+<blockquote>
+<p>Rank:13 Length:16 Count:80526</p>
+</blockquote>
+<blockquote>
+<p>Rank:14 Length:3 Count:62273</p>
+</blockquote>
+<blockquote>
+<p>Rank:15 Length:32 Count:29765</p>
+</blockquote>
+<blockquote>
+<p>Rank:16 Length:18 Count:9291</p>
+</blockquote>
+<blockquote>
+<p>Rank:17 Length:17 Count:9137</p>
+</blockquote>
+<blockquote>
+<p>Rank:18 Length:20 Count:7030</p>
+</blockquote>
+<blockquote>
+<p>Rank:19 Length:2 Count:6149</p>
+</blockquote>
+<blockquote>
+<p>Rank:20 Length:19 Count:2757</p>
+</blockquote>
+<blockquote>
+<p>Rank:21 Length:30 Count:715</p>
+</blockquote>
+<blockquote>
+<p>Rank:22 Length:22 Count:156</p>
+</blockquote>
+<blockquote>
+<p>Rank:23 Length:21 Count:141</p>
+</blockquote>
+<blockquote>
+<p>Rank:24 Length:26 Count:60</p>
+</blockquote>
+<blockquote>
+<p>Rank:25 Length:23 Count:59</p>
+</blockquote>
+<blockquote>
+<p>Rank:26 Length:24 Count:54</p>
+</blockquote>
+<blockquote>
+<p>Rank:27 Length:25 Count:53</p>
+</blockquote>
+<blockquote>
+<p>Rank:28 Length:28 Count:38</p>
+</blockquote>
+<blockquote>
+<p>Rank:29 Length:27 Count:37</p>
+</blockquote>
+<blockquote>
+<p>Rank:30 Length:29 Count:36</p>
+</blockquote>
+<blockquote>
+<p>Rank:31 Length:31 Count:12</p>
+</blockquote>
+<blockquote>
+<p>Rank:32 Length:40 Count:6</p>
+</blockquote>
+<blockquote>
+<p>Rank:33 Length:34 Count:2</p>
+</blockquote>
+<blockquote>
+<p>Rank:34 Length:35 Count:2</p>
+</blockquote>
+<blockquote>
+<p>Rank:35 Length:36 Count:2</p>
+</blockquote>
+<blockquote>
+<p>Rank:36 Length:37 Count:2</p>
+</blockquote>
+<blockquote>
+<p>Rank:37 Length:38 Count:2</p>
+</blockquote>
+<blockquote>
+<p>Rank:38 Length:39 Count:1</p>
+</blockquote>
+<blockquote>
+<p>Rank:39 Length:60 Count:1</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <h3 id="how-many-chinese-netizens-use-pure-numbers-as-their-passwords">How many Chinese netizens use pure numbers as their passwords?</h3>
-<p><img src="https://static.williamlong.org/upload/2938_4.jpg" alt="从泄密门分析中国网民习惯" loading="lazy" title="num">
+<p><img src="https://static.williamlong.org/upload/2938_4.jpg" alt="Analysis of the habits of Chinese netizens from the leak door" loading="lazy" title="num">
 </p>
 <p>Note: Percentages are relative to all samples</p>
 <p>Unfortunately, a whopping 45% (about 17 million) of the counted users chose pure numbers as their passwords, which reflects that most domestic netizens still have quite weak security awareness.</p>
 <p>The specific data is as follows:</p>
 <blockquote>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>Rank:0 IsNum:False Count:20980399
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:1 IsNum:True Count:16889922
 </span></span></code></pre></div></blockquote>
+<blockquote>
+<p>Rank:1 IsNum:True Count:16889922</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <h3 id="among-netizens-who-choose-pure-numbers-as-passwords-what-is-the-typical-password-length">Among netizens who choose pure numbers as passwords, what is the typical password length?</h3>
-<p><img src="https://static.williamlong.org/upload/2938_5.jpg" alt="从泄密门分析中国网民习惯" loading="lazy" title="numlen">
+<p><img src="https://static.williamlong.org/upload/2938_5.jpg" alt="Analysis of the habits of Chinese netizens from the leak door" loading="lazy" title="numlen">
 </p>
 <p>Note: Percentages are relative to the top eleven samples that use pure digits as passwords</p>
 <p>The results here are completely in line with the author&rsquo;s expectations. Six-digit numbers are mostly birthdays, the 8-, 7- and 9-digit ones are probably thanks to QQ numbers, and those who choose 11-digit passwords are most likely using their mobile phone numbers directly.</p>
 <p>Here is the specific data:</p>
 <blockquote>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>Rank:0 Numlen:6 Count:4453771
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:1 Numlen:8 Count:3999400
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:2 Numlen:7 Count:3035793
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:3 Numlen:9 Count:2308243
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:4 Numlen:10 Count:1277853
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:5 Numlen:11 Count:1174155
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:6 Numlen:5 Count:173660
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:7 Numlen:12 Count:165443
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:8 Numlen:1 Count:100865
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:9 Numlen:4 Count:76558
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:10 Numlen:3 Count:55520
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:11 Numlen:14 Count:32918
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:12 Numlen:13 Count:17248
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:13 Numlen:15 Count:6223
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:14 Numlen:2 Count:4036
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:15 Numlen:16 Count:3635
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:16 Numlen:18 Count:2018
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:17 Numlen:20 Count:1564
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:18 Numlen:30 Count:547
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:19 Numlen:17 Count:284
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:20 Numlen:19 Count:123
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:21 Numlen:21 Count:20
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:22 Numlen:27 Count:15
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:23 Numlen:22 Count:7
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:24 Numlen:25 Count:6
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:25 Numlen:26 Count:5
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:26 Numlen:23 Count:3
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:27 Numlen:28 Count:3
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:28 Numlen:29 Count:3
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:29 Numlen:24 Count:2
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:30 Numlen:32 Count:1
 </span></span></code></pre></div></blockquote>
+<blockquote>
+<p>Rank:1 Numlen:8 Count:3999400</p>
+</blockquote>
+<blockquote>
+<p>Rank:2 Numlen:7 Count:3035793</p>
+</blockquote>
+<blockquote>
+<p>Rank:3 Numlen:9 Count:2308243</p>
+</blockquote>
+<blockquote>
+<p>Rank:4 Numlen:10 Count:1277853</p>
+</blockquote>
+<blockquote>
+<p>Rank:5 Numlen:11 Count:1174155</p>
+</blockquote>
+<blockquote>
+<p>Rank:6 Numlen:5 Count:173660</p>
+</blockquote>
+<blockquote>
+<p>Rank:7 Numlen:12 Count:165443</p>
+</blockquote>
+<blockquote>
+<p>Rank:8 Numlen:1 Count:100865</p>
+</blockquote>
+<blockquote>
+<p>Rank:9 Numlen:4 Count:76558</p>
+</blockquote>
+<blockquote>
+<p>Rank:10 Numlen:3 Count:55520</p>
+</blockquote>
+<blockquote>
+<p>Rank:11 Numlen:14 Count:32918</p>
+</blockquote>
+<blockquote>
+<p>Rank:12 Numlen:13 Count:17248</p>
+</blockquote>
+<blockquote>
+<p>Rank:13 Numlen:15 Count:6223</p>
+</blockquote>
+<blockquote>
+<p>Rank:14 Numlen:2 Count:4036</p>
+</blockquote>
+<blockquote>
+<p>Rank:15 Numlen:16 Count:3635</p>
+</blockquote>
+<blockquote>
+<p>Rank:16 Numlen:18 Count:2018</p>
+</blockquote>
+<blockquote>
+<p>Rank:17 Numlen:20 Count:1564</p>
+</blockquote>
+<blockquote>
+<p>Rank:18 Numlen:30 Count:547</p>
+</blockquote>
+<blockquote>
+<p>Rank:19 Numlen:17 Count:284</p>
+</blockquote>
+<blockquote>
+<p>Rank:20 Numlen:19 Count:123</p>
+</blockquote>
+<blockquote>
+<p>Rank:21 Numlen:21 Count:20</p>
+</blockquote>
+<blockquote>
+<p>Rank:22 Numlen:27 Count:15</p>
+</blockquote>
+<blockquote>
+<p>Rank:23 Numlen:22 Count:7</p>
+</blockquote>
+<blockquote>
+<p>Rank:24 Numlen:25 Count:6</p>
+</blockquote>
+<blockquote>
+<p>Rank:25 Numlen:26 Count:5</p>
+</blockquote>
+<blockquote>
+<p>Rank:26 Numlen:23 Count:3</p>
+</blockquote>
+<blockquote>
+<p>Rank:27 Numlen:28 Count:3</p>
+</blockquote>
+<blockquote>
+<p>Rank:28 Numlen:29 Count:3</p>
+</blockquote>
+<blockquote>
+<p>Rank:29 Numlen:24 Count:2</p>
+</blockquote>
+<blockquote>
+<p>Rank:30 Numlen:32 Count:1</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <h3 id="finally-what-do-chinese-netizens-love-the-most">Finally, what do Chinese netizens &ldquo;love&rdquo; the most?</h3>
 <p>This statistic is quite interesting. The specific approach is to filter out the second half of passwords that begin with &ldquo;ilove&rdquo; or &ldquo;woai&rdquo;.</p>
 <p>The top 100 are here, and I won&rsquo;t explain them:</p>
 <blockquote>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>Rank:0 Love:123456 Count:838189
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:1 Love:123456789 Count:360746
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:2 Love:111111 Count:256276
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:3 Love:12345678 Count:239873
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:4 Love:123123 Count:120393
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:5 Love:a123456 Count:111852
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:6 Love:11111111 Count:95536
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:7 Love:0 Count:91175
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:8 Love:zz12369 Count:81064
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:9 Love:5201314 Count:63014
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:10 Love:123456aa Count:61738
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:11 Love:qiulaobai Count:57964
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:12 Love:000000 Count:54477
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:13 Love:wmsxie123 Count:49163
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:14 Love:dearbook Count:46056
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:15 Love:q123456 Count:43633
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:16 Love:123456a Count:39375
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:17 Love:qq66666 Count:38565
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:18 Love:00000000 Count:37527
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:19 Love:w2w2w2 Count:35784
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:20 Love:aa123456 Count:35016
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:21 Love:a12369 Count:34783
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:22 Love:123123123 Count:33417
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:23 Love:123321 Count:32781
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:24 Love:wolf8637 Count:31934
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:25 Love:1234567890 Count:30137
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:26 Love:qq123456 Count:29790
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:27 Love:123 Count:29348
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:28 Love:qq123123 Count:29182
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:29 Love:88888888 Count:27376
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:30 Love:a321654 Count:27369
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:31 Love:7758521 Count:26575
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:32 Love:665544 Count:26456
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:33 Love:5508386 Count:25716
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:34 Love:112233 Count:24936
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:35 Love:asd123 Count:23971
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:36 Love:1qaz2wsx Count:23780
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:37 Love:1314520 Count:23108
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:38 Love:wpc000821 Count:22735
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:39 Love:666666 Count:21230
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:40 Love:100200 Count:20170
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:41 Love:1234567 Count:20143
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:42 Love:aaaaaa Count:20051
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:43 Love:sunliu66 Count:20015
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:44 Love:5897037 Count:19266
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:45 Love:a111111 Count:19105
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:46 Love:js77777 Count:18839
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:47 Love:xiaohe Count:18119
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:48 Love:ni Count:17730
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:49 Love:qqqqqq Count:17676
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:50 Love:13e4e5sd Count:17265
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:51 Love:qq666666 Count:17135
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:52 Love:a520520 Count:16612
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:53 Love:q1w2e3r4 Count:16361
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:54 Love:zz123456 Count:16356
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:55 Love:a123456789 Count:16234
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:56 Love:147258369 Count:16031
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:57 Love:qwe123 Count:15797
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:58 Love:888888 Count:15541
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:59 Love:qqq111 Count:15310
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:60 Love:54545454 Count:14744
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:61 Love:123654 Count:14623
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:62 Love:huyiming Count:13976
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:63 Love:anglang Count:13508
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:64 Love:112233abc Count:13494
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:65 Love:456456 Count:13257
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:66 Love:654321 Count:13142
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:67 Love:ni1314 Count:13104
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:68 Love:121212 Count:12990
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:69 Love:5211314 Count:12929
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:70 Love:g227w212 Count:12889
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:71 Love:123qwe Count:12549
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:72 Love:abc123456 Count:12236
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:73 Love:520520 Count:11987
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:74 Love:a123123 Count:11885
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:75 Love:147258 Count:11877
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:76 Love:25991314 Count:11644
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:77 Love:asdasd Count:11631
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:78 Love:a1234567 Count:11417
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:79 Love:a636654 Count:11319
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:80 Love:ningbo Count:11200
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:81 Love:12345 Count:10760
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:82 Love:123abc Count:10733
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:83 Love:dircls128 Count:10646
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:84 Love:asdasdasd Count:10622
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:85 Love:110110 Count:10444
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:86 Love:xiao801013 Count:10259
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:87 Love:987654321 Count:10222
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:88 Love:7758258 Count:10222
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:89 Love:111111111 Count:9966
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:90 Love:aili1314 Count:9774
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:91 Love:1q2w3e4r Count:9773
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:92 Love:111333 Count:9491
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:93 Love:zxcvbnm Count:9384
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:94 Love:123456789a Count:9250
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:95 Love:qq111111 Count:9235
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:96 Love:1111111 Count:9170
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:97 Love:you Count:9049
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:98 Love:999999 Count:8936
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Rank:99 Love:z123456 Count:8817
 </span></span></code></pre></div></blockquote>
-<p>Source: Submitted by Twitter user @dndxdndx, <a href="http://www.idndx.com/posts/analytics-of-chinese-net-user-behavior.html" target="_blank" rel="noopener noreferrer">原文链接</a>
+<blockquote>
+<p>Rank:1 Love:123456789 Count:360746</p>
+</blockquote>
+<blockquote>
+<p>Rank:2 Love:111111 Count:256276</p>
+</blockquote>
+<blockquote>
+<p>Rank:3 Love:12345678 Count:239873</p>
+</blockquote>
+<blockquote>
+<p>Rank:4 Love:123123 Count:120393</p>
+</blockquote>
+<blockquote>
+<p>Rank:5 Love:a123456 Count:111852</p>
+</blockquote>
+<blockquote>
+<p>Rank:6 Love:11111111 Count:95536</p>
+</blockquote>
+<blockquote>
+<p>Rank:7 Love:0 Count:91175</p>
+</blockquote>
+<blockquote>
+<p>Rank:8 Love:zz12369 Count:81064</p>
+</blockquote>
+<blockquote>
+<p>Rank:9 Love:5201314 Count:63014</p>
+</blockquote>
+<blockquote>
+<p>Rank:10 Love:123456aa Count:61738</p>
+</blockquote>
+<blockquote>
+<p>Rank:11 Love:qiulaobai Count:57964</p>
+</blockquote>
+<blockquote>
+<p>Rank:12 Love:000000 Count:54477</p>
+</blockquote>
+<blockquote>
+<p>Rank:13 Love:wmsxie123 Count:49163</p>
+</blockquote>
+<blockquote>
+<p>Rank:14 Love:dearbook Count:46056</p>
+</blockquote>
+<blockquote>
+<p>Rank:15 Love:q123456 Count:43633</p>
+</blockquote>
+<blockquote>
+<p>Rank:16 Love:123456a Count:39375</p>
+</blockquote>
+<blockquote>
+<p>Rank:17 Love:qq66666 Count:38565</p>
+</blockquote>
+<blockquote>
+<p>Rank:18 Love:00000000 Count:37527</p>
+</blockquote>
+<blockquote>
+<p>Rank:19 Love:w2w2w2 Count:35784</p>
+</blockquote>
+<blockquote>
+<p>Rank:20 Love:aa123456 Count:35016</p>
+</blockquote>
+<blockquote>
+<p>Rank:21 Love:a12369 Count:34783</p>
+</blockquote>
+<blockquote>
+<p>Rank:22 Love:123123123 Count:33417</p>
+</blockquote>
+<blockquote>
+<p>Rank:23 Love:123321 Count:32781</p>
+</blockquote>
+<blockquote>
+<p>Rank:24 Love:wolf8637 Count:31934</p>
+</blockquote>
+<blockquote>
+<p>Rank:25 Love:1234567890 Count:30137</p>
+</blockquote>
+<blockquote>
+<p>Rank:26 Love:qq123456 Count:29790</p>
+</blockquote>
+<blockquote>
+<p>Rank:27 Love:123 Count:29348</p>
+</blockquote>
+<blockquote>
+<p>Rank:28 Love:qq123123 Count:29182</p>
+</blockquote>
+<blockquote>
+<p>Rank:29 Love:88888888 Count:27376</p>
+</blockquote>
+<blockquote>
+<p>Rank:30 Love:a321654 Count:27369</p>
+</blockquote>
+<blockquote>
+<p>Rank:31 Love:7758521 Count:26575</p>
+</blockquote>
+<blockquote>
+<p>Rank:32 Love:665544 Count:26456</p>
+</blockquote>
+<blockquote>
+<p>Rank:33 Love:5508386 Count:25716</p>
+</blockquote>
+<blockquote>
+<p>Rank:34 Love:112233 Count:24936</p>
+</blockquote>
+<blockquote>
+<p>Rank:35 Love:asd123 Count:23971</p>
+</blockquote>
+<blockquote>
+<p>Rank:36 Love:1qaz2wsx Count:23780</p>
+</blockquote>
+<blockquote>
+<p>Rank:37 Love:1314520 Count:23108</p>
+</blockquote>
+<blockquote>
+<p>Rank:38 Love:wpc000821 Count:22735</p>
+</blockquote>
+<blockquote>
+<p>Rank:39 Love:666666 Count:21230</p>
+</blockquote>
+<blockquote>
+<p>Rank:40 Love:100200 Count:20170</p>
+</blockquote>
+<blockquote>
+<p>Rank:41 Love:1234567 Count:20143</p>
+</blockquote>
+<blockquote>
+<p>Rank:42 Love:aaaaaa Count:20051</p>
+</blockquote>
+<blockquote>
+<p>Rank:43 Love:sunliu66 Count:20015</p>
+</blockquote>
+<blockquote>
+<p>Rank:44 Love:5897037 Count:19266</p>
+</blockquote>
+<blockquote>
+<p>Rank:45 Love:a111111 Count:19105</p>
+</blockquote>
+<blockquote>
+<p>Rank:46 Love:js77777 Count:18839</p>
+</blockquote>
+<blockquote>
+<p>Rank:47 Love:xiaohe Count:18119</p>
+</blockquote>
+<blockquote>
+<p>Rank:48 Love:ni Count:17730</p>
+</blockquote>
+<blockquote>
+<p>Rank:49 Love:qqqqqq Count:17676</p>
+</blockquote>
+<blockquote>
+<p>Rank:50 Love:13e4e5sd Count:17265</p>
+</blockquote>
+<blockquote>
+<p>Rank:51 Love:qq666666 Count:17135</p>
+</blockquote>
+<blockquote>
+<p>Rank:52 Love:a520520 Count:16612</p>
+</blockquote>
+<blockquote>
+<p>Rank:53 Love:q1w2e3r4 Count:16361</p>
+</blockquote>
+<blockquote>
+<p>Rank:54 Love:zz123456 Count:16356</p>
+</blockquote>
+<blockquote>
+<p>Rank:55 Love:a123456789 Count:16234</p>
+</blockquote>
+<blockquote>
+<p>Rank:56 Love:147258369 Count:16031</p>
+</blockquote>
+<blockquote>
+<p>Rank:57 Love:qwe123 Count:15797</p>
+</blockquote>
+<blockquote>
+<p>Rank:58 Love:888888 Count:15541</p>
+</blockquote>
+<blockquote>
+<p>Rank:59 Love:qqq111 Count:15310</p>
+</blockquote>
+<blockquote>
+<p>Rank:60 Love:54545454 Count:14744</p>
+</blockquote>
+<blockquote>
+<p>Rank:61 Love:123654 Count:14623</p>
+</blockquote>
+<blockquote>
+<p>Rank:62 Love:huyiming Count:13976</p>
+</blockquote>
+<blockquote>
+<p>Rank:63 Love:anglang Count:13508</p>
+</blockquote>
+<blockquote>
+<p>Rank:64 Love:112233abc Count:13494</p>
+</blockquote>
+<blockquote>
+<p>Rank:65 Love:456456 Count:13257</p>
+</blockquote>
+<blockquote>
+<p>Rank:66 Love:654321 Count:13142</p>
+</blockquote>
+<blockquote>
+<p>Rank:67 Love:ni1314 Count:13104</p>
+</blockquote>
+<blockquote>
+<p>Rank:68 Love:121212 Count:12990</p>
+</blockquote>
+<blockquote>
+<p>Rank:69 Love:5211314 Count:12929</p>
+</blockquote>
+<blockquote>
+<p>Rank:70 Love:g227w212 Count:12889</p>
+</blockquote>
+<blockquote>
+<p>Rank:71 Love:123qwe Count:12549</p>
+</blockquote>
+<blockquote>
+<p>Rank:72 Love:abc123456 Count:12236</p>
+</blockquote>
+<blockquote>
+<p>Rank:73 Love:520520 Count:11987</p>
+</blockquote>
+<blockquote>
+<p>Rank:74 Love:a123123 Count:11885</p>
+</blockquote>
+<blockquote>
+<p>Rank:75 Love:147258 Count:11877</p>
+</blockquote>
+<blockquote>
+<p>Rank:76 Love:25991314 Count:11644</p>
+</blockquote>
+<blockquote>
+<p>Rank:77 Love:asdasd Count:11631</p>
+</blockquote>
+<blockquote>
+<p>Rank:78 Love:a1234567 Count:11417</p>
+</blockquote>
+<blockquote>
+<p>Rank:79 Love:a636654 Count:11319</p>
+</blockquote>
+<blockquote>
+<p>Rank:80 Love:ningbo Count:11200</p>
+</blockquote>
+<blockquote>
+<p>Rank:81 Love:12345 Count:10760</p>
+</blockquote>
+<blockquote>
+<p>Rank:82 Love:123abc Count:10733</p>
+</blockquote>
+<blockquote>
+<p>Rank:83 Love:dircls128 Count:10646</p>
+</blockquote>
+<blockquote>
+<p>Rank:84 Love:asdasdasd Count:10622</p>
+</blockquote>
+<blockquote>
+<p>Rank:85 Love:110110 Count:10444</p>
+</blockquote>
+<blockquote>
+<p>Rank:86 Love:xiao801013 Count:10259</p>
+</blockquote>
+<blockquote>
+<p>Rank:87 Love:987654321 Count:10222</p>
+</blockquote>
+<blockquote>
+<p>Rank:88 Love:7758258 Count:10222</p>
+</blockquote>
+<blockquote>
+<p>Rank:89 Love:111111111 Count:9966</p>
+</blockquote>
+<blockquote>
+<p>Rank:90 Love:aili1314 Count:9774</p>
+</blockquote>
+<blockquote>
+<p>Rank:91 Love:1q2w3e4r Count:9773</p>
+</blockquote>
+<blockquote>
+<p>Rank:92 Love:111333 Count:9491</p>
+</blockquote>
+<blockquote>
+<p>Rank:93 Love:zxcvbnm Count:9384</p>
+</blockquote>
+<blockquote>
+<p>Rank:94 Love:123456789a Count:9250</p>
+</blockquote>
+<blockquote>
+<p>Rank:95 Love:qq111111 Count:9235</p>
+</blockquote>
+<blockquote>
+<p>Rank:96 Love:1111111 Count:9170</p>
+</blockquote>
+<blockquote>
+<p>Rank:97 Love:you Count:9049</p>
+</blockquote>
+<blockquote>
+<p>Rank:98 Love:999999 Count:8936</p>
+</blockquote>
+<blockquote>
+<p>Rank:99 Love:z123456 Count:8817</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
+<p>Source: Submitted by Twitter user @dndxdndx, <a href="http://www.idndx.com/posts/analytics-of-chinese-net-user-behavior.html" target="_blank" rel="noopener noreferrer">Original link </a>
 .</p>
 
   </div>
@@ -929,11 +1296,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

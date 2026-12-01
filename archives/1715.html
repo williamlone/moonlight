@@ -89,29 +89,29 @@
   </header>
 
   <div class="post-content"><p>Among the many types of download software used by Chinese users, those who use Xunlei are surely impressed by its download speeds. On an ordinary ADSL connection, most software or movies can reach download speeds of several hundred K, even relatively obscure software is no exception, and the download experience is far superior to the previously popular P2P download software.</p>
-<p><strong>迅雷软件的下载机理</strong></p>
+<p><strong>Download mechanism of Thunder software</strong></p>
 <p>In principle, P2P (Peer to Peer) is based on point-to-point (peer-to-peer) networking, where the download speed at one end is closely related to the upload speed at the other end. Since most Chinese users use ADSL to access the Internet, and ADSL upload speeds are not fast—only a few dozen K—and some users artificially limit their upload speed, this leads to a shortage of upload bandwidth resources in the P2P model, so Chinese users generally find P2P speeds rather slow.</p>
 <p>P2S (Peer to Server) is based on user-to-server, where users go directly to a large download website to download files, and the files are stored on the website&rsquo;s servers, so speed can be guaranteed, usually several hundred K, but the problem is that resources are scattered and hard to search for.</p>
 <p>Xunlei, however, uses P2SP (Peer to Server &amp;Peer) Based on user-to-server and user-to-user mechanisms, it differs from P2P and also from P2S. The P2SP download method is actually a further extension of P2P technology. It not only supports P2P technology, but also integrates server resources and P2P resources together through a search database. When a user downloads a certain file, it automatically searches for other resources and selects suitable resources for acceleration, which gives Xunlei a tremendous improvement in download stability and download speed over traditional P2P.</p>
 <p>The core issue here is Xunlei&rsquo;s intelligent resource selection. When a user uses Xunlei to download a certain file, Xunlei automatically collects the user&rsquo;s download address and uses the MD5 value to determine whether it is the same file, thereby forming a huge download link library. In this way, resources are integrated on the Xunlei server side. When later users download the same file, Xunlei will download the same file from the fastest server according to the user&rsquo;s specific network speed. Since the selection is usually the result of optimization, users feel that the download speed is indeed very fast.</p>
-<p><strong>迅雷和软件下载站的冲突</strong></p>
+<p><strong>Conflict between Xunlei and software download sites</strong></p>
 <p>However, this download mechanism places considerable traffic pressure on traditional software download sites. Software download sites will find that their traffic consumption is increasing, but page views are not growing. A large amount of traffic is silently consumed by numerous Xunlei users, which is what is commonly called “hotlinking.”</p>
 <p>“Hotlinking”The definition is: this file is not on one&rsquo;s own server, but through technical means, bypasses the final page where others place profitable advertisements, and directly provides content to end users on one&rsquo;s own page.</p>
-<p>Thus, in June 2006, <a href="https://www.williamlong.org/archives/523.html" target="_blank" rel="noopener noreferrer">某一天</a>
+<p>Thus, in June 2006, <a href="https://www.williamlong.org/archives/523.html" target="_blank" rel="noopener noreferrer">someday</a>
 , well-known domestic download sites such as Huajun and Skycn suddenly issued a ban, claiming that Xunlei used illegal hotlinking, consumed their download server resources, and infringed on the legitimate rights and interests of download sites, and therefore stopped providing download services for Xunlei software. This incident caused a sensation throughout the IT industry.</p>
 <p>The Xunlei ban incident ultimately ended in reconciliation, and the reconciliation agreement stated in black and white that &ldquo;&hellip;&hellip;achieve win-win cooperation and jointly commit to building a harmonious industrial chain.&rdquo; After that, Xunlei developed faster and faster, and also launched a video channel based on P2SP—Xunlei Kankan, achieving relatively smooth video-on-demand services.</p>
-<p>In early 2009, the Xunlei Alliance also began trying <a href="https://www.williamlong.org/archives/1700.html" target="_blank" rel="noopener noreferrer">推送流量</a>
+<p>In early 2009, the Xunlei Alliance also began trying <a href="https://www.williamlong.org/archives/1700.html" target="_blank" rel="noopener noreferrer">PUSH TRAFFIC</a>
  to various software download sites, but this pushed traffic was similar to pop-up traffic, and the quality of this traffic was not very high.</p>
-<p><strong>软件下载站的对策</strong></p>
+<p><strong>Countermeasures for software download sites</strong></p>
 <p>Ordinary software download sites have objections to this kind of &ldquo;hotlinking&quot;This behavior is rather objectionable. If the page containing the download address is not visited by users, these sites not only fail to gain web traffic, but also contribute their own server resources to users for free, which leads to economic losses in areas such as advertising investment. However, many methods are usually used without effect, such as using verification codes, changing FTP passwords, and modifying download paths, but the final download address will still be obtained by the Xunlei client, and this kind of “hotlinking” cannot be avoided. So, if software download sites want to avoid hotlinking, how should they operate? I have thought of several methods here to deal with P2SP, which in theory should solve this problem, for everyone to analyze and discuss.</p>
-<p><strong>1、修改下载文件的内容</strong></p>
+<p><strong>1. Modify the content of the downloaded file</strong></p>
 <p>Since P2SP determines whether it is the same file through methods such as MD5, changing the MD5 value of the file can prevent it from being downloaded by P2SP software. How can the MD5 of the downloaded file be changed? As long as the content of the file changes even slightly, the MD5 of the file will change. Therefore, the solution is also very simple. For example, for download files in ZIP format, simply adding a useless file to the files in batches can change the size and MD5 value of the file. However, modifying ZIP or RAR compressed files in batches requires specialized software to execute.</p>
-<p><strong>2、修改下载文件路径</strong></p>
+<p><strong>2. Modify the download file path</strong></p>
 <p>If the downloaded files are placed in the same directory, you can rename that directory so that the download link URL of the file changes, forming a new address. If the MD5 of the downloaded file at this new address is also different, P2SP software will not judge it to be the same file, thereby avoiding this type of P2SP download.</p>
-<p><strong>3、谨慎加入迅雷联盟</strong></p>
-<p>The Xunlei Union is a cooperative alliance formed by Xunlei to share revenue and achieve mutual benefit and win-win results with partner download sites. Download sites modify their download links to support Xunlei-based downloading, and Xunlei then pays a certain fee based on the number of downloads. Xunlei also increases traffic to the download site&rsquo;s homepage through <a href="https://www.williamlong.org/archives/1700.html" target="_blank" rel="noopener noreferrer">推送流量</a>
+<p><strong>3. Join the Thunder Alliance with caution</strong></p>
+<p>The Xunlei Union is a cooperative alliance formed by Xunlei to share revenue and achieve mutual benefit and win-win results with partner download sites. Download sites modify their download links to support Xunlei-based downloading, and Xunlei then pays a certain fee based on the number of downloads. Xunlei also increases traffic to the download site&rsquo;s homepage through <a href="https://www.williamlong.org/archives/1700.html" target="_blank" rel="noopener noreferrer">push traffic</a>
 . However, after users download with Xunlei, the file will be recorded on Xunlei&rsquo;s servers. When the download volume is very large, it will rank first in Xunlei search, which brings downloads directly from Xunlei search, and these downloads will not visit the original page of the download site.</p>
-<p><strong>4、使用单独的下载空间</strong></p>
+<p><strong>4. Use a separate download space</strong></p>
 <p>Use an independent domain name or website to host download files, and do not place them together with the main site. In this way, you can configure the settings of the download website separately to limit the number of simultaneous connections and download bandwidth, which is also a good way to save traffic.</p>
 <p>Overall, small software download sites should avoid wasting traffic, avoid hotlinking, and act within their means. If they lack sufficient traffic capacity—for example, running on a virtual host that costs only a few hundred yuan—they should not offer large numbers of file downloads, or they will surely be overwhelmed. However, the strategy for large software download sites can be different: they do not necessarily have to save traffic, because large download sites usually host their own dedicated servers with guaranteed bandwidth. As long as they do not host large files, their traffic will generally not exceed the limit. In that case, they need not worry about Thunder&rsquo;s P2SP behavior and can instead use Thunder for advertising. If the traffic is truly too high, they can directly use the fourth method mentioned above—simply limiting the number of connections to the download space—to reduce server load.</p>
 
@@ -164,11 +164,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

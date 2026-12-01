@@ -89,12 +89,12 @@
   </header>
 
   <div class="post-content"><p>When using Google or Baidu for Chinese searches, we notice that the URL in the address bar turns into a string of formatted encoded characters. When writing programs, we also often need to convert Chinese characters into this kind of URL encoding; here are two related conversion functions.</p>
-<p>For Google&rsquo;s search engine, which uses UTF-8, searching for “汉字” becomes <a href="http://www.google.com/search?q=%E6%B1%89%E5%AD%97" target="_blank" rel="noopener noreferrer">http://www.google.com/search?q=%E6%B1%89%E5%AD%97</a>
- , while for Baidu&rsquo;s search engine, which uses GB2312, searching for “汉字” becomes a different URL: <a href="http://www.baidu.com/s?wd=%BA%BA%D7%D6" target="_blank" rel="noopener noreferrer">http://www.baidu.com/s?wd=%BA%BA%D7%D6</a>
+<p>For Google&rsquo;s search engine, which uses UTF-8, searching for &ldquo;Chinese characters&rdquo; becomes <a href="http://www.google.com/search?q=%E6%B1%89%E5%AD%97" target="_blank" rel="noopener noreferrer">http://www.google.com/search?q=%E6%B1%89%E5%AD%97</a>
+ , while for Baidu&rsquo;s search engine, which uses GB2312, searching for &ldquo;Chinese characters&rdquo; becomes a different URL: <a href="http://www.baidu.com/s?wd=%BA%BA%D7%D6" target="_blank" rel="noopener noreferrer">http://www.baidu.com/s?wd=%BA%BA%D7%D6</a>
  . The two VB code snippets below handle encoding conversion for UTF-8 (UTF8EncodeURI) and GB2312 (GBKEncodeURI), respectively.</p>
 <p>    Private Sub command1_click()<br>
-        Debug.Print (UTF8EncodeURI(&ldquo;汉字&rdquo;))<br>
-        Debug.Print (GBKEncodeURI(&ldquo;汉字&rdquo;))<br>
+Debug.Print (UTF8EncodeURI(&ldquo;Chinese characters&rdquo;))
+Debug.Print (GBKEncodeURI(&ldquo;Chinese characters&rdquo;))
     End Sub</p>
 <p>    Function UTF8EncodeURI(szInput)<br>
         Dim wch, uch, szRet<br>
@@ -185,11 +185,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

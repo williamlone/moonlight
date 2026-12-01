@@ -89,24 +89,24 @@
   </header>
 
   <div class="post-content"><p>Although Google&rsquo;s Blogspot is inaccessible in China, Blogger is still a good choice for English blogs with independent domain names, since there&rsquo;s no need to use a hosted server. Here I&rsquo;ll introduce how to switch from WordPress to Blogger for an English blog with an independent domain name.</p>
-<p><strong>一、URL地址的转换</strong></p>
-<p>Set WordPress&rsquo;s Permalink to a custom structure: /%year%/%monthnum%/%postname%.html. This link structure is the same as Blogger&rsquo;s. At the same time, WordPress needs to have the &ldquo;<a href="https://www.williamlong.org/archives/3022.html" target="_blank" rel="noopener noreferrer">Google Blogger格式地址</a>
+<p><strong>1. Conversion of URL address</strong></p>
+<p>Set WordPress&rsquo;s Permalink to a custom structure: /%year%/%monthnum%/%postname%.html. This link structure is the same as Blogger&rsquo;s. At the same time, WordPress needs to have the &ldquo;<a href="https://www.williamlong.org/archives/3022.html" target="_blank" rel="noopener noreferrer">Google Blogger format address</a>
 &rdquo; plugin installed from the very beginning, so that for an English blog, the post URL addresses can be guaranteed to remain unchanged when switching.</p>
 <p>Set WordPress&rsquo;s category prefix and tag prefix to: search/label. This ensures that the Tags addresses remain unchanged after conversion. This category prefix and tag prefix need to be set from the very beginning of using WordPress.</p>
-<p><strong>二、数据的转换</strong></p>
+<p><strong>2. Data conversion</strong></p>
 <p>There are two methods for data conversion:</p>
-<p><strong>方法一：通过工具转化</strong></p>
+<p><strong>Method 1: Conversion through tools</strong></p>
 <p>Next, log in to the WordPress dashboard, click &ldquo;Tools&rdquo; - &ldquo;Export&rdquo;, and export the posts as XML.</p>
-<p>If there are not many posts and comments, you can go to the <a href="https://wordpress-to-blogger-converter.appspot.com/" target="_blank" rel="noopener noreferrer">这个地址</a>
- converter provided by Google Blog Converters to download and convert files smaller than 1M. If there are many posts, you need to install <a href="https://www.williamlong.org/archives/1696.html" target="_blank" rel="noopener noreferrer">博客搬家工具</a>
+<p>If there are not many posts and comments, you can go to the <a href="https://wordpress-to-blogger-converter.appspot.com/" target="_blank" rel="noopener noreferrer">this address</a>
+ converter provided by Google Blog Converters to download and convert files smaller than 1M. If there are many posts, you need to install <a href="https://www.williamlong.org/archives/1696.html" target="_blank" rel="noopener noreferrer">blog moving tool</a>
  yourself: <a href="http://code.google.com/p/google-blog-converters-appengine/" target="_blank" rel="noopener noreferrer">Google Blog Converters</a>
  to perform the conversion.</p>
 <p>If the exported XML file is larger than 2M, it is best to split it. It is recommended to use WXR File Splitter or a small tool from YO2 called DivXML to split it.</p>
-<p><strong>方法二：通过插件转化</strong></p>
+<p><strong>Method 2: Conversion through plug-ins</strong></p>
 <p>Download and install the &ldquo;<a href="https://wordpress.org/plugins/export-to-blogger/" target="_blank" rel="noopener noreferrer">Export to Blogger</a>
 &rdquo; plugin in the WordPress dashboard. In the plugin, you can export text by category as a Blogger-format XML file.</p>
 <p>Once you have the converted XML file, log in to the Blogger dashboard and use the blog import feature to import this XML file into the system; both posts and comments will be imported.</p>
-<p>After importing, log in to the blog&rsquo;s domain management system and change the blog&rsquo;s domain to CNAME resolution, pointing to ghs.google.com, so that the blog can be published using <a href="https://www.williamlong.org/archives/749.html" target="_blank" rel="noopener noreferrer">Blogger的托管方式</a>
+<p>After importing, log in to the blog&rsquo;s domain management system and change the blog&rsquo;s domain to CNAME resolution, pointing to ghs.google.com, so that the blog can be published using <a href="https://www.williamlong.org/archives/749.html" target="_blank" rel="noopener noreferrer">Blogger&rsquo;s hosting method</a>
 .</p>
 <p>In this way, your English blog can be migrated from WordPress to Blogger. Since English blogs usually do not have Chinese traffic, even if Blogger is inaccessible from within China, it does not matter for an English blog.</p>
 
@@ -159,11 +159,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

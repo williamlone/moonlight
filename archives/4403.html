@@ -96,7 +96,7 @@
 <p>Network protection is mainly based on auditing and control. In addition to auditing and control capabilities, endpoint protection should also include traditional host control capabilities, encryption, and permission control capabilities.Overall, DLP is actually a comprehensive entity, and the ultimate effect it achieves should be intelligent discovery, intelligent encryption, intelligent control, and intelligent auditing. It is also a complete data leakage protection solution.</p>
 <h3 id="composition-of-data-leakage-prevention">Composition of Data Leakage Prevention</h3>
 <p>The following figure illustrates the physical configuration of DLP and the typical locations of different models within an organization. &ldquo;Network DLP&rdquo; products typically reside in the DMZ, while other products reside in the enterprise LAN or data center. Except for &ldquo;endpoint DLP&rdquo; products, all other products are server-based.</p>
-<p><img src="https://static.williamlong.org/upload/4403_1.jpg" alt="数据防泄漏DLP技术深度剖析" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/4403_1.jpg" alt="In-depth analysis of data leakage prevention DLP technology" loading="lazy">
 </p>
 <h3 id="general-technologies-for-data-leakage-prevention">General Technologies for Data Leakage Prevention</h3>
 <p>To prevent data loss, no matter where data is stored, copied, or transmitted, all types of confidential data must be accurately detected. Without accurate detection, data security systems will generate many false positives (identifying messages or files that do not violate policy as violations) and false negatives (failing to identify messages or files that violate policy as violations). False positives consume a great deal of time and resources required for further investigation and resolution of apparent incidents. False negatives conceal security vulnerabilities, leading to data loss, potential financial loss, legal risk, and damage to organizational reputation. Therefore, accurate detection technology is needed as a safeguard.To ensure the highest accuracy, DLP employs three basic detection techniques and three advanced detection techniques.</p>
@@ -121,7 +121,7 @@
 <p>A device filter driver programming technology that can achieve security protection and control for any device on the terminal (USB ports, printers, optical drives, floppy drives, infrared, Bluetooth, and network cards, etc.). It automatically identifies information such as hardware information, user identifiers, storage devices and non-storage devices, and authorized devices and unauthorized devices.</p>
 <h4 id="file-level-intelligent-dynamic-encryption-and-decryption-technology">File-level Intelligent Dynamic Encryption and Decryption Technology</h4>
 <p>A file-level filter driver programming technology that intercepts file system read/write requests in real time to perform dynamic tracking and transparent encryption/decryption of files. Its main advantages: file encryption/decryption is dynamic and transparent, without changing users&rsquo; operating habits; minimal performance impact and high system operating efficiency; it does not change the format or state of the original files, and deployment and internal use are very convenient.</p>
-<p><img src="https://static.williamlong.org/upload/4403_2.jpg" alt="数据防泄漏DLP技术深度剖析" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/4403_2.jpg" alt="In-depth analysis of data leakage prevention DLP technology" loading="lazy">
 </p>
 <p>Its notable features are: mandatory encryption, transparent use, thorough confidentiality, application independence, and flexible scalability. Its development has gone through three stages: single-cache filter driver technology, dual-cache filter driver technology, and <strong>virtual file system technology (LayerFSD)</strong>. Currently, most kernel-level encryption vendors in the commercial market adopt single-cache filter driver technology, a small number of vendors have advanced to dual-cache filter driver technology, while vendors that have advanced to virtual file system technology (LayerFSD) and achieved productization are few and far between.</p>
 <h4 id="network-level-intelligent-dynamic-encryption-and-decryption-technology">Network-level Intelligent Dynamic Encryption and Decryption Technology</h4>
@@ -129,7 +129,7 @@
 <p><img src="https://static.williamlong.org/upload/4403_3.jpg" alt="In-depth Analysis of Data Leakage Prevention (DLP) Technology" loading="lazy">
 </p>
 <h4 id="disk-level-intelligent-dynamic-encryption-and-decryption-technology">Disk-Level Intelligent Dynamic Encryption and Decryption Technology</h4>
-<p>This is a disk-level filter driver programming technology, also known as Full Disk Encryption (FDE). Its core technology operates at the底层 of the operating system and can encrypt and protect all data on the hard drive, including operating system files.</p>
+<p>This is a disk-level filter driver programming technology, also known as Full Disk Encryption (FDE). Its core technology operates at the bottom layer of the operating system and can encrypt and protect all data on the hard drive, including operating system files.</p>
 <p><img src="https://static.williamlong.org/upload/4403_4.jpg" alt="In-depth Analysis of Data Leakage Prevention (DLP) Technology" loading="lazy">
 </p>
 <p>Using a physical sector-level encryption method, it can encrypt all data stored on the hard drive. Unlike file encryption, disk encryption can encrypt any data on the hard drive, including the operating system. Unauthorized users can see neither the contents of files on the hard drive nor the names of any files stored on the disk! File-level encryption generally allows access to information such as the file names and usage times of encrypted files, and may even allow certain content information to be obtained from temporary files and disk swap files. In contrast, disk encryption keeps all data on the hard drive in an encrypted state, so anyone who obtains the encrypted hard drive cannot obtain any information. This is because in an encrypted partition, there is simply no concept of files at all, let alone information such as file names and contents.</p>
@@ -199,11 +199,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

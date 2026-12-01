@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Google上个月moved Https搜索to another domain, encrypted.google.com, and all HTTPS searches are automatically redirected there. Google said this was to make it …">
+  <meta name="description" content="Google last monthmoved Https searchto another domain, encrypted.google.com, and all HTTPS searches are automatically redirected there. Google said this was to …">
   <meta name="author" content="William Long">
   <title>Google&#39;s HTTPS search service hit by DNS contamination | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2263.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Google&#39;s HTTPS search service hit by DNS contamination | Moonlight Blog">
-  <meta property="og:description" content="Google上个月moved Https搜索to another domain, encrypted.google.com, and all HTTPS searches are automatically redirected there. Google said this was to make it …">
+  <meta property="og:description" content="Google last monthmoved Https searchto another domain, encrypted.google.com, and all HTTPS searches are automatically redirected there. Google said this was to …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2263.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,26 +88,26 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Google<a href="https://www.williamlong.org/weibo/archives/466.html" target="_blank" rel="noopener noreferrer">上个月</a>
- moved <a href="https://www.williamlong.org/archives/2186.html" target="_blank" rel="noopener noreferrer">Https搜索</a>
+  <div class="post-content"><p>Google <a href="https://www.williamlong.org/weibo/archives/466.html" target="_blank" rel="noopener noreferrer">last month</a>
+ moved <a href="https://www.williamlong.org/archives/2186.html" target="_blank" rel="noopener noreferrer">Https search</a>
  to another domain, encrypted.google.com, and all HTTPS searches are automatically redirected there. Google said this was to make it easier for American schools and businesses to filter the new domain, but I knew at the time that this domain was in danger.</p>
 <p>Exactly one month later, this day has finally arrived. Although for Chinese users who have not made any settings, Google by default redirects HTTPS searches to Google Hong Kong&rsquo;s HTTP search, trying to avoid Chinese users using HTTPS search, but this day has finally come: Google&rsquo;s HTTPS encrypted search server domain encrypted.google.com has been DNS-poisoned and is inaccessible.</p>
-<p>For articles on determining DNS poisoning, see <a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">参看此文</a>
+<p>For articles on determining DNS poisoning, see <a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">See this article</a>
 . We can determine whether a domain has been poisoned by running this command at the command line: nslookup encrypted.google.com 144.223.234.234. Since 144.223.234.234 does not exist, there should be no response at all. But we got a wrong IP: 93.46.8.89. It is evident that the domain encrypted.google.com has been DNS-poisoned.</p>
 <p><img src="https://static.williamlong.org/upload/2263_1.jpg" alt="Google Https" loading="lazy">
 </p>
 <p>There are three solutions:</p>
 <ol>
 <li>
-<p>Use various <a href="https://www.williamlong.org/archives/1952.html" target="_blank" rel="noopener noreferrer">SSH加密代理</a>
+<p>Use various <a href="https://www.williamlong.org/archives/1952.html" target="_blank" rel="noopener noreferrer">SSH encrypted proxy</a>
  to perform remote DNS resolution within an encrypted proxy, or use a VPN to access the internet.</p>
 </li>
 <li>
 <p>Modify the hosts file. In Windows systems, the hosts file has a higher priority than the DNS server. When the operating system accesses a domain name, it first checks the HOSTS file and then queries the DNS server. You can add the polluted DNS addresses to the hosts file to resolve DNS pollution and DNS hijacking. Currently available IPs for encrypted.google.com include 66.102.7.100, 74.125.43.102, and 74.125.227.4.</p>
 </li>
 <li>
-<p>Handle it through some software programming to directly ignore packets that return fake IP addresses as results, thereby directly solving the DNS pollution problem. Such software can be found in <a href="https://www.williamlong.org/archives/2184.html" target="_blank" rel="noopener noreferrer">这里</a>
- and <a href="http://code.google.com/p/pydnsproxy/" target="_blank" rel="noopener noreferrer">这里</a>
+<p>Handle it through some software programming to directly ignore packets that return fake IP addresses as results, thereby directly solving the DNS pollution problem. Such software can be found in <a href="https://www.williamlong.org/archives/2184.html" target="_blank" rel="noopener noreferrer">here</a>
+ and <a href="http://code.google.com/p/pydnsproxy/" target="_blank" rel="noopener noreferrer">here</a>
 .</p>
 </li>
 </ol>
@@ -162,11 +162,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

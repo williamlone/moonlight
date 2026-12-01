@@ -91,66 +91,66 @@
   <div class="post-content"><p><a href="https://www.williamlong.org/archives/2735.html" target="_blank" rel="noopener noreferrer">ifttt</a>
 , is a newly emerging online service platform that determines whether to execute the next command based on conditions from various other platforms. IFTTT is based on conditional triggers for tasks, similar to a programming language, allowing users to design small programs according to the workflows they create so that web services can respond to certain behaviors.</p>
 <p>IFTTT is a creative application, but my friends and I must pay attention to the risks hidden behind it.</p>
-<p><img src="https://static.williamlong.org/upload/2743_1.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_1.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
-<p><strong>一、什么是 ifttt</strong></p>
-<p><img src="https://static.williamlong.org/upload/2743_2.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><strong>1. What is ifttt</strong></p>
+<p><img src="https://static.williamlong.org/upload/2743_2.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <p>If this, then that. &ldquo;this&rdquo; is called a trigger, and &ldquo;that&rdquo; is called an action. Each &ldquo;if this then that&rdquo; is called a task.</p>
-<p>IFTTT can enable collaboration among multiple internet applications. (For more information about IFTTT, please visit <a href="http://ifttt.com" target="_blank" rel="noopener noreferrer">其网站</a>
+<p>IFTTT can enable collaboration among multiple internet applications. (For more information about IFTTT, please visit <a href="http://ifttt.com" target="_blank" rel="noopener noreferrer">its website</a>
  or Google.)</p>
 <p>To implement IFTTT&rsquo;s functionality, IFTTT must obtain authorization.</p>
-<p><strong>二、什么是授权</strong></p>
+<p><strong>2. What is authorization</strong></p>
 <p>Authorization here refers to allowing an authorized third-party application to gain certain access permissions to your other applications.</p>
 <p>For example, authorizing IFTTT to access Gmail: the third party is IFTTT, and the other application being authorized for access is Gmail.</p>
 <p>There are mainly 2 ways to authorize: direct authorization and OAuth authorization.</p>
-<p><strong>1、什么是直接授权</strong></p>
+<p><strong>1. What is direct authorization</strong></p>
 <p>Direct authorization means directly providing your username and password to the third party.</p>
 <p>Take eBuddy as an example: to use Gtalk, etc. on eBuddy, you must directly enter your username and password on eBuddy.</p>
-<p><img src="https://static.williamlong.org/upload/2743_3.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_3.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <p>The drawback of this method is obvious: the third party obtains the username and password at the same time as authorization.</p>
-<p><strong>2、什么是 OAuth 授权</strong></p>
+<p><strong>2. What is OAuth authorization</strong></p>
 <p>OAuth authorization avoids the flaw of providing the password to the third party.</p>
 <p>Taking Stack Overflow as an example, the OAuth authorization steps are as follows:</p>
 <ol>
 <li>The user chooses to log in with a Google account.</li>
 </ol>
-<p><img src="https://static.williamlong.org/upload/2743_4.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_4.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <ol start="2">
 <li>The user provides their username and password to Google to log in to their Google account. If already logged in, this step is automatically skipped.</li>
 </ol>
-<p><img src="https://static.williamlong.org/upload/2743_5.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_5.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <ol start="3">
 <li>The user reviews and accepts the authorization.</li>
 </ol>
-<p><img src="https://static.williamlong.org/upload/2743_6.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_6.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <ol start="4">
 <li>Login successful.</li>
 </ol>
-<p><img src="https://static.williamlong.org/upload/2743_7.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_7.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
-<p><strong>3、OAuth 不是银弹</strong></p>
+<p><strong>3. OAuth is not a silver bullet</strong></p>
 <p>OAuth authorization is completed within the original application, so the third-party application does not obtain the password; however, the third-party application still effectively obtains all the permissions granted. If the third-party application is compromised, the attacker will also obtain the same permissions.</p>
-<p><strong>三、ifttt要求极其巨大的权限</strong></p>
+<p><strong>3. ifttt requires extremely huge permissions</strong></p>
 <p>By way of comparison, Stack Overflow only asks for the email address of your Google account.</p>
-<p><img src="https://static.williamlong.org/upload/2743_8.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_8.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <p>In fact, this is almost the minimum permission that OAuth login can request. Because in any case, to distinguish you from other users logging in with Google accounts, it must obtain the unique identifier of your Google account, namely the email address. If Stack Overflow were compromised, the only thing an attacker could obtain would be a large number of valid email addresses (which could be used to send spam, but nothing more).</p>
 <p>ifttt requests access to Gmail. (Judging from the functions ifttt can implement, this permission is actually full access, including but not limited to sending/receiving/deleting emails, accessing/modifying contacts, etc.) Google has also made more cautious recommendations, but for non-professionals they are still too understated.</p>
-<p><img src="https://static.williamlong.org/upload/2743_9.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_9.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <p>ifttt&rsquo;s Facebook authorization can more intuitively show how extensive the permissions ifttt requests are.</p>
-<p><img src="https://static.williamlong.org/upload/2743_10.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_10.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <p>That is to say, in order to implement Gmail-related Tasks, ifttt must obtain full access to Gmail. This means that if ifttt is unfortunately compromised, my Gmail account will be compromised at the same time. This means I must transfer the security of my Gmail account from the impregnable Google to ifttt.</p>
 <p>Even more frightening is that, in order for ifttt to work collaboratively, I must hand over a large number of my online accounts, including Facebook, Twitter, and LinkedIn, to ifttt.</p>
 <p>The eggs are now all in the same basket, and this basket is not necessarily sturdy.</p>
 <p>I conclude with the paragraph in ifttt&rsquo;s user agreement regarding its own liability.</p>
-<p><img src="https://static.williamlong.org/upload/2743_11.jpg" alt="使用ifttt背后的巨大风险" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2743_11.jpg" alt="The huge risks behind using ifttt" loading="lazy">
 </p>
 <p>Source: <a href="http://gplus.to/identity" target="_blank" rel="noopener noreferrer">Dante Jiang</a>
 Submission</p>
@@ -204,11 +204,13 @@ Submission</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -89,27 +89,27 @@
   </header>
 
   <div class="post-content"><p>As is well known, due to a new mechanism introduced in iOS 5, the system automatically clears cache files or temporary directory contents when the device runs low on storage space, forcing developers to minimize the data stored by their apps.</p>
-<p>In iOS 5, apps that involve offline work and require local storage all face the same problem. Many Apple fans are avid users of such apps, especially in places without Wi-Fi networks (subways, airplanes). If one day you install some large apps or sync a large number of books and music, the system&rsquo;s automatic clearing mechanism gets activated, and the ensuing problem is that when you want to pass the time on the subway or on a plane, you suddenly find that some of the offline data you previously downloaded is gone. (If you&rsquo;re still unclear about this, you can take a look at <a href="https://www.williamlong.org/archives/2865.html" target="_blank" rel="noopener noreferrer">这篇文章</a>
+<p>In iOS 5, apps that involve offline work and require local storage all face the same problem. Many Apple fans are avid users of such apps, especially in places without Wi-Fi networks (subways, airplanes). If one day you install some large apps or sync a large number of books and music, the system&rsquo;s automatic clearing mechanism gets activated, and the ensuing problem is that when you want to pass the time on the subway or on a plane, you suddenly find that some of the offline data you previously downloaded is gone. (If you&rsquo;re still unclear about this, you can take a look at <a href="https://www.williamlong.org/archives/2865.html" target="_blank" rel="noopener noreferrer">this article</a>
 .)</p>
 <p>Apple&rsquo;s original intent in designing this mechanism was to protect a good user experience, but now it seems that Apple&rsquo;s designers haven&rsquo;t thought it through completely (or perhaps users and developers simply can&rsquo;t accept this &ldquo;radical&rdquo; approach for the time being).</p>
 <p>As a developer, it is no longer possible to get Apple to provide another folder for storing offline downloaded data, but if enough developers make it clear to Apple that they really do need such a folder to store certain data, I think this inappropriate situation may improve in future versions.</p>
-<p><img src="https://static.williamlong.org/upload/2867_1.jpg" alt="开发者应对iOS 5限制本地存储的非官方指南" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2867_1.jpg" alt="Unofficial guide for developers dealing with iOS 5 local storage restrictions" loading="lazy">
 </p>
 <h3 id="what-should-developers-do">What should developers do?</h3>
-<p><strong>如果 APP 目前是把文件存储在 Documents 文件夹</strong></p>
+<p><strong>If the APP currently stores files in the Documents folder</strong></p>
 <p>Running it in iOS 5 now will not cause any problems, except that users may complain that iCloud is backing up too much data, wasting time and storage space.</p>
 <p>But when your app is updated next time, it will likely be rejected by the Apple App Review team on the grounds that too much data is stored in the Documents folder, which will definitely be a headache for you.</p>
-<p><strong>如果 APP 目前已经(或打算)把文件存储在 Caches 目录</strong></p>
+<p><strong>If the APP currently has (or plans to) store files in the Caches directory</strong></p>
 <p>Please make sure your app can gracefully handle the disappearance of any files stored in the Caches directory. One way to solve this problem is to create a list of URLs (Uniform Resource Locators) for the files your app stores in the Caches directory.</p>
 <p>Obviously, developers should store this list file in a different, more persistent location. You can check at app launch whether the files in the list are still there. If any files are found to be missing, you can pop up a prompt to inform the user of this situation and then ask whether to re-download. Of course, if the device is offline, any of your apologies and explanations will be regarded as idiotic behavior.</p>
 <p>Consider that the actual situation may be more complex—for example, sometimes only part of the data is still valid, and you need to decide how and how many prompts to display.</p>
-<p><strong>迁移现有的数据</strong></p>
+<p><strong>Migrate existing data</strong></p>
 <p>If you plan to update your app and store data in the Caches directory to comply with Apple&rsquo;s new iOS 5/iCloud rules, you may need to migrate files originally stored in the Documents directory to the Caches directory. To be sure, Apple&rsquo;s app review team will not test this, because they will not have your old version of the app with data stored, so choosing to migrate data may be the right choice.</p>
 <p>Remember not to do a large amount of data migration work on the main thread when the app starts, because this may attract the attention of the &ldquo;launch time watchdog&rdquo; and be terminated by it.</p>
-<p><strong>提早警告用户</strong></p>
+<p><strong>Warn users early</strong></p>
 <p>When the app is running, you can warn users that their device storage space is insufficient. This warning will not change the fate of files being cleared, but at least it can let more people know about the existence of this problem, thereby drawing Apple&rsquo;s attention.</p>
-<p><strong>让苹果知道这是个大问题</strong></p>
-<p>Complain to the relevant Apple personnel <a href="http://developer.apple.com/bugreporter/" target="_blank" rel="noopener noreferrer">提交漏洞报告</a>
+<p><strong>Let Apple know this is a big problem</strong></p>
+<p>Complain to the relevant Apple personnel <a href="http://developer.apple.com/bugreporter/" target="_blank" rel="noopener noreferrer">submit bug report</a>
 , or go crazy complaining on Twitter, Weibo, and blogs, or protest with signs at the entrance of the Taobao company like Chinese online store owners, or even learn from the Wall Street incident approach (not recommended).</p>
 <h3 id="what-should-users-do">What should users do?</h3>
 <p>Until now, apps that store large amounts of data have been a big hassle when backing up, because the iTunes backup process has to run for a long time, especially when we really have that much useful data to back up.</p>
@@ -117,7 +117,7 @@
 <p><code>*iCloud &gt; Storage &amp; Backup &gt; Manage Storage &gt; Backups*</code></p>
 <p>By entering the settings interface according to the path above, you can turn each app&rsquo;s iCloud backup on or off. Not every user will know that such a settings feature exists, so it can be explained in the program&rsquo;s help documentation and support emails, or, using the old method, a nice pop-up prompt can be displayed to inform users of all this. Of course, this seems like something Apple should do.</p>
 <p>Finally, I would like to say that most of the new mechanisms Apple has introduced are always intended to improve the user experience, but the new mechanism that restricts local storage may have its shortcomings for some users and developers. This article is only an unofficial guide to dealing with iOS 5&rsquo;s local storage restrictions, and I hope it does not offer any harmful advice. It is for reference only.</p>
-<p>Original author: Our4.org, <a href="http://our4.org/276.html" target="_blank" rel="noopener noreferrer">原文链接</a>
+<p>Original author: Our4.org, <a href="http://our4.org/276.html" target="_blank" rel="noopener noreferrer">original link</a>
 .</p>
 
   </div>
@@ -169,11 +169,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

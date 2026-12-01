@@ -84,7 +84,7 @@
       <span aria-hidden="true">·</span>
       <time datetime="2011-10-28">October 28, 2011</time>
       <span aria-hidden="true">·</span>
-      5 min read
+      6 min read
     </p>
   </header>
 
@@ -98,23 +98,23 @@
 <li>What exactly do iTunes and iCloud back up</li>
 <li>iOS 5 behavior changes</li>
 </ol>
-<p><img src="https://static.williamlong.org/upload/2865_1.jpg" alt="苹果iOS 5限制应用本地存储问题" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2865_1.jpg" alt="Apple iOS 5 restricts application local storage problem" loading="lazy">
 </p>
-<p><strong>下面我们来分开讨论以上5个问题：</strong></p>
+<p><strong>Let’s discuss the above 5 issues separately:</strong></p>
 <h3 id="1-the-semantic-issue-of-cache-and-temporary-folders">1. The semantic issue of cache and temporary folders</h3>
 <p>Although the temporary folder used by Apple apps is not the same folder as /tmp under the root directory, developers should not assume there is any significant difference between them. They are both temporary folders, so their nature is the same. If you have an OS X, Unix, or Linux background, you should understand that Apple is under no obligation to guarantee users how long cache and temporary files can actually be kept.</p>
 <p>Even if you have never heard before that the contents of temporary folders and cache folders will be deleted by the system, that does not mean the situation will improve in the future, especially since Apple has already stated this in its documentation.</p>
 <h3 id="2-changes-to-apples-related-documentation">2. Changes to Apple&rsquo;s related documentation</h3>
-<p>By June 29, 2011 at the latest, before iOS was released, the portion of Apple&rsquo;s documentation (<a href="http://web.archive.org/web/20110629144332/http://developer.apple.com/library/ios/#/web/20110624121454/http://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/RuntimeEnvironment/RuntimeEnvironment.html" target="_blank" rel="noopener noreferrer">web.archive.org存档</a>
+<p>By June 29, 2011 at the latest, before iOS was released, the portion of Apple&rsquo;s documentation (<a href="http://web.archive.org/web/20110629144332/http://developer.apple.com/library/ios/#/web/20110624121454/http://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/RuntimeEnvironment/RuntimeEnvironment.html" target="_blank" rel="noopener noreferrer">web.archive.orgarchive</a>
 , blocked) concerning &lt;Application_Home&gt;/Documents read as follows:</p>
 <p><code>*Use this directory to store user documents and application data files.*</code></p>
-<p><code>*使用这个文件夹来存储用户文件和应用数据文件。*</code></p>
+<p><code>*Use this folder to store user files and application data files. *</code></p>
 <p>This explanation is quite easy to understand, and it clearly explains why developers are unhappy with the changes to the file directory rules in iOS 5.</p>
 <p>Regarding &lt;Application_Home&gt;/Library/Caches, it reads as follows:</p>
 <p><code>*Use this directory to write any application-specific support files that you want to persist between launches of the application or during application updates. Your application is generally responsible for adding and removing these files. It should also be able to re-create these files as needed because iTunes removes them during a full restoration of the device.*</code></p>
-<p><code>*使用这个文件夹来写应用在运行期间和更新期间需要用到的任何文件。你的应用必须负责好添加和删除这些文件。而且这些文件应该是可以被重建的，因为 iTunes 会在还原设备备份的时候删除这些文件。*</code></p>
+<p><code>*Use this folder to write any files that the application needs during runtime and updates. Your application must be responsible for adding and removing these files. And these files should be rebuildable, as iTunes deletes them when restoring the device's backup. *</code></p>
 <p>The wording in this explanation is, admittedly, rather vague. When I read it, my first impression was that Apple had implemented some fundamental changes in iOS 5 that contradict this clause. But looked at from another angle, through ”generally” and “able to re-create”These words make it quite clear that Apple is essentially warning developers about how the system will treat these files.</p>
-<p><a href="http://developer.apple.com/icloud/documentation/data-storage/" target="_blank" rel="noopener noreferrer">iCloud 数据存储准则</a>
+<p><a href="http://developer.apple.com/icloud/documentation/data-storage/" target="_blank" rel="noopener noreferrer">iCloud Data Storage Guidelines</a>
  (login required to view) explains it this way:</p>
 <p>`*To ensure that backups are as efficient as possible, be sure to store your app’s data according to the following guidelines:</p>
 <ol>
@@ -125,12 +125,18 @@
 <p>Data that can be downloaded again or regenerated should be stored in the &lt;Application_Home&gt;/Library/Caches directory. Examples of files you should put in the Caches directory include database cache files and downloadable content, such as that used by magazine, newspaper, and map applications.</p>
 </li>
 <li>
-<p>Data that is used only temporarily should be stored in the &lt;Application_Home&gt;/tmp directory. Although these files are not backed up to iCloud, remember to delete those files when you are done with them so that they do not continue to consume space on the user’s device.*``*译者：为了保证数据备份的可能性和有效性，请确保你的应用数据符合以下规则：</p>
+<p>Data that is used only temporarily should be stored in the &lt;Application_Home&gt;/tmp directory. Although these files are not backed up to iCloud, remember to delete those files when you are done with them so that they do not continue to consume space on the user’s device.*``*Translator: To ensure the possibility and effectiveness of data backup, please ensure that your application data complies with the following rules:</p>
+</li>
+<li>
+<p>Only user-generated files, other data and files that cannot be recreated by other programs should be saved under the &lt;Application_Home&gt;/Documents directory and will be automatically backed up through iCloud.</p>
+</li>
+<li>
+<p>Data that can be re-downloaded or regenerated should be saved in the &lt;Application_Home&gt;/Library/Caches directory. For example, database cache files and downloadable content used by magazines, news, and map applications should be saved to this folder.</p>
+</li>
+<li>
+<p>Data for temporary use should be saved to the &lt;Application_Home&gt;/tmp folder. Although iCloud will not back up these files, be sure to delete them at any time after the application has finished using them to avoid taking up space on the user&rsquo;s device. *` If we temporarily forget the fact that the sole purpose of many news, magazines, and map apps is to display offline content, the above terms are still quite clear and meaningful.</p>
 </li>
 </ol>
-<p>1.只有用户生成的文件、其他数据及其他程序不能重新创建的文件，应该保存在&lt;Application_Home&gt;/Documents 目录下面，并将通过iCloud自动备份。</p>
-<p>2.可以重新下载或者重新生成的数据应该保存在 &lt;Application_Home&gt;/Library/Caches 目录下面。举个例子，比如杂志、新闻、地图应用使用的数据库缓存文件和可下载内容应该保存到这个文件夹。</p>
-<p>3.只是临时使用的数据应该保存到 &lt;Application_Home&gt;/tmp 文件夹。尽管 iCloud 不会备份这些文件，但在应用在使用完这些数据之后要注意随时删除，避免占用用户设备的空间。*` If we temporarily forget the fact that the sole purpose of many news, magazine, and map apps is to display offline content, the above terms are still quite clear and meaningful.</p>
 <h3 id="3-app-review-rejections">3. App review rejections</h3>
 <p>Recently, developers have repeatedly reported that apps storing &ldquo;any/some/much&rdquo; data in the Documents folder have been rejected by Apple&rsquo;s app review team. But some developers have successfully explained to the app review team the principles behind how their apps store files, and demonstrated that their apps fully comply with the development rules.</p>
 <p>Now it seems that Apple&rsquo;s app review team is not entirely sure which data stored in which folders is user-generated and which data can be re-downloaded and regenerated.</p>
@@ -151,9 +157,9 @@
 <li>Files that are safe to delete</li>
 </ul>
 <p>Obviously, it is now impossible for iOS 5.0 to give developers a folder for storing files, but if enough developers tell Apple that they really need such a folder to store some data, I think improvements may appear in future versions.</p>
-<p>Advice for developers: hurry up and file a bug report with Apple<a href="http://developer.apple.com/bugreporter/" target="_blank" rel="noopener noreferrer">提交漏洞报告</a>
+<p>Advice for developers: hurry up and file a bug report with Apple<a href="http://developer.apple.com/bugreporter/" target="_blank" rel="noopener noreferrer">submit vulnerability report</a>
 !</p>
-<p>Original author: Our4.org, <a href="http://our4.org/252.html" target="_blank" rel="noopener noreferrer">原文链接</a>
+<p>Original author: Our4.org, <a href="http://our4.org/252.html" target="_blank" rel="noopener noreferrer">original link</a>
 .</p>
 
   </div>
@@ -205,11 +211,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

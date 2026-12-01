@@ -322,7 +322,7 @@ End Function</p>
 Public Function IsPlaying() As Boolean<br>
 Dim sl As String * 255<br>
 mciSendString &ldquo;status NOWMUSIC mode&rdquo;, sl, Len(sl), 0<br>
-If Left(sl, 7) = &ldquo;playing&rdquo; Or Left(sl, 2) = &ldquo;播放&quot;Then<br>
+If Left(sl, 7) = &ldquo;playing&rdquo; Or Left(sl, 2) = &ldquo;playing&quot;Then
 IsPlaying = True<br>
 Else<br>
 IsPlaying = False<br>

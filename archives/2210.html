@@ -89,7 +89,7 @@
   </header>
 
   <div class="post-content"><p>For various reasons, when accessing the Internet in China, it is inevitable to deal with HTTP proxy servers. HTTP proxy servers are divided into encrypted proxy servers and ordinary proxy servers. If we can access websites that were previously inaccessible after running certain software on our own computers, then it is very likely an encrypted proxy; if we directly set a proxy server in the browser without running any software, then this type of proxy server is an ordinary proxy. Generally speaking, if the encrypted proxy software has no problems, the security of an encrypted proxy is better than that of an ordinary proxy. Here, this article mainly discusses the security of ordinary proxies.</p>
-<p><strong>1、HTTP代理协议简介</strong></p>
+<p><strong>1. Introduction to HTTP proxy protocol</strong></p>
 <p>The browser and the HTTP proxy server communicate through the HTTP proxy protocol. If we do not use an encrypted proxy running on our own computer, but instead directly set the address of a proxy server on the Internet in the browser, then the communication between the browser and the proxy server will be sent to the Internet. Common requests made to proxy servers include GET, POST, and CONNECT, which are introduced separately below:</p>
 <p>1.1. GET</p>
 <p>If we access a webpage of a website using the http protocol through a proxy server, then the browser will send a GET request to the HTTP proxy server.For example, when we access <a href="http://www.microsoft.com/" target="_blank" rel="noopener noreferrer">http://www.microsoft.com/</a>
@@ -138,7 +138,7 @@
 <p>The browser then begins sending encrypted data to the proxy server, using the SSL certificate of mail.google.com.The proxy server returns the encrypted data from mail.google.com to the browser exactly as it is.</p>
 <p>If no proxy server is used, the browser connects directly to mail.google.com:443 and then begins sending and receiving encrypted data.</p>
 <p>As we can see, after using an HTTP proxy server, the content transmitted via the HTTPS protocol remains end-to-end encrypted, and HTTPS still preserves the property that the transmitted content cannot be seen by any device responsible for transmitting the data (including the proxy server). Whether or not a proxy server is used makes no difference to the security of the HTTPS protocol.</p>
-<p><strong>2、深入讨论</strong></p>
+<p><strong>2. In-depth discussion</strong></p>
 <p>Q: As we can see, after using a proxy server, the domain names of the websites to be accessed (including HTTPS ones) are sent to the proxy server. Thus, if the network is under surveillance, it can be known which websites we are visiting (though HTTPS monitoring cannot see the transmitted content, only that we visited the site). Does this reduce security?<br>
 A: If our network is under surveillance and all network packets are recorded, then without a proxy server, the browser will still first send a DNS request to resolve the domain name to its corresponding IP, and after obtaining the IP, will send a TCP connection request to the website to be accessed. Monitoring network packets can likewise reveal which websites we are visiting.</p>
 <p>Q: Some proxy server products claim to be able to record the content transmitted over HTTPS. How do they do that?<br>
@@ -146,10 +146,10 @@ A: They use SSL hijacking. These proxy server products invariably require the in
 <p>Q: If we originally could not access a certain website, but after using a proxy server we can access it, and this website uses the HTTP protocol, then all actions in accessing this website will be recorded within the monitored network environment, right?<br>
 A: Yes. Because the proxy server does not change the security of the HTTP protocol, all content transmitted in plaintext can be recorded by the monitoring system. Therefore, when we use a proxy server to submit important information (such as usernames and passwords), we should choose the HTTPS protocol, and when entering usernames and passwords, we need to check whether the browser&rsquo;s address bar starts with https.</p>
 <p>Q: After using a proxy server, the path through which network packets travel is different from when no proxy server is used. What impact does this have on security?<br>
-A: This depends on every node along the path traversed before and after using the proxy server.Even without a proxy server, surfing the Internet in China still faces various <a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">人为网络故障</a>
+A: This depends on every node along the path traversed before and after using the proxy server. Even without a proxy server, surfing the Internet in China still faces various <a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">man-made network failures</a>
 . When using a proxy server, because the route taken is different, you may still have to face these man-made network failures, or you may no longer have to face them (if the proxy server itself specifically solves these failures).</p>
-<p><strong>3、总结</strong></p>
-<p>In summary, the security of using a remote HTTP proxy server is basically no different from not using a proxy server. The man-made network failures we face may still exist after using a proxy server, or they may decrease or even disappear. If someone in China provides a proxy server that solves man-made network failures for people who do not know how to use or cannot use encrypted proxy software, then, combining &ldquo;<a href="https://www.williamlong.org/archives/2057.html" target="_blank" rel="noopener noreferrer">如何使用代理服务器</a>
+<p><strong>3. Summary</strong></p>
+<p>In summary, the security of using a remote HTTP proxy server is basically no different from not using a proxy server. The man-made network failures we face may still exist after using a proxy server, or they may decrease or even disappear. If someone in China provides a proxy server that solves man-made network failures for people who do not know how to use or cannot use encrypted proxy software, then, combining &ldquo;<a href="https://www.williamlong.org/archives/2057.html" target="_blank" rel="noopener noreferrer">How to use a proxy server</a>
 &rdquo; and <a href="http://autoproxy.org/" target="_blank" rel="noopener noreferrer">AutoProxy</a>
 , the era of universal proxying may well arrive.</p>
 <p>Source: reader submission, author: Ying, author Twitter: @davidsky2012, author Google Reader:<code>https://www.google.com/reader/shared/lehui99</code></p>
@@ -203,11 +203,13 @@ A: This depends on every node along the path traversed before and after using th
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

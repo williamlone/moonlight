@@ -84,36 +84,36 @@
       <span aria-hidden="true">·</span>
       <time datetime="2010-04-20">April 20, 2010</time>
       <span aria-hidden="true">·</span>
-      15 min read
+      16 min read
     </p>
   </header>
 
   <div class="post-content"><p>Currently, there are many microblogging services in China, and many of them provide <a href="https://www.williamlong.org/archives/2144.html" target="_blank" rel="noopener noreferrer">Open API</a>
 . However, the APIs offered by many microblogs differ more or less from Twitter&rsquo;s API, and their calling formats are not entirely the same.</p>
 <p>I suggest that all microblogging systems offering APIs unify their APIs into Twitter&rsquo;s API calling format. For example, the API format of the currently influential open-source microblogging system StatusNet (Laconica) is fully compatible with Twitter. Such API unification benefits both developers and users greatly. For developers, an application built for one microblog can be quickly ported to another, saving development time. For users, they can customize client applications, and by simply changing the API address, they can use the same application to access different microblogs. For example, many people currently use StatusNet clients to access Twitter, which is very convenient.</p>
-<p>What exactly is Twitter&rsquo;s API format? Based on <a href="http://apiwiki.twitter.com/Twitter-API-Documentation" target="_blank" rel="noopener noreferrer">Twitter API文档</a>
+<p>What exactly is Twitter&rsquo;s API format? Based on <a href="http://apiwiki.twitter.com/Twitter-API-Documentation" target="_blank" rel="noopener noreferrer">Twitter API Document</a>
  and the documentation of Sina Weibo&rsquo;s open platform, a Chinese translation of the Twitter API documentation is provided here for developers&rsquo; reference.</p>
 <p><img src="https://static.williamlong.org/upload/2152_1.jpg" alt="Twitter" loading="lazy">
 </p>
 <h1 id="twitter-open-api-documentation">Twitter Open API Documentation</h1>
 <p>Twitter exposes some application interfaces via its API. This document introduces the interfaces currently open on Twitter, providing technical and documentation services for developers who wish to build tools or applications that extend Twitter&rsquo;s services.</p>
-<p><strong>认证</strong></p>
+<p><strong>Certification</strong></p>
 <p>Except for some APIs (such as the public timeline), all API methods require user authentication, and all responses are relative to the authenticated user. For example, attempting to retrieve information for a user who is set to private and is not your friend will return a failure status.</p>
 <p>Twitter currently supports only the HTTP Basic Authentication authentication mechanism. When using HTTP Basic Authentication, please use the &ldquo;username&rdquo; you registered with Twitter as the &ldquo;username&rdquo; portion of the Session or Cookie.</p>
-<p><strong>多状态[RESTFull]结果传输</strong></p>
+<p><strong>Multi-state [RESTFul] result transfer</strong></p>
 <p>The Twitter API strives to return data in the specific format requested by each user. You will find an important convenience in the APIs we provide: by simply changing the file extension in the URI, you can obtain the format of the returned result you want. This document explains which formats are available for each method.</p>
 <p>Twitter currently supports the following four data return formats: XML, JSON, RSS, and Atom. You can specify different return results using different request methods for each request.</p>
-<p><strong>参数</strong></p>
+<p><strong>Parameters</strong></p>
 <p>Some APIs accept optional and required parameters. When parameters are available, we will mention them in the documentation that follows. Note: When transmitting complex strings, be sure to first encode the string in UTF-8 format, and then perform URL encoding ( Encode ) once more.</p>
-<p><strong>HTTP****请求</strong></p>
+<p><strong>HTTP</strong>** request**</p>
 <p>Unless otherwise specified, Twitter&rsquo;s open API is invoked via HTTP GET, and the POST method is used when information needs to be submitted or private messages need to be transmitted.</p>
 <p>The following explains the composition of the information format returned by the API. Some APIs will return information related to the &ldquo;content&rdquo; requested by the user, while others will return information related to the &ldquo;HTTP header information&rdquo; sent by the client. For example, most methods that support the since parameter are likewise interested in the If-Modified-Since HTTP header. Note that when certain behaviors can be controlled both through parameters and through HTTP headers, values set via parameters take precedence.</p>
 <p>When a request returns data, the encoding of the returned data is uniformly UTF-8, and we will encode some external symbols as HTML entities (&amp;#number; or &amp;text) format.</p>
-<p><strong>限制</strong></p>
+<p><strong>restrictions</strong></p>
 <p>Each client is allowed a maximum of 150 requests per hour.</p>
-<p><strong>HTTP****状态码</strong></p>
+<p><strong>HTTP****Status Code</strong></p>
 <p>The Twitter API returns an appropriate HTTP status for each request. For example, when requesting information for a nonexistent user, the API returns 404 Not Found; when a request has not been authenticated and authorized, the API returns 401 Not Authorized status.  </p>
-<p><strong>使用API****的简便方法</strong></p>
+<p><strong>Easy way to use API</strong>****</p>
 <p>If your system has curl installed, you already have a very powerful tool for using the microblogging API. Below is an example of using curl, which is very simple: </p>
 <p>Accessing public_timeline without authorization: curl <a href="http://api.twitter.com/statuses/public" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/public</a>
 _timeline.xml</p>
@@ -121,19 +121,20 @@ _timeline.xml</p>
 _timeline.xml</p>
 <p>Getting only header information: curl &ndash;head email:password <a href="http://api.twitter.com/statuses/friends" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends</a>
 _timeline.json</p>
-<p><strong>用户状态相关方法</strong></p>
+<p><strong>User status related methods</strong></p>
 <p><strong>statuses/public_timeline</strong></p>
 <p>Returns the most recent 20 messages from users who have not set their account to private (must have a custom user avatar); this method does not require authentication.</p>
-<p>**访问地址：**<a href="http://api.twitter.com/statuses/public" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/public</a>
+<p>**Access address:**<a href="http://api.twitter.com/statuses/public" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/public</a>
 _timeline.format</p>
-<p>**支持格式(format)****：**xml, json, rss, atom</p>
-<p><strong>参数列表：</strong></p>
+<p><strong>Supported formats</strong>**: **xml, json, rss, atom</p>
+<p><strong>Parameter list:</strong></p>
 <p>None.</p>
 <p><strong>statuses/friends_timeline</strong></p>
 <p>Returns the latest 20 messages updated by authenticated users and their friends within the last 24 hours.</p>
-<p><strong>访问地址</strong>:http://api.twitter.com/statuses/friends_timeline.format</p>
-<p><strong>支持格式</strong> ( format ): xml, json, rss, atom</p>
-<p><strong>参数列表：</strong></p>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/statuses/friends" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends</a>
+_timeline.format</p>
+<p><strong>Supported formats</strong> (format): xml, json, rss, atom</p>
+<p><strong>Parameter list:</strong></p>
 <p>since_id: optional parameter (message ID). Returns only messages with an ID greater than since_id (posted later than since_id).</p>
 <p>Example: <a href="http://api.twitter.com/statuses/friends" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends</a>
 _timeline.xml?since_id=12345</p>
@@ -148,10 +149,10 @@ _timeline.xml?count=5</p>
 _timeline.xml?page=3</p>
 <p><strong>statuses/user_timeline</strong></p>
 <p>Returns the 20 most recent statuses updated within the last 24 hours by the authenticating user; likewise, the given userIdOrName parameter can be used to request the most recent status updates of other users. This API can be used without authentication.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/statuses/user" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/user</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/statuses/user" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/user</a>
 _timeline.format</p>
-<p><strong>支持格式</strong>  (format): xml, json, rss, atom</p>
-<p><strong>参数列表</strong>:</p>
+<p><strong>Supported formats</strong> (format): xml, json, rss, atom</p>
+<p><strong>Parameter list</strong>:</p>
 <p>id: Optional parameter. Returns Weibo information based on the specified user UID or Weibo nickname.</p>
 <p>Example: <a href="http://api.twitter.com/statuses/user" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/user</a>
 _timeline/12345.xml</p>
@@ -175,9 +176,10 @@ _timeline.xml?count=200</p>
 _timeline.xml?page=3</p>
 <p><strong>statuses/mentions</strong></p>
 <p>Displays the 20 most recent reply messages to the user (message prefix is @username). This API is only available to authenticated users; requesting the list of received reply messages of other users is prohibited, regardless of whether those users have set their account to private or not.</p>
-<p><strong>访问地址</strong>:http://api.twitter.com/statuses/replies.format</p>
-<p><strong>支持格式</strong> (format): xml, json, rss, atom</p>
-<p><strong>参数列表</strong>:</p>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/statuses/replies.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/replies.format</a>
+</p>
+<p><strong>Supported formats</strong> (format): xml, json, rss, atom</p>
+<p><strong>Parameter list</strong>:</p>
 <p>since_id. Optional parameter. Returns mentions with an ID greater than the value since_id (later than the since_id time).</p>
 <p>Example: <a href="http://api.twitter.com/statuses/mentions.xml?since" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/mentions.xml?since</a>
 _id=12345</p>
@@ -190,48 +192,48 @@ _id=54321</p>
 <p>page. Optional parameter. The page number of the returned results. Note: There is a pagination limit.</p>
 <p>Example: <a href="http://api.twitter.com/statuses/mentions.xml?page=3" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/mentions.xml?page=3</a>
 </p>
-<p><strong>用户消息相关方法</strong></p>
+<p><strong>User message related methods</strong></p>
 <p><strong>statuses/show</strong></p>
 <p>Returns a single message with the specified Id, and the returned information includes the author&rsquo;s information.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/statuses/show/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/show/id.format</a>
-或者</p>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/statuses/show/id.format%E6%88%96%E8%80%85" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/show/id.format%E6%88%96%E8%80%85</a>
+</p>
 <p><a href="http://api.twitter.com/statuses/show.format?id=%7bid%7d" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/show.format?id={id}</a>
 </p>
-<p><strong>支持格式</strong>  ( format ): xml, json</p>
-<p><strong>参数列表:</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>id. Required parameter (message ID). To retrieve the ID of a published message; if the ID does not exist, an empty value is returned.</p>
 <p>Example: <a href="http://api.twitter.com/statuses/show/142277.xml" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/show/142277.xml</a>
 </p>
 <p><strong>statuses/update</strong></p>
 <p>Update the message of an authenticated user. The content parameter must be included, and the request must be made via POST. On success, the current message is returned in the specified format.</p>
-<p>**访问地址：**<a href="http://api.twitter.com/statuses/update.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/update.format</a>
+<p>**Access address:**<a href="http://api.twitter.com/statuses/update.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/update.format</a>
 </p>
-<p><strong>支持格式</strong> (format): xml, json</p>
-<p><strong>参数列表:</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>status. Required parameter, the Weibo message to be updated. It must be URL-encoded, the content must not exceed 140 Chinese characters, and an empty value returns a 400 error.</p>
 <p>in_reply_to_status_id. Optional parameter, the ID of the Weibo message to which @ reply is needed. This parameter is only meaningful when the Weibo content starts with @username.</p>
 <p>lat. Optional parameter, latitude, the geographic location where the current Weibo message is posted, valid range -90.0 to +90.0, + indicates north latitude. The geographic location is valid only when geo_enabled=true in the user settings.</p>
 <p>long. Optional parameter, longitude. Valid range -180.0 to +180.0, + indicates east longitude.</p>
 <p><strong>statuses/destroy</strong></p>
 <p>Deletes a message by the specified id; the authenticated user must be the author of the message.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/statuses/destroy/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/destroy/id.format</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/statuses/destroy/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/destroy/id.format</a>
 </p>
-<p><strong>支持格式</strong> ( format ): xml, json</p>
-<p><strong>参数列表:</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>id Required. The ID of the message to delete, e.g.:</p>
 <p><a href="http://api.twitter.com/statuses/destroy/12345.json" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/destroy/12345.json</a>
 </p>
 <p>or</p>
 <p><a href="http://api.twitter.com/statuses/destroy.xml?id=23456" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/destroy.xml?id=23456</a>
 </p>
-<p><strong>用户操作接口</strong></p>
+<p><strong>User operation interface</strong></p>
 <p><strong>users/show</strong></p>
 <p>Displays extended information for the specified user; the user&rsquo;s id or display name must be provided. Extended information includes the user&rsquo;s page settings, number of microblogs, etc., so third-party application developers can use this information to provide users with a suitable theme.</p>
 <p>Note: This API call request must be sent from a legitimate Weibo user, regardless of whether requesting one&rsquo;s own or another&rsquo;s extended information.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/users/show.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/users/show.format</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/users/show.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/users/show.format</a>
 </p>
-<p><strong>支持格式</strong>  ( format ): xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>id. The user UID or Weibo nickname.</p>
 <p>Example: <a href="http://api.twitter.com/users/show/12345.json" target="_blank" rel="noopener noreferrer">http://api.twitter.com/users/show/12345.json</a>
  or <a href="http://api.twitter.com/users/show/bob.xml" target="_blank" rel="noopener noreferrer">http://api.twitter.com/users/show/bob.xml</a>
@@ -244,10 +246,10 @@ _id=1401881</p>
 _name=101010</p>
 <p><strong>statuses/friends</strong></p>
 <p>Returns the friends list of the authenticating user, including each user&rsquo;s current tweet information. This method can also be used to request the friends list of other users by passing the id parameter as specified below.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/statuses/friends.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends.format</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/statuses/friends.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends.format</a>
 </p>
-<p><strong>支持格式</strong>  (format): xml, json</p>
-<p><strong>参数列表:</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>id. Optional parameter. The UID or Weibo nickname to retrieve</p>
 <p>Example: <a href="http://api.twitter.com/statuses/friends/12345.json" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends/12345.json</a>
 </p>
@@ -270,10 +272,10 @@ _name=101010</p>
 </p>
 <p><strong>statuses/followers</strong></p>
 <p>Returns the subscribers of the authenticated user, including each subscriber&rsquo;s current message. As with friends, you only need to replace friends in the friends URL with followers; everything else, including the parameters, remains unchanged and is used in exactly the same way.</p>
-<p>**访问地址：**<a href="http://api.twitter.com/statuses/followers.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/followers.format</a>
+<p>**Access address:**<a href="http://api.twitter.com/statuses/followers.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/followers.format</a>
 </p>
-<p><strong>支持格式</strong> ( format ): xml, json</p>
-<p><strong>参数列表:</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>id. Optional parameter. The UID or Weibo nickname of the user whose followers you want to retrieve</p>
 <p>Example: <a href="http://api.twitter.com/statuses/followers/12345.json" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/followers/12345.json</a>
  or <a href="http://api.twitter.com/statuses/followers/bob.xml" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/followers/bob.xml</a>
@@ -291,13 +293,13 @@ _name=101010</p>
 <p>count. Optional parameter. The maximum number of records to return each time (i.e., the page size), no greater than 200; the default is 20.</p>
 <p>Example: <a href="http://api.twitter.com/statuses/followers/bob.xml?&amp;count=200" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/followers/bob.xml?&count=200</a>
 </p>
-<p><strong>私信操作方法</strong></p>
+<p><strong>Private message operation method</strong></p>
 <p><strong>direct_messages</strong></p>
 <p>Returns the user&rsquo;s message list</p>
-<p>**访问地址：**<a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
+<p>**Access address:**<a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
 _messages.format</p>
-<p><strong>支持格式</strong> ( format ): xml, json, rss, atom</p>
-<p><strong>参数列表:</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json, rss, atom</p>
+<p><strong>Parameter list:</strong></p>
 <p>since_id. Optional parameter. Returns direct messages with an ID greater than the specified value since_id (later than since_id).</p>
 <p>Example: <a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
 _messages.xml?since_id=12345</p>
@@ -312,10 +314,10 @@ _messages.xml?count=200</p>
 _messages.xml?page=3</p>
 <p><strong>direct_messages/sent</strong></p>
 <p>Returns the list of messages sent by the user</p>
-<p>**访问地址：**<a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
+<p>**Access address:**<a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
 _messages/sent.format</p>
-<p><strong>支持格式</strong> ( format ): xml, json, rss, atom</p>
-<p><strong>参数列表:</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json, rss, atom</p>
+<p><strong>Parameter list:</strong></p>
 <p>since_id. Optional parameter. Returns direct messages with an ID greater than the value since_id (i.e., later than since_id).</p>
 <p>Example: <a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
 _messages.xml?since_id=12345</p>
@@ -328,28 +330,28 @@ _messages.xml?count=200</p>
 <p>page. Optional parameter. The page number of the results to return. Note: There is a pagination limit.</p>
 <p><strong>direct_messages/new</strong></p>
 <p>Sends a directed message as the authenticated user to a specified other user. The parameters user and text must be included, and the request must be submitted using POST. On success, the complete sent message will be returned. The sent message must include the parameters user and text, and must be submitted using POST. On success, the complete sent message will be returned.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
 _messages/new.format</p>
-<p><strong>支持格式</strong>  (format): xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>user: user_id or screen_name</p>
 <p>text: Required parameter. The content of the message to be sent, which needs to be URL-encoded. The text size must be less than 300 Chinese characters.</p>
 <p><strong>direct_messages/destroy</strong></p>
 <p>Deletes the specified directed message by the given message id. The authenticated user can only delete messages they received as the recipient.Both POST and GET methods can be used<br>
-**访问地址：**<a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
+**Access address:**<a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
 _messages/destroy/id.format</p>
-<p><strong>支持格式</strong> ( format ): xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>id. Required parameter. The primary key ID of the direct message to delete.</p>
 <p>Example: <a href="http://api.twitter.com/direct" target="_blank" rel="noopener noreferrer">http://api.twitter.com/direct</a>
 _messages/destroy/12345.json</p>
-<p><strong>好友关系操作方法</strong></p>
+<p><strong>Friend relationship operation method</strong></p>
 <p><strong>friendships/create</strong></p>
 <p>Creates a friendship between the authenticated user and the user specified by the given id parameter; when the operation succeeds, it returns the information of the user who was added as a friend; on failure, it returns a failure status string.</p>
-<p>**访问地址：**<a href="http://api.twitter.com/friendships/create/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/create/id.format</a>
+<p>**Access address:**<a href="http://api.twitter.com/friendships/create/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/create/id.format</a>
 </p>
-<p><strong>支持格式</strong> ( format ): xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p><strong>Supported formats</strong> (format): xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>One of the following parameters is required:</p>
 <p>id. Required parameter. The UID or Weibo nickname of the user to follow</p>
 <p>Example: <a href="http://api.twitter.com/friendships/create/12345.json" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/create/12345.json</a>
@@ -364,10 +366,10 @@ _name=101010</p>
 <p>follow. Optional parameter. Not currently supported.</p>
 <p><strong>friendships/destroy</strong></p>
 <p>Used to unfollow a user with the specified ID. On success, it returns the user who was unfollowed; on failure, it returns an error message.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/friendships/destroy/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/destroy/id.format</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/friendships/destroy/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/destroy/id.format</a>
 </p>
 <p>Supported formats ( format ): xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p><strong>Parameter list:</strong></p>
 <p>One of the following parameters is required:</p>
 <p>id. Required parameter. The UID or Weibo nickname of the user to unfollow.</p>
 <p>Example: <a href="http://api.twitter.com/friendships/destroy/12345.json" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/destroy/12345.json</a>
@@ -381,18 +383,18 @@ _id=1401881</p>
 _name=101010</p>
 <p><strong>friendships/exists</strong></p>
 <p>Used to check whether the relationship between two users is a friendship or a following/followed relationship. Returns the result of the mutual following relationship. For example: A follows B. B does not follow A. The corresponding formatted data will be returned: such as xml, <result><AFollowB>true</AFollowB><BFollowA>false</BFollowA></result></p>
-<p>**访问地址：**<a href="http://api.twitter.com/friendships/exists.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/exists.format</a>
+<p>**Access address:**<a href="http://api.twitter.com/friendships/exists.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/exists.format</a>
 </p>
-<p>**支持格式：**xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>user_a. Required parameter, the UID of the user to check</p>
 <p>user_b. Required parameter, the UID of the followed user to check</p>
 <p><strong>friendships/show</strong></p>
 <p>Returns detailed information about the relationship between the two users</p>
-<p><strong>访问地址：</strong> <a href="http://api.twitter.com/friendships/show.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/show.format</a>
+<p><strong>Access address:</strong> <a href="http://api.twitter.com/friendships/show.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/show.format</a>
 </p>
-<p>**支持格式：**xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p>The following parameters are optional; if not provided, the current user is used</p>
 <p>source_id. Source user UID</p>
 <p>Example:http://api.twitter.com/friendships/show.xml?source_id=10502</p>
@@ -406,13 +408,13 @@ _id=10503</p>
 <p>target_screen_name. The screen name of the target user to check</p>
 <p>Example: <a href="http://api.twitter.com/friendships/show.xml?target" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friendships/show.xml?target</a>
 _screen_name=williamlong</p>
-<p><strong>获取用户列表方法</strong></p>
+<p><strong>Getting user list</strong></p>
 <p><strong>friends/ids</strong></p>
 <p>Used to retrieve the friend user IDs of a specified user.The id of the person you are following</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/friends/ids.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friends/ids.format</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/friends/ids.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friends/ids.format</a>
 </p>
-<p>**支持格式：**xml, json</p>
-<p><strong>参数列表</strong>**：**</p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list</strong>**:**</p>
 <p>id. Optional parameter. The UID or Weibo nickname of the friend to get</p>
 <p>Example: <a href="http://api.twitter.com/friends/ids/12345.xml" target="_blank" rel="noopener noreferrer">http://api.twitter.com/friends/ids/12345.xml</a>
  or <a href="http://api.twitter.com/statuses/friends/bob.xml" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends/bob.xml</a>
@@ -431,10 +433,10 @@ _name=101010</p>
 </p>
 <p><strong>followers/ids</strong></p>
 <p>is used to retrieve the IDs of users that a specified user is following.</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/followers/ids.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/followers/ids.format</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/followers/ids.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/followers/ids.format</a>
 </p>
-<p>**支持格式：**xml,json</p>
-<p><strong>参数列表</strong>**：**</p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list</strong>**:**</p>
 <p>id. Optional parameter. The UID or Weibo nickname of the friend to retrieve</p>
 <p>Example: <a href="http://api.twitter.com/followers/ids/12345.xml" target="_blank" rel="noopener noreferrer">http://api.twitter.com/followers/ids/12345.xml</a>
  or <a href="http://api.twitter.com/statuses/friends/bob.xml" target="_blank" rel="noopener noreferrer">http://api.twitter.com/statuses/friends/bob.xml</a>
@@ -452,48 +454,49 @@ _name=101010</p>
 <p>count. Optional parameter. The maximum number of records to return each time (i.e., the page size), no greater than 5000; the default return is 500.</p>
 <p>Example: <a href="http://api.twitter.com/followers/ids.xml?count=200" target="_blank" rel="noopener noreferrer">http://api.twitter.com/followers/ids.xml?count=200</a>
 </p>
-<p><strong>用户帐号方法</strong></p>
+<p><strong>User Account Method</strong></p>
 <p><strong>account/verify_credentials</strong></p>
 <p>Returns HTTP status 200 if user authentication succeeds; otherwise returns status 401 and an error message. This method is used to determine whether the user identity is valid.</p>
-<p>**访问地址：**<a href="http://api.twitter.com/account/verify" target="_blank" rel="noopener noreferrer">http://api.twitter.com/account/verify</a>
+<p>**Access address:**<a href="http://api.twitter.com/account/verify" target="_blank" rel="noopener noreferrer">http://api.twitter.com/account/verify</a>
 _credentials.format</p>
-<p>**支持格式：**xml, json</p>
-<p><strong>参数列表：</strong></p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list:</strong></p>
 <p><strong>account/update_profile</strong></p>
 <p>Parameters for customizing the Weibo page. Only the updated parameter items will be modified.</p>
-<p>**访问地址：**<a href="http://api.twitter.com/account/update" target="_blank" rel="noopener noreferrer">http://api.twitter.com/account/update</a>
+<p>**Access address:**<a href="http://api.twitter.com/account/update" target="_blank" rel="noopener noreferrer">http://api.twitter.com/account/update</a>
 _profile.format</p>
-<p>**支持格式：**xml, json</p>
-<p><strong>参数列表</strong>**：**</p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list</strong>**:**</p>
 <p>must have one or more of the following parameters, with string values. For further restrictions, please refer to the descriptions of each parameter below.</p>
 <p>name. Nickname, optional parameter. No more than 20 Chinese characters</p>
 <p>gender Gender, optional parameter. m, male, f, female.</p>
 <p>province Optional parameter. Refer to the province and city code table</p>
 <p>city Optional parameter. Refer to the province and city code table; 1000 means no restriction</p>
 <p>description. Optional parameter. No more than 160 Chinese characters.</p>
-<p><strong>收藏相关方法</strong></p>
+<p><strong>Collection related methods</strong></p>
 <p><strong>favorites</strong></p>
 <p>Returns the latest 20 favorited statuses of the authorized user. You can also specify a user by id or username to query their latest 20 favorited statuses.</p>
-<p><strong>访问地址</strong>:http://api.twitter.com/favorites.format</p>
-<p>**支持格式：**xml, json, rss, atom</p>
-<p><strong>参数列表</strong>**：**</p>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/favorites.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/favorites.format</a>
+</p>
+<p>**Supported formats: **xml, json, rss, atom</p>
+<p><strong>Parameter list</strong>**:**</p>
 <p>page: Optional parameter. The page number of the returned results. Note: there is a pagination limit.</p>
 <p>Example: <a href="http://api.twitter.com/favorites/11075.xml?page=3" target="_blank" rel="noopener noreferrer">http://api.twitter.com/favorites/11075.xml?page=3</a>
 </p>
 <p><strong>favorites/create</strong></p>
 <p>Favorite a status message via POST</p>
-<p><strong>访问地址：</strong></p>
+<p><strong>Visit address:</strong></p>
 <p><a href="http://api.twitter.com/favorites/create.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/favorites/create.format</a>
 </p>
-<p>**支持格式：**xml, json</p>
-<p><strong>参数列表</strong>**：**</p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list</strong>**:**</p>
 <p>id Required. The ID of the status message that the authorized user wants to favorite.</p>
 <p><strong>favorites/destroy</strong></p>
 <p>Delete a status message favorited by the authorized user</p>
-<p><strong>访问地址</strong>: <a href="http://api.twitter.com/favorites/destroy/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/favorites/destroy/id.format</a>
+<p><strong>Access address</strong>: <a href="http://api.twitter.com/favorites/destroy/id.format" target="_blank" rel="noopener noreferrer">http://api.twitter.com/favorites/destroy/id.format</a>
 </p>
-<p>**支持格式：**xml, json</p>
-<p><strong>参数列表</strong>**：**</p>
+<p>**Supported formats: **xml, json</p>
+<p><strong>Parameter list</strong>**:**</p>
 <p>id The id of the status message favorited by the authorized user.</p>
 
   </div>
@@ -545,11 +548,13 @@ _profile.format</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="According to the Google Code blog 报道, Google has announced the launch of an asynchronous tracking mode for Google Analytics, designed to improve the user …">
+  <meta name="description" content="According to the Google Code blog report, Google has announced the launch of an asynchronous tracking mode for Google Analytics, designed to improve the user …">
   <meta name="author" content="William Long">
   <title>Google Analytics launches asynchronous tracking and analysis. | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2010.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Google Analytics launches asynchronous tracking and analysis. | Moonlight Blog">
-  <meta property="og:description" content="According to the Google Code blog 报道, Google has announced the launch of an asynchronous tracking mode for Google Analytics, designed to improve the user …">
+  <meta property="og:description" content="According to the Google Code blog report, Google has announced the launch of an asynchronous tracking mode for Google Analytics, designed to improve the user …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2010.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,7 +88,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>According to the Google Code blog <a href="http://googlecode.blogspot.com/2009/12/google-analytics-launches-asynchronous.html" target="_blank" rel="noopener noreferrer">报道</a>
+  <div class="post-content"><p>According to the Google Code blog <a href="http://googlecode.blogspot.com/2009/12/google-analytics-launches-asynchronous.html" target="_blank" rel="noopener noreferrer">report</a>
 , Google has announced the launch of an asynchronous tracking mode for Google Analytics, designed to improve the user experience for those using <a href="https://www.williamlong.org/cat/?tags=GoogleAnalytics" target="_blank" rel="noopener noreferrer">Google Analytics</a>
  and to increase users&rsquo; browsing speed.</p>
 <p>The new code offers the following advantages:</p>
@@ -103,7 +103,7 @@
 <p>Elimination of errors caused by JavaScript code not being fully loaded.</p>
 </li>
 </ol>
-<p>Here is the new tracking code <a href="http://code.google.com/apis/analytics/docs/tracking/asyncUsageGuide.html" target="_blank" rel="noopener noreferrer">示例</a>
+<p>Here is the new tracking code <a href="http://code.google.com/apis/analytics/docs/tracking/asyncUsageGuide.html" target="_blank" rel="noopener noreferrer">example</a>
 :</p>
 <blockquote>
 <script type="text/javascript">
@@ -135,8 +135,8 @@
 <p>The first part of the asynchronous tracking code allocates a JavaScript array for the _gaq variable. After that, two API calls write the encoded data into this array. When the tracking code is initialized, it loads the data from the _gaq array into a new object and executes the tracking API calls with the initial data in this array. Therefore, with this code, all the data needed for tracking statistics can be stored, even if the Google Analytics code has not finished downloading, so there is no longer any need to worry about dependency issues with the ga.js tracking code.</p>
 <p>The lower part of the code dynamically creates a script element and sets the appropriate address, so most browsers will load the tracking code in a separate script, reducing page load time.</p>
 <p>Once the code is loaded, the _gaq array is converted into a Google Analytics _gaq object, which acts as the base _gat object to execute all commands and send the data to the user&rsquo;s Google Analytics account.</p>
-<p>The new asynchronous tracking code is in testing and available to all Google Analytics users. This code is optional; the existing Google Analytics code still works fine. However, if you want to improve your site&rsquo;s speed and increase the accuracy of your analytics data, it is recommended that you use this new code. For the development documentation of this code, see <a href="http://code.google.com/apis/analytics/docs/tracking/asyncTracking.html" target="_blank" rel="noopener noreferrer">这里</a>
-; for examples, see <a href="http://code.google.com/apis/analytics/docs/tracking/asyncMigrationExamples.html" target="_blank" rel="noopener noreferrer">这里</a>
+<p>The new asynchronous tracking code is in testing and available to all Google Analytics users. This code is optional; the existing Google Analytics code still works fine. However, if you want to improve your site&rsquo;s speed and increase the accuracy of your analytics data, it is recommended that you use this new code. For the development documentation of this code, see <a href="http://code.google.com/apis/analytics/docs/tracking/asyncTracking.html" target="_blank" rel="noopener noreferrer">here</a>
+; for examples, see <a href="http://code.google.com/apis/analytics/docs/tracking/asyncMigrationExamples.html" target="_blank" rel="noopener noreferrer">here</a>
 .</p>
 
   </div>
@@ -188,11 +188,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

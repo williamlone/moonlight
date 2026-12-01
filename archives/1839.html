@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="中文分词(Chinese Word Segmentation) refers to dividing a sequence of Chinese characters into individual words. Chinese word segmentation is the foundation of text …">
+  <meta name="description" content="Chinese Word Segmentation(Chinese Word Segmentation) refers to dividing a sequence of Chinese characters into individual words. Chinese word segmentation is …">
   <meta name="author" content="William Long">
   <title>Chinese word segmentation and TF-IDF | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/1839.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Chinese word segmentation and TF-IDF | Moonlight Blog">
-  <meta property="og:description" content="中文分词(Chinese Word Segmentation) refers to dividing a sequence of Chinese characters into individual words. Chinese word segmentation is the foundation of text …">
+  <meta property="og:description" content="Chinese Word Segmentation(Chinese Word Segmentation) refers to dividing a sequence of Chinese characters into individual words. Chinese word segmentation is …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/1839.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -84,16 +84,16 @@
       <span aria-hidden="true">·</span>
       <time datetime="2009-06-23">June 23, 2009</time>
       <span aria-hidden="true">·</span>
-      4 min read
+      5 min read
     </p>
   </header>
 
-  <div class="post-content"><p><a href="https://www.williamlong.org/archives/333.html" target="_blank" rel="noopener noreferrer">中文分词</a>
+  <div class="post-content"><p><a href="https://www.williamlong.org/archives/333.html" target="_blank" rel="noopener noreferrer">Chinese Word Segmentation</a>
 (Chinese Word Segmentation) refers to dividing a sequence of Chinese characters into individual words. Chinese word segmentation is the foundation of text mining. For a given piece of Chinese text, successful Chinese word segmentation can enable a computer to automatically recognize the meaning of the sentence.</p>
 <p>TF-IDF (term frequency–inverse document frequency) is a commonly used weighting technique for information search and information mining. It is widely applied in search, document classification, and other related fields.</p>
 <p>The main idea of TF-IDF is that if a word or phrase appears frequently in one article (high TF) and rarely appears in other articles, then this word or phrase is considered to have good category-distinguishing ability and is suitable for classification. TF (Term Frequency) refers to the number of times a given word appears in a document. The main idea of IDF (Inverse Document Frequency) is: the fewer documents that contain the term, the larger the IDF, indicating that the term has good category-distinguishing ability.</p>
 <p>Using TF*IDF, one can calculate the importance of a keyword in a certain article, thereby identifying the main meaning of the article and realizing the function of enabling a computer to understand the article.</p>
-<p><strong>常见中文分词开源项目：</strong></p>
+<p><strong>Common Chinese word segmentation open source projects:</strong></p>
 <p><a href="http://www.ftphp.com/scws/" target="_blank" rel="noopener noreferrer">SCWS</a>
 :</p>
 <p><a href="http://www.hightman.cn/" target="_blank" rel="noopener noreferrer">Hightman</a>
@@ -103,15 +103,15 @@ A mechanical Chinese word segmentation engine based on a word-frequency dictiona
 <p>This is one of the earliest open-source Chinese word segmentation projects. ICTCLAS won first place in evaluations organized by the domestic 973 expert group, and won multiple first-place awards in evaluations organized by SigHan, the first international Chinese processing research institution. ICTCLAS3.0 has a segmentation speed of 996KB/s on a single machine, segmentation precision of 98.45%, an API of no more than 200KB, and various dictionary data compressed to less than 3M. ICTCLAS is written entirely in C/C++, supports Linux, FreeBSD, and Windows series operating systems, and supports mainstream development languages such as C/C++, C#, Delphi, and Java.</p>
 <p><a href="http://code.google.com/p/httpcws" target="_blank" rel="noopener noreferrer">HTTPCWS</a>
 :</p>
-<p>HTTPCWS is an open-source Chinese word segmentation system based on the HTTP protocol and currently supports only Linux. HTTPCWS uses the API of the &ldquo;ICTCLAS 3.0 2009 shared edition Chinese word segmentation algorithm&rdquo; to perform word segmentation and produce the segmentation results. HTTPCWS will replace the previous <a href="http://code.google.com/p/phpcws/" target="_blank" rel="noopener noreferrer">PHPCWS 中文分词扩展</a>
+<p>HTTPCWS is an open-source Chinese word segmentation system based on the HTTP protocol and currently supports only Linux. HTTPCWS uses the API of the &ldquo;ICTCLAS 3.0 2009 shared edition Chinese word segmentation algorithm&rdquo; to perform word segmentation and produce the segmentation results. HTTPCWS will replace the previous <a href="http://code.google.com/p/phpcws/" target="_blank" rel="noopener noreferrer">PHPCWS Chinese word segmentation extension</a>
 .</p>
-<p><a href="http://code.google.com/p/paoding/" target="_blank" rel="noopener noreferrer">庖丁解牛分词</a>
+<p><a href="http://code.google.com/p/paoding/" target="_blank" rel="noopener noreferrer">Paoding’s word segmentation</a>
 :</p>
 <p>Java provides a Lucene interface and supports only the Java language.</p>
 <p><a href="http://us.mdbg.net/chindict/chindict.php?page=cedict" target="_blank" rel="noopener noreferrer">CC-CEDICT</a>
 :</p>
 <p>An open-source Chinese dictionary project that provides a Chinese-English dictionary with Hanyu Pinyin as an auxiliary aid for Chinese. As of February 8, 2009, it had collected 82,712 words. Its dictionary can be used for Chinese word segmentation and has no copyright issues. The Chinese version of Chrome uses this dictionary for Chinese word segmentation.</p>
-<p><strong>基于VB/ASP的中文分词</strong></p>
+<p><strong>Chinese word segmentation based on VB/ASP</strong></p>
 <p>The above open-source projects do not provide anything for VB and ASP. Here is a simple VB/ASP class; once a dictionary is added, it can perform word segmentation. Note that this class is for demonstration only, and its segmentation speed is extremely slow, so it is not suitable for practical use.</p>
 <p>Class name: WordSplit</p>
 <p>Private rootTable As String</p>
@@ -213,11 +213,13 @@ End Sub</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

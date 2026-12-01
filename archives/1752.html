@@ -96,43 +96,43 @@ is a Firebug-based plugin released by Yahoo&rsquo;s developer team. It is used t
 <p><img src="https://static.williamlong.org/upload/1752_1.jpg" alt="YSlow" loading="lazy">
 </p>
 <p>The Performance Grade is YSlow&rsquo;s rating of your website, with A (100 points) being the highest and F the lowest. Following that is a list of how to make improvements. Below I&rsquo;ll use IIS 6.0 as an example to explain how to optimize website performance.</p>
-<p><strong>1、减少HTTP请求数量</strong></p>
+<p><strong>1. Reduce the number of HTTP requests</strong></p>
 <p>This mainly involves modifying the website code, reducing the number of external files such as images, CSS, and JS, and manually merging multiple CSS/JavaScript files. No settings are needed in IIS.</p>
-<p><strong>2、使用CDN</strong></p>
+<p><strong>2. Use CDN</strong></p>
 <p>For small websites, you can skip this one. Of course, those with money can give it a try; it can technically solve the problem of slow response when users access the website.</p>
-<p><strong>3、启用内容过期</strong></p>
+<p><strong>3. Enable content expiration</strong></p>
 <p>Enabling content expiration for static files can improve access performance.First, the website&rsquo;s directory structure should be divided reasonably: images, CSS, and JavaScript should all be placed in separate directories. Then, in IIS, select the directory, click Properties - HTTP Headers, enable content expiration, and choose to expire after 30 days. This way, the user&rsquo;s browser will compare the current date with the expiration date to decide whether to display the cached page or request an updated page from the server. Since images, CSS, and JS usually change infrequently, they are basically all read from the local cache, thereby speeding up display.</p>
-<p><img src="https://static.williamlong.org/upload/1752_2.jpg" alt="启用内容过期" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1752_2.jpg" alt="Enable content expiration" loading="lazy">
 </p>
-<p><strong>4、启用Gzip压缩</strong></p>
+<p><strong>4. Enable Gzip compression</strong></p>
 <p>HTTP compression is a method of transmitting compressed text content between a web server and a browser. HTTP compression uses common compression algorithms such as Gzip to compress HTML, JavaScript, or CSS files. The biggest benefit of compression is that it reduces the amount of data transmitted over the network, thereby increasing the access speed of the client browser.</p>
 <p>To use it, right-click &ldquo;Website&rdquo; -&gt; &ldquo;Properties&rdquo;, and select &ldquo;Service&rdquo;. In the &ldquo;HTTP Compression&rdquo; box, check &ldquo;Compress static files&rdquo;, and for &ldquo;Temporary directory&rdquo; it is recommended to set a separate directory on another drive.</p>
-<p><img src="https://static.williamlong.org/upload/1752_3.jpg" alt="启用Gzip压缩" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1752_3.jpg" alt="Enable Gzip compression" loading="lazy">
 </p>
 <p>After that, in IIS Manager, right-click &ldquo;Web Service Extensions&rdquo; -&gt; &ldquo;Add a new Web service extension&rdquo;, enter &ldquo;HTTPCompression&rdquo; in &ldquo;Extension name&rdquo;, add &ldquo;Required files&rdquo; as C:\WINDOWS\system32\inetsrv\gzip.dll, where the Windows system directory may differ depending on your installation, and check &ldquo;Set extension status to Allowed&rdquo;.</p>
-<p><img src="https://static.williamlong.org/upload/1752_4.jpg" alt="启用Gzip压缩" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1752_4.jpg" alt="Enable Gzip compression" loading="lazy">
 </p>
 <p>Finally, open C:\Windows\System32\inetsrv\MetaBase.xml with a text editor, and add the static file extensions that need to be compressed to HcFileExtensions. The default is HTML and TXT files; it is recommended to also add js, css, etc., but do not add files that are already compressed, such as images or ZIP.</p>
-<p><strong>5、将样式文件放在头部</strong></p>
+<p><strong>5. Place the style file at the head</strong></p>
 <p>This is the basic HTML code style: put all CSS files in the head of the HTML page.</p>
-<p><strong>6、将脚本文件放在尾部</strong></p>
+<p><strong>6. Place the script file at the end</strong></p>
 <p>This is also a basic HTML coding style: place all JavaScript files at the end of the HTML page.</p>
-<p><strong>7、避免CSS表达式</strong></p>
+<p><strong>7. Avoid CSS expressions</strong></p>
 <p>This is simple, because most people never use CSS expressions.</p>
-<p><strong>8、使用外部的JavaScript和CSS</strong></p>
+<p><strong>8. Use external JavaScript and CSS</strong></p>
 <p>Make all JavaScript and CSS external files for reference, mainly so that these files can be cached by the browser; see the introduction in point three.</p>
-<p><strong>9、减少DNS查询</strong></p>
+<p><strong>9. Reduce DNS queries</strong></p>
 <p>DNS queries for domain names incur additional access overhead. Reduce the number of host domain names for files within a page, keeping the host domain names for a page within 2-4, so that the page loading speed will not be reduced.</p>
-<p><strong>10、压缩JavaScript文件</strong></p>
-<p>Compress script files and remove unnecessary characters to improve loading time. There are currently many JavaScript file compression tools; I have a GUI-based one here <a href="https://www.williamlong.org/download/JsMinGUI.zip" target="_blank" rel="noopener noreferrer">JS压缩工具</a>
+<p><strong>10. Compress JavaScript files</strong></p>
+<p>Compress script files and remove unnecessary characters to improve loading time. There are currently many JavaScript file compression tools; I have a GUI-based one here <a href="https://www.williamlong.org/download/JsMinGUI.zip" target="_blank" rel="noopener noreferrer">JS Compression Tool</a>
  for download.</p>
-<p><strong>11、避免重定向</strong></p>
+<p><strong>11. Avoid redirects</strong></p>
 <p>Page redirects incur additional runtime overhead, so avoid redirect jumps between pages.</p>
-<p><strong>12、删除重复脚本</strong></p>
+<p><strong>12. Delete duplicate scripts</strong></p>
 <p>Including the same JavaScript file twice on a single page affects loading performance, so duplicate script files need to be removed.</p>
-<p><strong>13、配置ETag</strong></p>
-<p>This is a confusing issue. Theoretically, removing the server&rsquo;s ETag should improve HTTP request performance, but configuring IIS 6.0 according to Microsoft&rsquo;s official <a href="http://support.microsoft.com/kb/922703/" target="_blank" rel="noopener noreferrer">修改方法</a>
- produced no practical effect. In the end I used a <a href="https://www.williamlong.org/download/RemEtag.zip" target="_blank" rel="noopener noreferrer">第三方的DLL文件</a>
+<p><strong>13. Configure ETag</strong></p>
+<p>This is a confusing issue. Theoretically, removing the server&rsquo;s ETag should improve HTTP request performance, but configuring IIS 6.0 according to Microsoft&rsquo;s official <a href="http://support.microsoft.com/kb/922703/" target="_blank" rel="noopener noreferrer">modification method</a>
+ produced no practical effect. In the end I used a <a href="https://www.williamlong.org/download/RemEtag.zip" target="_blank" rel="noopener noreferrer">third-party DLL file</a>
  to implement the ETag removal functionality via ISAPI.</p>
 <p>Through the front-end refactoring and WEB server configuration changes described above, our page structure has become more standardized. Most of the refactored pages achieve good YSlow scores, and overall performance has improved considerably. For end users, the noticeable increase in website access speed means the browsing experience has been significantly enhanced.</p>
 <p>Reference book: High Performance Web Sites ——Published by Publishing House of Electronics Industry</p>
@@ -186,11 +186,13 @@ is a Firebug-based plugin released by Yahoo&rsquo;s developer team. It is used t
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

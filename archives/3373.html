@@ -104,7 +104,7 @@
 <li><em>Testing</em>. Many techniques can be used during the testing phase, including penetration testing (currently the most popular technique), static analysis, dynamic analysis, and runtime anomaly detection.4 The problem is that developers typically focus on testing required functionality and neglect security aspects. In addition, existing automated tools either have poor coverage in vulnerability detection or produce too many false positives.</li>
 <li><em>Deployment.</em>  In the runtime environment, there are different attack detection mechanisms. These mechanisms can run at different levels and use different detection methods. Their obstacle to use lies in performance overhead and inaccurate results that can disrupt the normal behavior of the system.</li>
 </ul>
-<p><img src="https://static.williamlong.org/upload/3373_1.jpg" alt="预防Web应用程序的漏洞" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3373_1.jpg" alt="Preventing Web Application Vulnerabilities" loading="lazy">
 </p>
 <h3 id="developing-secure-code">Developing Secure Code</h3>
 <p>To write secure code without vulnerabilities, 4  developers of critical business applications based on Web infrastructure must follow coding practices that include defense-in-depth measures, which assume that all security preventive measures will fail. It is particularly important to rely on multiple layers of security mechanisms during the implementation phase; using a single preventive or protective measure to avoid security vulnerabilities is not enough.</p>
@@ -140,7 +140,7 @@
 <p>Penetration testing and static code analysis tools both have inherent limitations. Penetration testing relies on effective code execution, but in practice, vulnerability identification only examines the output of the Web application. Therefore, the lack of visibility into the application&rsquo;s internal behavior limits the effectiveness of penetration testing.</p>
 <p>On the other hand, exhaustive source code analysis can be difficult. Code complexity and the lack of dynamic (runtime) observation may prevent the discovery of many security flaws. Of course, penetration testing does not require viewing the source code, but static code analysis does.</p>
 <p>Using the wrong detection tool will result in a deployed application containing undetected vulnerabilities. Figure 2 compares the performance of well-known and widely used penetration testing and static analysis tools in detecting SQL injection vulnerabilities in Web services.The results show that static code analysis tools——including FindBugs, Fortify 360, and IntelliJ IDEA (anonymized as SA1 to SA3 in the figure)——generally have higher coverage than penetration testing tools, including HP WebInspect, IBM Rational AppScan, Acunetix Web Vulnerability Scanner, and a prototype tool developed by the University of Coimbra (anonymized as VS1 to VS4 in the figure). A problem common to both approaches is false positives, but this is more pronounced in static analysis. An important finding is that different tools using the same approach often report different vulnerabilities for the same code.</p>
-<p><img src="https://static.williamlong.org/upload/3373_2.jpg" alt="预防Web应用程序的漏洞" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3373_2.jpg" alt="Preventing Web Application Vulnerabilities" loading="lazy">
 </p>
 <p>According to the research results, it is necessary to emphasize that the limitations of the tools make it necessary to improve the effectiveness of vulnerability detection, for example, this can be achieved through the combined use of multiple approaches. In addition, developers need to define a mechanism to evaluate and compare different tools so that they can choose the tools best suited to various development scenarios.</p>
 <h3></h3>
@@ -243,11 +243,13 @@ is an example of a commercial technology that combines black-box scanning with f
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

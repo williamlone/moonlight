@@ -84,23 +84,23 @@
       <span aria-hidden="true">·</span>
       <time datetime="2011-02-21">February 21, 2011</time>
       <span aria-hidden="true">·</span>
-      8 min read
+      9 min read
     </p>
   </header>
 
   <div class="post-content"><p>An address book is a service that records a user&rsquo;s contacts&rsquo; contact methods, addresses, and other information. As a real-name social network, an address book can serve as the foundation for many popular Internet applications, such as instant messaging, email, social networks, and so on, as well as many local applications, such as a user&rsquo;s computer Outlook and mobile phone address book.</p>
 <p>With the rapid development of the information society, contact between people is becoming more and more frequent and communication methods are becoming more and more diverse. How can one maintain contact with friends, classmates, colleagues, supervisors, relatives, and others, and conveniently and quickly search, record, and modify their related contact information? Relying solely on manual methods can no longer meet the needs of managing an ever-expanding address book.</p>
-<p><strong>通讯录产品市场现状</strong></p>
+<p><strong>Current status of address book product market</strong></p>
 <p>At present, there are many products with address books, including pure address book products (Plaxo), address books attached to social networking sites (Renren, Sina Weibo, etc.), address books attached to instant messaging (such as QQ and MSN), address books attached to email (Gmail, NetEase Mail), address books on personal computers (Outlook address book), mobile phone address books (Huozhong address book app), address book value-added services (Kik, WeChat), and so on. Every social product has its own address book, and most are completely unrelated. A large number of address books make the user&rsquo;s workload of managing address books heavier and heavier, and the data in each address book is not synchronized, making address book maintenance a nightmare for users.</p>
 <p>How can the current chaotic situation of address book management be solved?We have encountered similar situations before, namely the problem of personal document management. Many people use one computer at work, one at home, and a laptop when traveling. How to synchronize and update one&rsquo;s work documents across different computers is a thorny problem. In the past, to synchronize files, people usually had to copy and paste files using a USB drive, which was very troublesome, led to chaotic version management, and was prone to errors. Eventually, cloud storage synchronization services led by <a href="https://www.williamlong.org/archives/2173.html" target="_blank" rel="noopener noreferrer">Dropbox</a>
  emerged. By using Dropbox, users can achieve automatic synchronization and updating of files across multiple computers, with all these update and version management operations completed automatically. File synchronization and updating among several computers are all done automatically. Every day each computer automatically downloads the latest version of documents. After a document is updated on any one computer, it is automatically uploaded to the cloud storage server and then synchronized to the other computers, thus perfectly solving the problem of synchronizing documents across multiple computers through the tool.</p>
-<p><img src="https://static.williamlong.org/upload/2545_1.jpg" alt="图：通讯录产品设计" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2545_1.jpg" alt="Picture: Address book product design" loading="lazy">
 </p>
 <p>Since Dropbox can successfully manage file synchronization across multiple computers, then for contacts, we can also use cloud computing methods to organically integrate the contacts scattered across various terminals (computers, email accounts, mobile phones, etc.), making it convenient, fast, and flexible to manage the contact information of individuals, companies, and related personnel, and to learn the latest contact methods of contacts.</p>
 <p>The following is a new type of cloud storage service conceived by Moonlight Blog. This service is similar to Dropbox, but centered on contacts, synchronizing and managing all of a user&rsquo;s contact information through a so-called “cloud contacts”.</p>
-<p><img src="https://static.williamlong.org/upload/2545_2.jpg" alt="图：通讯录产品设计" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2545_2.jpg" alt="Picture: Address book product design" loading="lazy">
 </p>
-<p><strong>云通讯录的特点</strong></p>
+<p><strong>Features of Cloud Address Book</strong></p>
 <p>Cloud address book is a contact management product based on cloud computing. As a basic service, it has the following characteristics:</p>
 <ol>
 <li>
@@ -125,10 +125,10 @@
 <p>Uses the vCard standard to exchange address book data.</p>
 </li>
 </ol>
-<p><a href="https://static.williamlong.org/upload/2545_4.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2545_3.jpg" alt="图：云通讯录的特点" loading="lazy">
+<p><a href="https://static.williamlong.org/upload/2545_4.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2545_3.jpg" alt="Picture: Characteristics of cloud address book" loading="lazy">
 </a>
 </p>
-<p><strong>云通讯录的盈利模式</strong></p>
+<p><strong>Profit model of cloud address book</strong></p>
 <p>No service can be run successfully without a sound profit model. Excellent services like Dropbox all offer personalized paid services. The profit model of cloud contacts can refer to the following points:</p>
 <ol>
 <li>
@@ -144,8 +144,8 @@
 <p>Use rewards to guide user actions: establish an invitation mechanism similar to Dropbox, giving space or capacity rewards for each invited user.</p>
 </li>
 </ol>
-<p><strong>云通讯录SWOT分析</strong></p>
-<p><a href="https://static.williamlong.org/upload/2545_6.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2545_5.jpg" alt="图：云通讯录SWOT分析" loading="lazy">
+<p><strong>Cloud address book SWOT analysis</strong></p>
+<p><a href="https://static.williamlong.org/upload/2545_6.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2545_5.jpg" alt="Picture: SWOT analysis of cloud address book" loading="lazy">
 </a>
 </p>
 <ol>
@@ -173,12 +173,12 @@
 <p>4.1 No similar products exist in China</p>
 <p>4.2 The similar foreign product Plaxo is slow to access from China, and its contact synchronization feature is paid</p>
 <p>4.3 Google does not support synchronization with domestic SNS applications</p>
-<p><strong>云通讯录的接口设计</strong></p>
+<p><strong>Interface design of cloud address book</strong></p>
 <ol>
 <li>Import Gmail contacts</li>
 </ol>
-<p>Use <a href="http://code.google.com/intl/zh-CN/apis/contacts/" target="_blank" rel="noopener noreferrer">Google 通讯录API</a>
- Import Gmail contacts.</p>
+<p>Use <a href="http://code.google.com/intl/zh-CN/apis/contacts/" target="_blank" rel="noopener noreferrer">Google Contacts API</a>
+ Import Gmail contacts.</p>
 <ol start="2">
 <li>Import Hotmail contacts</li>
 </ol>
@@ -198,49 +198,49 @@
 <ol start="5">
 <li>Outlook synchronization</li>
 </ol>
-<p>Synchronization can be performed using the SyncML protocol. <a href="http://www.syncfriend.com/MixedPages/Outlook-SyncML-Client.aspx" target="_blank" rel="noopener noreferrer">参考工具</a>
+<p>Synchronization can be performed using the SyncML protocol. <a href="http://www.syncfriend.com/MixedPages/Outlook-SyncML-Client.aspx" target="_blank" rel="noopener noreferrer">Reference Tool</a>
  .</p>
 <ol start="6">
 <li>Sync with Renren</li>
 </ol>
-<p>Use <a href="http://wiki.dev.renren.com/wiki/API" target="_blank" rel="noopener noreferrer">人人网API</a>
+<p>Use <a href="http://wiki.dev.renren.com/wiki/API" target="_blank" rel="noopener noreferrer">Renren API</a>
  to connect with Renren friends and contacts.</p>
 <ol start="7">
 <li>Sync with Sina Weibo</li>
 </ol>
-<p>Use <a href="http://open.t.sina.com.cn/" target="_blank" rel="noopener noreferrer">新浪微博API</a>
+<p>Use <a href="http://open.t.sina.com.cn/" target="_blank" rel="noopener noreferrer">Sina Weibo API</a>
  to connect with Sina Weibo friends and contacts.</p>
 <ol start="8">
 <li>Sync with domestic email services</li>
 </ol>
 <p>Major domestic email services, such as NetEase Mail and QQ Mail, do not provide API services, so contact information cannot be obtained as conveniently as with Gmail and Hotmail. Contacts can only be scraped by simulating user login.</p>
-<p><strong>云通讯录实例分析：Plaxo</strong></p>
+<p><strong>Cloud Address Book Example Analysis: Plaxo</strong></p>
 <p>Plaxo is a professional online address book provider located in Mountain View, California, USA. According to the website, it has 40 million users. The address book offers a paid synchronization solution that can automatically sync with Outlook, Gmail and other email services. Plaxo also has some social networking features, allowing users to publish microblogs and blogs, upload photos, and more.</p>
 <ol>
 <li>Homepage</li>
 </ol>
 <p>The Plaxo homepage interface displays the main core functions of the address book, and is very concise, describing in large fonts what the Plaxo address book is and what it can do.</p>
-<p><a href="https://static.williamlong.org/upload/2545_8.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2545_7.jpg" alt="图：Plaxo首页" loading="lazy">
+<p><a href="https://static.williamlong.org/upload/2545_8.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2545_7.jpg" alt="Picture: Plaxo homepage" loading="lazy">
 </a>
 </p>
 <ol start="2">
 <li>Logged-in interface</li>
 </ol>
 <p>After logging into Plaxo, statistics for the address book are displayed. Plaxo can connect to social networking sites (Facebook, Twitter, Google Reader, etc.), and users can view aggregated information from various social networking sites in Plaxo.</p>
-<p><img src="https://static.williamlong.org/upload/2545_9.jpg" alt="图：Plaxo登录后页面" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2545_9.jpg" alt="Picture: Plaxo login page" loading="lazy">
 </p>
 <p>As for this feature, I think it is rather superfluous. If it were operated in China, it would bring quite a few additional risks.</p>
 <ol start="3">
 <li>Connecting to social networks</li>
 </ol>
 <p>The social networking sites supported by Plaxo include Facebook, Twitter, Google Reader, etc., but it does not support popular domestic social networking sites and microblogs.</p>
-<p><img src="https://static.williamlong.org/upload/2545_10.jpg" alt="图：连接社交网络" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2545_10.jpg" alt="Picture: Connecting to social networks" loading="lazy">
 </p>
 <ol start="4">
 <li>Importing other contacts</li>
 </ol>
 <p>Plaxo can import contacts from Yahoo, Gmail, Hotmail, AOL, Outlook, LinkedIn and other websites, and supports file imports in formats such as CSV, but it does not support importing contacts from domestic email services and social networking sites. When importing contacts from other email services, it prompts you to enter your email password. Would you dare to enter your Gmail password in the prompt box below?</p>
-<p><img src="https://static.williamlong.org/upload/2545_11.jpg" alt="图：导入其他通讯录" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2545_11.jpg" alt="Picture: Import other address books" loading="lazy">
 </p>
 <p>In addition, Plaxo can automatically find people the user may know and present them as “People you may know”.</p>
 <ol start="5">
@@ -256,7 +256,7 @@
 <li>Group management</li>
 </ol>
 <p>In addition to contact information, Plaxo also implements the functions of creating, editing, and deleting groups.</p>
-<p><strong>总结</strong></p>
+<p><strong>Summary</strong></p>
 <p>The above is my conception of a cloud storage address book product. There is already a product abroad called Plaxo based on this conception, but I personally feel that Plaxo is not very easy to use, and its core synchronization function cannot be used for free. As a basic service, an address book may not make money in the short term, but an address book is of vital importance to enterprises. On the basis of an address book, it is easy to implement real-relationship SNS and social SMS services like <a href="https://www.williamlong.org/archives/2422.html" target="_blank" rel="noopener noreferrer">Kik Messenger</a>
 . This is also the reason why many people covet the address book.</p>
 <p>However, social messaging already has products like Kik and WeChat, mobile phone contacts have products like Youlu Contacts and Huozhong Contacts, iPhone contacts have products like iContacts, and for contact synchronization based on mobile phones and websites there are Renren Sync Free Edition (synchronizing Renren and mobile phone contacts) and QQ Mobile Sync (synchronizing QQ Mail and mobile phones). Overall, there are already many products for mobile phone contacts, and quite a few of them are very polished, making it relatively difficult for startups to develop similar products. As for contact synchronization products, fewer companies have stepped in, and their development and implementation likewise offer the functions of mobile phone contacts; entering the contacts market from this angle can be considered a rather good innovation.</p>
@@ -310,11 +310,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

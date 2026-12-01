@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="We know that the mechanism by which an IDS (入侵检测系统) active response system &ldquo;blocks a session&rdquo; is as follows: the IDS sends three TCP RESET packets …">
+  <meta name="description" content="We know that the mechanism by which an IDS (Intrusion Detection System) active response system &ldquo;blocks a session&rdquo; is as follows: the IDS sends …">
   <meta name="author" content="William Long">
   <title>Firewall Tips — Ignoring RESET Packets | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/1954.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Firewall Tips — Ignoring RESET Packets | Moonlight Blog">
-  <meta property="og:description" content="We know that the mechanism by which an IDS (入侵检测系统) active response system &ldquo;blocks a session&rdquo; is as follows: the IDS sends three TCP RESET packets …">
+  <meta property="og:description" content="We know that the mechanism by which an IDS (Intrusion Detection System) active response system &ldquo;blocks a session&rdquo; is as follows: the IDS sends …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/1954.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,7 +88,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>We know that the mechanism by which an IDS (<a href="https://www.williamlong.org/archives/1315.html" target="_blank" rel="noopener noreferrer">入侵检测系统</a>
+  <div class="post-content"><p>We know that the mechanism by which an IDS (<a href="https://www.williamlong.org/archives/1315.html" target="_blank" rel="noopener noreferrer">Intrusion Detection System</a>
 ) active response system &ldquo;blocks a session&rdquo; is as follows: the IDS sends three TCP RESET packets to each end of the communication (the server side and the client side). The TCP stacks of both communicating parties then interpret these RESET packets as a response from the other end, stop the entire communication process, release buffers, and clear all TCP state information, thereby actively terminating the connection.</p>
 <p>At this point, what the client browser typically shows is that when a certain web page is opened, the browser displays &ldquo;Connection Reset&rdquo; and the page cannot be viewed.</p>
 <p>Logically, the IDS is separate from the router, and it is difficult to remove or delay &ldquo;harmful&rdquo; packets from the router&rsquo;s transmission queue. Closing a connection via RESET is relatively simple and easy to implement, so how can the IDS &ldquo;session blocking&rdquo; mechanism be bypassed?</p>
@@ -98,8 +98,8 @@
 <p>to drop incoming packets with the RST flag set. For FreeBSD&rsquo;s ipfw, the command looks like this:</p>
 <p>ipfw add 1000 drop tcp from any to me tcpflags rst in</p>
 <p>Therefore, during web page transmission, the TCP reset packets from firewalls interspersed in between can be completely ignored, because they have no effect on the client&rsquo;s TCP/IP stack, and the client continues to receive the web page.</p>
-<p>The above idea is translated from Ignoring the Great Firewall of China; click here to download <a href="http://www.cl.cam.ac.uk/~rnc1/ignoring.pdf" target="_blank" rel="noopener noreferrer">其PDF文件</a>
-. The original text is very long and contains a lot of content. I myself tested it on an Ubuntu system using iptables in the terminal, and it indeed can achieve the function of ignoring client RESET packets. The Firefox browser no longer shows “The connection was reset”information; unfortunately, because the server-side RESET signals are not ignored, the client cannot synchronize the handshake with the server, and browsing still has problems. However, if the server side can also identify and ignore these forged RESET packets, then communication between the two sides will return to normal.</p>
+<p>The above idea is translated from Ignoring the Great Firewall of China; click here to download <a href="http://www.cl.cam.ac.uk/~rnc1/ignoring.pdf" target="_blank" rel="noopener noreferrer">its PDF file</a>
+. The original text is very long and contains a lot of content. I myself tested it on an Ubuntu system using iptables in the terminal, and it indeed can achieve the function of ignoring client RESET packets. The Firefox browser no longer shows “The connection was reset” information; unfortunately, because the server-side RESET signals are not ignored, the client cannot synchronize the handshake with the server, and browsing still has problems. However, if the server side can also identify and ignore these forged RESET packets, then communication between the two sides will return to normal.</p>
 
   </div>
 
@@ -150,11 +150,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

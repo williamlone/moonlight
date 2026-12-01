@@ -88,9 +88,9 @@
     </p>
   </header>
 
-  <div class="post-content"><p>REST is now a fairly popular concept. REST has become an increasingly common application on the Web, and there are more and more REST-based Web services. Microblogging services, including Twitter, all use REST as their external API. I previously introduced &ldquo;<a href="https://www.williamlong.org/archives/1728.html" target="_blank" rel="noopener noreferrer">基于REST架构的Web Service设计</a>
+  <div class="post-content"><p>REST is now a fairly popular concept. REST has become an increasingly common application on the Web, and there are more and more REST-based Web services. Microblogging services, including Twitter, all use REST as their external API. I previously introduced &ldquo;<a href="https://www.williamlong.org/archives/1728.html" target="_blank" rel="noopener noreferrer">REST Architecture-based Web Service Design</a>
 &rdquo; and provided some server-side and client-side code. With the widespread adoption of JavaScript, I will now present a lightweight JavaScript-based REST client framework.</p>
-<p>This JavaScript client mainly uses the XMLHttpRequest object to perform GET, PUT, POST, and DELETE operations on the server via HTTP in order to retrieve and modify resources. It is worth noting that, due to security considerations, JavaScript is restricted in its ability to make cross-domain requests. Therefore, when calling XMLHttpRequest, attention should be paid to cross-domain access issues, such as using a dynamic file in the same domain as a proxy, or other methods to avoid cross-domain access problems. The code I provide here is mainly modified from my previous <a href="https://www.williamlong.org/archives/1728.html" target="_blank" rel="noopener noreferrer">那段代码</a>
+<p>This JavaScript client mainly uses the XMLHttpRequest object to perform GET, PUT, POST, and DELETE operations on the server via HTTP in order to retrieve and modify resources. It is worth noting that, due to security considerations, JavaScript is restricted in its ability to make cross-domain requests. Therefore, when calling XMLHttpRequest, attention should be paid to cross-domain access issues, such as using a dynamic file in the same domain as a proxy, or other methods to avoid cross-domain access problems. The code I provide here is mainly modified from my previous <a href="https://www.williamlong.org/archives/1728.html" target="_blank" rel="noopener noreferrer">that code</a>
 . The client-side JavaScript code is as follows:</p>
 <p>function httpGet(url, method, data) {<br>
     var xmlhttp;<br>
@@ -134,7 +134,7 @@
     document.write (httpGet(&ldquo;http://localhost/rest/service.asp&rdquo;, &ldquo;PUT&rdquo;, &ldquo;do=PUT&rdquo;));<br>
     document.write (httpGet(&ldquo;http://localhost/rest/service.asp&rdquo;,&ldquo;DELETE&rdquo;, &ldquo;do=DELETE&rdquo;));<br>
 }</p>
-<p>I used this code to write a simple example application, which is an application for managing Twitter friends. Everyone <a href="https://www.williamlong.org/download/twitter.zip" target="_blank" rel="noopener noreferrer">点这里</a>
+<p>I used this code to write a simple example application, which is an application for managing Twitter friends. Everyone <a href="https://www.williamlong.org/download/twitter.zip" target="_blank" rel="noopener noreferrer">click here</a>
  can download and use it. Because of cross-domain access issues, this JavaScript only supports local use in IE.</p>
 
   </div>
@@ -186,11 +186,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

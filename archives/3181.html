@@ -70,14 +70,14 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="../index.html">Moonlight Blog</a>
   <span aria-hidden="true">/</span>
-    <a href="../cat/webmaster.html">webmaster</a>
+    <a href="../cat/Webmaster.html">Webmaster</a>
     <span aria-hidden="true">/</span>
   <span aria-current="page">Methods for Websites to Prevent CC Attacks</span>
 </nav>
 
 <article class="post">
   <header class="post-header">
-    <p class="post-eyebrow"><a href="../cat/webmaster.html">webmaster</a></p>
+    <p class="post-eyebrow"><a href="../cat/Webmaster.html">Webmaster</a></p>
     <h1>Methods for Websites to Prevent CC Attacks</h1>
     <p class="post-meta">
       By William Long
@@ -93,110 +93,110 @@
 <p>CC attacks have a low technical threshold. Using tools and some IP proxies, a user with beginner to intermediate computer skills can carry out an attack. However, if you understand the principles of CC attacks, it is not difficult to implement some effective preventive measures against them.</p>
 <p>There are usually several methods for preventing CC attacks. One is through a firewall, and some network companies also provide firewall services, such as XX Website Guardian and XX Bao. Another method is to write your own program for prevention. Yesterday the website encountered a CC attack, which also gave me a chance to try out the effectiveness of various methods for preventing CC attacks.</p>
 <p>At first I wanted to use a certain Website Guardian to prevent the attack. From the interface, it seemed to have blocked a large number of CC attacks, but after logging into the website I found that the traffic was still abnormal and the attack was still ongoing. It appeared that the effect of this Website Guardian had not been achieved.</p>
-<p><img src="https://static.williamlong.org/upload/3181_1.jpg" alt="网站防止CC攻击的方法" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3181_1.jpg" alt="Methods to prevent CC attacks on websites" loading="lazy">
 </p>
 <p>In principle, basically all firewalls detect the number of concurrent TCP/IP connections, and exceeding a certain number at a certain frequency will be considered a Connection-Flood. However, if the number of IPs is large enough that the number of connections from a single IP is relatively small, then the firewall may not be able to stop CC attacks.</p>
 <p>Not only that, I also found that after enabling a certain website guardian, the site actually became more vulnerable to CC attacks, because this website guardian cannot filter out CC attacks. After the attacking IPs pass through its acceleration, they are replaced with the website guardian&rsquo;s IPs, and the IPs displayed on the website server side are all the same, which makes it impossible for the server side to filter out these IPs.</p>
-<p>In fact, without using services like Website Guardian, it is still quite easy to identify which IP is behind a CC attack simply by analyzing website logs, because CC attacks, after all, scrape web pages through programs and differ greatly in characteristics from ordinary visitors. For example, when an ordinary visitor accesses a web page, they will necessarily fetch in succession a series of related files such as the page&rsquo;s HTML file, CSS files, JS files, and images, whereas a CC attacker only fetches the file at a single URL and does not fetch other types of files; their User Agent is also mostly different from that of ordinary visitors. This makes it very easy to distinguish on the server which visitors are CC attacks. Since the attackers&rsquo; IPs can be determined, the preventive measure is very simple: just block these IPs in bulk, and the purpose of defending against CC attacks is achieved.</p>
+<p>In fact, without using services like Website Guardian, it is still quite easy to identify which IP is behind a CC attack simply by analyzing website logs, because CC attacks, after all, scrape web pages through programs and differ greatly in characteristics from ordinary visitors. types of files; their User Agent is also mostly different from that of ordinary visitors. This makes it very easy to distinguish on the server which visitors are CC attacks. Since the attackers&rsquo; IPs can be determined, the preventive measure is very simple: just block these IPs in bulk, and the purpose of defending against CC attacks is achieved.</p>
 <p>In the end, I spent half an hour writing <a href="https://www.williamlong.org/archives/2771.html" target="_blank" rel="noopener noreferrer">a small program</a>
 , and after running it, hundreds of IPs were automatically blocked, and only then did the website return to normal. This proves that firewalls are not effective in defending against CC attacks; the most effective method is prevention through automatic blocking by programs on the server side.</p>
-<p>It seems the threshold for CC attacks is really low—a few hundred proxies or zombie machines are enough to attack others. The cost is very low, but the effect is quite noticeable. If the attacker has a huge amount of traffic, they can even carry out an attack simply by consuming bandwidth resources.However, CC attacks also have an obvious technical flaw: the attacker&rsquo;s IPs are not massive in number—usually only in the range of a few hundred to a few thousand—and they genuinely access the website pages. This allows the website to easily obtain these attacker IPs through programmatic filtering and block them in batches, thereby preventing such CC attacks.</p>
+<p>It seems the threshold for CC attacks is really low—a few hundred proxies or zombie machines are enough to attack others. The cost is very low, but the effect is quite noticeable. If the attacker has a huge amount of traffic, they can even carry out an attack simply by consuming bandwidth resources. However, CC attacks also have an obvious technical flaw: the attacker&rsquo;s IPs are not massive in number—usually only in the range of a hundred few to a few thousand—and they genuinely access the website pages. This allows the website to easily obtain these attacker IPs through programmatic filtering and block them in batches, thereby preventing such CC attacks.</p>
 <p>For webmasters, filtering CC attacks through programming has a relatively high barrier to entry, as it requires certain programming skills. Therefore, it is still recommended to use third-party services that prevent CC attacks. The main providers currently include: Yunlock, Safedog, Cloudflare, Baidu Cloud Acceleration, 360 Website Guard, etc.</p>
 <p>In addition, a piece of ASP-based code for preventing CC attacks is provided below for your reference.</p>
 <p>&lsquo;Prevent CC attacks</p>
-<p>Dim CC_Info(4),strInfo,strTemp </p>
-<p>If Session(&ldquo;CC_Info&rdquo;) = &quot;&quot; Then </p>
-<p>CC_Info(0) = &ldquo;cclog.txt&rdquo; &lsquo;Log file name </p>
-<p>CC_Info(1) = Request.ServerVariables(&ldquo;HTTP_X_FORWARDED_FOR&rdquo;) </p>
-<p>CC_Info(2) = Request.ServerVariables(&ldquo;REMOTE_ADDR&rdquo;) </p>
-<p>CC_Info(3) = 4 &lsquo;Disable refreshing the current page within N seconds </p>
-<p>CC_Info(4) = &ldquo;badip.txt&rdquo; &lsquo;IP blacklist filename </p>
-<p>Session(&ldquo;CC_Info&rdquo;) = CC_Info(0) &amp;&quot;|&quot;&amp; CC_Info(1) &amp;&quot;|&quot;&amp; CC_Info(2) &amp;&quot;|&quot;&amp; CC_Info(3) &amp;&quot;|&quot;&amp; CC_Info(4) </p>
-<p>Else </p>
-<p>strInfo = Split(Session(&ldquo;CC_Info&rdquo;),&quot;|&quot;) </p>
-<p>CC_Info(0) = strInfo(0) <br>
-CC_Info(1) = strInfo(1) </p>
-<p>CC_Info(2) = strInfo(2) </p>
-<p>CC_Info(3) = strInfo(3) </p>
-<p>CC_Info(4) = strInfo(4) </p>
-<p>End If </p>
-<p>Const chkRefresh = 1 &lsquo;0 disables anti-refresh </p>
-<p>Const chkProxy = 1 &lsquo;0 disables proxy verification </p>
-<p>Const chkBadIP = 1 &lsquo;0 disables IP blacklist </p>
-<p>If Session(&ldquo;BadIP&rdquo;) = &quot;&quot; Then </p>
-<p>strInfo = ReadFile(CC_Info(4)) </p>
-<p>If strInfo = &quot;&quot; Then strInfo = &ldquo;williamlong.org&rdquo; </p>
-<p>Session(&ldquo;BadIP&rdquo;) = strInfo </p>
-<p>Else </p>
-<p>strInfo = Session(&ldquo;BadIP&rdquo;) </p>
-<p>End If </p>
-<p>&lsquo;/*First-level check: refreshing is prohibited within N seconds*/ </p>
-<p>If chkRefresh = 1 Then </p>
-<p>If Session(&ldquo;RefreshTime&rdquo;)=&quot;&quot; Then </p>
-<p>Session(&ldquo;RefreshTime&rdquo;)=Now() </p>
-<p>Else </p>
-<p>If DateDiff(&ldquo;s&rdquo;, Session(&ldquo;RefreshTime&rdquo;), Now()) &lt; CInt(CC_Info(3)) Then </p>
-<p>SaveLog CC_Info(0),CC_Info(1) &amp; &ldquo;[&rdquo;&amp; CC_Info(2) &amp; &ldquo;]&rdquo; &amp; Now() &amp;vbCrLf </p>
-<p>Response.Write(&ldquo;The system is busy, please try again later! Error code 001&rdquo;) </p>
-<p>Response.End() </p>
-<p>Else </p>
-<p>Session(&ldquo;RefreshTime&rdquo;)=Now() </p>
-<p>End If </p>
-<p>End If </p>
-<p>End If </p>
-<p>&lsquo;/*Second-level check, proxies are prohibited from viewing*/ </p>
-<p>If chkProxy = 1 Then </p>
-<p>If CC_Info(1) &lt;&gt; &quot;&quot; Then </p>
-<p>If InStr(strInfo,CC_Info(1)) = 0 Then </p>
-<p>strTemp = CC_Info(1) &amp; vbCrLf </p>
-<p>If InStr(strInfo,CC_Info(2)) = 0 Then <br>
-strTemp = strTemp &amp; &ldquo;[&rdquo; &amp; CC_Info(2) &amp; &ldquo;]&rdquo; &amp; vbCrLf </p>
-<p>End If </p>
-<p>SaveLog CC_Info(4),strTemp </p>
-<p>strInfo = strInfo &amp; strTemp </p>
-<p>Session(&ldquo;BadIP&rdquo;) = strInfo </p>
-<p>End If </p>
-<p>&lsquo;Log CC attack </p>
-<p>SaveLog CC_Info(0),CC_Info(1) &amp; &ldquo;[&rdquo;&amp; CC_Info(2) &amp; &ldquo;]&rdquo; &amp; Now() &amp;vbCrLf </p>
-<p>Response.Write(&ldquo;The system is busy, please try again later! Error code 002&rdquo;) </p>
-<p>Response.End() </p>
-<p>End If <br>
-End If </p>
-<p>&lsquo;/*Third layer of checks: IP blacklist prohibited from viewing*/ </p>
-<p>If chkBadIP = 1 Then </p>
-<p>If InStr(strInfo,CC_Info(2))&gt;0 Then </p>
-<p>Response.Write(&ldquo;The system is busy, please try again later! Error code 003&rdquo;) </p>
-<p>Response.End() </p>
-<p>End If </p>
-<p>End If </p>
-<p>&lsquo;ForReading=1,ForWriting=2,ForAppending=8 </p>
-<p>Function SaveLog(filename, filecontent) </p>
-<p>On Error Resume Next </p>
-<p>Dim fso, thisfile </p>
-<p>filename = Server.MapPath(filename) <br>
-Set fso = CreateObject(&ldquo;Scripting.FileSystemObject&rdquo;) </p>
-<p>If Err &lt;&gt; 0 Then </p>
-<p>Response.Write(&ldquo;Failed to write to file&rdquo;&amp;filename&amp;&quot;, possibly your system does not support FSO!&quot;) </p>
-<p>Response.End() </p>
-<p>End If </p>
-<p>Set thisfile = fso.OpenTextFile(filename, 8, True) </p>
-<p>thisfile.write (filecontent) </p>
-<p>thisfile.Close </p>
-<p>Set fso = Nothing </p>
-<p>End Function </p>
-<p>Function ReadFile(filename) <br>
-On Error Resume Next </p>
-<p>Dim fso, thisfile </p>
-<p>Set fso = CreateObject(&ldquo;Scripting.FileSystemObject&rdquo;) </p>
-<p>If Err &lt;&gt; 0 Then </p>
-<p>Response.Write(&ldquo;Failed to read file&rdquo;&amp;filename&amp;&quot;, possibly your system does not support FSO!&quot;) </p>
-<p>Response.End() </p>
-<p>End If </p>
-<p>Set thisfile = fso.OpenTextFile(Server.MapPath(filename), 1, True) </p>
-<p>ReadFile = thisfile.ReadAll </p>
-<p>thisfile.Close </p>
-<p>Set thisfile = Nothing <br>
-Set fso = Nothing </p>
+<p>Dim CC_Info(4),strInfo,strTemp</p>
+<p>If Session(&ldquo;CC_Info&rdquo;) = &quot;&quot; Then</p>
+<p>CC_Info(0) = &ldquo;cclog.txt&rdquo; &lsquo;Log file name</p>
+<p>CC_Info(1) = Request.ServerVariables(&ldquo;HTTP_X_FORWARDED_FOR&rdquo;)</p>
+<p>CC_Info(2) = Request.ServerVariables(&ldquo;REMOTE_ADDR&rdquo;)</p>
+<p>CC_Info(3) = 4 &lsquo;Disable refreshing the current page within N seconds</p>
+<p>CC_Info(4) = &ldquo;badip.txt&rdquo; &lsquo;IP blacklist filename</p>
+<p>Session(&ldquo;CC_Info&rdquo;) = CC_Info(0) &amp;&quot;|&quot;&amp; CC_Info(1) &amp;&quot;|&quot;&amp; CC_Info(2) &amp;&quot;|&quot;&amp; CC_Info(3) &amp;&quot;|&quot;&amp; CC_Info(4)</p>
+<p>Else</p>
+<p>strInfo = Split(Session(&ldquo;CC_Info&rdquo;),&quot;|&quot;)</p>
+<p>CC_Info(0) = strInfo(0)
+CC_Info(1) = strInfo(1)</p>
+<p>CC_Info(2) = strInfo(2)</p>
+<p>CC_Info(3) = strInfo(3)</p>
+<p>CC_Info(4) = strInfo(4)</p>
+<p>End If</p>
+<p>Const chkRefresh = 1 &lsquo;0 disables anti-refresh</p>
+<p>Const chkProxy = 1 &lsquo;0 disables proxy verification</p>
+<p>Const chkBadIP = 1 &lsquo;0 disables IP blacklist</p>
+<p>If Session(&ldquo;BadIP&rdquo;) = &quot;&quot; Then</p>
+<p>strInfo = ReadFile(CC_Info(4))</p>
+<p>If strInfo = &quot;&quot; Then strInfo = &ldquo;williamlong.org&rdquo;</p>
+<p>Session(&ldquo;BadIP&rdquo;) = strInfo</p>
+<p>Else</p>
+<p>strInfo = Session(&ldquo;BadIP&rdquo;)</p>
+<p>End If</p>
+<p>&lsquo;/*First-level check: refreshing is prohibited within N seconds*/</p>
+<p>If chkRefresh = 1 Then</p>
+<p>If Session(&ldquo;RefreshTime&rdquo;)=&quot;&quot; Then</p>
+<p>Session(&ldquo;RefreshTime&rdquo;)=Now()</p>
+<p>Else</p>
+<p>If DateDiff(&ldquo;s&rdquo;, Session(&ldquo;RefreshTime&rdquo;), Now()) &lt; CInt(CC_Info(3)) Then</p>
+<p>SaveLog CC_Info(0),CC_Info(1) &amp; &ldquo;[&rdquo;&amp; CC_Info(2) &amp; &ldquo;]&rdquo; &amp; Now() &amp;vbCrLf</p>
+<p>Response.Write(&ldquo;The system is busy, please try again later! Error code 001&rdquo;)</p>
+<p>Response.End()</p>
+<p>Else</p>
+<p>Session(&ldquo;RefreshTime&rdquo;)=Now()</p>
+<p>End If</p>
+<p>End If</p>
+<p>End If</p>
+<p>&lsquo;/*Second-level check, proxies are prohibited from viewing*/</p>
+<p>If chkProxy = 1 Then</p>
+<p>If CC_Info(1) &lt;&gt; &quot;&quot; Then</p>
+<p>If InStr(strInfo,CC_Info(1)) = 0 Then</p>
+<p>strTemp = CC_Info(1) &amp; vbCrLf</p>
+<p>If InStr(strInfo,CC_Info(2)) = 0 Then
+strTemp = strTemp &amp; &ldquo;[&rdquo; &amp; CC_Info(2) &amp; &ldquo;]&rdquo; &amp; vbCrLf</p>
+<p>End If</p>
+<p>SaveLog CC_Info(4),strTemp</p>
+<p>strInfo = strInfo &amp; strTemp</p>
+<p>Session(&ldquo;BadIP&rdquo;) = strInfo</p>
+<p>End If</p>
+<p>&lsquo;Log CC attack</p>
+<p>SaveLog CC_Info(0),CC_Info(1) &amp; &ldquo;[&rdquo;&amp; CC_Info(2) &amp; &ldquo;]&rdquo; &amp; Now() &amp;vbCrLf</p>
+<p>Response.Write(&ldquo;The system is busy, please try again later! Error code 002&rdquo;)</p>
+<p>Response.End()</p>
+<p>End If
+End If</p>
+<p>&lsquo;/*Third layer of checks: IP blacklist prohibited from viewing*/</p>
+<p>If chkBadIP = 1 Then</p>
+<p>If InStr(strInfo,CC_Info(2))&gt;0 Then</p>
+<p>Response.Write(&ldquo;The system is busy, please try again later! Error code 003&rdquo;)</p>
+<p>Response.End()</p>
+<p>End If</p>
+<p>End If</p>
+<p>&lsquo;ForReading=1,ForWriting=2,ForAppending=8</p>
+<p>Function SaveLog(filename, filecontent)</p>
+<p>On Error Resume Next</p>
+<p>Dim fso, thisfile</p>
+<p>filename = Server.MapPath(filename)
+Set fso = CreateObject(&ldquo;Scripting.FileSystemObject&rdquo;)</p>
+<p>If Err &lt;&gt; 0 Then</p>
+<p>Response.Write(&ldquo;Failed to write to file&rdquo;&amp;filename&amp;&quot;, possibly your system does not support FSO!&quot;)</p>
+<p>Response.End()</p>
+<p>End If</p>
+<p>Set thisfile = fso.OpenTextFile(filename, 8, True)</p>
+<p>thisfile.write (filecontent)</p>
+<p>thisfile.Close</p>
+<p>Set fso = Nothing</p>
+<p>End Function</p>
+<p>Function ReadFile(filename)
+On Error Resume Next</p>
+<p>Dim fso, thisfile</p>
+<p>Set fso = CreateObject(&ldquo;Scripting.FileSystemObject&rdquo;)</p>
+<p>If Err &lt;&gt; 0 Then</p>
+<p>Response.Write(&ldquo;Failed to read file&rdquo;&amp;filename&amp;&quot;, possibly your system does not support FSO!&quot;)</p>
+<p>Response.End()</p>
+<p>End If</p>
+<p>Set thisfile = fso.OpenTextFile(Server.MapPath(filename), 1, True)</p>
+<p>ReadFile = thisfile.ReadAll</p>
+<p>thisfile.Close</p>
+<p>Set thisfile = Nothing
+Set fso = Nothing</p>
 <p>End Function</p>
 
   </div>
@@ -248,11 +248,13 @@ Set fso = Nothing </p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

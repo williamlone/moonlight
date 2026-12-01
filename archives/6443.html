@@ -97,46 +97,53 @@
 </blockquote>
 <p>You can also add a comment at the end of a command; in this case, there must be at least one space or tab to the left of the semicolon. For example:</p>
 <blockquote>
-<p>Run Notepad  ; This is a comment on the same line as the command.</p>
+<p>Run Notepad ; This is a comment on the same line as the command.</p>
 </blockquote>
 <p>In addition, you can use the /* and */ symbols to comment out an entire block of code, but this only works when they appear at the beginning of a line.</p>
 <p><strong>Labels</strong></p>
 <p>A label definition ends with a colon, and the statement block (code segment) ends with return; it is invoked using goto, gosub, etc.</p>
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>myLabel:
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>;你的代码
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>return
-</span></span></code></pre></div></blockquote>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
+<blockquote>
+<p>myLabel:</p>
+</blockquote>
+<blockquote>
+<p>;your code</p>
+</blockquote>
+<blockquote>
+<p>return</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <p><strong>Functions</strong></p>
 <p>Functions are similar to subroutines (Gosub), except that they can accept parameters (input) from the caller; in addition, functions can also return values to their caller.</p>
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>函数名(参数1,参数2, 参数3=&#34;默认值&#34;, 参数4:=&#34;这样设置默认值也一样&#34;){
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> ;你的代码
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> return &#34;返回值&#34;;字符串需要引号
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div></blockquote>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
+<blockquote>
+<p>Function name (parameter 1, parameter 2, parameter 3=&ldquo;default value&rdquo;, parameter 4:=&ldquo;The same is true for setting the default value like this&rdquo;){</p>
+</blockquote>
+<blockquote>
+<p>;your code</p>
+</blockquote>
+<blockquote>
+<p>return &ldquo;return value&rdquo;; the string needs quotes</p>
+</blockquote>
+<blockquote>
+<p>}</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <p>By default, all variables created or accessed inside a function are local. The contents of each local variable are visible only within the function in which it resides. Therefore, a local variable can have the same name as a global variable yet hold different contents. Finally, all local variables start out blank each time the function is called.</p>
 <p>A function code block begins with { and ends with }.</p>
 <p><strong>Hotkeys</strong></p>
 <p>Hotkeys, sometimes also called shortcut keys, can trigger actions easily; a hotkey definition ends with two colons and uses return.</p>
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>#n::
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Run Notepad
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>return
-</span></span></code></pre></div></blockquote>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
+<blockquote>
+<p>#n::</p>
+</blockquote>
+<blockquote>
+<p>Run Notepad</p>
+</blockquote>
+<blockquote>
+<p>return</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <p>When defining hotkeys, you can use the following modifiers:</p>
 <table>
 	<thead>
@@ -164,7 +171,7 @@
 			</tr>
 			<tr>
 					<td><strong>&amp;</strong></td>
-					<td>The ampersand symbol can be used to combine any two keys or mouse buttons, making them a custom hotkey. </td>
+					<td>The ampersand symbol can be used to combine any two keys or mouse buttons, making them a custom hotkey.</td>
 			</tr>
 			<tr>
 					<td><strong>&lt;</strong></td>
@@ -182,12 +189,12 @@
 </table>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>*#c::Run Calc.exe*; Win+C、Shift+Win+C、Ctrl+Win+C 等都会触发此热键。*
+</span></span><span style="display:flex;"><span>*#c::Run Calc.exe*; Win+C, Shift+Win+C, Ctrl+Win+C, etc. will trigger this hotkey. *
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>*ScrollLock::Run Notepad*; 即使在按住其他修饰键时按下 ScrollLock 也会触发此热键。*
+</span></span><span style="display:flex;"><span>*ScrollLock::Run Notepad*; This hotkey will be triggered even if ScrollLock is pressed while another modifier key is held down. *
 </span></span></code></pre></div><p>|
 | <strong>~</strong> | When the hotkey is triggered, the key&rsquo;s native function is not blocked (hidden by the operating system). |
-| <strong>$</strong> | Usually only used when the script uses The   symbol is only needed when the Send command sends a key that includes the hotkey&rsquo;s own key, in which case it prevents the hotkey from triggering itself. |</p>
+| <strong>$</strong> | Usually only used when the script uses The symbol is only needed when the Send command sends a key that includes the hotkey&rsquo;s own key, in which case it prevents the hotkey from triggering itself. |</p>
 <p><strong>List of keys, mouse buttons and joystick controls</strong></p>
 <table>
 	<thead>
@@ -462,7 +469,7 @@
 	<tbody>
 			<tr>
 					<td>NumpadHome</td>
-					<td>7 / Home key</td>
+					<td>7/Home key</td>
 			</tr>
 	</tbody>
 </table>
@@ -594,21 +601,21 @@
 			</tr>
 	</tbody>
 </table>
-<p>|| Function |  |
+<p>|| Function | |
 | F1 - F24 | The 12 or more function keys at the top of most keyboards. |
-| Key Modifiers |  |
-| LWin | The left Windows logo key. The corresponding hotkey prefix is <code>&lt;#</code>. |
-| RWin | The right Windows logo key. The corresponding hotkey prefix is <code>&gt;#</code>. |
-| Control (or Ctrl) | The Control key. When used alone as a hotkey (<code>Control::</code>), it triggers on release. The corresponding hotkey prefix is <code>^</code>. |
-| Alt | The Alt key. When used alone as a hotkey (<code>Alt::</code>), it triggers on release. The corresponding hotkey prefix is <code>!</code>. |
-| Shift | The Shift key. When used alone as a hotkey (<code>Shift::</code>), it triggers on release. The corresponding hotkey prefix is <code>+</code>. |
-| LControl (or LCtrl) | The left Control key. The corresponding hotkey prefix is <code>&lt;^</code>. |
-| RControl (or RCtrl) | The right Control key. The corresponding hotkey prefix is <code>&gt;^</code>. |
-| LShift | The left Shift key. The corresponding hotkey prefix is <code>&lt;+</code>. |
-| RShift | The right Shift key. The corresponding hotkey prefix is <code>&gt;+</code>. |
-| LAlt | The left Alt key. The corresponding hotkey prefix is <code>&lt;!</code>. |
-| RAlt | Right Alt key. The corresponding hotkey prefix is <code>&gt;!</code>. |
-| Multimedia |  |
+| Key Modifiers | |
+| LWin | The left Windows logo key. The corresponding hotkey prefix is <code>&lt;#</code>. |
+| RWin | The right Windows logo key. The corresponding hotkey prefix is <code>&gt;#</code>. |
+| Control (or Ctrl) | The Control key. When used alone as a hotkey (<code>Control::</code>), it triggers on release. The corresponding hotkey prefix is <code>^</code>. |
+| Alt | The Alt key. When used alone as a hotkey (<code>Alt::</code>), it triggers on release. The corresponding hotkey prefix is <code>!</code>. |
+| Shift | The Shift key. When used alone as a hotkey (<code>Shift::</code>), it triggers on release. The corresponding hotkey prefix is <code>+</code>. |
+| LControl (or LCtrl) | The left Control key. The corresponding hotkey prefix is <code>&lt;^</code>. |
+| RControl (or RCtrl) | The right Control key. The corresponding hotkey prefix is <code>&gt;^</code>. |
+| LShift | The left Shift key. The corresponding hotkey prefix is <code>&lt;+</code>. |
+| RShift | The right Shift key. The corresponding hotkey prefix is <code>&gt;+</code>. |
+| LAlt | The left Alt key. The corresponding hotkey prefix is <code>&lt;!</code>. |
+| RAlt | Right Alt key. The corresponding hotkey prefix is <code>&gt;!</code>. |
+| Multimedia | |
 | Browser_Back | Back |
 | Browser_Forward | Forward |
 | Browser_Refresh | Refresh |
@@ -627,12 +634,12 @@
 | Launch_Media | Open the default media player |
 | Launch_App1 | Open My Computer |
 | Launch_App2 | Open Calculator |
-| Special |  |
+| Special | |
 | AppsKey | The menu key. This is the key that invokes the right-click context menu. |
 | PrintScreen | Capture the screen |
-| CtrlBreak |  |
+| CtrlBreak | |
 | Pause | The pause key |
-| Break | The break key. Since this key has the same meaning as Pause, use <code>^CtrlBreak</code> instead of <code>^Pause</code> or <code>^Break</code> in hotkeys. |
+| Break | The break key. Since this key has the same meaning as Pause, use <code>^CtrlBreak</code> instead of <code>^Pause</code> or <code>^Break</code> in hotkeys. |
 | Help | The help key. This key may not exist on most keyboards. It is usually different from F1. |
 | Sleep | The sleep key. Note that the sleep key on some keyboards may not perform the sleep function. |</p>
 <p><strong>Common Commands</strong></p>
@@ -670,50 +677,64 @@
 <p><strong>Run, Target [, WorkingDir, Max|Min|Hide|UseErrorLevel, OutputVarPID]</strong></p>
 <p>Runs an external program. Unlike Run, RunWait will wait until the program finishes before continuing execution.</p>
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Run Notepad
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Run C:\My Documents\Address List.doc
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Run C:\My Documents\My Shortcut.lnk
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Run www.williamlong.org
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Run mailto:someone@somedomain.com
-</span></span></code></pre></div></blockquote>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
+<blockquote>
+<p>Run Notepad</p>
+</blockquote>
+<blockquote>
+<p>Run C:\My Documents\Address List.doc</p>
+</blockquote>
+<blockquote>
+<p>Run C:\My Documents\My Shortcut.lnk</p>
+</blockquote>
+<blockquote>
+<p>Run <a href="https://www.williamlong.org" target="_blank" rel="noopener noreferrer">www.williamlong.org</a>
+</p>
+</blockquote>
+<blockquote>
+<p>Run mailto:someone@somedomain.com</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <p>The parameter is the document, URL, executable file (.exe, .com, .bat, etc.), shortcut (.lnk), or system verb to run.</p>
 <p>To make the script wait until the program or document is closed before continuing, use RunWait instead of Run. In the following example, the MsgBox command will not continue until the user closes Notepad.</p>
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>RunWait Notepad
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>MsgBox The user has finished (Notepad has been closed).
-</span></span></code></pre></div></blockquote>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
+<blockquote>
+<p>RunWait Notepad</p>
+</blockquote>
+<blockquote>
+<p>MsgBox The user has finished (Notepad has been closed).</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <p><strong>WinWaitActive [, WinTitle, WinText, Seconds, ExcludeTitle, ExcludeText]</strong></p>
 <p>Waits until the specified window is active.</p>
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Run, notepad.exe
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>WinWaitActive, Untitled - Notepad, , 2
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>if ErrorLevel
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>MsgBox, WinWait timed out.
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>return
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>else
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>WinMinimize*; 最小化 WinWaitActive 找到的窗口.*
-</span></span></code></pre></div></blockquote>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
+<blockquote>
+<p>Run, notepad.exe</p>
+</blockquote>
+<blockquote>
+<p>WinWaitActive, Untitled - Notepad, , 2</p>
+</blockquote>
+<blockquote>
+<p>ifErrorLevel</p>
+</blockquote>
+<blockquote>
+<p>{</p>
+</blockquote>
+<blockquote>
+<p>MsgBox, WinWait timed out.</p>
+</blockquote>
+<blockquote>
+<p>return</p>
+</blockquote>
+<blockquote>
+<p>}</p>
+</blockquote>
+<blockquote>
+<p>else</p>
+</blockquote>
+<blockquote>
+<p>WinMinimize*; Minimize the window found by WinWaitActive.*</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></blockquote>
 <p><strong>WinWaitNotActive [, WinTitle, WinText, Seconds, ExcludeTitle, ExcludeText]</strong></p>
 <p>Waits until the specified window is not active.</p>
 
@@ -766,11 +787,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

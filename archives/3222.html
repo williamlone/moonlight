@@ -93,27 +93,27 @@
 <p>Andy Rubin <a href="https://www.williamlong.org/archives/3221.html" target="_blank" rel="noopener noreferrer">said</a>
   that the fact is, Alibaba YunOS includes the Android runtime environment and is clearly derived from Android, but is not compatible with Android. Based on Google&rsquo;s analysis of the applications on the Alibaba YunOS website, this platform attempts to be compatible with Android but has not succeeded.</p>
 <p>Is Alibaba YunOS actually something other than Android? The author conducted some analysis of it through technical means. The K-Touch W700 is a phone that uses the &ldquo;Alibaba YunOS operating system,&rdquo; and the author found a ROM package for Alibaba YunOS for the K-Touch W700 phone. Opening it and taking a rough look, it is no different from an Android ROM package. All the applications inside are apk files, which means they all exist in the form of Dalvik executable files.</p>
-<p><img src="https://static.williamlong.org/upload/3222_1.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_1.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>[Image 1]</p>
 <p>Build.prop also indicates that it is Android 2.2</p>
-<p><img src="https://static.williamlong.org/upload/3222_2.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_2.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>[Image 2]</p>
 <p>Next, let&rsquo;s look for the C library within it, because we know that Android runs on top of the Linux kernel with an architecture organized by Google itself. Like GNU Linux in the usual sense, one of the most fundamental things in this architecture is the C runtime library.</p>
 <p>The C runtime library of GNU Linux is Glibc, while Android uses Bionic. By using code organized and written by itself, Android can avoid, from this layer upward, the restriction imposed by the GPL license, which does not allow distributors to claim the right to keep source code confidential.</p>
 <p>Find lib/libc.so within it, which is the C runtime library, and use readelf to view its symbol table (doing so does not involve reverse engineering); you can find &ldquo;bionic&rdquo; in it. This indicates that its C runtime library is very likely bionic.</p>
-<p><img src="https://static.williamlong.org/upload/3222_3.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_3.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>[Figure 3]</p>
 <p>The kernel is the Linux kernel, the basic C runtime library is Bionic, it has Dalvik, and all upper-layer applications are in Dex format. These things indicate that the &ldquo;Ali YunOS operating system&rdquo; on the W700 is unlikely to be anything other than Android.</p>
 <p>Of course, the above content cannot be used to infer whether doing so conflicts with Android&rsquo;s licensing agreement. But one thing is fairly clear: if the vendor providing this phone did not provide the source code for the Linux kernel within it, that is very likely illegal.</p>
 <p>Update: The ROM used in the previous post was wrong—it was an Android flashing package, not the official native YunOS ROM, so the argument was wrong. Here I will use the official native YunOS ROM to analyze what exactly the relationship is between Ali YunOS and Android.</p>
 <p>Extract it and look at the structure of the major directories:</p>
-<p><img src="https://static.williamlong.org/upload/3222_4.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_4.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>In the root directory there is a boot.img, which is the Android system&rsquo;s bootloader, that is, the boot partition.There is also a system directory, which is the system partition of the Android system. Go into the system directory and look further down:</p>
-<p><img src="https://static.williamlong.org/upload/3222_5.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_5.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>The directory structure here is exactly the same as that of an Android ROM; you can find an Android ROM yourself and compare. The core directories:</p>
 <p>app: stores the apps preinstalled in the ROM</p>
@@ -121,17 +121,17 @@
 <p>framwork: the Android Framework directory, that is, the directory of library files required for Android applications to run</p>
 <p>lib: the so library file directory, equivalent to the system32 directory in Windows</p>
 <p>Let&rsquo;s go into the app directory and take a look:</p>
-<p><img src="https://static.williamlong.org/upload/3222_6.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_6.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>Okay, now we can see the difference. Under Android, all apps end with apk. The ROM used in the previous post was an Android ROM, and the files in it corresponding to this image are all apk. Why are they all lar here?This is where Alibaba YunOS and Android differ, because apk is the file format used by the Dalvik virtual machine to manage applications, while Alibaba YunOS created its own virtual machine and uses lar files for management. What is the difference between lar files and apk files? We know that an apk file is actually a zip file, which can be opened directly with WinRAR. What about lar files? Sure enough, they can also be opened directly with WinRAR:</p>
-<p><img src="https://static.williamlong.org/upload/3222_7.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_7.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>Anyone who has done Android development will notice at a glance that this directory structure is basically identical to that of an apk, except that the Android application&rsquo;s classes.dex file has become classes.lex. So is the so-called lex file just the dex file with a different name? Let&rsquo;s compare them in binary:</p>
-<p><img src="https://static.williamlong.org/upload/3222_8.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_8.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>On the left is the dex file of an Android application, and on the right is the lex file of an Alibaba YunOS application. It is clear that the file formats are completely different.</p>
 <p>Okay, the difference in apps has become apparent. Now let&rsquo;s look at how the core system processes differ.Enter the /system/bin directory:</p>
-<p><img src="https://static.williamlong.org/upload/3222_9.jpg" alt="阿里YunOS" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3222_9.jpg" alt="Alibaba YunOS" loading="lazy">
 </p>
 <p>Anyone familiar with the Android system can tell at a glance that names like am and app_process are the names of core Android processes. A few extra ones have appeared: cloudserver, chpasswd.cgi, and the like. It seems these are the core processes of what Alibaba YunOS calls &ldquo;cloud services.&rdquo;</p>
 <p>Okay, that concludes the file comparison. Now we can basically draw a conclusion: a complete Android system consists of the following parts:</p>
@@ -211,11 +211,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -99,11 +99,11 @@
 <p>Before using I2P, of course, you first need to download and install I2P. I2P&rsquo;s official Chinese website is: <a href="http://www.i2p2.de/index" target="_blank" rel="noopener noreferrer">http://www.i2p2.de/index</a>
 _zh.html .Unfortunately, however, this website is inaccessible from within China; an overseas IP address is required to access it. Since I2P is a program written in Java, first confirm whether Java is installed before use. I2P requires Java 1.5 or above to run, and Java 1.6 is recommended. You can download and install Java from <a href="http://www.java.com/" target="_blank" rel="noopener noreferrer">http://www.java.com/</a>
 . After installation, running I2P for the first time will invoke the system browser to access I2P&rsquo;s console web configuration interface: http://127.0.0.1:7657/. In the console we can see I2P&rsquo;s operating status, including how I2P is connecting to the I2P network.</p>
-<p><img src="https://static.williamlong.org/upload/2696_1.jpg" alt="I2P不完全使用手册" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2696_1.jpg" alt="I2P Incomplete User Manual" loading="lazy">
 </p>
 <p>(Figure 1)</p>
 <p>From the figure we can see that I2P&rsquo;s active nodes are 28 / 70, meaning 70 active nodes were found and 28 are connected. Since Kad only retrieves a portion of nodes each time, I2P&rsquo;s total node count is far greater than 70. Generally, I2P can work properly with around 8 - 10 active nodes connected. When I2P runs for the first time, it connects to the I2P network through the router nodes built into the I2P installer; however, for well-known reasons, it is basically impossible to connect to the built-in router nodes from within China. At this point the number of connected active nodes will be fewer than 8 - 10, and I2P cannot work well. Fortunately, we can configure a proxy server in I2P&rsquo;s network bootstrapping settings to obtain more nodes. We visit http://127.0.0.1:7657/configreseed to enter I2P&rsquo;s network bootstrapping settings, where we can select “Use an HTTP proxy&quot;, fill in the HTTP proxy address and port, then click &ldquo;Save Changes + Start Network Bootstrapping Now&rdquo;. If the configured proxy can connect to the official I2P website, the number of active nodes will increase after a while, reaching the standard of 8–10 available nodes. Once I2P connects to the I2P network for the first time, it will continuously obtain other active nodes from the connected active nodes. Network bootstrapping generally only needs to be done once; if I2P has not been used for a long time and the number of active nodes falls below 8–10, network bootstrapping needs to be performed again.</p>
-<p><img src="https://static.williamlong.org/upload/2696_2.jpg" alt="I2P不完全使用手册" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2696_2.jpg" alt="I2P Incomplete User Manual" loading="lazy">
 </p>
 <p>(Figure 2)</p>
 <p>Once I2P is connected to the I2P network, you can start using the services provided by I2P. First, let me introduce the official recommended HTTP and HTTPS proxy services built into I2P. Unlike ordinary HTTP and HTTPS proxy services, I2P&rsquo;s HTTP and HTTPS proxy services use two different ports: the default HTTP proxy is 4444, and the HTTPS proxy is 4445. Set the browser&rsquo;s HTTP proxy address to 127.0.0.1 and port to 4444; set the browser&rsquo;s HTTPS proxy address to 127.0.0.1 and port to 4445, and you can use I2P&rsquo;s HTTP/HTTPS proxy services to anonymously access websites blocked by your ISP.After setting up I2P&rsquo;s HTTP/HTTPS proxy service in the browser, you can not only access Web sites on the Internet, but also access many anonymous sites built into I2P, which are very similar to Tor&rsquo;s anonymous sites (also known as hidden services). I2P&rsquo;s anonymous sites are sites ending in “.i2p” (Tor&rsquo;s anonymous sites end in “.onion”), and I2P&rsquo;s anonymous sites can only be accessed after the browser has been set to use the HTTP/HTTPS proxy provided by I2P. Commonly used I2P anonymous sites include I2P&rsquo;s internal search engine <a href="http://eepsites.i" target="_blank" rel="noopener noreferrer">http://eepsites.i</a>
@@ -162,11 +162,13 @@ _zh.html .Unfortunately, however, this website is inaccessible from within China
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

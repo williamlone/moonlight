@@ -99,7 +99,7 @@
 <p>So, in recent times, whenever I have read a book, some chapters are either covered with scribbles and markings, or are brand-new pages. In summary, when reading, one should not read rigidly; one needs a certain level of efficiency and method, find what suits oneself, and then benefit from it!</p>
 <p>OK, I have digressed quite a bit—back to the point.</p>
 <p>I. Some thoughts inspired by this book</p>
-<p>First, let me give an overall evaluation of this book (《推荐系统实践》).</p>
+<p>First, let me give an overall evaluation of this book (&ldquo;Recommended System Practice&rdquo;).</p>
 <p>My personal positioning of this book is: it is not a reference book on recommender systems, so it does not introduce some algorithms of recommender systems in detail; more of its ink is devoted to describing some measurement points and ways of thinking in designing personalized recommendation systems (this I consider more important, for reasons I will elaborate on later—I even personally think some experimental references in the book can be read or skipped).</p>
 <p>So, I feel the title of this book is slightly unreasonable~~</p>
 <p>Alright, let us not fuss over its title; let me talk about some things in the book that I personally think are worth sharing. These are all reflections after reading the book, combined with some practical operations.</p>
@@ -209,16 +209,16 @@
 <p>The reason is that although topic-word extraction in most cases does extract the corresponding skill words, it is difficult to rank the weights very accurately, and our search engine matching favors results that match more words, giving them higher weight.</p>
 <p>So I think the topic words should be divided into primary and secondary. To give a simple example, suppose there are three topic words: hadoop, application, development. Then I can fully consider that hadoop is actually the most important word, and the other two are secondary.</p>
 <p>For example, I want to match Hadoop video courses, and currently it happens that titles like &ldquo;XX Application Development Video Tutorial&rdquo; rank first. Of course, if it could exactly match &ldquo;Hadoop Application Development Tutorial,&rdquo; that would be even better.</p>
-<p>G妹 and I began to sort out the technical points of online video education, and compiled the words we thought could reflect technical characteristics into a core word dictionary of several hundred words.</p>
+<p>G sister and I began to sort out the technical points of online video education, and compiled the words we thought could reflect technical characteristics into a core word dictionary of several hundred words.</p>
 <p>Therefore, in the aggregation logic, I would prioritize hits on core words, and only then consider secondary words. This way, our results seemed to improve a little.</p>
 <p>Afterward, we made some small modifications, but found that the magnitude of improvement in the results became smaller and smaller.</p>
 <p>If we continued down this path, I estimated that our results would just stay like this.</p>
-<p>The milestone leap came from an in-depth discussion I had with F君.</p>
+<p>The milestone leap came from an in-depth discussion I had with Mr. F.</p>
 <p>(4) A Milestone Leap</p>
 <p>During the discussion, we deeply reflected on whether the path we were taking was correct. Assuming the topic words were extracted correctly enough, had we fully considered the contribution of all words to video matching?</p>
 <p>Then, regarding hits on video attributes, we were also considering: is the contribution of hit position to matching degree the same?</p>
 <p>Apart from some Chinese descriptions related to the Chinese content of the video, could there not be some other attributes that could bring a bit of contribution to our recommendation suggestions?</p>
-<p>So, on one hand, I asked D君 to continue optimizing the accuracy of topic extraction; on the other hand, I thought about a new design plan, thinking on the basis of overturning the original plan.</p>
+<p>So, on one hand, I asked Jun D to continue optimizing the accuracy of topic extraction; on the other hand, I thought about a new design plan, thinking on the basis of overturning the original plan.</p>
 <p>If the conventional collaborative recommendation path does not work, then we would take the rule-weight model.</p>
 <p>Having muddled through in this direction for so long, I always need to learn a lesson or two.So I listed some attributes that might contribute to the model, and preliminarily designed a rule-weight model with two nested layers. Through several group meetings, I added and removed some attributes and slightly revised the model.</p>
 <p>One thing that needs explaining is that I added quite a few attributes that have nothing to do with the blog posts in the videos. Our aim is that these attributes more or less have an influence.</p>
@@ -309,11 +309,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

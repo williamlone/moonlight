@@ -70,14 +70,14 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="../index.html">Moonlight Blog</a>
   <span aria-hidden="true">/</span>
-    <a href="../cat/software.html">software</a>
+    <a href="../cat/Software.html">Software</a>
     <span aria-hidden="true">/</span>
   <span aria-current="page">OpenWRT Router Configuration Tips</span>
 </nav>
 
 <article class="post">
   <header class="post-header">
-    <p class="post-eyebrow"><a href="../cat/software.html">software</a></p>
+    <p class="post-eyebrow"><a href="../cat/Software.html">Software</a></p>
     <h1>OpenWRT Router Configuration Tips</h1>
     <p class="post-meta">
       By William Long
@@ -97,17 +97,17 @@
 <h3 id="dd-wrt-vs-openwrt">DD-WRT vs OpenWRT</h3>
 <p>Regarding DD-WRT and OpenWRT, I chose OpenWRT mainly because the DD-WRT ROM integrates too much software, most of which goes unused. You have to configure jffs2 to save script files, while general settings are stored in nvram. Moreover, the wireless is rather unstable—the 5G band often can&rsquo;t be found (though this may of course be a support issue with my particular router model). OpenWRT&rsquo;s configuration file syntax is uniform, all configuration is stored in the file system, and the ROM itself integrates only essential components, making it very small—you can install only what you need. The WEB management interface is also an optional install, and it is simple yet powerful. After several days of use, it has remained quite stable.</p>
 <h4 id="configuration">Configuration</h4>
-<p>Those who have already configured OpenWRT for internet access can skip directly to  <strong>1. Flashing the ROM</strong> and <strong>2. Initial configuration</strong></p>
+<p>Those who have already configured OpenWRT for internet access can skip directly to <strong>1. Flashing the ROM</strong> and <strong>2. Initial configuration</strong></p>
 <h5 id="1-flashing-the-rom">1. Flashing the ROM</h5>
 <p>a. First, confirm that your device is supported by OpenWRT (check the list of supported devices here: <a href="http://wiki.openwrt.org/toh/start%29" target="_blank" rel="noopener noreferrer">http://wiki.openwrt.org/toh/start)</a>
 , then download the compiled ROM here: <a href="http://downloads.openwrt.org/" target="_blank" rel="noopener noreferrer">http://downloads.openwrt.org/</a>
- . The latest stable version is attitude_adjustment (12.09), I downloaded the trunk version.</p>
+ . The latest stable version is attitude_adjustment (12.09), I downloaded the trunk version.</p>
 <p>b. Find the Wiki page for the corresponding device on the official OpenWRT website to check the flashing method. Generally, you can flash the firmware directly from the router&rsquo;s official Web firmware upgrade page (my WNDR3800 Wiki page is: <a href="http://wiki.openwrt.org/toh/netgear/wndr3800" target="_blank" rel="noopener noreferrer">http://wiki.openwrt.org/toh/netgear/wndr3800</a>
 )</p>
 <h5 id="2-initial-configuration">2. Initial configuration</h5>
 <p>a. After the router boots up, some models do not have the Wifi module installed. You need to first connect to the LAN port with an Ethernet cable, set the local IP to a static 192.168.1.x, then telnet to 192.168.1.1, change the root password, and then connect via ssh. Reference: <a href="http://wiki.openwrt.org/doc/start#configuring.openwrt" target="_blank" rel="noopener noreferrer">http://wiki.openwrt.org/doc/start#configuring.openwrt</a>
 </p>
-<p><a href="https://static.williamlong.org/upload/3922_1b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3922_1.jpg" alt="OpenWRT 路由配置 PPTP VPN &#43; 断线自动重连 &#43; chnroutes国内路由表" loading="lazy">
+<p><a href="https://static.williamlong.org/upload/3922_1b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3922_1.jpg" alt="OpenWRT routing configuration PPTP VPN &#43; automatic reconnection after disconnection &#43; chnroutes domestic routing table " loading="lazy">
 </a>
 </p>
 <p>b. Configure the WAN port so that the router can connect to the Internet. Reference: <a href="http://wiki.openwrt.org/doc/howto/internet.connection" target="_blank" rel="noopener noreferrer">http://wiki.openwrt.org/doc/howto/internet.connection</a>
@@ -123,7 +123,7 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>uci commit network
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>ifup wan
+</span></span><span style="display:flex;"><span>ifupwan
 </span></span></code></pre></div><p> </p>
 <p>c. Install the LuCI Web management interface and set it to start automatically at boot. Reference: <a href="http://wiki.openwrt.org/doc/howto/luci.essentials" target="_blank" rel="noopener noreferrer">http://wiki.openwrt.org/doc/howto/luci.essentials</a>
 </p>
@@ -145,7 +145,7 @@
 </a>
 </p>
 <h5 id="3-configure-dns">3. Configure DNS</h5>
-<p>a. Create /etc/config/sec_resolv.conf</p>
+<p>a. Create /etc/config/sec_resolv.conf</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>vim /etc/config/sec_resolv.conf
@@ -157,11 +157,11 @@
 </span></span><span style="display:flex;"><span>nameserver 8.8.4.4
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>nameserver 208.67.222.222
-</span></span></code></pre></div><p>b. Edit /etc/config/dhcp</p>
+</span></span></code></pre></div><p>b. Edit /etc/config/dhcp</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>vim /etc/config/dhcp
-</span></span></code></pre></div><p>Find the option resolvfile option and replace it with:</p>
+</span></span></code></pre></div><p>Find the option resolvfile option and replace it with:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>option resolvfile &#39;/etc/config/sec\_resolv.conf&#39;
@@ -176,10 +176,10 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>opkg install luci-proto-ppp
 </span></span></code></pre></div><p>  </p>
-<p>b. Configure the vpn interface. Edit the /etc/config/network file; the following content should already be present (if not, insert it), and configure the server, username and password within it:</p>
+<p>b. Configure the vpn interface. Edit the /etc/config/network file; the following content should already be present (if not, insert it), and configure the server, username and password within it:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>config &#39;interface&#39; &#39;vpn&#39; 
+</span></span><span style="display:flex;"><span>config &#39;interface&#39; &#39;vpn&#39;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>option &#39;ifname&#39;&#39;pptp-vpn&#39;
 </span></span><span style="display:flex;"><span>
@@ -189,27 +189,27 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>option &#39;password&#39;&#39;vpnpassword&#39;
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>option &#39;server&#39;&#39;vpn.example.org or ipaddress&#39; 
+</span></span><span style="display:flex;"><span>option &#39;server&#39;&#39;vpn.example.org or ipaddress&#39;
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>option &#39;buffering&#39; &#39;1&#39; 
+</span></span><span style="display:flex;"><span>option &#39;buffering&#39; &#39;1&#39;
 </span></span></code></pre></div><p>   </p>
 <p>c. Go to Network -&gt;</p>
 <p>Firewall, add the VPN to the wan zone, the effect is as shown in the figure:
-<a href="https://static.williamlong.org/upload/3922_4b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3922_4.jpg" alt="OpenWRT 路由配置技巧" loading="lazy">
+<a href="https://static.williamlong.org/upload/3922_4b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3922_4.jpg" alt="OpenWRT routing configuration tips" loading="lazy">
 </a>
-    </p>
+ ]</p>
 <p>d. Go to Network -&gt; Interfaces. At this point, the VPN Interface should already be visible and connectable, the effect is as shown in the figure:</p>
-<p><a href="https://static.williamlong.org/upload/3922_5b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3922_5.jpg" alt="OpenWRT 路由配置技巧" loading="lazy">
+<p><a href="https://static.williamlong.org/upload/3922_5b.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3922_5.jpg" alt="OpenWRT routing configuration tips" loading="lazy">
 </a>
- </p>
+</p>
 <p>    </p>
 <p>e. At this point, run traceroute <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">www.google.com</a>
  on your local machine, and you should get a result similar to the following:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>FL-MBP:~ fatlyz$ traceroute www.google.com 
+</span></span><span style="display:flex;"><span>FL-MBP:~ fatlyz$ traceroute www.google.com
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>traceroute: Warning: www.google.com has multiple addresses; using 74.125.239.113 
+</span></span><span style="display:flex;"><span>traceroute: Warning: www.google.com has multiple addresses; using 74.125.239.113
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>traceroute to www.google.com (74.125.239.113), 64 hops max, 52 byte packets
 </span></span><span style="display:flex;"><span>
@@ -253,8 +253,8 @@
 </span></span><span style="display:flex;"><span>cd pptp-vpn
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>vim chnroutes.sh
-</span></span></code></pre></div><p>In vim, paste in the edited chnroutes.sh (of course, you can also transfer the chnroutes.sh file directly over SSH, or upload it somewhere and then download it with wget)</p>
-<p>Run the following command to set the permissions to executable: </p>
+</span></span></code></pre></div><p>In vim, paste in the edited chnroutes.sh (of course, you can also transfer the chnroutes.sh file directly over SSH, or upload it somewhere and then download it with wget)</p>
+<p>Run the following command to set the permissions to executable:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>chmod a+x chnroutes.sh
@@ -262,35 +262,35 @@
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>vim /lib/netifd/ppp-up
-</span></span></code></pre></div><p>Insert the following content before the line <strong>[ -d /etc/ppp/ip-up.d ] &amp;&amp; {</strong>  to ensure that the ppp connection script can be executed:</p>
+</span></span></code></pre></div><p>Insert the following content before the line <strong>[ -d /etc/ppp/ip-up.d ] &amp;&amp; {</strong> to ensure that the ppp connection script can be executed:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sh /etc/config/pptp-vpn/chnroutes.sh
-</span></span></code></pre></div><p>e. Reboot the router. Once it has started up, go into LuCI to check the interface status. After both WAN and VPN are connected successfully, SSH in and run <strong>route -n | head -n 10</strong> , the effect should look something like this:</p>
+</span></span></code></pre></div><p>e. Reboot the router. Once it has started up, go into LuCI to check the interface status. After both WAN and VPN are connected successfully, SSH in and run <strong>route -n | head -n 10</strong> , the effect should look something like this:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>root@FC_R0:/etc/config# route -n | head -n 10 
+</span></span><span style="display:flex;"><span>root@FC_R0:/etc/config# route -n | head -n 10
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Kernel IP routing table 
+</span></span><span style="display:flex;"><span>Kernel IP routing table
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Destination Gateway Genmask Flags Metric RefUse Iface 
+</span></span><span style="display:flex;"><span>Destination Gateway Genmask Flags Metric RefUse Iface
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>0.0.0.0 10.7.0.10.0.0.0 UG000 pptp-vpn 
+</span></span><span style="display:flex;"><span>0.0.0.0 10.7.0.10.0.0.0 UG000 pptp-vpn
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>1.0.1.0 58.111.43.1 255.255.255.0 UG000 pppoe-wan 
+</span></span><span style="display:flex;"><span>1.0.1.0 58.111.43.1 255.255.255.0 UG000 pppoe-wan
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>1.0.2.0 58.111.43.1 255.255.254.0 UG000 pppoe-wan 
+</span></span><span style="display:flex;"><span>1.0.2.0 58.111.43.1 255.255.254.0 UG000 pppoe-wan
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>1.0.8.0 58.111.43.1 255.255.248.0 UG000 pppoe-wan 
+</span></span><span style="display:flex;"><span>1.0.8.0 58.111.43.1 255.255.248.0 UG000 pppoe-wan
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>1.0.32.058.111.43.1 255.255.224.0 UG000 pppoe-wan 
+</span></span><span style="display:flex;"><span>1.0.32.058.111.43.1 255.255.224.0 UG000 pppoe-wan
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>1.1.0.0 58.111.43.1 255.255.255.0 UG000 pppoe-wan 
+</span></span><span style="display:flex;"><span>1.1.0.0 58.111.43.1 255.255.255.0 UG000 pppoe-wan
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>1.1.2.0 58.111.43.1 255.255.254.0 UG000 pppoe-wan 
+</span></span><span style="display:flex;"><span>1.1.2.0 58.111.43.1 255.255.254.0 UG000 pppoe-wan
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>1.1.4.0 58.111.43.1 255.255.252.0 UG000 pppoe-wan
-</span></span></code></pre></div><p>Among them, the entry whose Destination is 0.0.0.0 is the default route, with the gateway being the VPN gateway, meaning that all default traffic goes through the VPN, while the entries below it point all destination network segments in China to the gateway provided by the ISP.</p>
+</span></span></code></pre></div><p>Among them, the entry whose Destination is 0.0.0.0 is the default route, with the gateway being the VPN gateway, meaning that all default traffic goes through the VPN, while the entries below it point all destination network segments in China to the gateway provided by the ISP.</p>
 <p>At this point, the PPTP VPN and chnroutes have been fully configured.</p>
 <h5 id="6-configure-automatic-reconnection-when-the-vpn-disconnects">6. Configure automatic reconnection when the VPN disconnects</h5>
 <p>a. Create /etc/config/pptp-vpn/status-check.sh:</p>
@@ -324,11 +324,11 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>ifdown vpn
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>ifdown wan
+</span></span><span style="display:flex;"><span>ifdownwan
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sleep <span style="color:#0550ae">10</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>ifup wan
+</span></span><span style="display:flex;"><span>ifupwan
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sleep <span style="color:#0550ae">30</span>
 </span></span><span style="display:flex;"><span>
@@ -336,7 +336,7 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sleep <span style="color:#0550ae">10</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>ifup vpn
+</span></span><span style="display:flex;"><span>ifupvpn
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sleep <span style="color:#0550ae">40</span>
 </span></span><span style="display:flex;"><span>
@@ -347,11 +347,11 @@
 </span></span><span style="display:flex;"><span>date &gt; /tmp/vpn<span style="color:#0a3069">\_</span>status<span style="color:#0a3069">\_</span>check.log
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#cf222e">fi</span>
-</span></span></code></pre></div><p>Run the following command to set the permissions to executable: </p>
+</span></span></code></pre></div><p>Run the following command to set the permissions to executable:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>chmod a+x /etc/config/pptp-vpn/status-check.sh
-</span></span></code></pre></div><p>b. Go to LuCI&rsquo;s System -&gt; Fill in the following content in Scheduled Tasks and save it:</p>
+</span></span></code></pre></div><p>b. Go to LuCI&rsquo;s System -&gt; Fill in the following content in Scheduled Tasks and save it:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>*/1 * * * * /etc/config/pptp-vpn/status-check.sh
@@ -366,11 +366,11 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>vpn\_oldgw vpn\_status\_check.log
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>root@FC\_R0:/tmp# cat vpn\_status\_check.log 
+</span></span><span style="display:flex;"><span>root@FC\_R0:/tmp# cat vpn\_status\_check.log
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Tue Jul 15 00:04:02 HKT 2014
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>root@FC\_R0:/tmp# 
+</span></span><span style="display:flex;"><span>root@FC\_R0:/tmp#
 </span></span></code></pre></div><p>You can disconnect the VPN interface in LuCI and observe the reconnection of WAN and VPN over the next 4-5 minutes.</p>
 <p>d. Run traceroute <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">www.google.com</a>
  and <a href="https://www.baidu.com" target="_blank" rel="noopener noreferrer">www.baidu.com</a>
@@ -420,18 +420,18 @@
 <section class="card related-posts">
   <h2 class="card-title">Keep reading</h2>
   <ul class="link-list">
-    <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
     <li><a href="../archives/6694.html">Using Regular Expressions for Chinese Typography</a><span>→</span></li>
+    <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
+    <li><a href="../archives/7006.html">Telegram plans to build a cryptocurrency wallet and a decentralized exchange.</a><span>→</span></li>
+    <li><a href="../archives/6892.html">The United States announces an EDA supply cutoff to China.</a><span>→</span></li>
+    <li><a href="../archives/6824.html">Nike Running App Announces Withdrawal from China</a><span>→</span></li>
     <li><a href="../archives/6676.html">Top 10 Recommended Foreign Online Storage Services</a><span>→</span></li>
+    <li><a href="../archives/6670.html">My take on the Xi&#39;an &#34;One Code Pass&#34; crash: laymen leading experts</a><span>→</span></li>
+    <li><a href="../archives/6418.html">The Ministry of Industry and Information Technology plans to stipulate: after a user refuses an authorization request, the app must not force an exit.</a><span>→</span></li>
     <li><a href="../archives/6410.html">LiveWebinar Video Conferencing System</a><span>→</span></li>
-    <li><a href="../archives/6144.html">India Bans Another 47 Chinese Apps</a><span>→</span></li>
-    <li><a href="../archives/6116.html">The Indian government bans 59 Chinese software apps.</a><span>→</span></li>
-    <li><a href="../archives/6020.html">Why are more and more Internet users turning to anonymity?</a><span>→</span></li>
-    <li><a href="../archives/5953.html">Follow-up on the CAS &#34;Mulan&#34;: the person involved was demoted and barred from promotion for five years</a><span>→</span></li>
-    <li><a href="../archives/5952.html">The programming language independently developed by the Chinese Academy of Sciences has been accused of being a Python wrapper.</a><span>→</span></li>
-    <li><a href="../archives/5951.html">The Story of Losing a DJI Drone in a Crash</a><span>→</span></li>
-    <li><a href="../archives/5814.html">How was ZAO, the face-swapping app from the Momo family, created?</a><span>→</span></li>
-    <li><a href="../archives/5586.html">Installing the TCP BBR congestion algorithm on CentOS 7</a><span>→</span></li>
+    <li><a href="../archives/6337.html">Kuaishou listed on the Hong Kong Stock Exchange.</a><span>→</span></li>
+    <li><a href="../archives/6265.html">India bans 43 more Chinese apps</a><span>→</span></li>
+    <li><a href="../archives/6181.html">The Indian government announces a ban on 118 Chinese apps.</a><span>→</span></li>
   </ul>
 </section>
 
@@ -452,11 +452,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

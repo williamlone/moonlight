@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Someone 发现that using foreign OpenDNS still cannot solve the problem of some domain names being incorrectly resolved. I 也发现过this phenomenon in October 2007, …">
+  <meta name="description" content="Someone foundthat using foreign OpenDNS still cannot solve the problem of some domain names being incorrectly resolved. I also foundthis phenomenon in October …">
   <meta name="author" content="William Long">
   <title>Domain Hijacking on Foreign DNS Servers | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/1862.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Domain Hijacking on Foreign DNS Servers | Moonlight Blog">
-  <meta property="og:description" content="Someone 发现that using foreign OpenDNS still cannot solve the problem of some domain names being incorrectly resolved. I 也发现过this phenomenon in October 2007, …">
+  <meta property="og:description" content="Someone foundthat using foreign OpenDNS still cannot solve the problem of some domain names being incorrectly resolved. I also foundthis phenomenon in October …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/1862.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,8 +88,8 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Someone <a href="http://www.thoughtlets.cn/2009/07/g-fwopendnsdns.html" target="_blank" rel="noopener noreferrer">发现</a>
- that using foreign OpenDNS still cannot solve the problem of some domain names being incorrectly resolved. I <a href="https://www.williamlong.org/archives/1113.html" target="_blank" rel="noopener noreferrer">也发现过</a>
+  <div class="post-content"><p>Someone <a href="http://www.thoughtlets.cn/2009/07/g-fwopendnsdns.html" target="_blank" rel="noopener noreferrer">found</a>
+ that using foreign OpenDNS still cannot solve the problem of some domain names being incorrectly resolved. I <a href="https://www.williamlong.org/archives/1113.html" target="_blank" rel="noopener noreferrer">also found</a>
  this phenomenon in October 2007, and the conclusion I reached at that time was that even using <a href="https://www.williamlong.org/archives/1101.html" target="_blank" rel="noopener noreferrer">OpenDNS</a>
  cannot fully resolve all correct domain names; it can only resolve a portion of them correctly, while for other domain names (for example, domain names added to keyword filtering) it cannot resolve them correctly.</p>
 <p>I estimate the reason is still related to the Intrusion Detection System (IDS), that is, the IDS monitors the DNS port number (53), and its working principle should be similar to monitoring the HTTP port (80). When the IDS detects a certain keyword in the packets on that port, for the HTTP protocol it sends a RESET signal, causing the client browser to show “connection reset”; whereas DNS resolution does not involve a client browser issue, so the IDS may forge a fake DNS resolution result and replace the original resolution result, thereby making it impossible for foreign domain name resolution servers such as OpenDNS to correctly resolve certain domain names as well.</p>
@@ -145,11 +145,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

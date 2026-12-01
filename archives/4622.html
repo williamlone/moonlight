@@ -93,13 +93,13 @@
 <p>Big data has three very classic applications: computational advertising, search, and recommendation. The core of each application cannot be separated from one word——personalization. There is no need to elaborate on advertising; the basic requirement of computational advertising is precision, selecting target audiences interested in the ads. Search can be understood as personalization of search keywords; and recommendation requires establishing an interest relationship between users and items. The recommendation industry is quite complex, with truly big data scenarios like Taobao and Tmall, as well as many small and medium-sized websites and applications where the data volume is actually not very large. The original intention of <a href="https://data.aliyun.com/product/re" target="_blank" rel="noopener noreferrer">Alibaba Cloud Recommendation Engine</a>
  is to help Alibaba Cloud&rsquo;s customers, entrepreneurs, and small and medium-sized websites better operate their products or websites.</p>
 <p>A recommendation system generally includes three parts: the presentation subsystem, the logging subsystem, and the algorithm subsystem, and the three are integrated as one.</p>
-<p><img src="https://static.williamlong.org/upload/4622_1.jpg" alt="21天搭建推荐系统" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/4622_1.jpg" alt="Build a recommendation system in 21 days" loading="lazy">
 </p>
 <p>The &ldquo;presentation&rdquo; component not only handles presentation but also serves as the window for data collection. All user behaviors within the presentation system are recorded through logs. The collected data is processed by the algorithm subsystem to derive user preferences or personalized interests, which then in turn guide the &ldquo;presentation&rdquo; component on how to be more focused.</p>
 <p>The Alibaba Cloud Recommendation Engine (RecEng) is part of the recommendation system, primarily implementing the algorithm subsystem, and needs to work in coordination with other subsystems. Using the Alibaba Cloud Recommendation Engine involves two major phases.</p>
 <p>Phase One: Building the basic functionality</p>
 <p>Day1. Environment preparation</p>
-<p><img src="https://static.williamlong.org/upload/4622_2.jpg" alt="21天搭建推荐系统" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/4622_2.jpg" alt="Build a recommendation system in 21 days" loading="lazy">
 </p>
 <p>Environment preparation is divided into two parts. The left side of the figure shows the preparation of cloud resources. We need to have an Alibaba public cloud account, then activate the Cloud Monitoring service (optional) and the Alibaba Cloud Data Plus service (required); after activating the Data Plus account, the Big Data Computing Service (MaxCompute, formerly ODPS) and the Big Data Development Data IDE are activated by default (Data IDE is equivalent to a visual wrapper for MaxCompute), and finally the Recommendation Engine is activated.In the future, the data used by customers in the recommendation engine, as well as the related offline computation, will all be completed within the customers&rsquo; own MaxCompute projects. On the right side are the preparations on the customer side; the front-end presentation, as well as log collection and management, all need to be completed by the customers themselves, interacting with the recommendation engine through the API provided by the recommendation engine. Usually, the back-end related functions on the customer side will be implemented centrally in the recommendation server, which is also the solution strongly recommended by the Alibaba Cloud recommendation engine. The recommendation server can be the customer&rsquo;s own physical machine or an Alibaba Cloud virtual machine ECS; either is fine.</p>
 <p>Day2-3. Data preparation</p>
@@ -108,7 +108,7 @@
 <p>So, how can data be transferred to the public cloud? Currently, there are two main methods. One is to use the Tunnel command integrated in the MaxCompute console, whose drawback is that it can only upload text-format data. The other method is customized DataX upload. As a node connecting various databases, DataX can not only upload text but also connect various databases. The drawback of DataX is that it can currently only run in a Linux environment.</p>
 <p>Of course, not every business&rsquo;s data necessarily meets the specification requirements, so some format conversion is also needed. Data IDE provides a relatively friendly format conversion interface, and configured tasks can also be set as scheduled tasks to be dispatched at fixed times every day; you can also directly execute format conversion SQL scripts under the MaxCompute console and then use the system&rsquo;s crontab command to implement scheduled tasks.</p>
 <p>Day4-5. Basic configuration and offline computing</p>
-<p><img src="https://static.williamlong.org/upload/4622_3.jpg" alt="21天搭建推荐系统" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/4622_3.jpg" alt="Build a recommendation system in 21 days" loading="lazy">
 </p>
 <p>After the environment and data are ready, the next step is to enter the Alibaba Cloud recommendation engine product and truly begin using the recommendation engine. Before that, however, it is necessary to explain some key concepts in the product.</p>
 <p>The first concept is business. In the Alibaba Cloud recommendation engine, business refers to a complete dataset that can be used for recommendation algorithm computation, including three tables: the item table, the behavior table, and the user table. It can also be simply considered that these three tables constitute one business.</p>
@@ -177,11 +177,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

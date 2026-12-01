@@ -102,7 +102,7 @@
 <p>In the previous articles, I introduced online information collection, advertising distribution methods, and feasible blocking methods. The purpose of this article is to explain what actually happened among these &ldquo;gods.&rdquo; So, professionals can ignore it.</p>
 <p>Let&rsquo;s take a look at what these news reports, which are no different from diplomatic rhetoric, are actually saying.</p>
 <p>Report 1:</p>
-<p><img src="https://static.williamlong.org/upload/3005_1.jpg" alt="谷歌到底怎么绕过浏览器的隐私设定" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3005_1.jpg" alt="How does Google bypass browser privacy settings" loading="lazy">
 </p>
 <p>Figure 1, Google Plus uses both Google Analytics and Doubleclick to collect user information</p>
 <p>In the earliest report, someone accused Google of bypassing Safari&rsquo;s cookie policy to track user behavior when using Apple Safari to access Google Plus services.</p>
@@ -110,7 +110,7 @@
 <p>Google is the largest internet advertiser. Through a series of businesses such as Google Analytics, Doubleclick, Google Adsense, and Google Admob, it extensively collects users&rsquo; interests and hobbies and conducts corresponding advertising delivery.</p>
 <p>When you visit Google Plus using a browser, it requests different content from a series of domains to assemble the Google Plus webpage. Among them, two domains are completely unnecessary for achieving the Google Plus page itself and its functionality: they are doubleclick.com and google-analytics.com.</p>
 <p>The content of google-analytics is used to assign an identifier to the current user (this identifier is associated with, but not identical to, the Google account the user is currently using) and to collect user behavior on that site (here, Google Plus); doubleclick.com serves a similar purpose but focuses on enabling Google&rsquo;s advertising system to recognize the user on other websites as well, so as to deliver targeted ads. These identifiers are stored in cookies. However, Safari does not allow third-party websites to set cookies by default, meaning that in this case, only websites on the .google.com domain can set cookies. To achieve its tracking purpose, Google moved the tracking tools that should originally have been placed under the doubleclick.com domain to the .google.com domain—this is the so-called “bypassing Safari&rsquo;s privacy settings.”</p>
-<p><img src="https://static.williamlong.org/upload/3005_2.jpg" alt="谷歌到底怎么绕过浏览器的隐私设定" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3005_2.jpg" alt="How does Google bypass browser privacy settings" loading="lazy">
 </p>
 <p>Figure 2: Apple Safari does not allow cookies to be set by content from third-party domains by default</p>
 <p>Facts the report did not mention (concealed):</p>
@@ -126,7 +126,7 @@
 <p>A few days later, Microsoft&rsquo;s Internet Explorer broke the news of being &ldquo;bypassed by Google.&rdquo; This time it was &ldquo;Google bypassed the P3P specification regarding cookie settings in IE&rdquo;</p>
 <p>Fact:</p>
 <p>When IE6 was first released, browsers often supported a Cookie control specification based on the P3P standard established by the W3C. P3P stands for “The Platform for Privacy Preferences Project”. It requires third-party websites to make requests at the corresponding level to the browser when they need to track users. The browser compares this against the privacy level set by the user; when the two do not match, the browser prompts the user to decide whether to accept the website&rsquo;s terms, and if the user declines, the browser will not allow the website to record content beyond the user&rsquo;s current permission scope. In reality, however, browsers can support P3P only to the extent of Cookies.</p>
-<p><img src="https://static.williamlong.org/upload/3005_3.jpg" alt="谷歌到底怎么绕过浏览器的隐私设定" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3005_3.jpg" alt="How does Google bypass browser privacy settings" loading="lazy">
 </p>
 <p>The original intent of P3P was to achieve a kind of “clear pricing” effect: on the one hand, web page code lets the browser identify it; on the other hand, the system provides human-readable text of the actual privacy policy. But the industry did not embrace this system. Currently, only IE series browsers (6, 7, 8, 9) have P3P forcibly enabled, and they require third parties to set Cookies only when a compact privacy policy is provided. Considering compatibility, when the compact privacy policy provided by a website does not conform to the specification, IE will still allow that website to read and write Cookies.</p>
 <p>Thus, unlike Apple, when users visit Google Plus using Internet Explorer (with tracking protection disabled), Google &ldquo;openly&rdquo; plants user-tracking cookies via doubleclick.com.</p>
@@ -140,7 +140,7 @@ In a previous article, the author mentioned the highlight of IE&rsquo;s tracking
 <p><a href="http://www.tianya.cn/publicforum/content/itinfo/1/167066.shtml" target="_blank" rel="noopener noreferrer">The HTTPS Leakage Problem in UC Browser</a>
 </p>
 <p>This one is rather serious. Compared with it, the earlier &ldquo;battle of the titans&rdquo; is simply negligible.</p>
-<p><img src="https://static.williamlong.org/upload/3005_4.jpg" alt="UC浏览器" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3005_4.jpg" alt="UC Browser" loading="lazy">
 </p>
 <p>Fact</p>
 <p>UC Browser has a proud feature (other similar products offer the same function): through a proxy server, web pages are re-laid out and compressed so that pages adapt to mobile screens and reduce data consumption. For ordinary plaintext connections, this is no problem. But this feature is not compatible with encrypted HTTPS connections. The only way is to let the proxy server handle the HTTPS handshake with the target website, so that the proxy server can know the encrypted content in the HTTPS connection, thereby re-laying it out, compressing it, and delivering it to the user.</p>
@@ -221,11 +221,13 @@ In a previous article, the author mentioned the highlight of IE&rsquo;s tracking
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -97,7 +97,7 @@ Encryption is an indispensable means of information protection. Currently there 
 <li>Basic encryption/decryption function (XOR):</li>
 </ol>
 <p>VB provides an XOR function, which can perform exclusive OR on characters, numbers, and Boolean variables. The result of two XOR operations is the original value. Therefore, it is the basic encryption/decryption function.</p>
-<p>For example: Ascw(&ldquo;息&rdquo;) XOR 28 yields 24943, 24943 XOR 28 yields 24687, and Chrw(24687) yields &ldquo;息&rdquo;.</p>
+<p>For example: Ascw(&ldquo;interest&rdquo;) XOR 28 yields 24943, 24943 XOR 28 yields 24687, and Chrw(24687) yields &ldquo;interest&rdquo;.</p>
 <ol start="2">
 <li>Encryption and decryption methods for Chinese characters</li>
 </ol>
@@ -111,7 +111,7 @@ Encryption is an indispensable means of information protection. Currently there 
 <p>Asc (returns the ANSI/DBCS character code of the first character);</p>
 <p>AscB (returns the value of the first byte);</p>
 <p>AscW (returns the code of the first Unicode character).</p>
-<p>For example: Asc(&ldquo;息&rdquo;) is: -12382, Chr(-12382) is: 息, AscW(&ldquo;息&rdquo;) is: 24687, Chrw(24687) is: 息.</p>
+<p>For example: Asc(&ldquo;interest&rdquo;) is: -12382, Chr(-12382) is: interest, AscW(&ldquo;interest&rdquo;) is: 24687, Chrw(24687) is: interest.</p>
 <p>Repeated experiments have confirmed that using the Unicode character set and Unicode character set functions can effectively encrypt Chinese characters.</p>
 <p>In this encryption and decryption scheme, the following functions are used for both Chinese and English characters:</p>
 <p>AscW( ): Returns the code of the first Unicode character; each English letter and Chinese character is treated as one character with a length of 1;</p>

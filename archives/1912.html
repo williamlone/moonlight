@@ -90,74 +90,74 @@
 
   <div class="post-content"><p>CentOS is the free version of the commercial Red Hat Enterprise Linux (RHEL) and an ideal operating system for building <a href="https://www.williamlong.org/archives/1908.html" target="_blank" rel="noopener noreferrer">LAMP</a>
 . It offers excellent stability, and unlike <a href="https://www.williamlong.org/archives/1905.html" target="_blank" rel="noopener noreferrer">Ubuntu</a>
-, CentOS is primarily used for servers rather than desktop environments. Many large commercial websites use CentOS. In &ldquo;<a href="https://www.williamlong.org/archives/1908.html" target="_blank" rel="noopener noreferrer">LAMP网站架构方案分析</a>
+, CentOS is primarily used for servers rather than desktop environments. Many large commercial websites use CentOS. In &ldquo;<a href="https://www.williamlong.org/archives/1908.html" target="_blank" rel="noopener noreferrer">LAMP website architecture solution analysis</a>
 ,&rdquo; I once described a series of architecture solutions; here I will use CentOS as an example to explain in detail the installation and setup of a LAMP environment.</p>
-<p>First, download the CentOS ISO from <a href="http://isoredirect.centos.org/centos/5/isos/i386/" target="_blank" rel="noopener noreferrer">点这里</a>
+<p>First, download the CentOS ISO from <a href="http://isoredirect.centos.org/centos/5/isos/i386/" target="_blank" rel="noopener noreferrer">click here</a>
 . The latest version is currently 5.3. There are two forms of download files: one is the CD version, which requires six discs, with files CentOS-5.3-i386-bin-1of6.iso, CentOS-5.3-i386-bin-2of6.iso, CentOS-5.3-i386-bin-3of6.iso, CentOS-5.3-i386-bin-4of6.iso, CentOS-5.3-i386-bin-5of6.iso, and CentOS-5.3-i386-bin-6of6.iso; the other is the DVD version, which requires one disc, with the file CentOS-5.3-i386-bin-DVD.iso, 3.7G in size.</p>
 <p>After downloading, use disc-burning software such as Nero to convert and burn the ISO image file into installation CD or DVD discs.</p>
 <p>Then format the server&rsquo;s hard drive, insert the first CD or DVD disc, and boot from it to enter the CentOS installation program.</p>
-<p><img src="https://static.williamlong.org/upload/1912_1.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_1.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Boot from the disc, and when the &ldquo;boot:&rdquo; prompt appears, simply press Enter to enter the graphical installation interface. A prompt asking whether to test the CD media appears; here, select &ldquo;Skip&rdquo; to skip the test.</p>
-<p><img src="https://static.williamlong.org/upload/1912_2.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_2.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>In the language selection interface, if you need to use a Chinese system, select Simplified Chinese for installation.</p>
-<p><img src="https://static.williamlong.org/upload/1912_3.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_3.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Select &ldquo;U.S. English&rdquo; for the keyboard.</p>
-<p><img src="https://static.williamlong.org/upload/1912_4.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_4.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>In the subsequent partition setup, if the hard drive has no other system, you can choose to delete all partitions; if there is also a Windows system, you can choose to delete the Linux partitions.</p>
-<p><img src="https://static.williamlong.org/upload/1912_5.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_5.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Next is the network configuration, where you can configure the network address according to your actual situation.</p>
-<p><img src="https://static.williamlong.org/upload/1912_6.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_6.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Time zone settings: select the corresponding city according to your own time zone.</p>
-<p><img src="https://static.williamlong.org/upload/1912_7.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_7.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Next, set the root password. Since root is the system administrator user, you should set a strong password to prevent it from being cracked.</p>
-<p><img src="https://static.williamlong.org/upload/1912_8.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_8.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>On the application software installation screen, because we want to install a LAMP environment, click &ldquo;Customize now.&rdquo;</p>
-<p><img src="https://static.williamlong.org/upload/1912_9.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_9.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Under &ldquo;Servers,&rdquo; check &ldquo;Web Server.&rdquo;</p>
-<p><img src="https://static.williamlong.org/upload/1912_10.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_10.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Click &ldquo;Optional packages&rdquo; and select the modules you need to install. By default, modules such as Apache, MySQL, and PHP will be installed.</p>
-<p><img src="https://static.williamlong.org/upload/1912_11.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_11.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>After that, the system will prompt you for the installation discs you need; prepare these discs.</p>
-<p><img src="https://static.williamlong.org/upload/1912_12.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_12.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Next is the installation process, during which the system will prompt you to change discs.</p>
-<p><img src="https://static.williamlong.org/upload/1912_13.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_13.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>After the installation is complete, you will enter a configuration interface.</p>
-<p><img src="https://static.williamlong.org/upload/1912_14.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_14.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>In the firewall settings, because we need to set up a website, we need to open the HTTP port.</p>
-<p><img src="https://static.williamlong.org/upload/1912_15.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_15.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Then you can create a personal account for non-administrative use.</p>
-<p><img src="https://static.williamlong.org/upload/1912_16.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_16.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>After rebooting, the installation is complete, and you will enter the CentOS login screen; enter the login user root and root&rsquo;s password to log in.</p>
-<p><img src="https://static.williamlong.org/upload/1912_17.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_17.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>After entering the username and password, you will enter the CentOS main interface.</p>
-<p><img src="https://static.williamlong.org/upload/1912_18.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_18.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>In &ldquo;System&rdquo;- &ldquo;Management&rdquo; - &ldquo;Services&rdquo;, check httpd and mysqld so that they can start automatically as services.</p>
-<p><img src="https://static.williamlong.org/upload/1912_19.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_19.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
 <p>Next, enter the terminal interface and edit the /etc/httpd/conf/httpd.conf file to configure the Apache server in detail. To test PHP files, you can create a new file at /var/www/html/info.php with the following content:</p>
 <p>php&lt;br /phpinfo();<br>
 ?&gt;</p>
-<p><img src="https://static.williamlong.org/upload/1912_20.jpg" alt="CentOS操作系统安装教程" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1912_20.jpg" alt="CentOS operating system installation tutorial" loading="lazy">
 </p>
-<p>Open it with Firefoxhttp://127.0.0.1/info.php，如果显示如图界面，说明PHP已经配置成功。</p>
+<p>Open it with Firefoxhttp://127.0.0.1/info.php，%E5%A6%82%E6%9E%9C%E6%98%BE%E7%A4%BA%E5%A6%82%E5%9B%BE%E7%95%8C%E9%9D%A2，%E8%AF%B4%E6%98%8EPHP%E5%B7%B2%E7%BB%8F%E9%85%8D%E7%BD%AE%E6%88%90%E5%8A%9F。</p>
 <p>At this point, a complete <a href="https://www.williamlong.org/archives/1908.html" target="_blank" rel="noopener noreferrer">LAMP</a>
  (Linux+Apache+MySQL+PHP) environment is installed.</p>
 
@@ -210,11 +210,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

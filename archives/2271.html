@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Since Google&rsquo;s HTTPS search service 遭到DNS污染, using encrypted Google search has become less convenient. However, research has revealed another method that …">
+  <meta name="description" content="Since Google&rsquo;s HTTPS search service DNS-polluted, using encrypted Google search has become less convenient. However, research has revealed another method …">
   <meta name="author" content="William Long">
   <title>Another Solution for Google Encrypted Search | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2271.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Another Solution for Google Encrypted Search | Moonlight Blog">
-  <meta property="og:description" content="Since Google&rsquo;s HTTPS search service 遭到DNS污染, using encrypted Google search has become less convenient. However, research has revealed another method that …">
+  <meta property="og:description" content="Since Google&rsquo;s HTTPS search service DNS-polluted, using encrypted Google search has become less convenient. However, research has revealed another method …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2271.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,15 +88,15 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Since Google&rsquo;s HTTPS search service <a href="https://www.williamlong.org/archives/2263.html" target="_blank" rel="noopener noreferrer">遭到DNS污染</a>
+  <div class="post-content"><p>Since Google&rsquo;s HTTPS search service <a href="https://www.williamlong.org/archives/2263.html" target="_blank" rel="noopener noreferrer">DNS-polluted</a>
 , using encrypted Google search has become less convenient. However, research has revealed another method that solves this problem by preventing encrypted search from automatically redirecting.</p>
 <p>According to a tip from reader lehui99, performing encrypted Google search on a mobile phone does not redirect to encrypted.google.com, and the search interface still displays results within <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">https://www.google.com</a>
 . Therefore, users can continue to use HTTPS Google search by simulating a mobile search.</p>
-<p>The specific method is to install an extension in Firefox called <a href="https://addons.mozilla.org/addon/59" target="_blank" rel="noopener noreferrer">User Agent Switcher的扩展</a>
+<p>The specific method is to install an extension in Firefox called <a href="https://addons.mozilla.org/addon/59" target="_blank" rel="noopener noreferrer">Extension for User Agent Switcher</a>
 , which allows Firefox to disguise itself as other browsers, such as an iPhone, to access websites. I originally used this extension to simulate an iPhone login when I got early access to Google Buzz.</p>
 <p>After using the iPhone User Agent, searching on HTTPS Google no longer redirects to the encrypted.google.com domain, thereby solving the problem of encrypted.google.com being DNS-poisoned.</p>
 <p>Unfortunately, however, the User Agent Switcher extension is not powerful enough to automatically switch the User Agent. If you have to switch manually often, it is still rather inconvenient. I look forward to a similar extension being developed as soon as possible.</p>
-<p>Update: lehui99 provided a modified version of the Firefox extension Modify Headers, enabling it to automatically switch the User Agent without redirecting to the encrypted.google.com domain. The xpi is a Firefox add-on package; rename it to zip and you can extract it to see the source code. Firefox users can <a href="https://www.williamlong.org/download/ModifyHeaders.zip" target="_blank" rel="noopener noreferrer">点这里下载</a>
+<p>Update: lehui99 provided a modified version of the Firefox extension Modify Headers, enabling it to automatically switch the User Agent without redirecting to the encrypted.google.com domain. The xpi is a Firefox add-on package; rename it to zip and you can extract it to see the source code. Firefox users can <a href="https://www.williamlong.org/download/ModifyHeaders.zip" target="_blank" rel="noopener noreferrer">Click here to download</a>
 . Installation method: after extracting the file, open Firefox&rsquo;s &ldquo;Add-ons&rdquo; interface and drag the xpi file into &ldquo;Add-ons&rdquo; to install this extension.</p>
 
   </div>
@@ -148,11 +148,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

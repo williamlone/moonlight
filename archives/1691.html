@@ -89,19 +89,19 @@
   </header>
 
   <div class="post-content"><p>Users of WordPress are certainly familiar with the Akismet plugin. Akismet is a widely used spam comment filtering system, and its author is the famous WordPress founder Matt Mullenweg. Akismet is also a plugin installed by default with WordPress and is used very widely.</p>
-<p>Since I use the ASP-based Z-Blog system, I cannot directly use the PHP-based Akismet plugin, so in the past I used Z-Blog&rsquo;s Totoro and my own <a href="https://www.williamlong.org/archives/1411.html" target="_blank" rel="noopener noreferrer">反垃圾留言插件</a>
+<p>Since I use the ASP-based Z-Blog system, I cannot directly use the PHP-based Akismet plugin, so in the past I used Z-Blog&rsquo;s Totoro and my own <a href="https://www.williamlong.org/archives/1411.html" target="_blank" rel="noopener noreferrer">anti-spam plug-in</a>
 . However, during use I discovered a major problem: the spam blacklist data was small in volume, the judgment logic was simple, and it could not update automatically, so many spam comments slipped through. The people doing spam these days are very shrewd. No matter how much I refined the anti-spam comment algorithm I wrote myself, and no matter how strict the algorithm I adopted—even to the point of affecting normal comments—it was difficult to achieve absolutely accurate judgment. Therefore I still had to keep manually deleting spam comments from the system, and over time it became unbearably annoying.</p>
 <p>By contrast, professional anti-spam services have massive keyword libraries, and the best representative in this regard is the WordPress plugin Akismet. When I use this plugin in WordPress, I almost never have to worry about spam comments; nearly 99% or more of spam comments are automatically intercepted by the system.As an expert in anti-spam comments, Akismet&rsquo;s main advantage is its fast updates and intelligent identification of the latest spam comments. The determination of whether a comment is spam is decided by the Akismet service provider, and the misjudgment rate is very low. Because Akismet has many users, when other blogs manually mark spam comments, the sender&rsquo;s link is automatically added to the blacklist of the Akismet system. Users around the world are constantly sharing resources for Akismet, which enables Akismet to identify a very wide range of spam comments and makes it a leader among anti-spam services.</p>
-<p>Therefore, I plan to abandon the existing anti-spam comment strategy, disable Totoro and <a href="https://www.williamlong.org/archives/1411.html" target="_blank" rel="noopener noreferrer">月光Z-Blog反垃圾留言过滤插件</a>
+<p>Therefore, I plan to abandon the existing anti-spam comment strategy, disable Totoro and <a href="https://www.williamlong.org/archives/1411.html" target="_blank" rel="noopener noreferrer">Moonlight Z-Blog anti-spam filter plug-in</a>
 , and directly call the Akismet interface to implement anti-spam comments.</p>
 <p>Unfortunately, Z-Blog currently does not have an Akismet plugin; only WordPress has an Akismet plugin. I have two choices: either migrate the blog system to WordPress, or develop a Z-Blog-based Akismet plugin myself. After repeated deliberation, I chose the latter: to develop a Z-Blog-based Akismet plugin myself.</p>
 <p>By studying <a href="http://akismet.com/development/" target="_blank" rel="noopener noreferrer">Akismet API</a>
  and related materials, I finally spent one noon writing this plugin. The plugin interface is shown in the figure below.</p>
-<p><img src="https://static.williamlong.org/upload/1691_1.jpg" alt="Z-Blog Akismet插件" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1691_1.jpg" alt="Z-Blog Akismet plug-in" loading="lazy">
 </p>
 <p>After enabling the Akismet plugin, you need to fill in the Akismet API Key. This Key requires bypassing the Great Firewall to apply on the WordPress website. If you don&rsquo;t know how, you can use the Akismet API Key I applied for myself as shown in my screenshot. However, if your blog has a lot of traffic, it&rsquo;s recommended that you apply for your own Akismet API Key, otherwise it may cause this shared Key to become invalid.</p>
 <p>Another option is to enable manual review of spam comments. When Akismet detects a spam comment, my plugin has two ways of handling it: one is to place the comment in the review area, where it will only be displayed after manual review; the other is to delete it directly. If you trust this plugin, choose direct deletion and skip manual review.</p>
-<p>Plugin download: Click here to download “<a href="https://www.williamlong.org/download/akismet.zip" target="_blank" rel="noopener noreferrer">Z-Blog Akismet插件</a>
+<p>Plugin download: Click here to download “<a href="https://www.williamlong.org/download/akismet.zip" target="_blank" rel="noopener noreferrer">Z-Blog Akismet plug-in</a>
 ”. The compressed package contains files in the ZPI automatic installation format, as well as directories and files for manual installation. Those who have already installed Plugin Sapper can directly import the ZPI file.</p>
 <p>To the folks sending spam comments: if you don&rsquo;t want to end up in Akismet&rsquo;s database, stop posting ads here.</p>
 <p>Appendix: Guide to Applying for an Akismet API Key</p>
@@ -160,11 +160,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

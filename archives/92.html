@@ -93,8 +93,8 @@ If the values returned from the browser via get/post contain Chinese characters,
   <div class="post-content"><p>This article solves the JSP URL character encoding problem:</p>
 <p>If the values returned from the browser via get/post contain Chinese characters, the servlet will not be able to obtain the correct values.</p>
 <p>Solution</p>
-<p><a href="https://www.williamlong.org/index.jsp?value=" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/index.jsp?value=</a>
-你好</p>
+<p><a href="https://www.williamlong.org/index.jsp?value=%E4%BD%A0%E5%A5%BD" target="_blank" rel="noopener noreferrer">https://www.williamlong.org/index.jsp?value=%E4%BD%A0%E5%A5%BD</a>
+</p>
 <p>The solution is this approach:</p>
 <p>&lt;%@ page contentType=&ldquo;text/html;charset=gb2312&rdquo; %&gt;</p>
 <html>   
@@ -150,11 +150,13 @@ Hello<%=new String(request.getParameter("value").getBytes("8859\_1"),"gb2312")%>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

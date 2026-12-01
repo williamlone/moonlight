@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="腾讯QQ令牌It is a security product launched by Tencent to protect the security of QQ accounts and game accounts. This token is a lock-shaped physical product that …">
+  <meta name="description" content="Tencent QQ TokenIt is a security product launched by Tencent to protect the security of QQ accounts and game accounts. This token is a lock-shaped physical …">
   <meta name="author" content="William Long">
   <title>Security Analysis of Tencent QQ Token | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2234.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Security Analysis of Tencent QQ Token | Moonlight Blog">
-  <meta property="og:description" content="腾讯QQ令牌It is a security product launched by Tencent to protect the security of QQ accounts and game accounts. This token is a lock-shaped physical product that …">
+  <meta property="og:description" content="Tencent QQ TokenIt is a security product launched by Tencent to protect the security of QQ accounts and game accounts. This token is a lock-shaped physical …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2234.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,55 +88,55 @@
     </p>
   </header>
 
-  <div class="post-content"><p><a href="https://www.williamlong.org/archives/2234.html" target="_blank" rel="noopener noreferrer">腾讯QQ令牌</a>
+  <div class="post-content"><p><a href="https://www.williamlong.org/archives/2234.html" target="_blank" rel="noopener noreferrer">Tencent QQ Token</a>
 It is a security product launched by Tencent to protect the security of QQ accounts and game accounts. This token is a lock-shaped physical product that can be attached to a keychain and carried around. After a QQ user completes token binding, pressing the button on the QQ token displays a 6-digit dynamic password on the LCD screen for QQ identity verification. The user must enter the correct password on the computer before continuing operations.</p>
-<p>A few years ago, Tencent launched a similar free service called “<a href="https://www.williamlong.org/archives/1375.html" target="_blank" rel="noopener noreferrer">QQ密保卡</a>
+<p>A few years ago, Tencent launched a similar free service called “<a href="https://www.williamlong.org/archives/1375.html" target="_blank" rel="noopener noreferrer">QQ SECURITY CARD</a>
 ”, which used paper cards to simulate dynamic password login. Moonlight Blog once analyzed that although the “QQ Security Card” saved costs, its security was far lower than that of a dynamic password lock. The QQ Security Card did not bring about a fundamental change in the security of QQ login. To achieve true network security, only a dynamic password lock with hardware media and a USB Key can make security achieve a qualitative breakthrough. Now, Tencent has finally launched a dynamic password lock product with hardware media: the QQ Token. So, how secure is the QQ Token exactly?</p>
-<p><img src="https://static.williamlong.org/upload/1375_1.jpg" alt="QQ密保卡" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1375_1.jpg" alt="QQ Security Card" loading="lazy">
 </p>
 <p>QQ Security Card</p>
-<p><img src="https://static.williamlong.org/upload/2234_1.jpg" alt="QQ令牌" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2234_1.jpg" alt="QQ token" loading="lazy">
 </p>
 <p>QQ Token</p>
-<p><strong>动态密码认证技术</strong></p>
-<p><a href="https://www.williamlong.org/archives/2234.html" target="_blank" rel="noopener noreferrer">QQ令牌</a>
- uses <a href="https://www.williamlong.org/archives/752.html" target="_blank" rel="noopener noreferrer">动态密码技术</a>
+<p><strong>Dynamic password authentication technology</strong></p>
+<p><a href="https://www.williamlong.org/archives/2234.html" target="_blank" rel="noopener noreferrer">QQ token</a>
+ uses <a href="https://www.williamlong.org/archives/752.html" target="_blank" rel="noopener noreferrer">dynamic password technology</a>
 , which is a currently popular hardware product for identity authentication and can achieve relatively secure identity authentication.</p>
 <p>A dynamic password, also known as a one-time password, means that the user&rsquo;s password continuously changes dynamically according to time or usage count, and each password is used only once. Dynamic passwords use a dedicated hardware device called a dynamic token, with a built-in power supply, password generation chip, and display. The figure below shows the appearance of this product, in which the numeric keys are used to enter the user&rsquo;s PIN, and the display is used to show the one-time password. Each time the correct PIN is entered, a currently valid one-time dynamic password can be obtained.</p>
-<p><img src="https://static.williamlong.org/upload/752_1.jpg" alt="动态密码锁" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/752_1.jpg" alt="Dynamic password lock" loading="lazy">
 </p>
 <p>Dynamic password lock</p>
 <p>The password generation chip of this product runs a dedicated cryptographic algorithm, generating the current password based on the current time and usage count and displaying it on the screen. The authentication server uses the same algorithm to calculate the currently valid password.Since each password used must be generated by a dynamic token, and only legitimate users possess this hardware, the system can consider the user&rsquo;s identity reliable as long as the password verification passes. Moreover, the password used by the user is different each time; even if a hacker intercepts one password, they cannot use it to impersonate the legitimate user, because the next login must use a different dynamic password.</p>
-<p><strong>基于PIN码保护的动态密码</strong></p>
-<p><a href="https://www.williamlong.org/archives/752.html" target="_blank" rel="noopener noreferrer">动态密码锁</a>
+<p><strong>Dynamic password based on PIN protection</strong></p>
+<p><a href="https://www.williamlong.org/archives/752.html" target="_blank" rel="noopener noreferrer">Dynamic Password Lock</a>
 Two password factors are required: one factor is a static PIN code, which is set and kept by the user. The other factor is a dynamic password, dynamically generated by the password token, unpredictable, and kept in sync with the access control of the backend server, which verifies it. Therefore, the user must enter the correct static PIN code and dynamic password to pass identity authentication.</p>
 <p>The dynamic password lock itself requires a PIN code to be entered before it can be used. The security element of the static PIN code lies in the fact that this PIN code is not entered on the computer, but on the password lock. In this way, all hacker Trojan programs are theoretically rendered completely ineffective, because these Trojans simply cannot run on a separate hardware password lock.</p>
 <p>If a hacker wants to crack the user&rsquo;s password, they must first physically obtain the user&rsquo;s dynamic password lock, and then also obtain the user&rsquo;s PIN code. Thus, the hacker must sneak into the user&rsquo;s home (a computer hacker would also need to learn the skills of an ordinary burglar), steal the dynamic password lock, and then crack the PIN code.Without the user PIN code, it still cannot be used. Moreover, a typical dynamic password lock itself has certain security protection functions: after 10 incorrect PIN entries, it will automatically lock and become unusable. This also ensures the physical security of the dynamic password lock.</p>
 <p>Dynamic password technology can perfectly solve the security issues for client users, because no matter what method hackers use, they cannot conveniently steal the user&rsquo;s password. Even if a hacker steals a password once, they cannot use it to log in.</p>
-<p><strong>动态密码的类型</strong></p>
+<p><strong>Types of dynamic passwords</strong></p>
 <p>From a technical perspective, dynamic password hardware tokens include the following three forms: time-synchronization-based, event-synchronization-based, and challenge-response methods.</p>
 <p>Time synchronization: based on time synchronization between the dynamic password token and the server, a consistent dynamic password is generated through computation. The update rate is generally 60 seconds, with a new password generated every 60 seconds. The server is required to maintain the correct clock with great precision, and there are strict requirements for the crystal oscillator frequency of its token.</p>
 <p>On the other hand, when a time-synchronization-based token performs authentication each time, the server side will detect the token&rsquo;s clock offset and continuously fine-tune its own time record accordingly, thereby ensuring synchronization between the token and the server and ensuring daily use. At present, remote synchronization can be achieved through technology that increases the offset tolerance (10 minutes before and after), ensuring that it can continue to be used and reducing the impact on applications.</p>
 <p>Event synchronization: Tokens based on event synchronization work by taking a specific sequence of events and the same seed value as input, then computing a consistent password through a cryptographic algorithm, independent of the clock. Because of the consistency of the algorithm, its passwords are predictable in advance; through the token, you can know multiple future passwords ahead of time. Event-synchronized tokens also carry the risk of losing synchronization, for example when a user generates passwords repeatedly without purpose. The event-synchronized server resynchronizes by increasing the offset, and the server side automatically calculates a certain number of passwords forward to synchronize the token and the server.</p>
 <p>Challenge-response mode: commonly used in client software; the challenge code issued by the server is entered into the software, and the client generates a random number. This dynamic password can be used only once, fully guaranteeing the security of login authentication.</p>
-<p><strong>QQ令牌动态密码的优点</strong></p>
-<p><img src="https://static.williamlong.org/upload/2234_1.jpg" alt="QQ令牌" loading="lazy">
+<p><strong>Advantages of QQ token dynamic password</strong></p>
+<p><img src="https://static.williamlong.org/upload/2234_1.jpg" alt="QQ token" loading="lazy">
 </p>
 <p>QQ Token</p>
 <p>Low cost: Technically speaking, dynamic password technology is a fairly perfect solution, but unfortunately the cost of dynamic password locks is too high, making large-scale use impractical. The time-synchronization-based “QQ Token”Relatively speaking, the price is lower and it is easier to use in bulk. The QQ Token is a time-synchronization-based dynamic token. Due to cost constraints, this kind of dynamic token does not protect the PIN code. Anyone who steals the card can log in under the user&rsquo;s identity. Its security is therefore somewhat inferior to that of dynamic password locks with a PIN code.</p>
 <p>Ease of use: In practice, the QQ Token is relatively simple and easy to use. When started normally, it displays a 6-digit dynamic password on the LCD screen. After one minute, the dynamic password automatically disappears, and the user needs to press the button again to obtain a new dynamic password.</p>
 <p>Cross-platform: The QQ Token requires no installation, no USB interface, and no driver, and can be used on any platform. Compared with a USB Key, it is very simple to install and use.</p>
-<p><strong>QQ令牌动态密码的缺点</strong></p>
+<p><strong>Disadvantages of QQ token dynamic password</strong></p>
 <p>Lack of a PIN code: To save costs, the QQ Token has no keypad, and therefore no PIN code protection. The user can generate a password each time the button is pressed. Once the QQ Token is stolen, the user&rsquo;s password is compromised. Users need to make efforts to protect their QQ Token from being physically stolen by others, and if it is stolen, they should report the loss promptly. By comparison, a dynamic password lock protected by a PIN code has two security factors: the hardware and the PIN code. If the user&rsquo;s PIN code is leaked, it remains secure as long as the password lock itself is not stolen. Even if the password lock is stolen, a hacker cannot use it without knowing the PIN code, and cracking the PIN code is not easy. Most dynamic password locks automatically lock after multiple incorrect PIN entries and cannot be used until an administrator unlocks them.</p>
 <p>Authentication security of single-key encryption: Although the security of dynamic password locks is indeed good, dynamic password technology has a security risk, namely the security of the server side. The essence of dynamic passwords is single-key encryption, with only one key. In the server-side authentication system, all dynamic passwords can be calculated, so if hackers focus their efforts on cracking the authentication server system, they may still pose a certain security threat to the system. In addition, this system also depends on the server administrator, who can modify the rules of the dynamic password lock on the server side and simulate user login, which also carries certain security risks. USB Key, however, implements secure authentication through dual-key encryption technology, storing the private key in the USB Key so that the server side cannot simulate it, thereby compensating for some of the security risks of dynamic password locks.</p>
 <p><img src="https://static.williamlong.org/upload/753_1.jpg" alt="USB Key" loading="lazy">
 </p>
 <p>USB Key</p>
-<p><strong>结论</strong></p>
-<p>Overall, the security of “<a href="https://www.williamlong.org/archives/2234.html" target="_blank" rel="noopener noreferrer">QQ令牌</a>
-” is far higher than that of “<a href="https://www.williamlong.org/archives/1375.html" target="_blank" rel="noopener noreferrer">QQ密保卡</a>
-”, but because it lacks a PIN code to save costs, its security is still lower than that of a conventional <a href="https://www.williamlong.org/archives/752.html" target="_blank" rel="noopener noreferrer">动态密码产品</a>
-. Therefore, the “QQ Token” should be carried with you, and try to avoid “QQ Token”If it is lent to others or obtained through other means, it will bring significant security risks to one&rsquo;s QQ account. Once the &ldquo;QQ Token&rdquo; is lost, one should log in to the system to report the loss as soon as possible, so as to prevent the account security from being threatened.</p>
+<p><strong>Conclusion</strong></p>
+<p>Overall, the security of “<a href="https://www.williamlong.org/archives/2234.html" target="_blank" rel="noopener noreferrer">QQ TOKEN</a>
+” is far higher than that of “<a href="https://www.williamlong.org/archives/1375.html" target="_blank" rel="noopener noreferrer">QQ SECURITY CARD</a>
+”, but because it lacks a PIN code to save costs, its security is still lower than that of a conventional <a href="https://www.williamlong.org/archives/752.html" target="_blank" rel="noopener noreferrer">Dynamic Password Product</a>
+. Therefore, the “QQ Token” should be carried with you, and try to avoid “QQ Token”If it is lent to others or obtained through other means, it will bring significant security risks to one&rsquo;s QQ account. Once the &ldquo;QQ Token&rdquo; is lost, one should log in to the system to report the loss as soon as possible, so as to prevent the security of the account from being threatened.</p>
 
   </div>
 
@@ -187,11 +187,13 @@ Two password factors are required: one factor is a static PIN code, which is set
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

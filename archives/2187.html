@@ -91,22 +91,22 @@
   <div class="post-content"><p>Google has finally launched the SSL search feature we&rsquo;ve been longing for, and I won&rsquo;t elaborate here on its benefits. However, every time we enter <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">https://www.google.com</a>
 , we are always automatically redirected to the homepage of <a href="http://www.google.com.hk" target="_blank" rel="noopener noreferrer">http://www.google.com.hk</a>
 , which makes using the SSL search feature extremely inconvenient.</p>
-<p>Of course, there is always a solution to every problem. Brother Moonlight previously explained on Moonlight Blog how to do this in <a href="https://www.williamlong.org/archives/2186.html" target="_blank" rel="noopener noreferrer">Chrome中使用Google SSL搜索的方法</a>
+<p>Of course, there is always a solution to every problem. Brother Moonlight previously explained on Moonlight Blog how to do this in <a href="https://www.williamlong.org/archives/2186.html" target="_blank" rel="noopener noreferrer">How to use Google SSL search in Chrome</a>
 . Now, I&rsquo;ll explain the solution for FireFox and IE8 here (a personal method; if it&rsquo;s not good, please criticize and correct it—everyone can find &ldquo;Amo&rdquo; in the QQ group 52189480 to discuss). All right! Enough nonsense—let me demonstrate it for you right away:</p>
 <p>Step 1: The homepage of both IE8 and FireFox must be set to &ldquo;<a href="https://www.google.com/ncr%22" target="_blank" rel="noopener noreferrer">www.google.com/ncr"</a>
  (mandatory).</p>
 <p>Why set the above URL as the homepage? Because every time we enter <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">https://www.google.com</a>
 , we must first open Google&rsquo;s global English homepage once, so this saves a lot of trouble (just close this page after the browser opens). The purpose of doing this is to prevent us from being redirected to the .HK page during the SSL search process below. Of course, friends who are used to keeping Cookies can directly set the NCR page to Chinese; I won&rsquo;t elaborate on this point.Please refer to the following images:</p>
-<p><img src="https://static.williamlong.org/upload/2187_1.jpg" alt="Google SSL搜索在FireFox和IE8中的终极解决方案" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2187_1.jpg" alt="The ultimate solution for Google SSL search in FireFox and IE8" loading="lazy">
 </p>
 <p>Figure: Setting <a href="https://www.google.com/ncr" target="_blank" rel="noopener noreferrer">www.google.com/ncr</a>
  in FireFox</p>
-<p><img src="https://static.williamlong.org/upload/2187_2.jpg" alt="Google SSL搜索在FireFox和IE8中的终极解决方案" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2187_2.jpg" alt="The ultimate solution for Google SSL search in FireFox and IE8" loading="lazy">
 </p>
 <p>Figure: Setting <a href="https://www.google.com/ncr" target="_blank" rel="noopener noreferrer">www.google.com/ncr</a>
  under IE8</p>
 <p>Step 2: Set Google SSL search in IE8 search settings. As shown below:</p>
-<p><img src="https://static.williamlong.org/upload/2187_3.jpg" alt="Google SSL搜索在FireFox和IE8中的终极解决方案" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2187_3.jpg" alt="The ultimate solution for Google SSL search in FireFox and IE8" loading="lazy">
 </p>
 <p>Figure: Modifying the registry entry for IE8 search</p>
 <ol>
@@ -126,19 +126,19 @@ After saving as described above, once you open IE and it automatically opens the
 <ol>
 <li>In Firefox&rsquo;s personal settings folder (for example: C:\Documents and Settings\username\Application Data\Mozilla\Firefox\Profiles\ogmpqmnw.default) (under Win 7, the username and such may differ), find a file called &ldquo;search.json&rdquo;.</li>
 </ol>
-<p><img src="https://static.williamlong.org/upload/2187_4.jpg" alt="Google SSL搜索在FireFox和IE8中的终极解决方案" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2187_4.jpg" alt="The ultimate solution for Google SSL search in FireFox and IE8" loading="lazy">
 </p>
 <ol start="2">
 <li>Right-click and choose to open the file with Notepad, search for &ldquo;<a href="http://www.google.com/search" target="_blank" rel="noopener noreferrer">http://www.google.com/search</a>
-”，然后将这个网址替换为“https://www.google.com/search?hl=zh-CN&amp;”。然后保存。</li>
+”，%E7%84%B6%E5%90%8E%E5%B0%86%E8%BF%99%E4%B8%AA%E7%BD%91%E5%9D%80%E6%9B%BF%E6%8D%A2%E4%B8%BA“https://www.google.com/search?hl=zh-CN&amp;”。%E7%84%B6%E5%90%8E%E4%BF%9D%E5%AD%98。</li>
 </ol>
-<p><img src="https://static.williamlong.org/upload/2187_5.jpg" alt="Google SSL搜索在FireFox和IE8中的终极解决方案" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2187_5.jpg" alt="The ultimate solution for Google SSL search in FireFox and IE8" loading="lazy">
 </p>
 <p>Once you have completed the above, when you launch Firefox and open Google&rsquo;s NCR website, you can then use Google&rsquo;s SSL search engine directly from Firefox&rsquo;s built-in search box. Of course, the prerequisite is that you use Google search in Firefox.<br>
 Finally, a little tip——actually, you just need to set <a href="https://www.google.com/ncr" target="_blank" rel="noopener noreferrer">www.google.com/ncr</a>
  as your homepage, and after it opens automatically once when you launch the browser, you can go directly to <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">https://www.google.com</a>
-了，你可以将其设置保存为书签，或者更为方便的——你可以直接设置“https://www.google.com/webhp?hl=zh-CN &quot; or &quot; <a href="https://www.google.com/search?hl=zh-CN" target="_blank" rel="noopener noreferrer">https://www.google.com/search?hl=zh-CN</a>
-”为书签，这样点击书签就直接启动SSL的中文搜索了。</p>
+%E4%BA%86，%E4%BD%A0%E5%8F%AF%E4%BB%A5%E5%B0%86%E5%85%B6%E8%AE%BE%E7%BD%AE%E4%BF%9D%E5%AD%98%E4%B8%BA%E4%B9%A6%E7%AD%BE，%E6%88%96%E8%80%85%E6%9B%B4%E4%B8%BA%E6%96%B9%E4%BE%BF%E7%9A%84——%E4%BD%A0%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5%E8%AE%BE%E7%BD%AE“https://www.google.com/webhp?hl=zh-CN &quot; or &quot; <a href="https://www.google.com/search?hl=zh-CN" target="_blank" rel="noopener noreferrer">https://www.google.com/search?hl=zh-CN</a>
+”%E4%B8%BA%E4%B9%A6%E7%AD%BE，%E8%BF%99%E6%A0%B7%E7%82%B9%E5%87%BB%E4%B9%A6%E7%AD%BE%E5%B0%B1%E7%9B%B4%E6%8E%A5%E5%90%AF%E5%8A%A8SSL%E7%9A%84%E4%B8%AD%E6%96%87%E6%90%9C%E7%B4%A2%E4%BA%86。</p>
 <p>Ah Mo Fei, an IT professional; the above method is my personal opinion. If you think anything is wrong, or if you have a better method, corrections and discussion are welcome!</p>
 <p>Source: reader submission, author: Ah Mo</p>
 
@@ -191,11 +191,13 @@ Finally, a little tip——actually, you just need to set <a href="https://www.g
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -88,12 +88,12 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In many large enterprises and some countries, access restrictions are usually imposed to limit employees or citizens from visiting certain websites or using certain network applications. The restriction methods typically include <a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">路由器IP过滤</a>
+  <div class="post-content"><p>In many large enterprises and some countries, access restrictions are usually imposed to limit employees or citizens from visiting certain websites or using certain network applications. The restriction methods typically include <a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">router IP filtering</a>
  and mandatory use of proxy servers, among others.</p>
 <p>Router IP filtering refers to adding external or foreign IP blacklists to the router, so that the internal network or domestic users cannot access these external or foreign IPs, thereby achieving the purpose of restricting access. The filtering method of mandatory proxy server use is usually applied only in large enterprises, meaning that the internal network must go through a proxy server to access the external network, and in that case more complex filtering mechanisms can be implemented on the proxy server. This article mainly discusses the offense and defense battle of IP filtering; the offense and defense battle regarding proxy servers will be discussed next time. The following describes, in order, the escalating process of the network access offense and defense battle:</p>
 <p>First, if people are to be prohibited from visiting certain websites, the router administrator can set IP filtering rules in the router and add the IPs of these websites to the blacklist, and naturally people will no longer be able to access these websites.</p>
 <p>Afterward, in order to continue visiting these websites, people will use proxy servers to bypass the restrictions. The IPs of proxy servers are numerous and constantly changing, putting the work of restricting network access in a passive position.</p>
-<p>However, since the proxy server protocol is <a href="https://www.williamlong.org/archives/2210.html" target="_blank" rel="noopener noreferrer">明文的</a>
+<p>However, since the proxy server protocol is <a href="https://www.williamlong.org/archives/2210.html" target="_blank" rel="noopener noreferrer">clear text</a>
 , by monitoring network packets and creating automated collection and sorting programs, it is possible to know which proxy servers people have accessed and automatically add the proxy server IPs to an IP blacklist. This renders the method of using ordinary proxy servers to bypass access restrictions ineffective, placing the work of circumventing network access restrictions in a rather passive position.</p>
 <p>Therefore, to avoid detection of proxy server addresses, encrypted proxy software emerged. The communication protocol between users and proxy servers is encrypted, making it impossible to simply analyze the proxy server IP address by monitoring network packets. Once again, this places the work of restricting network access in a passive position.</p>
 <p>However, encrypted proxy software also needs to communicate with proxy servers and needs to know the IP addresses of encrypted proxy servers. Therefore, encrypted proxy software typically obtains the IPs of encrypted proxy servers at startup from certain locations that publish encrypted proxy server IP addresses. In that case, one only needs to set aside a single computer, start the encrypted proxy software, and monitor the network communications of that computer to discover the locations that publish encrypted proxy IP addresses, thereby applying IP filtering to those publishing points. Moreover, a program can be created to automatically start the encrypted proxy software, automatically monitor packets, and automatically add the IPs of the locations publishing encrypted proxy IPs to the blacklist. In this way, the encrypted proxy software cannot obtain the encrypted proxy IPs, the encrypted proxy software becomes ineffective, and the work of circumventing network restrictions is once again in a highly disadvantaged position.</p>
@@ -154,11 +154,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

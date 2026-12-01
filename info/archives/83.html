@@ -83,273 +83,286 @@
       <span aria-hidden="true">·</span>
       <time datetime="2007-09-08">September 8, 2007</time>
       <span aria-hidden="true">·</span>
-      10 min read
+      11 min read
     </p>
   </header>
 
-  <div class="post-content"><!--
-blockquote.xccode { 
-margin-left:20px; 
-margin-right:20px; 
-border: #666 solid1px; 
-padding:5px;
-background-color: #F2FFE8;
-}
-.smalltxt{ 
-font-family: "Verdana", "Tahoma", "sans-serif", "宋体"; 
-font-size: 10px; 
-}
-
--->No matter which language it is, string manipulation is an important foundation—often simple yet important. Just as when people speak, there is generally a physical form (graphical interface) and a language (print strings?), it is clear that strings can explain much more. PHP provides a large number of string manipulation functions that are powerful and relatively simple to use. For details, please refer to http://cn2.php.net/manual/zh/ref.strings.php . The following will briefly describe its features and characteristics.   
+  <div class="post-content"><!--
+
+blockquote.xccode {
+
+margin-left:20px;
+
+margin-right:20px;
+
+border: #666 solid1px;
+
+padding:5px;
+
+background-color: #F2FFE8;
+
+}
+
+.smalltxt{
+
+font-family: "Verdana", "Tahoma", "sans-serif", "SimSun";
+
+font-size: 10px;
+
+}
+
+
+
+-->No matter which language it is, string manipulation is an important foundation—often simple yet important. Just as when people speak, there is generally a physical form (graphical interface) and a language (print strings?), it is clear that strings can explain much more. PHP provides a large number of string manipulation functions that are powerful and relatively simple to use. For details, please refer to http://cn2.php.net/manual/zh/ref.strings.php . The following will briefly describe its features and characteristics.
 <p><strong>Weak typing</strong>PHP is a weakly typed language, so data of other types can generally be directly applied to string manipulation functions and automatically converted to the string type for processing, such as:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo substr(&quot;1234567&quot;, 1, 3);</code></p>
+<p><code>echo substr(&quot;1234567&quot;, 1, 3);</code></p>
 </blockquote>
 <p>and</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo substr(123456,1, 3);</code></p>
+<p><code>echo substr(123456,1, 3);</code></p>
 </blockquote>
 <p>are the same</p>
-<p><strong>Definition</strong><br>
+<p><strong>Definition</strong>
 Generally, a string is identified by double quotes or single quotes. For example</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$str = &quot;i love u&quot;;    $str = 'i love u';</code></p>
+<p><code>$str = &quot;i love u&quot;; $str = 'i love u';</code></p>
 </blockquote>
 <p>The two do have some differences. The latter treats everything within single quotes as characters; the former does not. For example:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$test = &quot;iwind&quot;;    $str = &quot;i love $test&quot;;    $str1 = 'i love $test';    echo $str; //将得到 i love iwind    echo $str1; //将得到 i love $test</code></p>
+<p><code>$test = &quot;iwind&quot;; $str = &quot;i love $test&quot;; $str1 = 'i love $test'; echo $str; //will get i love iwind echo $str1; //will get i love $test</code></p>
 </blockquote>
 <p>Similarly, the following two examples also behave differently:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo &quot;i love \test&quot;; // 将得到 i love est,已经将\t视为转义    echo 'i love \test'; // 将得到 i love \test</code></p>
+<p><code>echo &quot;i love \test&quot;; // will get i love est, \t has been regarded as escape echo 'i love \test'; // will get i love \test</code></p>
 </blockquote>
 <p>Thus, it can be simply considered that the content inside double quotes is “interpreted”, while that inside single quotes is “what you see is what you get”.Obviously, the double-quoted form is more flexible; of course, single quotes are suitable for certain special cases, which I won&rsquo;t elaborate on here.</p>
-<p><strong>Output</strong><br>
+<p><strong>Output</strong>
 The most commonly used output methods in PHP are echo and print. Neither is a true function; both are language constructs, so you don&rsquo;t need double parentheses when calling them (e.g., echo(&ldquo;test&rdquo;);print(&ldquo;test&rdquo;)). When outputting, both can perform assignment:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo $str=&quot;test&quot;; //一方面输出test,一方面把&quot;test&quot;赋给字符串变量 $str    print $str=&quot;test&quot;;</code></p>
+<p><code>echo $str=&quot;test&quot;; //On the one hand, output test, and on the other hand, assign &quot;test&quot; to the string variable $str print $str=&quot;test&quot;;</code></p>
 </blockquote>
 <p>Besides having different names, the two also have other differences.print has a return value and always returns 1, whereas echo does not, so echo is slightly faster than print:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$return = print &quot;test&quot;;    echo $return; // 输出1</code></p>
+<p><code>$return = print &quot;test&quot;; echo $return; // Output 1</code></p>
 </blockquote>
 <p>It is also for this reason that print can be used in compound statements, while echo cannot:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>isset($str) or print &quot;str 变量未定义&quot;; // 将输出&quot;str 变量未定义&quot;    isset($str) or echo &quot;str 变量未定义&quot;;// 将提示分析错误</code></p>
+<p><code>isset($str) or print &quot;str variable is not defined&quot;; // will output &quot;str variable is not defined&quot; isset($str) or echo &quot;str variable is undefined&quot;; // Will prompt analysis error</code></p>
 </blockquote>
 <p>echo can output multiple strings at once, whereas print cannot:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo &quot;i &quot;,&quot;love &quot;,&quot;iwind&quot;; // 将输出 &quot;i love iwind&quot;    print &quot;i &quot;,&quot;love &quot;,&quot;iwind&quot;; // 将提示错误</code></p>
+<p><code>echo &quot;i &quot;,&quot;love &quot;,&quot;iwind&quot;; // Will output &quot;i love iwind&quot; print &quot;i &quot;,&quot;love &quot;,&quot;iwind&quot;; // Will prompt an error</code></p>
 </blockquote>
 <p>echo and print can also output strings known as &ldquo;document syntax&rdquo;, with syntax such as:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo &lt;&lt;&lt; 标签名称    ...    字符串内容    ...    标签名称;</code></p>
+<p><code>echo &lt;&lt;&lt; tag name ... String content ... tag name;</code></p>
 </blockquote>
 <p>For example</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo &lt;&lt;&lt; test    i love iwind    test;</code></p>
+<p><code>echo &lt;&lt;&lt; test i love iwind test;</code></p>
 </blockquote>
 <p>Note that the two tags marking the start and end of the statement have the same name, and there must be no whitespace before the closing tag name, i.e., it must be written flush left. The content output by the document syntax recognizes variable names and common symbols, roughly functioning like double quotes.</p>
 <p>Besides echo and print for output, PHP also provides some string formatting functions, such as printf, sprintf, vprintf, and vsprintf, which will not be detailed here.</p>
-<p><strong>Concatenation</strong><br>
+<p><strong>Concatenation</strong>
 To concatenate two or more strings, use the &ldquo;.&rdquo; operator, which forms a new string in the order of the strings.</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$str = &quot;i &quot; . &quot;love &quot; . &quot;iwind&quot;;    这里的$str 就是 &quot;i love iwind&quot;;字符串。当然，还可以使用 .= 操作符:    $str = &quot;&quot;; // 初始化    $str .= &quot;i love iwind&quot;;</code></p>
+<p><code>$str = &quot;i &quot; . &quot;love &quot; . &quot;iwind&quot;; The $str here is &quot;i love iwind&quot;; a string. Of course, you can also use the .= operator: $str = &quot;&quot;; // Initialization $str .= &quot;i love iwind&quot;;</code></p>
 </blockquote>
 <p>Initialization is used here because using an undefined variable will produce a notice error; &quot;&quot; or null can simply represent an empty string.</p>
-<p><strong>Length</strong><br>
+<p><strong>Length</strong>
 PHP provides the strlen function to calculate the length of a string:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$str = &quot;test&quot;;    echo strlen($str); // 将输出 4</code></p>
+<p><code>$str = &quot;test&quot;; echo strlen($str); // Will output 4</code></p>
 </blockquote>
 <p>What is a bit odd is that strlen counts Chinese, Japanese and other multibyte characters as well as full-width characters as two or four characters in length. Fortunately, the mbstring or icon functions can help solve this problem, for example:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$len = iconv\_strlen($str, &quot;GBK&quot;);    $len = mb\_strlen($str, &quot;GBK&quot;);</code></p>
+<p><code>$len = iconv\_strlen($str, &quot;GBK&quot;); $len = mb\_strlen($str, &quot;GBK&quot;);</code></p>
 </blockquote>
 <p>Note: The mbstring module provides a large number of functions for handling strings containing multi-byte characters, and it is recommended that you make extensive use of them. Since this article is an introduction to strings, I do not intend to explain them in detail.</p>
 <p><strong>Splitting and Joining</strong>PHP allows you to split a string into an array according to a delimiter, or to combine an array into a string. See the following example:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$str = &quot;i love iwind&quot;;    $array = explode(&quot; &quot;, $str);</code></p>
+<p><code>$str = &quot;i love iwind&quot;; $array = explode(&quot; &quot;, $str);</code></p>
 </blockquote>
 <p>The explode function above splits the $str string by the space character and returns an array $array: array(&ldquo;i&rdquo;, &ldquo;love&rdquo;, &ldquo;iwind&rdquo;). Functions with similar functionality to explode include: preg_split(), spliti(), split(), and others.</p>
 <p>Conversely, implode and join can combine an array into a single string; they are functions with completely identical functionality.</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$array = array(&quot;i&quot;, &quot;love&quot;, &quot;iwind&quot;);    $str = implode(&quot; &quot;, $array);    例中的implode函数将数组$array的每个元素用空格字符进行连接，返回一个字符串 $str： &quot;i love iwind&quot;.</code></p>
+<p><code>$array = array(&quot;i&quot;, &quot;love&quot;, &quot;iwind&quot;); $str = implode(&quot; &quot;, $array); The implode function in the example connects each element of the array $array with a space character and returns a string $str: &quot;i love iwind&quot;.</code></p>
 </blockquote>
 <p><strong>Trimming</strong>If the beginning and end of a string are not the parts you want, you can use functions such as trim, rtrim, and ltrim to remove the spaces at both ends of a string, the trailing spaces of a string, and the leading spaces of a string, respectively.</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo trim(&quot; i love iwind &quot;); // 将得到 &quot;i love iwind&quot;    echo rtrim(&quot; i love iwind &quot;); // 将得到 &quot; i love iwind&quot;    echo ltrim(&quot; i love iwind &quot;); // 将得到 &quot;i love iwind &quot;</code></p>
+<p><code>echo trim(&quot; i love iwind &quot;); // will get &quot;i love iwind&quot; echo rtrim(&quot; i love iwind &quot;); // will get &quot; i love iwind&quot; echo ltrim(&quot; i love iwind &quot;); // will get &quot;i love iwind &quot;</code></p>
 </blockquote>
 <p>Actually, these three parameters can not only remove the spaces at the beginning and end of a string, but also remove the characters specified by their second parameter, such as:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo trim(&quot;,1,2,3,4,&quot;, &quot;,&quot;); // 将得到 1,2,3,4 两端的&quot;,&quot;号被裁掉了。</code></p>
+<p><code>echo trim(&quot;,1,2,3,4,&quot;, &quot;,&quot;); // You will get 1,2,3,4 with the &quot;,&quot; numbers at both ends being trimmed. </code></p>
 </blockquote>
 <p>Sometimes you may also see people using the chop function; in fact, it is a synonym for rtrim.</p>
-<p><strong>Case</strong><br>
+<p><strong>Case</strong>
 For English letters, you can use strtoupper and strtolower to convert them to uppercase or lowercase.</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo strtoupper(&quot;i love iwind&quot;); // 将得到 I LOVE IWIND    echo strtolower(&quot;I LOVE IWIND&quot;); // 将得到 i love iwind</code></p>
+<p><code>echo strtoupper(&quot;i love iwind&quot;); // will get I LOVE IWIND echo strtolower(&quot;I LOVE IWIND&quot;); // will get i love iwind</code></p>
 </blockquote>
 <p><strong>Comparison</strong>Generally, you can use != and == to compare whether two objects are equal. The reason we say &ldquo;two objects&rdquo; is that they are not necessarily both strings; they can also be integers, and so on. For example:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$a = &quot;joe&quot;;    $b = &quot;jerry&quot;;    if ($a != $b)    {    echo &quot;不相等&quot;;    }    else    {    echo &quot;相等&quot;;    }</code></p>
+<p><code>$a = &quot;joe&quot;; $b = &quot;jerry&quot;; if ($a != $b) { echo &quot;Not equal&quot;; } else { echo &quot;Equal&quot;; }</code></p>
 </blockquote>
 <p>If you compare using !== or === (note the extra equals sign), the two objects must have strictly equal types for it to return true; otherwise, using == or != will automatically convert the strings to the corresponding types for comparison.</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>22 == &quot;22&quot;; // 返回 true    22 === &quot;22&quot;; // 返回false    //正因为这样，所以我们的程序时常会发生一些想不到的&quot;意外&quot;：    0 == &quot;我爱你&quot;; // 返回true    1 == &quot;1 我爱你&quot;;// 返回true</code></p>
+<p><code>22 == &quot;22&quot;; // Return true 22 === &quot;22&quot;; // Return false //Because of this, some unexpected &quot;accidents&quot; often occur in our programs: 0 == &quot;I love you&quot;; // Return true 1 == &quot;1 I love you&quot;; // Return true</code></p>
 </blockquote>
-<p>PHP also has a set of functions for comparing strings: strcmp, strcasecmp, strncasecmp(), strncmp(). All of them return an integer greater than 0 if the former is greater than the latter; an integer less than 0 if the former is less than the latter; and 0 if the two are equal. Their comparison principle is the same as the rules in other languages.<br>
+<p>PHP also has a set of functions for comparing strings: strcmp, strcasecmp, strncasecmp(), strncmp(). All of them return an integer greater than 0 if the former is greater than the latter; an integer less than 0 if the former is less than the latter; and 0 if the two are equal. Their comparison principle is the same as the rules in other languages.
 strcmp is used for case-sensitive string comparison:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo strcmp(&quot;abcdd&quot;, &quot;aBcde&quot;); // 返回 1 (&gt;0), 比较的是 &quot;b&quot;和&quot;B&quot;</code></p>
+<p><code>echo strcmp(&quot;abcdd&quot;, &quot;aBcde&quot;); // Returns 1 (&gt;0), comparing &quot;b&quot; and &quot;B&quot;</code></p>
 </blockquote>
 <p>strcasecmp is used for case-insensitive string comparison:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo strcasecmp(&quot;abcdd&quot;, &quot;aBcde&quot;); // 返回 -1 (&lt;0), 比较的是&quot;d&quot;和&quot;e&quot;</code></p>
+<p><code>echo strcasecmp(&quot;abcdd&quot;, &quot;aBcde&quot;); // Returns -1 (&lt;0), comparing &quot;d&quot; and &quot;e&quot;</code></p>
 </blockquote>
 <p>strncmp is used to compare a portion of a string, starting from the beginning of the string; the third parameter is the length to compare:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo strncmp(&quot;abcdd&quot;, &quot;aBcde&quot;, 3); // 返回 1 (&gt;0), 比较了 abc 和 aBc</code></p>
+<p><code>echo strncmp(&quot;abcdd&quot;, &quot;aBcde&quot;, 3); // Returns 1 (&gt;0), compared abc and aBc</code></p>
 </blockquote>
 <p>strncasecmp is used to compare a portion of strings without regard to case, starting from the beginning of the strings; the third parameter is the length to compare:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo strncasecmp(&quot;abcdd&quot;, &quot;aBcde&quot;, 3); // 返回 0, 比较了 abc 和 aBc,</code></p>
+<p><code>echo strncasecmp(&quot;abcdd&quot;, &quot;aBcde&quot;, 3); // Returns 0, compared abc and aBc,</code></p>
 </blockquote>
 <p>Since it is case-insensitive, the two are the same.</p>
 <p>There is also a situation where simply comparing string sizes fails to meet our intended requirements. For example, by common sense 10.gif should be larger than 5.gif, but if the above functions are applied, -1 will be returned, meaning that 10.gif is less than 5.gif. To address this situation, PHP provides two natural comparison functions, strnatcmp and strnatcasecmp:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo strnatcmp(&quot;10.gif&quot;, &quot;5.gif&quot;); // 返回 1 (&gt;0)    echo strnatcasecmp(&quot;10.GIF&quot;, &quot;5.gif&quot;); // 返回 1 (&gt;0)</code></p>
+<p><code>echo strnatcmp(&quot;10.gif&quot;, &quot;5.gif&quot;); // Return 1 (&gt;0) echo strnatcasecmp(&quot;10.GIF&quot;, &quot;5.gif&quot;); // Return 1 (&gt;0)</code></p>
 </blockquote>
-<p><strong>Replacement</strong><br>
+<p><strong>Replacement</strong>
 The point of replacement is to change part of a string so that it becomes a different new string, meeting new requirements. In PHP, replacement is usually done with str_replace(&ldquo;the content to replace&rdquo;, &ldquo;the string that replaces the original content&rdquo;, &ldquo;the original string&rdquo;).</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo str\_replace(&quot;iwind&quot;, &quot;kiki&quot;, &quot;i love iwind, iwind said&quot;); // 将输出 &quot;i love kiki, kiki said&quot;</code></p>
+<p><code>echo str\_replace(&quot;iwind&quot;, &quot;kiki&quot;, &quot;i love iwind, iwind said&quot;); // Will output &quot;i love kiki, kiki said&quot;</code></p>
 </blockquote>
 <p>This replaces all instances of &ldquo;iwind&rdquo; in the original string with &ldquo;kiki&rdquo;.</p>
 <p>str_replace is case-sensitive, so you cannot expect to replace &ldquo;iwind&rdquo; in the original string with str_replace(&ldquo;IWIND&rdquo;, &ldquo;kiki&rdquo;,&hellip;).</p>
 <p>str_replace can also perform many-to-one and many-to-many replacements, but it cannot perform one-to-many replacements:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo str\_replace(array(&quot;iwind&quot;, &quot;kiki&quot;), &quot;people&quot;, &quot;i love kiki, iwind said&quot;);</code></p>
+<p><code>echo str\_replace(array(&quot;iwind&quot;, &quot;kiki&quot;), &quot;people&quot;, &quot;i love kiki, iwind said&quot;);</code></p>
 </blockquote>
-<p>will output<br>
-i love people, people said<br>
+<p>will output
+i love people, people said
 Both array(&ldquo;iwind&rdquo;, &ldquo;kiki&rdquo;) in the first parameter are replaced with &ldquo;people&rdquo;</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo str\_replace(array(&quot;iwind&quot;, &quot;kiki&quot;), array(&quot;gentle man&quot;, &quot;ladies&quot;), &quot;i love kiki, iwind said&quot;);</code></p>
+<p><code>echo str\_replace(array(&quot;iwind&quot;, &quot;kiki&quot;), array(&quot;gentle man&quot;, &quot;ladies&quot;), &quot;i love kiki, iwind said&quot;);</code></p>
 </blockquote>
-<p>Output i love ladies, gentle man said .That is to say, the elements in the first array are replaced by the corresponding elements in the second array. If one array has fewer elements than the other, the missing ones are treated as empty.</p>
+<p>Output i love ladies, gentle man said. That is to say, the elements in the first array are replaced by the corresponding elements in the second array. If one array has fewer elements than the other, the missing ones are treated as empty.</p>
 <p>Somewhat similar to this is strtr; please refer to the manual for usage, and for their comparison please refer to <a href="http://diary.4kiki.net/index.php?action=info&amp;id=372" target="_blank" rel="noopener noreferrer">http://diary.4kiki.net/index.php?action=info&id=372</a>
  .</p>
-<p>In addition, PHP also provides substr_replace, which replaces part of a string. The syntax is as follows:<br>
-substr_replace (original string, replacement string, starting position [, length of replacement])<br>
+<p>In addition, PHP also provides substr_replace, which replaces part of a string. The syntax is as follows:
+substr_replace (original string, replacement string, starting position [, length of replacement])
 Here, the starting position is counted from 0 and should be less than the length of the original string. The length of the replacement is optional.</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo substr\_replace(&quot;abcdefgh&quot;, &quot;DEF&quot;, 3); // 将输出 &quot;abcDEF&quot;    echo substr\_replace(&quot;abcdefgh&quot;, &quot;DEF&quot;, 3, 2); // 将输出 &quot;abcDEFfgh&quot;</code></p>
+<p><code>echo substr\_replace(&quot;abcdefgh&quot;, &quot;DEF&quot;, 3); // Will output &quot;abcDEF&quot; echo substr\_replace(&quot;abcdefgh&quot;, &quot;DEF&quot;, 3, 2); // Will output &quot;abcDEFfgh&quot;</code></p>
 </blockquote>
-<p>In the first example, replacement starts from the third position (i.e., &ldquo;d&rdquo;), so &ldquo;defgh&rdquo; is entirely replaced with “DEF”.<br>
+<p>In the first example, replacement starts from the third position (i.e., &ldquo;d&rdquo;), so &ldquo;defgh&rdquo; is entirely replaced with &ldquo;DEF&rdquo;.
 In the second example, replacement also starts from the third position (i.e., &ldquo;d&rdquo;), but only 2 characters in length can be replaced, i.e., up to e, so &ldquo;de&rdquo; is replaced with &ldquo;DEF&rdquo;.</p>
 <p>PHP also provides functions such as preg_replace, preg_replace_callback, ereg_replace, and eregi_replace, which use regular expressions to perform string replacement. Please refer to the manual for usage.</p>
-<p><strong>Searching and Matching</strong>PHP has a great many functions for searching, matching, or locating, and they all have different meanings. Here we only discuss the more commonly used strstr and stristr. The latter has the same functionality and return value as the former, except that it is case-insensitive.<br>
-strstr(&ldquo;parent string&rdquo;, &ldquo;substring&rdquo;) is used to find the first occurrence of a substring within a parent string and returns the portion of the parent string from the start of the substring to the end of the parent string. For example:<br>
-echo strstr(&ldquo;abcdefg&rdquo;, &ldquo;e&rdquo;); // will output &ldquo;efg&rdquo;<br>
+<p><strong>Searching and Matching</strong>PHP has a great many functions for searching, matching, or locating, and they all have different meanings. Here we only discuss the more commonly used strstr and stristr. The latter has the same functionality and return value as the former, except that it is case-insensitive.
+strstr(&ldquo;parent string&rdquo;, &ldquo;substring&rdquo;) is used to find the first occurrence of a substring within a parent string and returns the portion of the parent string from the start of the substring to the end of the parent string. For example:
+echo strstr(&ldquo;abcdefg&rdquo;, &ldquo;e&rdquo;); // will output &ldquo;efg&rdquo;
 If the substring is not found, it returns empty. Because of this, it can be used to determine whether one string contains another string:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$needle = &quot;iwind&quot;;    $str = &quot;i love iwind&quot;;    if (strstr($str, $needle))    {    echo &quot;里面有 iwind&quot;;    }    else    {    echo &quot;里面没有 iwind&quot;;    }    将会输出&quot;里面有 iwind&quot;</code></p>
+<p><code>$needle = &quot;iwind&quot;; $str = &quot;i love iwind&quot;; if (strstr($str, $needle)) { echo &quot;There is iwind inside&quot;; } else { echo &quot;There is no iwind in it&quot;; } Will output &quot;There is iwind inside&quot;</code></p>
 </blockquote>
-<p><strong>HTML-related</strong><br>
-1, htmlspecialchars($string)<br>
+<p><strong>HTML-related</strong>
+1, htmlspecialchars($string)
 This is its simplest usage: it converts some special characters in a string (as the name suggests) &amp;, &lsquo;, &ldquo;, &lt;, &gt; into their corresponding HTML entity forms:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$str = &quot;i love &lt;font color=\&quot;red\&quot;&gt;kiki&lt;/font&gt;, iwind said.&quot;;    echo htmlspecialchars($str);</code></p>
+<p><code>$str = &quot;i love &lt;font color=\&quot;red\&quot;&gt;kiki&lt;/font&gt;, iwind said.&quot;; echo htmlspecialchars($str);</code></p>
 </blockquote>
-<p>will output<br>
-i love &lt;font color=&quot;red&quot;&gt;kiki&lt;/font&gt;, iwind said.</p>
-<p>2,htmlentities($string)<br>
+<p>will output
+i love <font color="red">kiki</font>, iwind said.</p>
+<p>2,htmlentities($string)
 Converts all characters that can be converted into entity form into entity form.</p>
-<p>3,html_entity_decode($string);<br>
+<p>3,html_entity_decode($string);
 Added after PHP 4.3.0, it performs the opposite function of htmlentities($string).</p>
-<p>4,nl2br($string)<br>
+<p>4,nl2br($string)
 Converts all newline characters in the string into <br /> + newline character. For example:</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>$str = &quot;i love kiki,\n iwind said.&quot;;    echo nl2br($str);</code></p>
+<p><code>$str = &quot;i love kiki,\n iwind said.&quot;; echo nl2br($str);</code></p>
 </blockquote>
-<p>will output<br>
-i love kiki,<br /><br>
+<p>will output
+i love kiki,<br />
 iwind said.</p>
-<p><strong>Encryption</strong><br>
+<p><strong>Encryption</strong>
 The most commonly used method for encrypting strings is md5, which converts a string into a unique 32-character string.</p>
 <blockquote>
-<p><strong>PHP:</strong>  </p>
+<p><strong>PHP:</strong></p>
 <hr>
-<p><code>echo md5(&quot;i love iwind&quot;); // 将输出 &quot;2df89f86e194e66dc54b30c7c464c21c&quot;</code></p>
+<p><code>echo md5(&quot;i love iwind&quot;); // Will output &quot;2df89f86e194e66dc54b30c7c464c21c&quot;</code></p>
 </blockquote>
 <p>PHP5 added a second parameter to md5, enabling it to output a 16-bit encrypted string.</p>
 <p>At this point, this introductory tutorial on string operations comes to an end. But what has been covered above is only the tip of the iceberg—especially since PHP5 has added a large number of new features, so we need to keep learning it continuously in order to apply it well.</p>

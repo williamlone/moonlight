@@ -91,7 +91,7 @@
   <div class="post-content"><p>Steam has a very interesting feature: playtime tracking. You can look up the runtime of each game, and adding up the time of all games gives you your total playtime. Currently this total playtime isn&rsquo;t displayed directly, but it can be calculated through some methods. Here are a few commonly used ones.</p>
 <p>The first method: visit the &ldquo;All Games&rdquo; page in a user&rsquo;s Steam community profile — Steam personal menu - Profile - All Games — or go directly to <a href="https://steamcommunity.com/id/%28the" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/id/(the</a>
  user&rsquo;s own url)/games/?tab=all&amp;sort=playtime. For example, my Steam page is <a href="https://steamcommunity.com/id/williamlong/games/?tab=all&amp;sort=playtime" target="_blank" rel="noopener noreferrer">this address</a>
-. Copy the text into EditPlus, use the regular expression replacement ^(?!.*总时数).* to replace those lines with nothing, then use a normal replacement to remove &ldquo;总时数&rdquo; and &ldquo;小时&rdquo;, leaving only pure numbers. Copy them into Excel and sum them up.</p>
+. Copy the text into EditPlus, use the regular expression replacement ^(?!.*total hours).* to replace those lines with nothing, then use a normal replacement to remove &ldquo;total hours&rdquo; and &ldquo;hours&rdquo;, leaving only pure numbers. Copy them into Excel and sum them up.</p>
 <p>The second method: visit the &ldquo;Interactive Recommender | A Connoisseur Skilled in Machine Learning&rdquo; in Steam Labs</p>
 <p>, the address is <a href="https://store.steampowered.com/recommender/76561198027734009" target="_blank" rel="noopener noreferrer">https://store.steampowered.com/recommender/76561198027734009</a>
  , which lists the total accumulated time of the user&rsquo;s top 50 games. If the user has purchased more than 50 games, then this will differ from the user&rsquo;s total playtime across all games; the figure will be lower than the first one and is not very accurate. For example, with my Steam, the time obtained through the first method is 1034 hours, and the time obtained through the second method is 996 hours.
@@ -146,11 +146,13 @@ Another method is: visit the calculator section of the steamdb.info website and 
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="In the previous article &ldquo;网络访问攻防战&rdquo;, it was mentioned that in many large enterprises and some countries, access restrictions are usually imposed to …">
+  <meta name="description" content="In the previous article &ldquo;Network Access Offense and Defense Battle&rdquo;, it was mentioned that in many large enterprises and some countries, access …">
   <meta name="author" content="William Long">
   <title>Proxy Servers in the Battle of Network Access | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2283.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Proxy Servers in the Battle of Network Access | Moonlight Blog">
-  <meta property="og:description" content="In the previous article &ldquo;网络访问攻防战&rdquo;, it was mentioned that in many large enterprises and some countries, access restrictions are usually imposed to …">
+  <meta property="og:description" content="In the previous article &ldquo;Network Access Offense and Defense Battle&rdquo;, it was mentioned that in many large enterprises and some countries, access …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2283.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,7 +88,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In the previous article &ldquo;<a href="https://www.williamlong.org/archives/2232.html" target="_blank" rel="noopener noreferrer">网络访问攻防战</a>
+  <div class="post-content"><p>In the previous article &ldquo;<a href="https://www.williamlong.org/archives/2232.html" target="_blank" rel="noopener noreferrer">Network Access Offense and Defense Battle</a>
 &rdquo;, it was mentioned that in many large enterprises and some countries, access restrictions are usually imposed to limit employees or citizens from visiting certain websites or using certain network applications. The restriction methods typically include router IP filtering and forced use of proxy servers, among others. This article mainly discusses the offense and defense battle during network access when using a proxy server.</p>
 <p>In many cases, network access through a proxy server is very similar to direct network access. A proxy server can implement all the filtering methods used when not using a proxy server; these filtering methods were explained in detail in the previous article. The only difference is that the offense and defense of network access all take place on the proxy server. That is to say, if you want to apply the offense and defense techniques for direct network access to a proxy server, you must first make the browser or network application set up the proxy server.</p>
 <p>However, finding the address of a proxy server for accessing the external network is another field of knowledge. In some network environments, the proxy server address and port are set directly in the browser, making it very easy to obtain the address; while in other network environments, the &ldquo;automatic proxy configuration script&rdquo; feature is used to achieve the function of using different proxy servers for accessing different networks, and the well-known <a href="http://autoproxy.org/" target="_blank" rel="noopener noreferrer">AutoProxy</a>
@@ -99,7 +99,7 @@
 <p>We will skip the attack and defense in the case of direct network access already explained in detail in the previous article, and look at what further filtering the proxy server can perform. Here is a list of filtering methods commonly encountered:</p>
 <ol>
 <li>
-<p>Domain name filtering. When using a proxy server to access the network, you may encounter a situation where all web pages under a certain domain name are denied access; this is domain name filtering. However, usually the proxy server&rsquo;s filtering of domain names is only filtering by analyzing the domain name in the access address, rather than filtering through the Host field in <a href="https://www.williamlong.org/archives/2210.html" target="_blank" rel="noopener noreferrer">HTTP代理协议</a>
+<p>Domain name filtering. When using a proxy server to access the network, you may encounter a situation where all web pages under a certain domain name are denied access; this is domain name filtering. However, usually the proxy server&rsquo;s filtering of domain names is only filtering by analyzing the domain name in the access address, rather than filtering through the Host field in <a href="https://www.williamlong.org/archives/2210.html" target="_blank" rel="noopener noreferrer">HTTP Proxy Protocol</a>
 . So we can solve this problem by replacing the domain name in the access address with the IP address corresponding to the domain name.</p>
 </li>
 <li>
@@ -120,11 +120,11 @@
 </li>
 </ol>
 <p>The above roughly describes the proxy server filtering methods that are often encountered. However, because proxy server filtering methods are bizarre and varied, this article cannot list all of them. Moreover, except for proxy cascading software, which is ready-made, the other ways of solving the problem all require proxy server users to write network programs themselves, so the other methods are mainly provided for everyone to study.</p>
-<p>Finally, I provide the source code of the software that uses the HTTP protocol for cascading (<a href="https://www.williamlong.org/download/TunnelClientSourceCode.zip" target="_blank" rel="noopener noreferrer">下载</a>
-). Its usage is java -Dhttp.proxyHost=proxy server address -Dhttp.proxyPort=proxy server port net.tools.web.TunnelClient local proxy server port cascaded proxy server URL, and then you can use the local proxy server for network access. For example, if we must access the external network through the proxy server 192.168.0.200:8080, we can run the command java -Dhttp.proxyHost=192.168.0.200 -Dhttp.proxyPort=8080 net.tools.web.TunnelClient 7890 cascaded proxy server URL, and then set the browser&rsquo;s proxy server to 127.0.0.1:7890 to use it. I will also provide a cascaded proxy server URL as <a href="http://jinshan.isysjs.com.cn/tunnel/" target="_blank" rel="noopener noreferrer">http://jinshan.isysjs.com.cn/tunnel/</a>
-。此URL只供测试使用，请勿滥用。如果碰到NTLM密码认证的情况，请参考上述第5种代理服务器的过滤方式。</p>
-<p>. If you are interested in continuing to discuss with me the network access offense and defense surrounding proxy servers, you can find me at <a href="https://groups.google.com/group/nogfw" target="_blank" rel="noopener noreferrer">论坛</a>
- (which requires a foreign IP to access), or just give me <a href="mailto:lehui99@gmail.com">发Email</a>
+<p>Finally, I provide the source code of the software that uses the HTTP protocol for cascading (<a href="https://www.williamlong.org/download/TunnelClientSourceCode.zip" target="_blank" rel="noopener noreferrer">Download</a>
+]. Its usage is java -Dhttp.proxyHost=proxy server address -Dhttp.proxyPort=proxy server port net.tools.web.TunnelClient local proxy server port cascaded proxy server URL, and then you can use the local proxy server for network access. For example, if we must access the external network through the proxy server I will also provide a cascaded proxy server URL as <a href="http://jinshan.isysjs.com.cn/tunnel/" target="_blank" rel="noopener noreferrer">http://jinshan.isysjs.com.cn/tunnel/</a>
+。%E6%AD%A4URL%E5%8F%AA%E4%BE%9B%E6%B5%8B%E8%AF%95%E4%BD%BF%E7%94%A8，%E8%AF%B7%E5%8B%BF%E6%BB%A5%E7%94%A8。%E5%A6%82%E6%9E%9C%E7%A2%B0%E5%88%B0NTLM%E5%AF%86%E7%A0%81%E8%AE%A4%E8%AF%81%E7%9A%84%E6%83%85%E5%86%B5，%E8%AF%B7%E5%8F%82%E8%80%83%E4%B8%8A%E8%BF%B0%E7%AC%AC5%E7%A7%8D%E4%BB%A3%E7%90%86%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84%E8%BF%87%E6%BB%A4%E6%96%B9%E5%BC%8F。</p>
+<p>. If you are interested in continuing to discuss with me the network access offense and defense surrounding proxy servers, you can find me at <a href="https://groups.google.com/group/nogfw" target="_blank" rel="noopener noreferrer">Forum</a>
+ (which requires a foreign IP to access), or just give me <a href="mailto:lehui99@gmail.com">EMAIL</a>
 .</p>
 <p>The author&rsquo;s Twitter: @<a href="https://twitter.com/davidsky2012" target="_blank" rel="noopener noreferrer">davidsky2012</a>
 , the author&rsquo;s Google Reader: <code>https://www.google.com/reader/shared/lehui99</code>.</p>
@@ -178,11 +178,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

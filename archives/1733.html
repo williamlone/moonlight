@@ -90,34 +90,34 @@
 
   <div class="post-content"><p>RSS subscription has become a very popular way of news aggregation on the Internet. To subscribe to RSS links, of course, you must have an RSS reader. Commonly used online RSS readers include Google Reader, QQ Reader, Xian Guo, and so on. However, with so many choices available, if you want to find a desktop-based real-time RSS reader, you might as well try Wangling Reader.</p>
 <p>Wangling Reader is another compact and practical free software developed by Xiaoxi, the developer of MSN Shell. It enables real-time subscription, and once there is any update, you will receive a notification on your desktop at the first moment. It is worth mentioning that such software, capable of updating a large amount of information in real time, is actually very compact: the entire program is less than 1 MB, and it occupies only 2 MB of memory when running.</p>
-<p><strong>开始使用</strong></p>
-<p>Download the latest version from the <a href="http://www.feedalert.cn" target="_blank" rel="noopener noreferrer">官方网站</a>
+<p><strong>Get started</strong></p>
+<p>Download the latest version from the <a href="http://www.feedalert.cn" target="_blank" rel="noopener noreferrer">official website</a>
  of Wangling Reader. The official site offers both an installation version and a portable version, and it is currently still a BETA version. Wangling Reader can run on Windows 2000 or later operating systems and requires Internet Explorer 6.0 or later to be installed. However, after testing, it was found that there are still some BUGs in the IE6 environment, such as the down arrow of the scrollbar being unclickable and some RSS links being unable to be subscribed to. Therefore, it is recommended that those who can should use it on systems with IE 7.0 as much as possible.</p>
 <p>First, of course, you need to add RSS links before you can receive update notifications.On its first run, it will remind you that you have no subscriptions and ask whether to add web feeds right away; click Yes to open the subscription wizard immediately. Wangling Reader offers three subscription methods. In the most common one, you can enter an RSS link address to subscribe. If you don&rsquo;t know what to subscribe to, you might as well choose some from its built-in web feed library. Wangling Reader includes all the web feeds from Baidu, Google, Sohu, NetEase and Sina—463 in total—so there is surely something you&rsquo;ll find interesting.</p>
-<p><img src="https://static.williamlong.org/upload/1733_1.jpg" alt="网铃阅读器" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1733_1.jpg" alt="NetBell Reader" loading="lazy">
 </p>
 <p>In addition, with the custom keyword subscription feature, you can even subscribe to search results. If you&rsquo;re a Diablo fan, use this feature to enter “Diablo 3”, and you&rsquo;ll receive the latest news about Diablo 3 in real time.</p>
 <p>Once you&rsquo;ve completed your subscription, you&rsquo;ll receive your first alert. From then on, you no longer need to worry about hunting for updates—any update will immediately arrive as a desktop alert at the first opportunity.</p>
 <p>If you feel this window is too small, just click the quick view button and a large window will pop up right away for browsing; you can also bring up the quick view window at any time by pressing the F9 hotkey to browse recent updates.</p>
-<p><img src="https://static.williamlong.org/upload/1733_2.jpg" alt="网铃阅读器" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1733_2.jpg" alt="NetBell Reader" loading="lazy">
 </p>
 <p>If you occasionally come across a very interesting piece of information and want to share it with your friends.You only need to simply click the quote button, and the title and link of this information will be copied to the clipboard. You can paste it into MSN or QQ to share with friends.</p>
 <p>Click the pin button, and the reminder window will be &ldquo;pinned&rdquo; until you click the close button or unpin it. During this period, you can browse updated content with peace of mind. However, when a reminder window is pinned, all reminders behind it will queue up and wait for it to close. So don&rsquo;t forget to close it, otherwise the messages waiting in line behind will get impatient.</p>
-<p><strong>配置和选项</strong></p>
+<p><strong>Configuration and Options</strong></p>
 <p>Wangling Reader is a very compact piece of software. There are not many options in the configuration dialog box, but it provides the most practical functions. You can specify your commonly used browser to open web links; switch to your preferred language interface—that&rsquo;s right, it is also multilingual.</p>
 <p>In the reminder options, it even provides a full-screen detection feature. After this feature is enabled, Wangling Reader will not pop up reminder windows while you are playing games or watching movies. This is a very thoughtful design.</p>
 <p>In the sound options, you can freely choose your favorite sound as the ringtone for pop-up reminder windows.</p>
-<p><img src="https://static.williamlong.org/upload/1733_3.jpg" alt="网铃阅读器" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1733_3.jpg" alt="NetBell Reader" loading="lazy">
 </p>
-<p><strong>内存评测</strong></p>
+<p><strong>Memory Review</strong></p>
 <p>As software that runs resident in the background, using as little memory as possible is very important. In this respect, Wangling Reader performs exceptionally well. From Task Manager, you can see that the Wangling Reader process uses only 2 MB of physical memory and 10 MB of virtual memory, and after running continuously for more than 24 hours it still maintains these values, with no memory leaks found.</p>
 <p>The above figures were obtained with 20 subscribed web digest items. Many people would think that memory usage should increase as the number of subscribed web digest items grows, and perhaps with many subscriptions memory usage would not be so low. For this reason, we specifically tested the case with more than 100 subscriptions. Although checking more than a hundred web digest items simultaneously at startup caused memory usage to rise to about 10 MB, after the first check was completed, memory still remained at around 2 MB.</p>
 <p>According to the developer of Wangling Reader, Wangling Reader uses only a single thread to monitor all subscribed web digest items, bringing out the corresponding thread only when a check is needed and releasing it immediately after the check is complete; it does not create a separate thread for each subscription. Therefore, even with a large number of subscriptions, it can still maintain minimal memory usage. Of course, memory usage during checking is unavoidable, and it is also inevitable that a large number of checks will use slightly more memory.</p>
 <p>However, we do not recommend that you subscribe to too many web clippings. Even if you do not need to worry about memory usage, a large number of subscriptions will still pop up a large number of reminder windows. If there is too much information to read, then it defeats the purpose.</p>
-<p><img src="https://static.williamlong.org/upload/1733_4.jpg" alt="网铃阅读器" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1733_4.jpg" alt="NetBell Reader" loading="lazy">
 </p>
 <p>Many programmer friends may find it incredible that a program with such a complex interface could use only so little memory. In fact, if you look more carefully, you will find that Wangling Reader uses a multi-process approach while running. What we see as resident memory is only a proxy process, and when a reminder window pops up or the quick view window is opened, it does use quite a lot of memory. However, that is only temporary; after closing, the memory will be completely released, and the main proxy process will not grow in memory at all. This design of Wangling Reader is very clever, which shows that the developer really put a lot of thought into the memory issue.</p>
-<p><strong>同类软件比较</strong></p>
+<p><strong>Comparison of similar software</strong></p>
 <p>In fact, although there are many RSS readers now, we have found it difficult to find software with functions similar to Wangling Reader. The main reason is that the vast majority of current RSS readers do not have ideal real-time reminder functionality.</p>
 <p>Office Outlook, Windows Live Mail, etc.: Using these two email clients to subscribe to RSS is extremely convenient; however, neither of them can remind you in real time about the latest updated information.At the same time, its memory usage of over 50 MB also makes it unsuitable for running resident in the background.</p>
 <p>Internet Explorer, Maxthon, etc.: The built-in RSS subscription feature of browsers is indeed quite convenient for reading, but it lacks real-time alerts, and its memory usage is likewise very high.</p>
@@ -126,10 +126,10 @@
 <p>MSN Alert: According to the developer, the idea for the Wangling Reader came from MSN Alert. At present, the MSN Alert provider in mainland China is Nezha Network. Apart from the problem that the server often cannot be connected, just like MSN itself, the biggest regret is that it can only pop up one alert window at a time.Because no matter how many RSS feeds you subscribe to on it, in the end only one Alert from Nata.com will be displayed in the reminder window, and you need to click the corresponding tab to enter it to read more content. There are many inconveniences in use, and it is also impossible to truly achieve real-time reminders for each subscription.</p>
 <p>If we compare only the real-time reminder feature, we can hardly find any similar software that can be mentioned in the same breath as Wangling Reader. However, if we compare reader features, Wangling Reader is completely inferior to the vast majority of similar software currently available. So, if you only care more about the real-time reminder feature, then Wangling Reader will certainly make you love it. But if you need a true reader, it may not be suitable for you.</p>
 <p>According to the developer, Wangling Reader is currently only a BETA version, and the official version will have equally powerful reader features. By then, Wangling Reader should become a relatively outstanding product among similar software.</p>
-<p><strong>内部爆料</strong></p>
+<p><strong>Internal revelations</strong></p>
 <p>Debug mode? According to the developer Xiaoxi, Wangling Reader has a hidden debug mode. In this mode, you can see how all subscribed web snippets are running in the internal thread.</p>
 <p>The way to enter debug mode is to add the /debug parameter to the startup parameters.Locate the installation directory of Feed Alert Reader, which is usually C:\Program Files\Feed Alert. Create a shortcut to alert.exe, edit the shortcut&rsquo;s properties, and add the /debug parameter to the end of the target command line, for example: &ldquo;C:\Program Files\Feed Alert\alert.exe&rdquo; /debug. Note that it should be added outside the quotation marks, with a space. Then double-click this shortcut to launch it, right-click the taskbar icon, and you will find an extra item called Debug Window in the pop-up menu.</p>
-<p><img src="https://static.williamlong.org/upload/1733_5.jpg" alt="网铃阅读器" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/1733_5.jpg" alt="NetBell Reader" loading="lazy">
 </p>
 <p>In this debug window, you can see the thread status of all subscriptions, the next check time, the last returned information, and the error log. If you find a problem and are interested in investigating why, enabling this mode can help you. Report your findings to the developer, and perhaps the issue you report will be fixed in the next version.</p>
 <p>Official website of Feed Alert Reader:<code>http://www.feedalert.cn/</code></p>
@@ -183,11 +183,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

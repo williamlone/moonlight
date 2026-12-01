@@ -90,15 +90,15 @@ What&rsquo;s the difference? Each character in UniCode …">
   </header>
 
   <div class="post-content"><p>The issue with Chinese strings arises because VB strings use UniCode, while we generally use Ascii Code.</p>
-<p>What&rsquo;s the difference? Each character in UniCode is 2 bytes long, while Ascii is one byte. If we write VB strings to a file, sometimes unexpected results occur. For example: Text1.Text = &ldquo;这是一个abc&rdquo; len5 = Len(str5)</p>
+<p>What&rsquo;s the difference? Each character in UniCode is 2 bytes long, while Ascii is one byte. If we write VB strings to a file, sometimes unexpected results occur. For example: Text1.Text = &ldquo;This is an abc&rdquo; len5 = Len(str5)</p>
 <p>If a field in our Access database has a length of 10 bytes, we set MaxLength = 10 in the TextBox. But the example above gives len5 as 7, not the 11 we might expect, because whether Chinese or English, VB always stores everything in UniCode, so the length of str5 is 7 &ldquo;characters,&rdquo; and the maximum length limit of text1 is 10. Since 7 does not exceed 10, the user can still input, but when saving, 11 bytes exceed 10 bytes, so an error occurs.</p>
 <p>However, some may have noticed that when using RS232 to transmit data, the host on the other end is an Ascii-encoded machine, and in VB if we use String to transmit, it still works. Actually, that&rsquo;s because VB performs conversion when sending and receiving data, making things more convenient for us as programmers. But if the data being transmitted is Binary, then it&rsquo;s a headache. For example, when transmitting data as strings, there are often problems when trying to send Ascii greater than 128, because ASC(Chr(129))=0, which prevents us from using the Chr() instruction to place data.</p>
-<p>(Actually, you can use ChrW(129) to store data and AscW() to retrieve the value; the added W indicates a Word operation.) In this case, the only way is to use a Byte Array. 1. Converting UniCode to ByteAry Dim byteAry() As Byte Dim str5 As String Dim i As Long str5 = &ldquo;这abc&rdquo;
+<p>(Actually, you can use ChrW(129) to store data and AscW() to retrieve the value; the added W indicates a Word operation.) In this case, the only way is to use a Byte Array. 1. Converting UniCode to ByteAry Dim byteAry() As Byte Dim str5 As String Dim i As Long str5 = &ldquo;this abc&rdquo;
 byteAry = str5 For i = LBound(byteAry) To UBound(byteAry)</p>
 <p>Debug.Print byteAry(i) &lsquo;yields 25 144 97 0 98 0 99 0 Next i</p>
 <p>Debug.Print Len(str5), LenB(str5) &lsquo;yields 4 8</p>
 <p>So you can see the characteristics of UniCode; the program should be modified to use Strconv() for conversion Dim byteAry() As Byte</p>
-<p>Dim str5 As String Dim i As Long str5 = &ldquo;这abc&rdquo;</p>
+<p>Dim str5 As String Dim i As Long str5 = &ldquo;This abc&rdquo;</p>
 <p>byteAry = StrConv(str5, vbFromUnicode)</p>
 <p>For i = LBound(byteAry) To UBound(byteAry)</p>
 <p>Debug.Print byteAry(i) &rsquo; yields 25 144 97 98 99 Next i</p>

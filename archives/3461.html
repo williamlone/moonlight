@@ -91,11 +91,11 @@
   <div class="post-content"><p>On the 12306 homepage there is a very conspicuous piece of text—&ldquo;To ensure smooth ticket purchasing, please download and install the root certificate.&rdquo; This text, along with many other problems on 12306, has become a topic of criticism from netizens. However, this seemingly secure root certificate may actually become something that seriously threatens the security of 12306 users.</p>
 <p>Why do you need to install a root certificate to buy train tickets on 12306? To answer this question, we must first explain a few definitions in advance:</p>
 <p>When a computer exchanges sensitive information with a server, it uses an encryption method called SSL. In many cases, exchanging sensitive information must be carried out through this method. Including 12306, Taobao, JD.com and others all use SSL encryption when exchanging sensitive information.</p>
-<p>So how do we know whether a website uses SSL encryption? The simplest way is to look at the address bar—if the URL is preceded by &ldquo;https://”，那么这个页面就是使用SSL加密的。这意味着你访问的页面是安全的并且可以用来交换敏感信息。如果你使用的是Internet Explorer 7 or a later version, you should be able to see a small lock at the far right of the browser address bar. Just like what is shown in the figure below. Click on this small lock, and you can see information about https.</p>
-<p><img src="https://static.williamlong.org/upload/3461_1.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p>So how do we know whether a website uses SSL encryption? The simplest way is to look at the address bar—if the URL is preceded by &ldquo;https://”，%E9%82%A3%E4%B9%88%E8%BF%99%E4%B8%AA%E9%A1%B5%E9%9D%A2%E5%B0%B1%E6%98%AF%E4%BD%BF%E7%94%A8SSL%E5%8A%A0%E5%AF%86%E7%9A%84。%E8%BF%99%E6%84%8F%E5%91%B3%E7%9D%80%E4%BD%A0%E8%AE%BF%E9%97%AE%E7%9A%84%E9%A1%B5%E9%9D%A2%E6%98%AF%E5%AE%89%E5%85%A8%E7%9A%84%E5%B9%B6%E4%B8%94%E5%8F%AF%E4%BB%A5%E7%94%A8%E6%9D%A5%E4%BA%A4%E6%8D%A2%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF。%E5%A6%82%E6%9E%9C%E4%BD%A0%E4%BD%BF%E7%94%A8%E7%9A%84%E6%98%AFInternet Explorer 7 or a later version, you should be able to see a small lock at the far right of the browser address bar. Just like what is shown in the figure below. Click on this small lock, and you can see information about https.</p>
+<p><img src="https://static.williamlong.org/upload/3461_1.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>What about using other browsers?In today&rsquo;s popular browsers, all of them will indicate that the webpage uses https to prevent eavesdropping and protect users&rsquo; personal information security. For example, the image below shows a screen of browsing Wikipedia using https in Firefox.</p>
-<p><img src="https://static.williamlong.org/upload/3461_2.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_2.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>But who can guarantee the security of https? Here comes another concept: digital certificate authority. It has many translated names, but the general meaning is what matters. In English it is Certificate Authority, often abbreviated as CA. In the following text, &ldquo;CA&rdquo; is also used to refer to the digital certificate authority.</p>
 <p>A CA is an organization—for example, it is like a credit card. A person applies to a bank for a credit card, just as a website applies to a CA for a certificate. If the CA considers the website&rsquo;s credit qualified, it issues an SSL certificate; if the bank considers the applicant&rsquo;s credit qualified, it issues a credit card. Wait, what is an &ldquo;SSL certificate&rdquo;? It is the &ldquo;credit card&rdquo; that the CA issues to a website to prove the website&rsquo;s identity. With an SSL certificate, an encrypted webpage can be trusted. When you visit a webpage encrypted with https, the webpage will present a certificate, and this certificate helps users trust this website. Websites without a certificate issued by a legitimate CA will not be trusted by browsers—even if you use SSL for encryption, it is useless.</p>
@@ -104,16 +104,16 @@
 <p>How does the browser know that a CA is legitimate? Through the root certificate store, which is a list of CAs that an operating system considers trustworthy. Almost every operating system that can access the internet (even Nokia&rsquo;s most basic S40 system) has one. Here, Mac is used as an example. Mac&rsquo;s root certificate store is located at:</p>
 <p><em>Finder - Applications - Other (note: on OS X Lion or earlier, it is called &ldquo;Utilities&rdquo;) - Keychain Access</em></p>
 <p>Then find &ldquo;System Roots&rdquo; on the far left and click into it. What you see should look like the image below.</p>
-<p><img src="https://static.williamlong.org/upload/3461_3.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_3.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>You can try looking for *VeriSign Class 3 Public Primary Certification Authority - G5—&ndash;*you will definitely find it! Every time the browser visits an https webpage, it searches the certificate presented by the website in this store; if it is found, all is well, and if not, it proves that your CA is unreliable!</p>
 <p>The purpose of SSL encryption is not only to ensure the security of user information during transmission, but also to guarantee the identity of the server. Some simple SSL certificates can be issued simply by sending an email to the CA from an email address on the website&rsquo;s domain——however, if it is an organization, group, foundation, or for-profit institution (especially a network payment service like Alipay or PayPal), then the issuance of the SSL certificate becomes very cumbersome. The website needs to provide a large number of documents to prove that the website is reliable. Only if it can prove that the website is reliable will the CA issue the certificate.</p>
 <p>There is another type of certificate called an EV SSL certificate (Extended Validation SSL). This certificate is issued in accordance with a globally unified strict identity verification standard and is currently the highest security level SSL certificate in the industry.When displayed, this kind of certificate is what is commonly known as the green address bar certificate. In IE 7 and later versions of IE, a green address bar appears and scrolls to display information about the website and the CA information. As shown in the figure below.</p>
-<p><img src="https://static.williamlong.org/upload/3461_4.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_4.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>The application process for EV SSL is more complicated and the application fee is higher, but it can win more trust from users. The figure on the left shows how an EV SSL certificate is displayed in Firefox. This certificate proves that the operator of this website is <em>Wikimedia Foundation, Inc.</em>, and that it is located in <em>San Francisco</em> <em>California, US</em></p>
 <p>According to statistics from a CA called VeriSign, using EV SSL can significantly increase users&rsquo; trust in a website.</p>
-<p><img src="https://static.williamlong.org/upload/3461_5.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_5.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>In summary, SSL certificates serve two purposes:</p>
 <ul>
@@ -121,25 +121,25 @@
 <li>Ensure the authenticity and reliability of the identity claimed by the website</li>
 </ul>
 <p>What happens if you visit 12306.cn? 12306 does indeed use SSL encryption to ensure the security of its web pages, and visiting 12306 directly will not cause any problems even without installing the root certificate. Take Chrome for example: visiting the homepage causes no issues, but if you try to access the ticket purchasing page, it becomes inaccessible, as shown in the figure below.</p>
-<p><img src="https://static.williamlong.org/upload/3461_6.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_6.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>12306 directs us to a URL called <em><a href="https://dynamic.12306.cn/otsweb" target="_blank" rel="noopener noreferrer">https://dynamic.12306.cn/otsweb</a>
 </em>. What if we access this URL directly with Chrome?A splendid scene unfolds:</p>
-<p><img src="https://static.williamlong.org/upload/3461_7.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_7.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>When browsing this page with IE8, the following appears:</p>
-<p><img src="https://static.williamlong.org/upload/3461_8.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_8.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>Back in Chrome, if we click &ldquo;Proceed anyway,&rdquo; we can see the ticket purchasing page normally without any obstruction. The same goes for IE8, except that the entire address bar in IE8 turns red.</p>
 <p>What if we click the small padlock beside it to view information about this certificate? The following image appears.</p>
-<p><img src="https://static.williamlong.org/upload/3461_9.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_9.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>Clicking &ldquo;Certificate Information&rdquo; again, we see that this 12306 certificate was issued by a CA called SRCA.</p>
-<p><img src="https://static.williamlong.org/upload/3461_10.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_10.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>But in &ldquo;Keychain Access&rdquo; there is no CA called SRCA at all.</p>
 <p>If the &ldquo;root certificate&rdquo; given on the homepage is installed, (still using Mac as an example) there will be a CA called &ldquo;SRCA&rdquo; in Keychain Access! And originally this certificate was untrusted; after installation it will be set to &ldquo;<em>This certificate is marked as trusted for this account</em>&rdquo;.</p>
-<p><img src="https://static.williamlong.org/upload/3461_11.jpg" alt="为什么在12306上买火车票要装根证书" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3461_11.jpg" alt="Why you need to install the root certificate when buying train tickets on 12306" loading="lazy">
 </p>
 <p>In this way, the browser and operating system will trust this certificate, and will no longer give a warning that the CA information is incorrect.</p>
 <p>Who exactly is &ldquo;SRCA&rdquo;? In the image above, you can see the details of SRCA; the &ldquo;Organization&rdquo; field is filled in as <em>Sinorail Certification Authority</em></p>
@@ -228,11 +228,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

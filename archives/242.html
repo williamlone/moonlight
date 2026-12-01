@@ -103,10 +103,12 @@ Two: The Clever Use of Escape Characters …">
 <p>When making web pages (actually, web Trojans, hehe), the most annoying thing is that the client-side JAVASCRIPT code you painstakingly wrote to run in IE is often copied effortlessly by others. It really leaves a bad taste, you know—writing anything at all is tiring&hellip;&hellip;^*^</p>
 <p>But we should also clearly recognize that, because JAVASCRIPT code is interpreted and executed in IE, absolute secrecy is impossible. What we can do is make copying as difficult as possible for the copier, so that he recognizes the difficulty and backs off (hopefully~!~). Below, drawing on my practice over these years and the insights of my personal research, I would like to discuss with everyone the encryption and decryption techniques for JAVASCRIPT code in web pages.</p>
 <p>Take the following JAVASCRIPT code as an example for encryption:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-alert("《Hacker Defense Line》");  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+alert("《Hacker Defense Line》");
+
+
 </SCRIPT>
 <p>One: The Simplest Encryption and Decryption</p>
 <p>You are no doubt fairly familiar with the JAVASCRIPT functions escape() and unescape() (many web pages use them in encryption); they encode and decode strings, respectively. For example, when the sample code is encrypted with escape(), it becomes the following:</p>
@@ -115,205 +117,267 @@ alert("《Hacker Defense Line》");
 <p>%61%6C%65%72%74%28%22%u9ED1%u5BA2%u9632%u7EBF%22%29%3B</p>
 <p>Hehe! How is that? This time everything is completely encrypted!</p>
 <p>Of course, code encrypted this way cannot be run directly. Fortunately, we still have eval(codeString) available. This function examines JavaScript code and executes it; the required codeString parameter is a string value containing valid JavaScript code. Together with unescape() above for decoding, the encrypted result is as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-var code=unescape("%61%6C%65%72%74%28%22%u9ED1%u5BA2%u9632%u7EBF%22%29%3B");  
-
-eval(code)  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+var code=unescape("%61%6C%65%72%74%28%22%u9ED1%u5BA2%u9632%u7EBF%22%29%3B");
+
+
+eval(code)
+
+
 </SCRIPT>
 <p>Isn&rsquo;t that simple? Don&rsquo;t rejoice yet—decryption is just as simple, and the decryption code has been laid out for everyone (unescape())! Hehe</p>
 <p>Two: The Clever Use of Escape Characters &quot;&quot;</p>
 <p>You may not be very familiar with the escape character &ldquo;&rdquo;, but you should know something about the special characters JavaScript provides, such as n (line feed), r (carriage return), and &rsquo; (single quote), right? In fact, &quot;&quot; can also be followed by octal or hexadecimal digits. For example, the character &ldquo;a&rdquo; can be represented as &ldquo;141&rdquo; or &ldquo;x61&rdquo; (note the lowercase character &ldquo;x&rdquo;). As for a double-byte character such as the Chinese character &ldquo;Black&rdquo;, it can only be represented in hexadecimal as &ldquo;u9ED1&rdquo; (note the lowercase character &ldquo;u&rdquo;), where the character &ldquo;u&rdquo; indicates a double-byte character. Based on this principle, the sample code can be represented as:</p>
 <p>Octal escape string is as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-eval("1411541451621645042u9ED1u5BA2u9632u7EBF425173")  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+eval("1411541451621645042u9ED1u5BA2u9632u7EBF425173")
+
+
 </SCRIPT>
 <p> </p>
 <p>Hexadecimal escape string is as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-eval("x61x6Cx65x72x74x28x22u9ED1u5BA2u9632u7EBFx22x29x3B")  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+eval("x61x6Cx65x72x74x28x22u9ED1u5BA2u9632u7EBFx22x29x3B")
+
+
 </SCRIPT>
 <p> </p>
 <p>This time there is no decoding function, because JavaScript converts it automatically when executed. Decoding is likewise very simple, as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-alert("x61x6Cx65x72x74x28x22u9ED1u5BA2u9632u7EBFx22x29x3B")  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+alert("x61x6Cx65x72x74x28x22u9ED1u5BA2u9632u7EBFx22x29x3B")
+
+
 </SCRIPT>
 <p> </p>
 <p>A dialog box will pop up and tell you the decrypted result!</p>
 <p>Three: Encoding with the Script Encoder produced by Microsoft</p>
 <p>I won&rsquo;t say much about how to use the tool! I directly used JavaScript to call the control Scripting.Encoder to complete the encoding! The code is as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-var Senc=new ActiveXObject("Scripting.Encoder");  
-
-var code='<SCRIPT LANGUAGE="JavaScript">rnalert("《Hacker Defense Line》");rn</SCRIPT>';  
+<SCRIPT LANGUAGE="JavaScript">
+
+
+var Senc=new ActiveXObject("Scripting.Encoder");
+
+
+var code='<SCRIPT LANGUAGE="JavaScript">rnalert(""Hacker Defense Line"");rn</SCRIPT>';
 <p>var Encode=Senc.EncodeScriptFile(&quot;.htm&quot;,code,0,&quot;&quot;);</p>
 <p>alert(Encode);</p>
 <p></SCRIPT></p>
 <p> </p>
 <p>The encoded result is as follows:</p>
-<SCRIPT LANGUAGE="JScript.Encode">#@~^FgAAAA==@#@&lsDD`JHacker Defense Liner#p@#@&FgMAAA==^#~@</SCRIPT>
+<SCRIPT LANGUAGE="JScript.Encode">#@~^FgAAAA==@#@&ls DD`JHacker Defense Liner#p@#@&FgMAAA==^#~@</SCRIPT>
 <p> </p>
 <p>Ugly enough to be hard to understand, right? But the corresponding decryption tool appeared long ago, and there are even decryption web pages! Since the code for those decryption pages is too long, I won&rsquo;t go into it! Let me introduce my own original decryption code, as follows:</p>
-<SCRIPT LANGUAGE="JScript.Encode">  
-
-function decode()  
-
-alert(decode.toString());  
-
+<SCRIPT LANGUAGE="JScript.Encode">
+
+
+functiondecode()
+
+
+alert(decode.toString());
+
+
 </SCRIPT>
 <p> </p>
 <p>How about it? Simple enough, right? Its principle is: before the encoded code runs, IE first decodes it. If we first put the encrypted code into a custom function such as decode() above, and then call the toString() method on the custom function decode, what we get is the decoded code!</p>
 <p>If you feel that the LANGUAGE attribute of code encoded this way is JScript.Encode, making it easy to see through, there is also a little-known method of the window object called execScript(), whose prototype is:</p>
-<p>window.execScript( sExpression, sLanguage )</p>
+<p>window.execScript(sExpression, sLanguage)</p>
 <p>Parameters:</p>
 <p>sExpression: Required. String. The code to be executed.</p>
-<p>sLanguage　: Required. String. Specifies the language of the code to be executed. The default value is Microsoft Jscript</p>
+<p>sLanguage: Required. String. Specifies the language of the code to be executed. The default value is Microsoft Jscript</p>
 <p>When using it, the preceding &ldquo;window&rdquo; can be omitted!</p>
 <p>Using it, we can run encoded JavaScript code very well, as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-execScript("#@~^FgAAAA==@#@&lsDD`JHacker Defense Liner#p@#@&FgMAAA==^#~@","Jscript.Encode")  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+execScript("#@~^FgAAAA==@#@&ls DD`JHacker Defense Liner#p@#@&FgMAAA==^#~@","Jscript.Encode")
+
+
 </SCRIPT>
 <p>You can use Method Two to encode the string inside the &quot;&quot; marks once again, so that &ldquo;Jscript.Encode&rdquo; and the encoding signature &ldquo;#@~^&rdquo; do not appear; the effect will be even better!</p>
 <p>Four: Arbitrarily Adding NUL Null Characters (hexadecimal 00H)</p>
 <p>An accidental experiment led me to discover that if any number of &ldquo;null characters&rdquo; are added at any position in an HTML web page, IE will still display the content normally and execute the JavaScript code within it normally. When we view the added &ldquo;null characters&rdquo; in an ordinary editor, they appear like spaces or black blocks, making the original code very hard to understand; when viewed in Notepad, the &ldquo;null characters&rdquo; become &ldquo;spaces.&rdquo; Using this principle, the encryption result is as follows: (the &ldquo;spaces&rdquo; shown here represent &ldquo;null characters&rdquo;)</p>
 <S C RI P T L ANG U A G E =" J a v a S c r I p t ">
 <p>a l er t (&quot; Hacker Defense Line&quot;) ;</p>
-<p>&lt; / SC R I P T&gt;</p>
+<p>&lt;/ / SC R I P T&gt;</p>
 <p>How is it? Does it look like a mess? Someone who doesn&rsquo;t know the method would find it very hard to think of removing the &ldquo;null characters&rdquo; (00H)!</p>
 <p>Five: The Great Method of Obfuscation with Useless Content and Line Breaks, Spaces, and TABs</p>
 <p>In JAVASCRIPT code we can add large amounts of useless strings or numbers, as well as useless code and comments, burying the truly useful code among them. We can also add lots of line breaks, spaces, and TABs wherever they can be inserted in the useful code, and split normal strings across lines with &ldquo;&rdquo;, making the code very hard to understand! For example, my encrypted form is as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-"xajgxsadffgds";1234567890  
-
-625623216;var $=0;alert//@$%%&\*()(&(^%^  
-
-//cctv function//  
-
-(//hhsaasajx xc  
-
-/\*  
-
-asjgdsgu\*/  
-
-"黑
+<SCRIPT LANGUAGE="JavaScript">
 
-客  
-
-防线"//ashjgfgf  
-
-/\*  
-
-@#%$^&%$96667r45fggbhytjty  
-
-\*/  
-
-//window  
-
-)  
-
-;"#@$#%@#432hu";212351436  
-
+
+"xajgxsadffgds";1234567890
+
+
+625623216;var $=0;alert//@$%%&\*()(&(^%^
+
+
+//cctv function//
+
+
+(//hhsaasajx xc
+
+
+/\*
+
+
+asjgdsgu\*/
+
+
+"Black
+
+guest
+
+
+Line of defense"//ashjgfgf
+
+
+/\*
+
+
+@#%$^&%$96667r45fggbhytjty
+
+
+\*/
+
+
+//window
+
+
+)
+
+
+;"#@$#%@#432hu";212351436
+
+
 </SCRIPT>
 <p> </p>
 <p>At least if I saw code like this I wouldn&rsquo;t be in the mood to analyze it—what about you?</p>
 <p>Six: Writing Your Own Decryption Function</p>
 <p>This method is much the same as One and Two, except that you write a function yourself to decrypt the code. Many VBS viruses use this method to encrypt themselves to evade signature scanning! Below is a simple encryption/decryption function I wrote,</p>
 <p>The encryption code is as follows (see the file &ldquo;encryption.htm&rdquo; for details):</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-function compile(code)  
-
-{  
-
-var c=String.fromCharCode(code.charCodeAt(0)+code.length);  
-
-for(var i=1;i<code.length;i++)  
-
-alert(escape);  
-
-}  
-
-compile('alert("《Hacker Defense Line》");')  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+function compile(code)
+
+
+{
+
+
+var c=String.fromCharCode(code.charCodeAt(0)+code.length);
+
+
+for(var i=1;i<code.length;i++)
+
+
+alert(escape);
+
+
+}
+
+
+compile('alert(""Hacker Defense Line"");')
+
+
 </SCRIPT>
 <p> </p>
 <p>Running it produces the encrypted result:</p>
 <p>o%CD%D1%D7%E6%9CJ%u9EF3%uFA73%uF1D4%u14F1%u7EE1Kd</p>
 <p> </p>
 <p>The corresponding code for decrypting after encryption is as follows:</p>
-<SCRIPT LANGUAGE="JavaScript">  
-
-function uncompile(code)  
-
-{  
-
-code=unescape(code);  
-
-var c=String.fromCharCode(code.charCodeAt(0)-code.length);  
-
-for(var i=1;i<code.length;i++)  
-
-return c;  
-
-}  
-
-eval(uncompile("o%CD%D1%D7%E6%9CJ%u9EF3%uFA73%uF1D4%u14F1%u7EE1Kd"));  
-
+<SCRIPT LANGUAGE="JavaScript">
+
+
+function uncompile(code)
+
+
+{
+
+
+code=unescape(code);
+
+
+var c=String.fromCharCode(code.charCodeAt(0)-code.length);
+
+
+for(var i=1;i<code.length;i++)
+
+
+return c;
+
+
+}
+
+
+eval(uncompile("o%CD%D1%D7%E6%9CJ%u9EF3%uFA73%uF1D4%u14F1%u7EE1Kd"));
+
+
 </SCRIPT>
 <p> </p>
 <p>Seven: Exploiting Errors</p>
 <p>Use the try{}catch(e){} structure to test and decrypt the code. Although this is a good idea (hehe, patting myself on the back), it isn&rsquo;t very practical, so I&rsquo;ll just give an example</p>
 <SCRIPT LANGUAGE="JavaScript">
 
-var a='alert("《Hacker Defense Line》");';  
-
-var c="";  
-
+var a='alert(""Hacker Defense Line"");';
+
+
+var c="";
+
+
 for(var i=0;i<a.length;i++)
 
 alert;
 
-//The above is the encrypted code; of course, if this method were really used, you wouldn't write the encryption in  
-
+//The above is the encrypted code; of course, if this method were really used, you wouldn't write the encryption in
+
+
 //Now the variable c holds the encrypted code
 
-//The following function t() first assumes the initial password is ０, decrypts and executes;  
-
+//The following function t() first assumes the initial password is 0, decrypts and executes;
+
+
 //if an error occurs, it increases the password by 1, then decrypts and executes again, until it runs correctly
 
-var d=c; //Save the encrypted code  
-
-var b=0; //Assume the initial password is 0  
-
+var d=c; //Save the encrypted code
+
+
+var b=0; //Assume the initial password is 0
+
+
 t();
 
-function t()catch(e){  
-
-c="";  
-
-for(var i=0;i<d.length;i++)  
-
-b+=1;  
-
-t();  
-
-//setTimeout("t()",0);  
-
-}  
-
-}  
-
+function t()catch(e){
+
+
+c="";
+
+
+for(var i=0;i<d.length;i++)
+
+
+b+=1;
+
+
+t();
+
+
+//setTimeout("t()",0);
+
+
+}
+
+
+}
+
+
 </SCRIPT>
 <p>Author: qdzx2008　Source: csdn.net</p>
 
@@ -366,11 +430,13 @@ t();
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

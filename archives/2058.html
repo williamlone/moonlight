@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recently, Google has fully enabled HTTPS-only access to Gmail by default in response to Gmail被攻击事件. However, for hackers who can mobilize the entire power of a …">
+  <meta name="description" content="Recently, Google has fully enabled HTTPS-only access to Gmail by default in response to Gmail was attacked. However, for hackers who can mobilize the entire …">
   <meta name="author" content="William Long">
   <title>New Ideas for Cracking Google Gmail&#39;s https | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2058.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="New Ideas for Cracking Google Gmail&#39;s https | Moonlight Blog">
-  <meta property="og:description" content="Recently, Google has fully enabled HTTPS-only access to Gmail by default in response to Gmail被攻击事件. However, for hackers who can mobilize the entire power of a …">
+  <meta property="og:description" content="Recently, Google has fully enabled HTTPS-only access to Gmail by default in response to Gmail was attacked. However, for hackers who can mobilize the entire …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2058.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,7 +88,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Recently, Google has fully enabled HTTPS-only access to Gmail by default in response to <a href="https://www.williamlong.org/archives/2053.html" target="_blank" rel="noopener noreferrer">Gmail被攻击事件</a>
+  <div class="post-content"><p>Recently, Google has fully enabled HTTPS-only access to Gmail by default in response to <a href="https://www.williamlong.org/archives/2053.html" target="_blank" rel="noopener noreferrer">Gmail was attacked</a>
 . However, for hackers who can mobilize the entire power of a nation, is there really no way to crack HTTPS from network communication data (here we do not discuss cracking HTTPS by planting Trojans on users&rsquo; computers, but only methods of cracking HTTPS from network communication data) other than brute force (even with current cluster computing power, brute-forcing HTTPS still takes anywhere from hundreds to tens of thousands of years)? This is not the case.</p>
 <p>As we know, the security of HTTPS is mainly guaranteed by the public and private keys in the SSL certificate.When a browser and server establish communication via HTTPS (not considering the case of SSL proxy mode where the user needs to submit a certificate, because we are now discussing browser access to websites, which has nothing to do with SSL proxies), the following steps are followed to ensure communication security:</p>
 <ol>
@@ -96,8 +96,8 @@
 <p>The browser connects to the server, and the server sends the public key of the SSL certificate to the browser.</p>
 </li>
 <li>
-<p>The browser verifies whether the domain in this certificate matches the domain being accessed (for example, when a user visits <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">https://mail.google.com/</a>
-时，浏览器验证服务器发送过来的SSL证书的公钥中的域是否为mail.google.com或*.google.com）并没有过期</p>
+<p>The browser verifies whether the domain in this certificate matches the domain being accessed (for example, when a user visits <a href="https://mail.google.com/%E6%97%B6" target="_blank" rel="noopener noreferrer">https://mail.google.com/%E6%97%B6</a>
+，%E6%B5%8F%E8%A7%88%E5%99%A8%E9%AA%8C%E8%AF%81%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8F%91%E9%80%81%E8%BF%87%E6%9D%A5%E7%9A%84SSL%E8%AF%81%E4%B9%A6%E7%9A%84%E5%85%AC%E9%92%A5%E4%B8%AD%E7%9A%84%E5%9F%9F%E6%98%AF%E5%90%A6%E4%B8%BAmail.google.com%E6%88%96*.google.com）%E5%B9%B6%E6%B2%A1%E6%9C%89%E8%BF%87%E6%9C%9F</p>
 </li>
 <li>
 <p>If browser verification fails, the browser notifies the user that there is a problem with the certificate and lets the user choose whether to continue.</p>
@@ -201,11 +201,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -91,10 +91,10 @@
   <div class="post-content"><p>The background of this article is that HTTP connections from China to <a href="https://www.williamlong.org/archives/2044.html" target="_blank" rel="noopener noreferrer">dropbox</a>
  are reset, but HTTPS connections are unaffected. If this background changes, this article becomes invalid. The topic of this article is to make the Dropbox client&rsquo;s HTTP requests access the Dropbox servers via a SOCKS proxy, while HTTPS requests access directly without a proxy, using this method to solve the current problem of the Dropbox client being unable to update in real time.</p>
 <p>Symptom: Multiple computer clients in China log in with the same Dropbox account to achieve collaborative office work and similar operations, but after one computer updates a file, it cannot sync in real time to the other computer clients. This phenomenon does not occur in overseas network environments.</p>
-<p>Cause: Currently in China, Dropbox is <a href="https://www.williamlong.org/archives/2173.html" target="_blank" rel="noopener noreferrer">关键字屏蔽</a>
- (Wildcard: .dropbox.com), but the client can still be used normally because the client and server use HTTPS encrypted transmission. However, there is only one place that does not use HTTPS, which is stork47.dropbox.com (this is the address for the author; other places may differ). This server is responsible for notifying other clients of file updates that occur on the server side (or on other clients) (the author&rsquo;s guess, but it should be roughly correct), and then the other clients initiate HTTPS requests to sync these files with the server. In practice, the client queries stork47.dropbox.com once every 60 seconds to see whether any files need to be updated.Because the request did not use an HTTPS connection, the connection kept being RESET, so updates from one client could not be reflected on other clients in real time.</p>
+<p>Cause: Currently in China, Dropbox is <a href="https://www.williamlong.org/archives/2173.html" target="_blank" rel="noopener noreferrer">Keyword Blocking</a>
+ (Wildcard: .dropbox.com), but the client can still be used normally because the client and server use HTTPS encrypted transmission. However, there is only one place that does not use HTTPS, which is stork47.dropbox.com (this is the address for the author; other places may differ). This server is responsible for notifying other clients of file updates that occur on the server side (or on other clients) (the author&rsquo;s guess, but it should be roughly correct), and then the other clients initiate HTTPS requests to sync these files with the server. In practice, the client queries stork47.dropbox.com once every 60 seconds to see whether any files need to be updated. Because the request did not use an HTTPS connection, the connection kept being RESET, so updates from one client could not be reflected on other clients in real time.</p>
 <p>Since most people probably don&rsquo;t have this need, not many people pay attention to this topic. Like me, in the past I only synced some files between home and the office, and there was no need for real-time updates. For those with a strong need, you can configure the client to go through a proxy the entire time, which can solve the above problem; the drawback is that file update speed is affected by the proxy server&rsquo;s speed and in most cases is not as fast as a direct connection. Some people, when they need to update, simply restart the client (some even wrote a script for this), because the client only uses an HTTPS connection to check for updates at startup; the drawbacks of doing this are obvious.</p>
-<p><img src="https://static.williamlong.org/upload/2585_1.jpg" alt="解决Dropbox无法实时更新的问题" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2585_1.jpg" alt="Solve the problem that Dropbox cannot update in real time" loading="lazy">
 </p>
 <p>Solution: Recently I used privoxy and found that it can split traffic between HTTP and HTTPS, so I tested it, and sure enough it could split Dropbox client requests. That is, as mentioned earlier, let HTTP requests go through the proxy while HTTPS requests do not. This satisfies the need for real-time updates while also taking update speed into account—one could call it an intelligent proxy. The author has not tried quite a few alternatives to privoxy, such as polipo. The following are the steps.</p>
 <ol>
@@ -117,7 +117,7 @@
 <li>Start privoxy, set Dropbox&rsquo;s proxy to HTTP 127.0.0.1:8118, and you&rsquo;re done.</li>
 </ol>
 <p>If you have any questions, feel free to leave a comment for discussion. If you have questions about other uses of the software, please Google them separately.</p>
-<p>Source: reader submission, <a href="http://plusium.blogspot.com/2011/03/privoxydropbox.html" target="_blank" rel="noopener noreferrer">原文链接</a>
+<p>Source: reader submission, <a href="http://plusium.blogspot.com/2011/03/privoxydropbox.html" target="_blank" rel="noopener noreferrer">original link</a>
 .</p>
 
   </div>
@@ -138,7 +138,6 @@
   <h2 class="card-title">Keep reading</h2>
   <ul class="link-list">
     <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
-    <li><a href="../archives/6694.html">Using Regular Expressions for Chinese Typography</a><span>→</span></li>
     <li><a href="../archives/6676.html">Top 10 Recommended Foreign Online Storage Services</a><span>→</span></li>
     <li><a href="../archives/6410.html">LiveWebinar Video Conferencing System</a><span>→</span></li>
     <li><a href="../archives/6144.html">India Bans Another 47 Chinese Apps</a><span>→</span></li>
@@ -149,6 +148,7 @@
     <li><a href="../archives/5951.html">The Story of Losing a DJI Drone in a Crash</a><span>→</span></li>
     <li><a href="../archives/5814.html">How was ZAO, the face-swapping app from the Momo family, created?</a><span>→</span></li>
     <li><a href="../archives/5586.html">Installing the TCP BBR congestion algorithm on CentOS 7</a><span>→</span></li>
+    <li><a href="../archives/5415.html">Why haven&#39;t VR products taken off?</a><span>→</span></li>
   </ul>
 </section>
 
@@ -169,11 +169,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

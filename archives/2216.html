@@ -92,7 +92,7 @@
 <p>Introductions to nginx can be found on Baidu Baike, Wikipedia, and the official website. In China, Zhang Yan wrote a very detailed tutorial on building a web server with nginx—&ldquo;Building a Web Server Ten Times Better Than Apache with Nginx + PHP (FastCGI).&rdquo; It was thanks to this tutorial that I successfully set up a web server with nginx on my VPS. Many thanks for that.</p>
 <p>Load balancing sounds like a complex and profound technology, but once you try it yourself, you&rsquo;ll find that configuring it on nginx is actually quite simple.</p>
 <p>Alright, let&rsquo;s now get into our system. The overall architecture of the system we&rsquo;re going to build is as follows:</p>
-<p><img src="https://static.williamlong.org/upload/2216_1.jpg" alt="用Nginx 给Google App Engine 做负载均衡" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2216_1.jpg" alt="Use Nginx to load balance Google App Engine" loading="lazy">
 </p>
 <p>Step 1. Configure nginx proxy access to the GAE application</p>
 <p>First, we need to configure multiple proxies (you can set up as many proxies as you have GAE application quotas). Accessing a GAE application directly via IP won&rsquo;t work, because Google&rsquo;s servers can&rsquo;t tell which application it is, so we need to use nginx as a proxy. The configuration for each proxy is as follows:</p>
@@ -213,11 +213,13 @@ Submission</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

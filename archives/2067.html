@@ -95,10 +95,10 @@
  and <a href="https://www.williamlong.org/archives/1764.html" target="_blank" rel="noopener noreferrer">Hellotxt</a>
  lies in platformization—treating themselves as a publishing platform that can synchronize information outward—but this is not a true social networking design, because users can only publish and cannot receive feedback, and information exchange is also inconvenient. It is a typical one-way information flow model.</p>
 <p>Therefore, I believe the true social networking propagation model should be: transmit information from Twitter to Ping.fm or Hellotxt, and then have Ping.fm and Hellotxt synchronize the information outward, while users&rsquo; feedback can be obtained in real time on Twitter.</p>
-<p>However, due to conflicts of interest, neither Ping.fm nor Hellotxt offers the ability to receive information from Twitter; they only provide the ability to publish information to Twitter. Therefore, I took matters into my own hands and added support to that <a href="https://www.williamlong.org/archives/2049.html" target="_blank" rel="noopener noreferrer">基于GAE的Twitter同步程序</a>
+<p>However, due to conflicts of interest, neither Ping.fm nor Hellotxt offers the ability to receive information from Twitter; they only provide the ability to publish information to Twitter. Therefore, I took matters into my own hands and added support to that <a href="https://www.williamlong.org/archives/2049.html" target="_blank" rel="noopener noreferrer">GAE-based Twitter synchronization program</a>
  I wrote a while back, enabling it to sync information from Twitter to Ping.fm and Hellotxt. In other words, messages posted on Twitter can be automatically synced to Ping.fm and Hellotxt, and then propagated from these two services to even more social networks.</p>
 <p>The flowchart of the entire system is shown below:</p>
-<p><img src="https://static.williamlong.org/upload/2049_1.jpg" alt="Twitter同步到Ping.fm和Hellotxt" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2049_1.jpg" alt="Twitter synchronized to Ping.fm and Hellotxt" loading="lazy">
 </p>
 <p>The usage of this program differs somewhat from microblog syncing. The architecture and functionality of Ping.fm and Hellotxt are similar; their API calls do not use a username and password for authentication, but instead use a developer API key and a user application key. No username or password is involved, making it relatively more secure. Here I will explain how to obtain each key.</p>
 <p>The user application key for Ping.fm can be obtained at this address <code>http://ping.fm/key/</code> .</p>
@@ -107,12 +107,12 @@
 <p>The Hellotxt application key can be created here <code>http://hellotxt.com/api/dev</code>.</p>
 <p>Each person&rsquo;s key is different; your own key is used to update your own account. Usually, if you&rsquo;re using it yourself, you can get one simply by applying.</p>
 <p>Ping.fm and Hellotxt overlap considerably in functionality, so there&rsquo;s no need to use both services—just one is enough. Ping.fm supports syncing to 37 services, while Hellotxt supports 59 services. However, many of the services Hellotxt supports have some syncing issues, whereas Ping.fm supports status updates for various IM services, which Hellotxt does not.</p>
-<p><strong>应用的安装部署方法</strong></p>
-<p>Download method: use TortoiseSVN to check out <a href="http://twitter-feed.googlecode.com/svn/trunk/" target="_blank" rel="noopener noreferrer">这个SVN地址</a>
-, then edit app.yaml to change it to your own appspot application name. Next, modify the last line of the twitter.py file by filling in your Twitter username, and change the key values in ret = send_pingfm_msgs(&ldquo;api_key&rdquo;,&ldquo;user_app_key&rdquo;,text) or ret = send_hellotxt_msgs(&ldquo;user_key&rdquo;,&ldquo;app_key&rdquo;,text). For services you don&rsquo;t need to sync, comment them out with the # symbol. The cron.yaml file contains the scheduled task settings. After that, you can publish it according to <a href="https://www.williamlong.org/archives/1880.html" target="_blank" rel="noopener noreferrer">此文的方法</a>
+<p><strong>Installation and deployment method of application</strong></p>
+<p>Download method: use TortoiseSVN to check out <a href="http://twitter-feed.googlecode.com/svn/trunk/" target="_blank" rel="noopener noreferrer">this SVN address</a>
+, then edit app.yaml to change it to your own appspot application name. Next, modify the last line of the twitter.py file by filling in your Twitter username, and change the key values in ret = send_pingfm_msgs(&ldquo;api_key&rdquo;,&ldquo;user_app_key&rdquo;,text) or ret = send_hellotxt_msgs(&ldquo;user_key&rdquo;,&ldquo;app_key&rdquo;,text). For services you don&rsquo;t need to sync, comment them out with the # symbol. The cron.yaml file contains the scheduled task settings. After that, you can publish it according to <a href="https://www.williamlong.org/archives/1880.html" target="_blank" rel="noopener noreferrer">method of this article</a>
  by running appcfg.py update directory_name and using your Gmail account and password, and it will be published.</p>
 <p>After publication, GAE can execute the twitter.py program on a schedule. Since the scheduled execution interval can be set to as short as 1 minute, the sync speed is very fast, essentially achieving instant automatic synchronization.</p>
-<p><strong>注意事项</strong></p>
+<p><strong>Note</strong></p>
 <p>Ping.fm and Hellotxt require circumventing the Great Firewall to access. You need to apply for a key before use.</p>
 <p>If you have bound a Twitter account in Ping.fm or Hellotxt, you need to delete the associated Twitter account in Ping.fm and Hellotxt, otherwise it will cause an infinite loop.</p>
 
@@ -165,11 +165,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

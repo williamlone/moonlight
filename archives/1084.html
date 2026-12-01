@@ -96,7 +96,7 @@
 <p>The list for this article ranking is determined entirely by users themselves. If users feel that an article is not good but is ranked near the top, they can vote to “vote” it down; if they find a better article, they can also “vote” it up. However, if there are a great many voting users, it becomes relatively difficult to vote an article down or up. The display order of articles follows the algorithm of the <a href="https://www.williamlong.org/archives/521.html" target="_blank" rel="noopener noreferrer">Z-Blog popular article ranking</a>
  I wrote earlier, sorting by article view count, comment count, trackback count, and article date.</p>
 <p>Below is the relevant code for this plugin. Add this code to the “<a href="https://www.williamlong.org/archives/603.html" target="_blank" rel="noopener noreferrer">Z-Blog Random Articles and Article Ranking Plugin</a>
-”, then add another line, “txtout = Replace（txtout， &ldquo;&lt;！&ndash;用户推荐&ndash;&gt;&quot;， strtoprate）”, and then modify the template to add “&lt;！&ndash;用户推荐&ndash;&gt;”. To see how it looks, see the “Article Ranking” section below my article.</p>
+”, then add another line, “txtout = Replace(txtout, &ldquo;<!--user recommendation-->&rdquo;, strtoprate)&quot;, and then modify the template to add &ldquo;<!--user recommendation-->&rdquo;. To see how it looks, see the “Article Ranking” section below my article.</p>
 <p>    &lsquo;user-recommended ranking<br>
     connstr2=&ldquo;DBQ=c:\inetpub\wwwroot\PLUGIN\Rating\Rating.mdb;DefaultDir=;DRIVER={Microsoft Access Driver (*.mdb)};&rdquo;<br>
     set conn2=server.createobject(&ldquo;ADODB.CONNECTION&rdquo;)<br>
@@ -115,7 +115,7 @@
     rs.Open strSql, conn, 1, 1<br>
     strtoprate = &quot; &quot;<br>
     While Not rs.EOF<br>
-        strtoprate = strtoprate &amp; &ldquo;&lt;tr class=&ldquo;&ldquo;data&rdquo;&quot;&gt;&lt;td align=&ldquo;&ldquo;left&rdquo;&quot;&gt;　&lt;a href=&rdquo;&rdquo;&rdquo; _fcksavedurl=&rdquo;&rdquo;&quot;&quot;&quot; _fcksavedurl=&quot;&quot;&quot;&quot;&quot; &amp; patharchives &amp; CStr(rs(&ldquo;log_ID&rdquo;)) &amp; &ldquo;.html&rdquo;&quot;&gt;&quot; &amp; cutStr(rs(&ldquo;log_Title&rdquo;),intCutLen) &amp; &ldquo;</a></td>&rdquo;<br>
+        strtoprate = strtoprate &amp; &ldquo;&lt;tr class=&ldquo;&ldquo;data&rdquo;&quot;&gt;&lt;td align=&ldquo;&ldquo;left&rdquo;&quot;&gt;　&lt;a href=&rdquo;&rdquo;&rdquo; _fcksavedurl=&rdquo;&quot;&quot;&quot;&quot; _fcksavedurl=&quot;&quot;&quot;&quot;&quot; &amp; patharchives &amp; CStr(rs(&ldquo;log_ID&rdquo;)) &amp; &ldquo;.html&rdquo;&quot;&gt;&quot; &amp; cutStr(rs(&ldquo;log_Title&rdquo;),intCutLen) &amp; &ldquo;</a></td>&rdquo;<br>
         rs.movenext<br>
     Wend<br>
     rs.Close</p>
@@ -169,11 +169,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

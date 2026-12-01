@@ -88,10 +88,10 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Although many Android phones have higher specifications than the iPhone—for example, most Android phones have 1GB of RAM, while the iPhone 4S has only 512MB—anyone who has used an iPhone knows that Android phones never feel quite as smooth in use. Why does this phenomenon occur? A software engineer and former Google intern, Andrew Munn<a href="https://plus.google.com/100838276097451809262/posts/VDkV9XaJRGS" target="_blank" rel="noopener noreferrer">解释说</a>
+  <div class="post-content"><p>Although many Android phones have higher specifications than the iPhone—for example, most Android phones have 1GB of RAM, while the iPhone 4S has only 512MB—anyone who has used an iPhone knows that Android phones never feel quite as smooth in use. Why does this phenomenon occur? A software engineer and former Google intern, Andrew Munn<a href="https://plus.google.com/100838276097451809262/posts/VDkV9XaJRGS" target="_blank" rel="noopener noreferrer">explained</a>
 , attributes it to the inefficient framework design of the Android system UI.</p>
 <p>However, this intern Andrew Munn is an undergraduate graduate in software engineering. He did not work on the framework team within the Android team, nor has he seen the Android rendering source code, so what he says may not be 100% accurate. Moreover, he once worked on the Windows Phone team, so he may unconsciously be biased against Android. The following is his view on why Android does not have as smooth an experience as iOS.</p>
-<p><img src="https://static.williamlong.org/upload/2783_6.jpg" alt="Android平板电脑" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2783_6.jpg" alt="Android tablet" loading="lazy">
 </p>
 <p>The reason Android is not as smooth as iOS is not pauses caused by Java GC, nor is it because Android runs Java-compiled bytecode while iOS runs native code. The fundamental reason is that iOS UI rendering uses real-time priority, while Android UI rendering follows the traditional computer model of ordinary priority on the main thread.</p>
 <p>This may sound abstract and hard to understand, but you can try it out: use your iPad or iPhone, open Safari, and load a complex web page, such as the Sina homepage. When the page is halfway loaded, place your finger on the screen and move it around. You will find that all rendering stops immediately, and the page will never continue loading until you lift your finger.</p>
@@ -102,7 +102,7 @@
 <p>In fact, Android development began before the first-generation iPhone was released. The original Android prototype was designed as a device using a keyboard phone—that is, a competitor to the BlackBerry. UI rendering priority is not so important on phones with keyboards. But after the iPhone was released, in order to quickly launch a product that could compete with the iPhone, the Android team rapidly transformed Android into a touchscreen phone system, but by then it was already impossible to rewrite the UI framework. Because if they did so, all programs in the Android app market would become unusable, and this relationship would remain in a vicious cycle.</p>
 <p>English original: <a href="https://plus.google.com/100838276097451809262/posts/VDkV9XaJRGS" target="_blank" rel="noopener noreferrer">Follow up to “Android graphics true facts”, or The Reason Android is Laggy</a>
 </p>
-<p>Further reading:<a href="https://www.williamlong.org/info/archives/576.html" target="_blank" rel="noopener noreferrer">iPhone为什么比Android好</a>
+<p>Further reading:<a href="https://www.williamlong.org/info/archives/576.html" target="_blank" rel="noopener noreferrer">Why iPhone is better than Android</a>
 </p>
 
   </div>
@@ -154,11 +154,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

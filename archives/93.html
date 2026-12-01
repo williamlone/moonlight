@@ -102,7 +102,7 @@ SQL: select a.title,a.username,b.adddate from table a,(select max(adddate) addda
 <p>Description: Outer join query (table 1: a, table 2: b)<br>
 SQL: select a.a, a.b, a.c, b.c, b.d, b.f from a LEFT OUT JOIN b ON a.a = b.c</p>
 <p>Description: Remind five minutes in advance for a schedule<br>
-SQL:  select * from 日程安排 where datediff(&lsquo;minute&rsquo;,f开始时间,getdate())&gt;5</p>
+SQL: select * from schedule where datediff(&lsquo;minute&rsquo;,fstart time,getdate())&gt;5</p>
 <p>Description: For two related tables, delete from the main table the information that no longer exists in the secondary table<br>
 SQL: <br>
 delete from info where not exists ( select * from infobz where info.infid=infobz.infid )</p>
@@ -168,11 +168,13 @@ COALESCE ( expression [ ,&hellip;n ] )</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

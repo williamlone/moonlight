@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="In 软件保护技术, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented entirely in software, …">
+  <meta name="description" content="In Software Protection Technology, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented …">
   <meta name="author" content="William Long">
   <title>Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2429.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Revisiting the Security Strength of Software Encryption and Hardware Encryption in Software Protection | Moonlight Blog">
-  <meta property="og:description" content="In 软件保护技术, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented entirely in software, …">
+  <meta property="og:description" content="In Software Protection Technology, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2429.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,12 +88,12 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In <a href="https://www.williamlong.org/archives/2416.html" target="_blank" rel="noopener noreferrer">软件保护技术</a>
-, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented entirely in software, and the method that uses a hardware dongle. The former is often called the &ldquo;<a href="https://www.williamlong.org/archives/719.html" target="_blank" rel="noopener noreferrer">软加密</a>
-&rdquo; method, while the latter is called the &ldquo;<a href="https://www.williamlong.org/archives/705.html" target="_blank" rel="noopener noreferrer">硬加密</a>
+  <div class="post-content"><p>In <a href="https://www.williamlong.org/archives/2416.html" target="_blank" rel="noopener noreferrer">Software Protection Technology</a>
+, there are generally two main protection methods: the method that requires no additional hardware devices and is implemented entirely in software, and the method that uses a hardware dongle. The former is often called the &ldquo;<a href="https://www.williamlong.org/archives/719.html" target="_blank" rel="noopener noreferrer">Soft Encryption</a>
+&rdquo; method, while the latter is called the &ldquo;<a href="https://www.williamlong.org/archives/705.html" target="_blank" rel="noopener noreferrer">Hard Encryption</a>
 &rdquo; method. It is generally believed that the security strength of hardware encryption is greater than that of software encryption.</p>
 <p>But is that really the case?</p>
-<p><strong>一 软件解密方法</strong></p>
+<p><strong>1 Software decryption method</strong></p>
 <p>Just as software encryption methods vary widely, software decryption methods are also diverse. But fundamentally, there are no more than three main approaches:</p>
 <p>1. Reverse engineering</p>
 <p>Using software code analysis and tracing methods, find the code in the software that calls encryption verification or judges the verification result, and modify or replace it to bypass protection.</p>
@@ -102,7 +102,7 @@
 <p>3. Fingerprint copying</p>
 <p>duplicating the hardware information used by the software for encryption identification, or the hardware itself.</p>
 <p>Among these, reverse engineering cracking methods have little to do with which underlying encryption mechanism is used; the difficulty of cracking is mainly determined by the complexity of the software code and the protection mechanisms of the core security library. The following mainly analyzes how difficult the cracking methods of communication spoofing and fingerprint copying are for soft encryption and hard encryption.</p>
-<p><strong>通讯欺骗</strong></p>
+<p><strong>Communication Spoofing</strong></p>
 <p>Communication spoofing is often implemented by monitoring, modifying, and copying the results of system function calls. It requires the cracker to be able to intercept and modify system calls related to software protection without affecting the normal operation of the software. To implement communication spoofing normally, the following conditions must be met:</p>
 <p>1. The ability to find all system calls related to software protection.</p>
 <p>This is very easy for hard encryption——all IO operations on the dongle hardware; but it is not so easy for soft encryption, since any system call, including calls to files, the registry, system information, and time, may be related to software protection operations.</p>
@@ -112,7 +112,7 @@
 <p>For software encryption, a cracker can always obtain the original data of system calls, but it is not easy to modify the system call results without affecting the system and application functions. On the one hand, the cracker must be able to understand which system calls are related to the software protection mechanism; on the other hand, the results of system calls are not always easy to intercept—many commands for obtaining hardware fingerprints are based on system interrupt calls; finally, modifying system call results will in many cases affect the operation of the system and software, making the cracking process unable to proceed normally.</p>
 <p>Theoretically speaking, unless a cracker can create an independent environment capable of arbitrarily monitoring and rewriting all system call results, communication spoofing cannot be fully achieved, and the work required to do so is even more complex than reverse engineering, which renders the cracking method of communication spoofing against software encryption meaningless.</p>
 <p>In essence, software encryption is based on system function calls, while hardware encryption is based on calls to the hardware&rsquo;s own functions. Therefore, the degree of integration between the implementation of software encryption and the system itself is much higher than that of hardware encryption.</p>
-<p><strong>指纹复制</strong></p>
+<p><strong>Fingerprint Copy</strong></p>
 <p>The security fingerprint for soft encryption is obtained from the software and hardware environment in which it runs, whereas the fingerprint for hard encryption is the dongle itself. Contrary to common belief, copying a computer&rsquo;s runtime environment fingerprint is far more difficult than imagined, while copying dongle hardware is easier and more dangerous than imagined.</p>
 <p>Why computer runtime environments are hard to copy:</p>
 <ol>
@@ -150,30 +150,30 @@
 <p>It should be noted that the upfront cost of dongle copying is relatively high, but once a copying capability has been established, the average cost of subsequent copies is very low.</p>
 </li>
 </ol>
-<p><strong>结论</strong></p>
+<p><strong>Conclusion</strong></p>
 <p>A carefully designed software encryption implementation can provide sufficiently high security at the cracking stages of communication spoofing and fingerprint copying, causing crackers to turn to reverse engineering to crack the software. In this case, the software&rsquo;s anti-analysis and anti-tracing capabilities, along with the encryption techniques inside the code, become the core of the security system, and whether the underlying layer is based on hardware or software encryption no longer affects the actual security of the system.</p>
-<p><strong>二 软加密的新技术及四大优势</strong></p>
+<p><strong>2 New technologies and four major advantages of soft encryption</strong></p>
 <p>By leveraging network communication and server authentication, software-based encryption can achieve much better security results in practical applications than the above analysis suggests.</p>
 <p>Server authentication refers to the process in which the software security system, when run for the first time, &ldquo;registers&rdquo; on the server side, stores the client&rsquo;s hardware characteristics, and obtains authorization from the developer. In addition to the activation process on first run, server authentication can also be performed again in the future to verify and upgrade the authorization content.</p>
 <p>The Bit platform developed by Beijing BitAnsol not only supports server authentication technology, but also provides a &ldquo;cloud authorization&rdquo; protection scheme that runs authorization on the server system. Cloud authorization adopts a verification scheme in which the client connects to the server in real time, and the security system fingerprint always resides on the server, thus offering higher security. It differs markedly from traditional software-based encryption, so it is not analyzed here.</p>
 <p>Software-based encryption schemes integrated with server authentication have four major advantages that hardware-based encryption lacks.</p>
-<p><strong>双因素验证</strong></p>
+<p><strong>Two-factor authentication</strong></p>
 <p>Whether traditional hardware-based or software-based encryption, security verification is single-factor, i.e., based on the dongle or the local hardware fingerprint. After integrating server authentication, the encryption scheme itself is two-factor: it is related both to the local hardware fingerprint and to the server.</p>
 <p>Two-factor verification greatly strengthens the overall security of the system, and crackers cannot achieve complete piracy by cracking just one of the factors. It makes it a reality that the security of the new generation of soft encryption technology substantially exceeds that of traditional hard encryption.</p>
-<p><strong>破解追踪</strong></p>
+<p><strong>Crack Tracking</strong></p>
 <p>There is no absolutely reliable protection technology in the world, and software code running in the customer&rsquo;s environment can always be traced and analyzed. Unlike hard encryption, soft encryption schemes that implement two-factor verification make it easy to track cracking applications.</p>
 <p>Unless all code related to server communication is completely replaced through reverse engineering——a task even more difficult than cracking the software itself——the server will potentially be able to track cracked copies of the software. Taking the Bit platform as an example, by setting the &ldquo;mandatory authentication&rdquo; or &ldquo;smart connection&rdquo; attributes of the authorization template, the client software will periodically or irregularly attempt to connect to the server for verification. The server can therefore detect whether authorization theft has occurred, and can locate the source of the theft based on the corresponding authorization code, and then block it.</p>
 <p>In other words, the new generation of soft encryption technology itself, through the server verification mechanism, is no longer a purely local security technology. It is a comprehensive system architecture that includes both local security and network security.</p>
-<p><strong>补救措施</strong></p>
+<p><strong>Remedy</strong></p>
 <p>An obvious advantage of software-based encryption is that remedial measures for cracked versions can be rolled out conveniently.</p>
 <p>When an application based on hardware-based encryption is cracked, generally speaking, to ensure that the upgraded application is incompatible with the dongle used by the old version, the software developer must simultaneously upgrade the application code and provide new dongles when upgrading the application. Such upgrade measures require significant cost, and developers often find them practically impossible to implement.</p>
 <p>In contrast, remedial measures for software-based encryption cost nothing.</p>
 <p>Taking the Bit platform as an example again, when a developer discovers that the current version has been cracked, it can add new feature items (i.e., functional modules) to the existing product on the platform, or upgrade the existing feature algorithms; the developer accordingly upgrades the application code, creates an upgrade patch, and sends it to legitimate users.</p>
 <p>After legitimate users receive the upgrade patch and upgrade the application, the application can automatically connect to the authorization server to update the algorithms and upgrade the local authorization file, thereby completing the upgrade. Pirated users, however, cannot use the upgraded content because they cannot pass server verification. Crackers must crack it again in order to use the new features.</p>
-<p><strong>破解风险</strong></p>
+<p><strong>Risk of cracking</strong></p>
 <p>As mentioned earlier, the degree of integration between soft encryption and the system and usage environment is much higher than that of hard encryption. For users of cracked versions of hard encryption, apart from potential issues with the software itself due to incomplete cracking, there are no other usage risks, and the cost of using pirated copies is very low.</p>
 <p>For soft encryption, pirated users often need to change system settings in order to use the software, such as the NIC MAC address or system time, and these changes will affect the entire system and other applications, thereby increasing the difficulty of using pirated copies and raising the cost of use. These system settings and negative effects make it impossible for pirated use to spread on a large scale.</p>
-<p><strong>三 效果为王</strong></p>
+<p><strong>3 Effect is King</strong></p>
 <p>The goal of using software protection technology or products is to achieve the best anti-piracy effect at the lowest cost. It is itself a systematic undertaking. The overall security of software is constrained by the weakest part of the system and is closely related to implementation difficulty, application risk, degree of harm, and so on.</p>
 <p>The new generation of soft encryption technology is based on server verification. Its overall security has surpassed pure local security technologies, including traditional hard encryption, and it significantly reduces the spread of pirated use, delivering better practical security results.</p>
 <p>In addition, the unique features of software-based encryption—such as no physical logistics, easy management, and flexible licensing schemes—make it the best software protection solution for the Internet era.</p>
@@ -227,11 +227,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

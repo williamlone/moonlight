@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How can I automatically synchronize Twitter information to domestic SNS websites such as Sina Weibo, Kaixin001, and Renren? I previously introduced 一个同步方法. …">
+  <meta name="description" content="How can I automatically synchronize Twitter information to domestic SNS websites such as Sina Weibo, Kaixin001, and Renren? I previously introduced a …">
   <meta name="author" content="William Long">
   <title>Synchronize Twitter information to Sina Weibo in real time | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/1980.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Synchronize Twitter information to Sina Weibo in real time | Moonlight Blog">
-  <meta property="og:description" content="How can I automatically synchronize Twitter information to domestic SNS websites such as Sina Weibo, Kaixin001, and Renren? I previously introduced 一个同步方法. …">
+  <meta property="og:description" content="How can I automatically synchronize Twitter information to domestic SNS websites such as Sina Weibo, Kaixin001, and Renren? I previously introduced a …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/1980.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,18 +88,18 @@
     </p>
   </header>
 
-  <div class="post-content"><p>How can I automatically synchronize Twitter information to domestic SNS websites such as Sina Weibo, Kaixin001, and Renren? I previously introduced <a href="https://www.williamlong.org/archives/1962.html" target="_blank" rel="noopener noreferrer">一个同步方法</a>
+  <div class="post-content"><p>How can I automatically synchronize Twitter information to domestic SNS websites such as Sina Weibo, Kaixin001, and Renren? I previously introduced <a href="https://www.williamlong.org/archives/1962.html" target="_blank" rel="noopener noreferrer">a synchronization method</a>
 . Although this method can achieve synchronization, the synchronization is not real-time and has a time lag of about one hour. This time lag is caused by TwitterFeed. At the same time, the setup for this method is rather cumbersome and requires bypassing the Great Firewall multiple times.</p>
 <p>Therefore, I began trying a new synchronization method and developed a Python program that automatically reads and synchronizes Twitter information on a scheduled basis, in order to simplify the synchronization process, shorten the synchronization time, and achieve basically real-time synchronization. The original synchronization workflow was: twitter -&gt; appspot -&gt; twitterfeed -&gt; ping.fm -&gt; customurl -&gt; huotu -&gt; Sina Weibo. The new synchronization workflow has become: twitter -&gt; appspot -&gt; huotu -&gt; Sina Weibo. The steps are greatly simplified, and it is only necessary to set up a scheduled task on GAE.</p>
 <p>Since GAE supports Cron Job scheduled tasks, our Python program can be set to automatically invoke once every minute. When invoked, it first fetches the user&rsquo;s latest messages from Twitter; after a successful fetch, it syncs the messages to Digu Huotu, then distributes them to Sina Weibo, Kaixin001, and others. If set to run every minute, the sync delay is only about one minute, essentially achieving real-time synchronization of Twitter information to Sina Weibo and other SNS sites.</p>
-<p>I didn&rsquo;t have much luck debugging this Python program on GAE. I configured the cron.yaml file according to <a href="http://code.google.com/intl/zh-CN/appengine/docs/python/config/cron.html" target="_blank" rel="noopener noreferrer">官方的说明</a>
+<p>I didn&rsquo;t have much luck debugging this Python program on GAE. I configured the cron.yaml file according to <a href="http://code.google.com/intl/zh-CN/appengine/docs/python/config/cron.html" target="_blank" rel="noopener noreferrer">official description</a>
 , but after updating twitter.py, the Cron Job scheduled task still didn&rsquo;t work, and no related Cron Job tasks appeared in the backend.</p>
 <p>After some research, I finally solved the Python Cron Job scheduled task problem in GAE. The reason was simple: my &ldquo;Google App Engine SDK for Python&rdquo; had been installed a long time ago, and at that time GAE did not yet support scheduled tasks, so the cron.yaml file could not be updated. After downloading and installing the latest version of the &ldquo;Google App Engine SDK for Python,&rdquo; the Cron Job scheduled task update succeeded.</p>
 <p>However, new problems have emerged. I found that when this application calls the Twitter API, the failure rate is very high—in almost half of the cases, the call prompts &ldquo;Rate limit exceeded. Clients may not make more than 150 requests per hour.&rdquo; This makes me suspect that GAE has very few external IPs, and that many third-party programs also call the Twitter API on GAE, which is what causes the calls to exceed 150 per hour. Otherwise, my own calls alone would definitely not reach such a high frequency. It is probably because Twitter has not whitelisted GAE&rsquo;s IPs. If one day Twitter stops restricting GAE&rsquo;s IPs, then there should be no problem.</p>
 <p>Installation and usage instructions:</p>
 <p>Download method: use <a href="https://www.williamlong.org/archives/1878.html" target="_blank" rel="noopener noreferrer">TortoiseSVN</a>
- to check out <a href="http://twitter-feed.googlecode.com/svn/trunk/" target="_blank" rel="noopener noreferrer">这个SVN地址</a>
-, then edit app.yaml and change it to your own appspot application name. Next, modify the last line of the twitter.py file, filling in your own Twitter username, and the Digu Huotu username and password respectively. The cron.yaml file contains the scheduled task settings. Then you can publish according to <a href="https://www.williamlong.org/archives/1880.html" target="_blank" rel="noopener noreferrer">此文的方法</a>
+ to check out <a href="http://twitter-feed.googlecode.com/svn/trunk/" target="_blank" rel="noopener noreferrer">this SVN address</a>
+, then edit app.yaml and change it to your own appspot application name. Next, modify the last line of the twitter.py file, filling in your own Twitter username, and the Digu Huotu username and password respectively. The cron.yaml file contains the scheduled task settings. Then you can publish according to <a href="https://www.williamlong.org/archives/1880.html" target="_blank" rel="noopener noreferrer">this article&rsquo;s method</a>
 , executing appcfg.py update directory-name, and using your Gmail account and password, you can publish it.</p>
 <p>After publication, GAE can execute the twitter.py program on a scheduled basis. Since the shortest scheduling interval can be set to 1 minute, synchronization is very fast, essentially achieving instant automatic synchronization.</p>
 
@@ -152,11 +152,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

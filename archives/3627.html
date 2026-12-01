@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons everyone clearly understands, I cautiously chose Baidu Maps. …">
+  <meta name="description" content="Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons clearly understands, I cautiously chose Baidu Maps. Looking …">
   <meta name="author" content="William Long">
   <title>Issues to Note When Using Map APIs in Program Development | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/3627.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Issues to Note When Using Map APIs in Program Development | Moonlight Blog">
-  <meta property="og:description" content="Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons everyone clearly understands, I cautiously chose Baidu Maps. …">
+  <meta property="og:description" content="Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons clearly understands, I cautiously chose Baidu Maps. Looking …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/3627.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -84,32 +84,31 @@
       <span aria-hidden="true">·</span>
       <time datetime="2013-10-13">October 13, 2013</time>
       <span aria-hidden="true">·</span>
-      3 min read
+      4 min read
     </p>
   </header>
 
-  <div class="post-content"><p>Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons everyone clearly understands, I cautiously chose Baidu Maps. Looking back now, it really wasn&rsquo;t necessary at all—a good app knows no borders, and in the end I&rsquo;ll probably have to switch back to Google Maps. After all, Google Maps completely beats Baidu Maps in terms of technology and maturity. Of course, Baidu is slowly catching up, and I hope that one day we can all use our own good map services.</p>
+  <div class="post-content"><p>Recently I&rsquo;ve been working on a location-based reminder mobile app. At the time, for reasons clearly understands, I cautiously chose Baidu Maps. Looking back now, it really wasn&rsquo;t necessary at all—a good app knows no borders, and in the end I&rsquo;ll probably have to switch back to Google Maps. After all, Google Maps completely beats Baidu Maps in terms of technology and maturity. Of course, Baidu is slowly catching up, and I hope that one day we can all use our own good map services.</p>
 <p>Now let me list the problems I encountered and their solutions:</p>
 <ul>
 <li>Copyright: If it&rsquo;s for large-scale commercial use, you&rsquo;d better pay attention to copyright awareness in advance, otherwise you&rsquo;ll be in a passive position later. Neither of the free versions allows commercial use; for details see here <a href="https://developers.google.com/maps/licensing" target="_blank" rel="noopener noreferrer">Google Maps API</a>
-, <a href="http://dev.baidu.com/wiki/map/index.php?title=%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98" target="_blank" rel="noopener noreferrer">Baidu API FAQ</a>
+, <a href="http://dev.baidu.com/wiki/map/index.php?title=%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98" target="_blank" rel="noopener noreferrer">Baidu API FAQ</a>
 . However, in the almighty country, there are other solutions <a href="http://www.cnblogs.com/jony413/archive/2011/10/13/2208906.html" target="_blank" rel="noopener noreferrer">Solutions to IP restrictions encountered when scraping Google Maps</a>
 ; for the rest you can google it yourselves.</li>
-<li>GPS deviation (limited to mainland China): When I first read the API documentation, I didn&rsquo;t pay much attention to this sentence [<em>The coordinate systems used by Baidu&rsquo;s external interfaces have all been encrypted by the National Administration of Surveying, Mapping and Geoinformation, meeting its geographic information confidentiality requirements</em>]. How unfortunate. This is the Chinese characteristic (<a href="http://www.cnblogs.com/foxracle/admin/%e7%bd%91%e7%bb%9c%e5%9c%b0%e5%9b%be%e5%9b%bd%e5%ae%b6%e9%98%9f%e8%bf%9b%e5%9c%ba%e6%8a%a2%e9%92%b1" target="_blank" rel="noopener noreferrer">see this Moonlight Blog post on the national team entering the online map market to grab money</a>
+<li>GPS deviation (limited to mainland China): When I first read the API documentation, I didn&rsquo;t pay much attention to this sentence [<em>The coordinate systems used by Baidu&rsquo;s external interfaces have all been encrypted by the National Administration of Surveying, Mapping and Geoinformation, meeting its geographic information confidentiality requirements</em>]. How unfortunate. This is the Chinese characteristic (<a href="http://www.cnblogs.com/foxracle/admin/%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9B%BE%E5%9B%BD%E5%AE%B6%E9%98%9F%E8%BF%9B%E5%9C%BA%E6%8A%A2%E9%92%B1" target="_blank" rel="noopener noreferrer">see this Moonlight Blog post on the national team entering the online map market to grab money</a>
 ). Our requirement is: compare the coordinates obtained from the phone&rsquo;s GPS with the coordinates the user selects on the map, and then decide whether to alert the user when they enter or leave that area. Since the coordinate system Baidu provides externally is Baidu&rsquo;s own coordinate system, while the phone&rsquo;s GPS obtains raw coordinates, the two are not in the same coordinate system, so there is a huge error. We tested it, and the error was over a kilometer. So the two must be converted to a unified coordinate system. Converting to raw GPS coordinates is in principle illegal in China, so the only option is to unify to each map provider&rsquo;s own coordinate system, such as the Baidu coordinate system or the Google coordinate system.</li>
 <li>API performance comparison, please refer to: <a href="http://www.cnblogs.com/milkmap/archive/2011/02/09/1950142.html" target="_blank" rel="noopener noreferrer">Comparative memory consumption test of multiple map APIs</a>
 </li>
 <li>How to convert to the Baidu coordinate system: The official documentation says: <em>The coordinate conversion interface is not public.</em>
 Please send your company name, project name, project description, contact person, and contact information via email to <a href="mailto:mapapi@baidu.com">mapapi@baidu.com</a>
- for consultation. There are dedicated staff to answer your questions. To put it bluntly, it&rsquo;s about collecting money, but someone online has revealed this. I tried it and it works pretty well.</li>
-<li><a href="http://api.map.baidu.com/ag/coord/convert?from=0&amp;to=4&amp;x=longitude&amp;y=latitude" target="_blank" rel="noopener noreferrer">http://api.map.baidu.com/ag/coord/convert?from=0&to=4&x=longitude&y=latitude</a>
-</li>
+ for consultation. There are dedicated staff to answer your questions. To put it bluntly, it&rsquo;s about collecting money, but someone online has revealed this. I tried it and it works pretty well.
+-http://api.map.baidu.com/ag/coord/convert?from=0&amp;to=4&amp;x=longitude&amp;y=latitude</li>
 </ul>
 <p>Where:</p>
 <p>from: Source coordinate system (0 represents raw GPS coordinates, 2 represents Google coordinates)</p>
 <p>to: Converted coordinates (4 is Baidu itself; it seems this must be 4)</p>
 <p>x: Longitude</p>
-<p>y: Latitude</p>
+<p>y:Latitude</p>
 <p>The returned result is a JSON string:</p>
 <p>{&ldquo;error&rdquo;:0,&ldquo;x&rdquo;:&ldquo;MTIxLjUwMDIyODIxNDk2&rdquo;,&ldquo;y&rdquo;:&ldquo;MzEuMjM1ODUwMjYwMTE3&rdquo;}</p>
 <p>error: A flag indicating whether the result is an error, &ldquo;0&quot;Indicates OK</p>
@@ -127,25 +126,25 @@ Please send your company name, project name, project description, contact person
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></li>
 </ul>
 <p>ttp://ditu.google.cn/maps/vp?spn=0.0,0.0&amp;z=18&amp;vp=latitude,longitude</p>
-<p>注意，google的参数里经纬度是反过来的。</p>
-<p>相关详细见
-<a href="http://blog.sina.com.cn/s/blog_65bd7eef0100hu5o.html" target="_blank" rel="noopener noreferrer">http://blog.sina.com.cn/s/blog_65bd7eef0100hu5o.html</a>
+<p>Note that the latitude and longitude in Google&rsquo;s parameters are reversed.</p>
+<p>For related details, see</p>
+<p><a href="http://blog.sina.com.cn/s/blog_65bd7eef0100hu5o.html" target="_blank" rel="noopener noreferrer">http://blog.sina.com.cn/s/blog_65bd7eef0100hu5o.html</a>
 </p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></li>
-<li>
-<p>Other</p>
-<ul>
-<li>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"></code></pre></div></li>
 </ul>
-<p>使用地图的时候也需要注意：
-1：使用BMapManager一定要最后调用stop和destroy
-2：使用MyLocationOverlay的时候，如果enableMyLocation之后一定接的disable掉
-3：其实就一个原则，记得及时安全的资源释放，特别是这种全局资源（用户很care的）</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>- LocationManager.addProximityAlert() can be tried, but it is hard to control; in particular, its startup interval cannot be controlled. It is better to implement the relevant functionality yourself and then find a good balance between accuracy and power consumption according to the application.
-</span></span><span style="display:flex;"><span>- How to get the user&#39;s best current location via LocationManager =&gt; [Good way of getting the user&#39;s location in Android](http://stackoverflow.com/questions/6181704/good-way-of-getting-the-users-location-in-android)
-</span></span></code></pre></div></li>
-</ul>
+<p>-Other
+- ```</p>
+<pre><code>When using maps, you also need to pay attention to:
+
+1: When using BMapManager, you must call stop and destroy at the end.
+
+2: When using MyLocationOverlay, if you enable MyLocation, you must then disable it.
+
+3: In fact, there is only one principle, remember to release resources in a timely and safe manner, especially this kind of global resources (users are very careful)
+```
+- LocationManager.addProximityAlert() can be tried, but it is hard to control; in particular, its startup interval cannot be controlled. It is better to implement the relevant functionality yourself and then find a good balance between accuracy and power consumption according to the application.
+- How to get the user's best current location via LocationManager =&gt; [Good way of getting the user's location in Android](http://stackoverflow.com/questions/6181704/good-way-of-getting-the-users-location-in-android)
+</code></pre>
 <p>Author: foxracle, <a href="http://www.cnblogs.com/foxracle/archive/2012/03/22/2411402.html" target="_blank" rel="noopener noreferrer">original link</a>
 .</p>
 
@@ -198,11 +197,13 @@ Please send your company name, project name, project description, contact person
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

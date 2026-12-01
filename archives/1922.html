@@ -90,7 +90,7 @@
 
   <div class="post-content"><p>Comsenz&rsquo;s series of products, including Discuz, UCHome, and Supesite, all integrate the same user system——UCenter. User login passwords are also stored in UCenter. For other systems integrating with or exporting data to the UCenter system, the issue of password generation is commonly encountered. Here we discuss the rules of UCenter&rsquo;s user password algorithm and how to generate passwords.</p>
 <p>Passwords are typically stored in the database by <a href="https://www.williamlong.org/archives/1895.html" target="_blank" rel="noopener noreferrer">MD5</a>
- the user&rsquo;s <a href="https://www.williamlong.org/archives/1882.html" target="_blank" rel="noopener noreferrer">密码</a>
+ the user&rsquo;s <a href="https://www.williamlong.org/archives/1882.html" target="_blank" rel="noopener noreferrer">password</a>
  and saving the HASH in the database. If a hacker obtains this HASH value, they can use a dictionary-based brute-force attack. If the dictionary database is large enough and the dictionary matches people&rsquo;s password-setting habits, common passwords can easily be cracked. Therefore, UCenter uses a salt to prevent such brute-force attacks. A salt is a random string that is concatenated with the password, then processed with a one-way function, and the result of the one-way function along with the salt value is stored in the database. If the number of possible salt values is large enough, it effectively eliminates dictionary-based attacks against commonly used passwords, because a hacker cannot possibly store that many HASH values of combined salt and user password combinations in a database.</p>
 <p>The UCenter founder password is stored in a file. Open the /data/config.inc.php file under the uc directory; UC_FOUNDERPW holds the password, and UC_FOUNDERSALT holds the SALT value. The rule for creating the founder password is: UC_FOUNDERPW=md5(md5(PASSWORD).UC_FOUNDERSALT), that is, first MD5 the password, then append the salt, then MD5 again, and the resulting HASH value is saved in the config.inc.php file. Therefore, modifying the value in UC_FOUNDERPW changes the UCenter founder password.</p>
 <p>UCenter&rsquo;s user information is stored in the uc_members table. In this table, each user has a different random salt field, and the password field in the table is the computed password. The password calculation rule is $password=md5(md5($password).$salt), that is, MD5 the user&rsquo;s password, append the salt, then MD5 again, and save it in the password field.</p>
@@ -146,11 +146,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

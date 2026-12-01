@@ -91,8 +91,8 @@
   <div class="post-content"><p>We know that some network operators, for certain purposes, perform certain operations on DNS, causing normal Internet settings via ISPs to be unable to obtain the correct IP address through domain names. Common methods include: DNS hijacking and DNS pollution. For the difference between DNS hijacking and DNS pollution, please look up relevant articles.</p>
 <p>The method to deal with DNS hijacking is very simple; you only need to change the system&rsquo;s DNS settings to the IP addresses of foreign DNS servers to solve it. But for DNS pollution, generally, apart from using software such as proxy servers and VPNs, there is no other way. However, using our understanding of DNS pollution, it is still possible to solve the DNS pollution problem without software such as proxy servers and VPNs, thereby accessing some websites that originally could not be accessed without using a proxy server or VPN. Of course, this cannot solve all problems. When some inaccessible websites are not themselves caused by DNS pollution problems, a proxy server or VPN is still needed to access them.</p>
 <p>We know that DNS pollution packets are not generated on the routers through which network packets pass, but are generated on their bypass. Therefore, DNS pollution cannot prevent the correct DNS resolution results from returning, but because the packets generated on the bypass are sent back faster than those sent back by foreign DNS servers, the operating system considers the first packet received to be the returned result and thus ignores the packets received afterward, allowing DNS pollution to succeed.In some countries, the polluted IPs from DNS pollution remain fixed over a period of time, so packets whose returned results are these IP addresses can be ignored, directly solving the DNS pollution problem.</p>
-<p>Here I have made a simple little program in Java and provided the source code. After running it locally, you can directly solve the DNS pollution problem without a proxy server or VPN. If Java is not installed, you can go to <a href="http://www.java.com/" target="_blank" rel="noopener noreferrer">http://www.java.com/</a>
-上安装一个。解开AntiDnsPollution.zip之后，运行filter.bat（Linux用户请运行filter.sh），等待启动成功。然后设置系统的DNS服务器的IP地址为127.0.0.1即可。然后打开一个命令行窗口，执行nslookup一些被DNS污染的域名，是不是解析正确了？</p>
+<p>Here I have made a simple little program in Java and provided the source code. After running it locally, you can directly solve the DNS pollution problem without a proxy server or VPN. If Java is not installed, you can go to <a href="http://www.java.com/%E4%B8%8A%E5%AE%89%E8%A3%85%E4%B8%80%E4%B8%AA" target="_blank" rel="noopener noreferrer">http://www.java.com/%E4%B8%8A%E5%AE%89%E8%A3%85%E4%B8%80%E4%B8%AA</a>
+。%E8%A7%A3%E5%BC%80AntiDnsPollution.zip%E4%B9%8B%E5%90%8E，%E8%BF%90%E8%A1%8Cfilter.bat（Linux%E7%94%A8%E6%88%B7%E8%AF%B7%E8%BF%90%E8%A1%8Cfilter.sh），%E7%AD%89%E5%BE%85%E5%90%AF%E5%8A%A8%E6%88%90%E5%8A%9F。%E7%84%B6%E5%90%8E%E8%AE%BE%E7%BD%AE%E7%B3%BB%E7%BB%9F%E7%9A%84DNS%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84IP%E5%9C%B0%E5%9D%80%E4%B8%BA127.0.0.1%E5%8D%B3%E5%8F%AF。%E7%84%B6%E5%90%8E%E6%89%93%E5%BC%80%E4%B8%80%E4%B8%AA%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%AA%97%E5%8F%A3，%E6%89%A7%E8%A1%8Cnslookup%E4%B8%80%E4%BA%9B%E8%A2%ABDNS%E6%B1%A1%E6%9F%93%E7%9A%84%E5%9F%9F%E5%90%8D，%E6%98%AF%E4%B8%8D%E6%98%AF%E8%A7%A3%E6%9E%90%E6%AD%A3%E7%A1%AE%E4%BA%86？</p>
 <p>Now let me explain the specific workflow of this little program: first, after the program starts, it reads the configuration from the text file dnsfilter.properties, then goes to a nonexistent DNS server——but this IP address is actually overseas——to perform a DNS query for the hijacked domain name, and then the returned IP address is the hijacked IP, which is recorded. After that, in normal DNS queries, these IP addresses are automatically filtered out. This program will be updated irregularly in the future, and a .NET version may also be released. Please follow the updates on my Google Reader.</p>
 <p>For advanced users, the configuration file dnsfilter.properties can be modified manually with a text editor:</p>
 <p>BindToIP: After the applet starts, it binds to port 53 as a DNS server; this specifies the IP address to bind to</p>
@@ -102,9 +102,9 @@
 <p>TestRespTimeout: The query response timeout for the test DNS server (milliseconds), i.e., the timeout for the side-channel reply of DNS hijacking</p>
 <p>TestCount: The number of tests against the test DNS server; to obtain all hijacked IP addresses, a certain number of tests is required</p>
 <p>The applet&rsquo;s executable file and source code are in the same archive; please click the link below to download (source code included).</p>
-<p>Download: <a href="https://www.williamlong.org/download/AntiDnsPollution.zip" target="_blank" rel="noopener noreferrer">不依赖于Java环境的可执行程序（含源码）</a>
+<p>Download: <a href="https://www.williamlong.org/download/AntiDnsPollution.zip" target="_blank" rel="noopener noreferrer">Executable program that does not depend on Java environment (including source code)</a>
 </p>
-<p>Download: <a href="https://www.williamlong.org/download/AntiDnsPollutionJava.zip" target="_blank" rel="noopener noreferrer">依赖于Java环境的程序（含源码）</a>
+<p>Download: <a href="https://www.williamlong.org/download/AntiDnsPollutionJava.zip" target="_blank" rel="noopener noreferrer">Programs that depend on Java environment (including source code)</a>
 </p>
 <p>Contributor Email: lehui99(at)gmail.com, Contributor Google Reader: <code>https://www.google.com/reader/shared/lehui99</code></p>
 
@@ -157,11 +157,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

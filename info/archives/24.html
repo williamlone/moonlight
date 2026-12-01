@@ -103,18 +103,18 @@ AppActivate + &ldquo;title of the application window to activate&rdquo;</p>
 <p>Public Declare Sub Sleep Lib &ldquo;kernel32&rdquo; Alias &ldquo;Sleep&rdquo; (ByVal dwMilliseconds As Long)</p>
 <p>The specific Sleep time needs to be determined through your own practice.</p>
 <p>Code implementation</p>
-<p>The basic knowledge needed has been covered. Now let&rsquo;s look at writing &ldquo;Part of the key code for the &ldquo;spam flooding tool&rdquo;: (The DoEvents statement is replaced by the Chinese character &ldquo;返&rdquo;, and the Sleep() function is replaced by the Chinese character &ldquo;等&rdquo;)</p>
+<p>The basic knowledge needed has been covered. Now let&rsquo;s look at writing &ldquo;Part of the key code for the &ldquo;spam flooding tool&rdquo;: (The DoEvents statement is replaced by the Chinese character &ldquo;Hui&rdquo;, and the Sleep() function is replaced by the Chinese character &ldquo;Wait&rdquo;)</p>
 <p>Private Sub CmdBegin_Click()</p>
 <p>On Error GoTo 0</p>
 <p>&lsquo;The statements assigning values to the string variables title and txtfromfile are omitted; it is best to use them in conjunction with a text file.</p>
 <p>Clipboard.Clear</p>
 <p>Clipboard.SetText title</p>
-<p>AppActivate (&ldquo;虎踞龙盘&rdquo;) &lsquo;I use the Huju Longpan Southeast Station on Cterm, and the window title is &ldquo;虎踞龙盘&rdquo;</p>
-<p>等，返，等 &lsquo;That is, execute the statements DoEvents Sleep (100) DoEvents in sequence; the same applies below</p>
+<p>AppActivate (&ldquo;Huju Longpan&rdquo;) &lsquo;I use the Huju Longpan Southeast Station on Cterm, and the window title is &ldquo;Huju Longpan&rdquo;</p>
+<p>Wait, return, etc. &lsquo;That is, execute the statements DoEvents Sleep (100) DoEvents in sequence; the same applies below</p>
 <p>SendKeys (&quot;^p&rdquo;) &lsquo;The shortcut key for posting articles in the Cterm program</p>
-<p>返 SendKeys &ldquo;+{insert}&rdquo; &lsquo;The shortcut key for pasting text in the Cterm program</p>
-<p>返，等，返 SendKeys &ldquo;{enter}&rdquo; &lsquo;The Enter action required for posting articles</p>
-<p>返SendKeys &ldquo;{enter}&ldquo;Return, wait, return</p>
+<p>Return SendKeys &ldquo;+{insert}&rdquo; &lsquo;The shortcut key for pasting text in the Cterm program</p>
+<p>Return, wait, return SendKeys &ldquo;{enter}&rdquo; &lsquo;The Enter action required for posting articles</p>
+<p>ReturnSendKeys &ldquo;{enter}&ldquo;Return, wait, return</p>
 <p>&lsquo;The above statements implement sending the article title to the Cterm program</p>
 <p>Clipboard.Clear</p>
 <p>Clipboard.SetText txtfromfile</p>

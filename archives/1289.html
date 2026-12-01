@@ -99,7 +99,7 @@ define(&ldquo;HTML_FILE&rdquo;,  $_SERVER[&lsquo;DOCUMENT_ROOT&rsquo;].&quot;/p
 <p>if (file_exists(HTML_FILE))<br>
 {<br>
  $lcft = filemtime(HTML_FILE);<br>
- if (($lcft + 3600) &gt; time())  //判断上次生成HTML文件是否超过1小时，若没有才直接输出文件内容<br>
+if (($lcft + 3600) &gt; time()) // Determine whether the last HTML file generated was more than 1 hour ago. If not, the file content will be output directly.
  {<br>
   echo(file_get_contents(HTML_FILE));<br>
   exit(0);<br>
@@ -167,11 +167,13 @@ if ($fp)<br>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

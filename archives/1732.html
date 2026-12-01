@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I previously introduced 将Z-Blog数据库转换到WordPress的SQL语句. As a counterexample, there are also SQL statements for converting from the WordPress system to the Z-Blog …">
+  <meta name="description" content="I previously introduced SQL statements for converting Z-Blog database to WordPress. As a counterexample, there are also SQL statements for converting from the …">
   <meta name="author" content="William Long">
   <title>Converting WordPress Data to Z-Blog via SQL Statements | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/1732.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Converting WordPress Data to Z-Blog via SQL Statements | Moonlight Blog">
-  <meta property="og:description" content="I previously introduced 将Z-Blog数据库转换到WordPress的SQL语句. As a counterexample, there are also SQL statements for converting from the WordPress system to the Z-Blog …">
+  <meta property="og:description" content="I previously introduced SQL statements for converting Z-Blog database to WordPress. As a counterexample, there are also SQL statements for converting from the …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/1732.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,7 +88,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>I previously introduced <a href="https://www.williamlong.org/archives/1148.html" target="_blank" rel="noopener noreferrer">将Z-Blog数据库转换到WordPress的SQL语句</a>
+  <div class="post-content"><p>I previously introduced <a href="https://www.williamlong.org/archives/1148.html" target="_blank" rel="noopener noreferrer">SQL statements for converting Z-Blog database to WordPress</a>
 . As a counterexample, there are also SQL statements for converting from the WordPress system to the Z-Blog system. This is a rather unusual topic, and probably very few people do it, but in certain special cases, we may need to convert a WordPress database to a Z-Blog Access database. Here I will explain the method of manually converting using SQL statements.</p>
 <p>First, create a table in WordPress with the same structure as the Z-Blog article table and directory. The SQL statement for creating it is as follows:</p>
 <p>CREATE TABLE blog_Article (</p>
@@ -125,9 +125,9 @@
 <p>Converting article tag data is relatively more troublesome. Executing the following statement can convert the tag table to Z-Blog, but because Z-Blog and WordPress store tags differently, the tag data inside articles requires a separate program to convert.</p>
 <p>INSERT INTO blog_tag(tag_ID,tag_Name,tag_Intro,tag_Url) SELECT term_id,name,slug,slug from wp_terms where term_id in (select term_id from wp_term_taxonomy where taxonomy =&lsquo;post_tag&rsquo;)</p>
 <p>After a successful conversion, you can convert the MYSQL tables to an ACCESS database through several methods.</p>
-<p>One method is to install a<a href="https://www.williamlong.org/archives/1716.html" target="_blank" rel="noopener noreferrer">MYSQL工具</a>
+<p>One method is to install a<a href="https://www.williamlong.org/archives/1716.html" target="_blank" rel="noopener noreferrer">MYSQL Tool</a>
 , called<a href="http://dev.mysql.com/downloads/connector/odbc/" target="_blank" rel="noopener noreferrer">MySQL ODBC Connector</a>
-. After installation is complete, create a MySQL data source in ODBC. Open the Access file, click “Get External Data” - “Import”, and select “ODBC Database”into the MySQL data source, and import it into the blog_Article table, and in this way the WordPress article content can be imported into Z-Blog.</p>
+. After installation is complete, create a MySQL data source in ODBC. Open the Access file, click “Get External Data” - “Import”, and select “ODBC Database” into the MySQL data source, and import it into the blog_Article table, and in this way the WordPress article content can be imported into Z-Blog.</p>
 <p>Another method is to install a piece of software called Navicat, connect to MySQL in Navicat, select the table, click &ldquo;Export Wizard&rdquo;, select &ldquo;MS Access Database&rdquo; as the export format, and click &ldquo;Next&rdquo; to begin the export.</p>
 <p>The above method directly uses SQL statements to convert the database structure, and is suitable for importing and exporting large amounts of data. For a small amount of data, the conversion can be done by exporting an XML file.</p>
 
@@ -180,11 +180,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

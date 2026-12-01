@@ -110,7 +110,7 @@
 <li>Make sure the floated element has <code>display:inline;</code> set</li>
 <li>Use <code>margin-right:-3px;</code> in the floated element</li>
 <li>Add an IE comment after the last element of the floated element, for example:
-<code>&lt;!--[if !IE]&gt;把你的注释放这里</code>… <code>&lt;![endif]–&gt;</code>- Add a DIV to the last element (set its width to 90% or a similar height)
+<code>&lt;!--[if !IE]&gt;Put your comment here</code>… <code>&lt;![endif]–&gt;</code>- Add a DIV to the last element (set its width to 90% or a similar height)
 <strong>UPDATE:</strong> The simplest method is to delete all comments.</li>
 </ul>
 <p>You can find more explanations about this at positioniseverything.net.</p>
@@ -118,12 +118,12 @@
 <p>Of course, you can still solve this with JS. However, this relates to accessibility issues. It is recommended not to place important content in hover effects implemented with JS.</p>
 <h3 id="7-use-importantor-advanced-selectors-to-target-ie-browsers">7. Use <code>!important</code> or advanced selectors to target IE browsers</h3>
 <p>For example, min-height can avoid using CSS hacks for IE compatibility.</p>
-<p><code>#element {    min-height: 20em;    height: auto !important;    height: 20em; /* 让IE6显示这个高度 */    }</code></p>
+<p><code>#element {    min-height: 20em;    height: auto !important;    height: 20em; /* Let IE6 display this height */ }</code></p>
 <p>IE6 cannot correctly recognize min-height. You can set a fixed height and let IE6 interpret it as 20em. Even so, it will still change its height as the content size expands. Another approach is to use advanced selectors:</p>
-<p><code>#element {    min-height: 20em;    height: 20em;    }    /* 忽略 IE6 */    #element[id] {    height: auto;    }</code></p>
+<p><code>#element {    min-height: 20em;    height: 20em;    }    /* Ignore IE6 */ #element[id] {    height: auto;    }</code></p>
 <h3 id="8-avoid-proportionally-determined-dimensions">8. Avoid proportionally determined dimensions</h3>
 <p>Proportions will make IE6 go haywire unless you add an exact height to the parent element. Otherwise, add <code>!important</code> to the others, for example:</p>
-<p><code>body{    margin: 2% 0 !important;    margin: 20px 0; /* IE6 可读 */    }</code></p>
+<p><code>body{    margin: 2% 0 !important;    margin: 20px 0; /* Readable by IE6 */ }</code></p>
 <h3 id="9-test-early-test-often">9. Test early, test often</h3>
 <p>Don&rsquo;t forget to test early and test often, unless your work is already complete. Otherwise, you may spend even more time solving IE6 problems. Generally speaking, if your website performs well in IE6 and Firefox, then other browsers probably won&rsquo;t have any major issues. (At least that&rsquo;s my own experience.)</p>
 <h3 id="10-refactor-your-code">10. Refactor your code</h3>

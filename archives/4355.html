@@ -94,7 +94,7 @@
 <p>This kind of hard drive failure is the first I have encountered. At first I tried to copy the data from the drive to another drive. After several attempts, I found that the files on the drive could not be copied out. As soon as the drive was connected, the drive would not be recognized once the partition table was read.</p>
 <p>I had no choice but to stop trying to repair the drive and instead copy the data out. I happened to have a new drive of the same size on hand, so I considered cloning the entire drive. At first I used Ghost for drive copying, but not only did the copy fail, the drive&rsquo;s partitions were also lost.It seems using Ghost to repair the hard drive is too unreliable.</p>
 <p>After one failure, I began using another tool: the DiskGenius disk utility, employing its &ldquo;sector copy&rdquo; function to copy all sectors. This function has a nice feature: it supports &ldquo;reverse copy,&rdquo; which can copy from back to front, making it very suitable for my current hard drive damage situation. After copying for 5 or 6 hours, it finally deadlocked near 95%, and the hard drive was no longer recognized. Nevertheless, I believe the vast majority of the data content had already been copied over.</p>
-<p><img src="https://static.williamlong.org/upload/4355_1.jpg" alt="硬盘数据恢复" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/4355_1.jpg" alt="Hard disk data recovery" loading="lazy">
 </p>
 <p>After restarting, I used DiskGenius&rsquo;s lost partition search function to search for partitions, but only one partition was found; the other was not. Using only the lost file search function, I finally found tens of thousands of files on the hard drive, and then copied them out. Without recovering the partition, the file directory could be found, but only a small portion at the beginning of the files could be recovered, all smaller than 64K, and the data content was all wrong; large files could not be opened. It seems the second partition must be recovered before file recovery operations can proceed.</p>
 <p>The original partition could not be saved to the damaged hard drive, and as soon as a copy was attempted the drive was no longer recognized, causing the data at the beginning of the hard drive to be uncopyable. Therefore, I had no choice but to find another way: manually creating partitions on the new hard drive.</p>
@@ -157,11 +157,13 @@ In addition, data files should be kept separate from system software and applica
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

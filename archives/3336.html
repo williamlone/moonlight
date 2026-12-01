@@ -93,7 +93,7 @@
 &rdquo; (inaccurate website access information, etc.). In this case, you need to resubmit the website filing application.</p>
 <p>Since domestic data centers will prohibit access to unfiled websites during the re-filing period, in order to ensure the normal operation of the website during re-filing, the website owner should first migrate the host to an overseas hosting provider. Depending on the website&rsquo;s situation, this requires purchasing a short-term overseas virtual host.</p>
 <p>If the website does not have much content and consists entirely of static HTML files, then it is relatively simple: just migrate the static files over and then modify the domain name resolution IP. At present, some US virtual hosts do not limit traffic much and only limit CPU, which is quite suitable for this type of static website.</p>
-<p><img src="https://static.williamlong.org/upload/3336_1.jpg" alt="网站备案被注销后的应对办法" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3336_1.jpg" alt="Response after website registration is canceled" loading="lazy">
 </p>
 <p>For large websites with a lot of content and dynamic content, handling this is more troublesome. First, you need to deploy the original website to a second-level domain that has already completed filing, and then install a reverse proxy program on overseas hosting to fetch the website content from the second-level domain.</p>
 <p>The simplest configuration method is to buy an overseas VPS, which is more expensive, but the setup is simple: point the domain to the VPS, and then set the .htaccess on the VPS to the following content.</p>
@@ -166,11 +166,13 @@ RewriteRule ^(.*)$ <a href="http://site.domain.com/$1" target="_blank" rel="noop
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

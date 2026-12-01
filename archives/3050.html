@@ -92,7 +92,7 @@
 &rsquo;s multi-person collaboration feature, and I discovered that Dropbox couldn&rsquo;t automatically sync file changes made on other machines. After some searching, I found that the GFW was behind it (we all know the nature and intentions of the GFW and GD, so I won&rsquo;t comment on them here). Moonlight Blog published <a href="https://www.williamlong.org/archives/2585.html" target="_blank" rel="noopener noreferrer">Solving the Problem of Dropbox Not Updating in Real Time</a>
 , which analyzed the cause of this problem and proposed an effective solution. But when using it, I found that I couldn&rsquo;t find a good, stable proxy server, nor did I have the time to learn how to configure and use the privoxy software, and I also needed to provide the solution to my partner, for whom a complicated solution would be unacceptable. After some research, I propose the following relatively simple method.</p>
 <h3 id="analysis">Analysis</h3>
-<p>I found that the request Dropbox sends to notify8 is very simple, and the response is also very simple. There are two kinds in total: <code>{&quot;ret&quot;:&quot;new&quot;}和{&quot;ret&quot;:&quot;punt&quot;}</code></p>
+<p>I found that the request Dropbox sends to notify8 is very simple, and the response is also very simple. There are two kinds in total: <code>{&quot;ret&quot;:&quot;new&quot;} and {&quot;ret&quot;:&quot;punt&quot;}</code></p>
 <p>, which respectively indicate that there are changes and no changes in the cloud, and then the client considers downloading the file list and syncing.</p>
 <p>After a series of painful failures, I discovered that this request is actually a comet request. The server does not respond immediately but hangs; if there is a change, it responds at once, and if there is no change, it times out after about a minute and responds with punt, after which the client reconnects to the server. During my analysis of Dropbox, I was always puzzled: why are all of Dropbox&rsquo;s other requests https, while only this one request is http? Now I have found the answer: because it is a comet request, a long connection, and the connection frequency is very high; using https would be too costly and would affect efficiency. If this request returns new, the client will connect to the server using https.</p>
 <h3 id="solve">Solve</h3>
@@ -170,7 +170,6 @@ from tornado import httpclient</p>
   <h2 class="card-title">Keep reading</h2>
   <ul class="link-list">
     <li><a href="../archives/7180.html">Computer Hard Drive Data Backup Solutions</a><span>→</span></li>
-    <li><a href="../archives/6694.html">Using Regular Expressions for Chinese Typography</a><span>→</span></li>
     <li><a href="../archives/6676.html">Top 10 Recommended Foreign Online Storage Services</a><span>→</span></li>
     <li><a href="../archives/6410.html">LiveWebinar Video Conferencing System</a><span>→</span></li>
     <li><a href="../archives/6144.html">India Bans Another 47 Chinese Apps</a><span>→</span></li>
@@ -181,6 +180,7 @@ from tornado import httpclient</p>
     <li><a href="../archives/5951.html">The Story of Losing a DJI Drone in a Crash</a><span>→</span></li>
     <li><a href="../archives/5814.html">How was ZAO, the face-swapping app from the Momo family, created?</a><span>→</span></li>
     <li><a href="../archives/5586.html">Installing the TCP BBR congestion algorithm on CentOS 7</a><span>→</span></li>
+    <li><a href="../archives/5415.html">Why haven&#39;t VR products taken off?</a><span>→</span></li>
   </ul>
 </section>
 
@@ -201,11 +201,13 @@ from tornado import httpclient</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

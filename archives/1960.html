@@ -89,7 +89,7 @@
   </header>
 
   <div class="post-content"><p>From an architect&rsquo;s perspective, architecture is a set of guidelines for building a system. Through these guidelines, we can divide a complex system into a set of simpler subsystems that should remain independent of one another while staying consistent with the entire system. Moreover, each subsystem can be further subdivided, thereby forming a complex enterprise-level architecture.</p>
-<p><strong>一 选择技术方案和物理架构</strong></p>
+<p><strong>1. Select technical solutions and physical architecture</strong></p>
 <p>How to choose a technical solution and physical architecture may be a headache for many people who have just started developing platform websites. The root of these problems is simply whether development efficiency can be improved and whether the platform can achieve high performance and high load capacity. The common questions I have encountered are these:</p>
 <p>a) Development language and database</p>
 <p>When it comes to development languages and databases, many people start comparing languages. The most common debates include: &ldquo;Which is better, asp.net or java,&rdquo; &ldquo;Which is better, interpreted languages or compiled languages,&rdquo; and so on. Personally, I think the key is which development language and database you and your team are best at. As an old saying goes: &ldquo;To do a good job, one must first sharpen one&rsquo;s tools!&rdquo; A handy development language and database help achieve twice the result with half the effort. Imagine that you choose a language you are not very familiar with. Perhaps this language and database are indeed better in basic performance than the one you have mastered, but the learning curve during development will certainly be long.Moreover, when problems arise, because you are unfamiliar with the technology, you waste even more time searching for solutions, and the solutions you find may not be the best—they might even be slower than solving the problem yourself with a language you know well.</p>
@@ -131,8 +131,8 @@
 <p>When choosing an operating system, I personally think the most important things are stability and security, ease of management and maintenance, and ease of monitoring. A stable and secure operating system will generally have official continuous releases of patches and new versions that fix bugs and vulnerabilities. In addition, the official vendor or third parties will continuously provide new management, maintenance and monitoring tools, and enable management and maintenance personnel to maintain and manage it by writing scripts. Moreover, a suitable operating system allows developers to make full use of its features and bring out the platform&rsquo;s maximum performance.</p>
 <p>f) Physical architecture</p>
 <p>The physical architecture here refers to the way servers are set up. Some friends may have limited resources and only one server, while others may have ample resources with a dozen or more servers. Personally, I don&rsquo;t think either is a problem. In the early stages of a platform, most of the traffic is probably not high, so it&rsquo;s fine to put the web server, db server, and cache server on a single machine. However, it&rsquo;s best to estimate in your own mind what scale this platform will grow to. When designing the architecture, decide how to build the physical architecture based on that estimate, and prepare for future architecture upgrades. Speaking of this, I&rsquo;m reminded of something Lei Ming, a former Baidu architect, once said: when your membership reaches 5 or 10 times the current number, the architecture needs to be upgraded.</p>
-<p><strong>二 平台研发</strong></p>
-<p>Once the technical plan is ready in the early stage, you move into the actual R&amp;D process. Personally, I feel that R&amp;D for platform websites is different from traditional IT project R&amp;D, because in the past it was just interactions among the client, requirements analysts, and visual designers, whereas now platform website R&amp;D involves one more role called the product manager. The product manager determines what the final platform website looks like, what features it has, and what the flow and use cases of each feature are—that is, the prototype design. And after the developers implement it, testers still need to test it. For more on prototype design, please see my other article, &ldquo;<a href="http://www.iisol.cn/?p=860" target="_blank" rel="noopener noreferrer">项目需求原型设计</a>
+<p><strong>2 Platform R&amp;D</strong></p>
+<p>Once the technical plan is ready in the early stage, you move into the actual R&amp;D process. Personally, I feel that R&amp;D for platform websites is different from traditional IT project R&amp;D, because in the past it was just interactions among the client, requirements analysts, and visual designers, whereas now platform website R&amp;D involves one more role called the product manager. The product manager determines what the final platform website looks like, what features it has, and what the flow and use cases of each feature are—that is, the prototype design. And after the developers implement it, testers still need to test it. For more on prototype design, please see my other article, &ldquo;<a href="http://www.iisol.cn/?p=860" target="_blank" rel="noopener noreferrer">Project Requirements Prototype Design</a>
 .&rdquo;</p>
 <p>In the above process, product managers often ask R&amp;D staff: &ldquo;This feature should work like this—hurry up and implement and fix it. This feature is wrong and needs to be changed. That feature has a problem and needs to be changed.&rdquo; Meanwhile, R&amp;D staff may be busy implementing other features, so conflicts easily arise. Here I recommend using agile development, setting up short release cycles for iterative development, resolving all issues raised by product within a single cycle, releasing them together at the end of the cycle, and then moving on to the next cycle&rsquo;s feature improvements and bug fixes. Use a mature project management system like JIRA to manage this, keep a history of past changes, and summarize lessons learned.</p>
 <p>So in the normal R&amp;D process, especially team development, I personally think the following points deserve attention:</p>
@@ -150,24 +150,24 @@
 <p>Knowledge summary and training. When a member encounters a problem and solves it, or learns something new, it is a good idea to bring it up for everyone to discuss. It may help improve the platform&rsquo;s performance and provide everyone with better design ideas.</p>
 </li>
 </ol>
-<p><strong>三 架构优化</strong></p>
+<p><strong>Three Architecture Optimization</strong></p>
 <p>“Premature optimization is the root of all evil,” so I will discuss architecture optimization after development is completed and the system goes live. Personally, I think there is no architecture that is 100% usable; you have to optimize based on your actual business processes and operating conditions. After running for a period of time and collecting certain data, identify performance weaknesses and then make targeted adjustments and optimizations. When the platform&rsquo;s load intensity reaches a certain level, you must immediately start architecture upgrades.</p>
 <p>Some friends may ask, sometimes a website inexplicably slows down, but they do not know where to start, or they rely on experience to change this option and that option, and it gets a little better but not completely better.My experience is to start from the data, draw circles from the outermost periphery, and find the source. Start by collecting logs from the periphery, such as access_log access logs or sql_log database operation logs, find the top 10 most-accessed log entries and the top 10 log entries with the longest execution time, then trace back through the logs to determine what exactly is causing the operations, and solve them one by one. If they cannot be solved, then consider refactoring. The solutions to other problems are similar to this, so I will not elaborate further. From my own experience, it is often the deterioration of just a few functional points that causes overall performance to degrade.</p>
 <p>Therefore, during development, the implementation of functional points must be carefully considered: on the front end, the size and effective caching of pages, images, etc.; on the back end, the efficient use of local data and global data caching; at the database layer, trying to avoid cross-table queries in SQL statements, the use of database indexes, etc.</p>
-<p><strong>四 其他相关</strong></p>
+<p><strong>4 Other related</strong></p>
 <p>Storage</p>
 <p>As the traffic of a platform website continues to grow, data will also continue to grow, so it is very important to have a good data storage plan early on.</p>
 <p>A relatively common approach now is HASH URL, selecting different directories for storage based on the hash of the file name. For example, 20091014131213_abc.xxx would be stored under a directory like 2009/10/14/a/20091014131213_abc.xxx, making it convenient to divide servers by directory later.</p>
 <p>Search</p>
 <p>As a platform website&rsquo;s traffic keeps growing, data search also becomes a problem. Surely some friends will say, what&rsquo;s the problem with direct fuzzy queries on the database? Just imagine when your data table has millions of records and you use select * from table where title like &lsquo;%key%&rsquo; — you can&rsquo;t use an index, so it&rsquo;s a full table scan. How much time would that take? One person querying is no problem, but what about hundreds? Then your platform is done for. Fortunately, mature solutions already exist <a href="http://lucene.apache.org/" target="_blank" rel="noopener noreferrer">Lucene</a>
 ; you just need to implement according to the interfaces it provides, and you can use it.</p>
-<p><strong>五 相关资料</strong></p>
+<p><strong>5 Related Information</strong></p>
 <p>Architecture Example</p>
-<p><a href="http://www.tech-q.cn/thread-1216-1-1.html" target="_blank" rel="noopener noreferrer">新型的大型bbs架构（squid+nginx）</a>
+<p><a href="http://www.tech-q.cn/thread-1216-1-1.html" target="_blank" rel="noopener noreferrer">New large-scale bbs architecture (squid+nginx)</a>
 </p>
-<p><a href="http://www.tech-q.cn/thread-1301-1-1.html" target="_blank" rel="noopener noreferrer">nginx图片服务器的架构方案</a>
+<p><a href="http://www.tech-q.cn/thread-1301-1-1.html" target="_blank" rel="noopener noreferrer">nginx image server architecture plan</a>
 </p>
-<p>Source: Reader submission <a href="http://www.tech-q.cn/thread-1348-1-1.html" target="_blank" rel="noopener noreferrer">欧拉</a>
+<p>Source: Reader submission <a href="http://www.tech-q.cn/thread-1348-1-1.html" target="_blank" rel="noopener noreferrer">Eulerian</a>
  QQ: 4465618</p>
 
   </div>
@@ -219,11 +219,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

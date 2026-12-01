@@ -116,10 +116,10 @@ end sub</p>
 <p>In VB, an object variable is essentially a pointer to an object instance, which is the same as in Java and Pascal, but different from C++.
 4. The internal storage format of strings in VB is Unicode, which can be automatically converted to ANSI characters (single-byte characters) or DBCS characters (double-byte characters). For example</p>
 <p>　dim s1 as string, s2 as string<br>
-　s1 = &ldquo;中文&rdquo;<br>
+s1 = &ldquo;Chinese&rdquo;
 　s2 = left(s1, 1)</p>
-<p>　then what you actually get is　s2 = &ldquo;中&rdquo;<br>
-　because VB automatically takes the &ldquo;中&rdquo; character from the Unicode inside s1 as a single DBCS character and passes it to s2</p>
+<p>then what you actually get is s2 = &ldquo;zhong&rdquo;
+because VB automatically takes the &ldquo;zhong&rdquo; character from the Unicode inside s1 as a single DBCS character and passes it to s2</p>
 <p>　Therefore, special care must be taken when handling double-byte characters, as array overflow errors are very easy to produce</p>
 <p>　The commonly used string processing functions in VB, such as Asc, Left, Mid&hellip;, all automatically determine whether each character in the string being processed is single-byte or double-byte (because strings are stored internally in Unicode, this is very easy to do), and then automatically convert them to ANSI characters or DBCS characters.</p>
 <ol start="5">
@@ -165,8 +165,8 @@ Project name (as specified in the Project Properties dialog box) [PS: In the Chi
 Class names (Name property of a class module, a user control, a property page, or a user document)</p>
 <p>In other words, all other identifiers can use Chinese, for example:<br>
 Private Sub cmdTest_Click()<br>
-Dim 中文变量 As String<br>
-中文变量 = &ldquo;Hello! hello!&rdquo;<br>
+Dim Chinese variable As String
+Chinese variable = &ldquo;Hello! hello!&rdquo;
 MsgBox Chinese variable<br>
 End Sub</p>
 <p>This kind of code is also legal :-)</p>

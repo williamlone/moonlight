@@ -92,18 +92,18 @@
 ,&rdquo; I once introduced various methods of man-made network faults. However, recently I have discovered the emergence of a new type of man-made network fault, which this article will introduce to everyone.</p>
 <p>The matter began a few days ago when the company&rsquo;s overseas server was not working properly. Domestic users accessing the website on that server would either see only a title and then be stuck loading indefinitely, or be unable to connect to the server at all. Through my own testing, I found that once the server&rsquo;s website was accessed (or an SSH connection to the server was made), it became impossible to communicate with the server for five minutes—PING would time out entirely during those five minutes—and then it would recover after five minutes had passed. Moreover, it was often the case that communication with the server would fail halfway through a webpage transfer, which explains why sometimes the website would show only a title and then be stuck loading indefinitely, and sometimes it was impossible to connect to the server. If the server&rsquo;s website was accessed again after five minutes, the same phenomenon would repeat.</p>
 <p>To diagnose the cause, during the five minutes when the server was inaccessible, I disabled the server&rsquo;s iptables and used a traceroute tool. The results were as follows:</p>
-<p><img src="https://static.williamlong.org/upload/3342_1.jpg" alt="人为网络故障的新方式" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3342_1.jpg" alt="New ways of man-made network failures" loading="lazy">
 </p>
 <p>The traceroute results showed that the last hop was 74.117.63.66. An IP geolocation lookup indicated that this IP is located in the United States. Judging by the method described in the article &ldquo;<a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">How to Distinguish Different Artificial Network Failures in Domestic Internet Environments</a>
 &rdquo;, it seemed that the problem lay in the network segment in the United States. I therefore contacted the U.S. server provider and provided the traceroute results. However, after checking, the provider found that no IP-blocking mechanism had ever been configured on their end (including any mechanism that blocks an IP for five minutes after access), so they needed me to investigate the issue on my local network in China.</p>
 <p>After some thought, I wondered whether it might be a reverse block by the firewall: if the source IP in a network packet is domestic and the destination IP is overseas, the packet is allowed through; if the source IP is an overseas IP that has been temporarily blocked within the past five minutes and the destination IP is domestic, the firewall drops the packet. If that were the case, it would explain why the last hop was in the United States yet the block was actually imposed by the firewall.Because data packets sent from within China to foreign destinations are always allowed through, overseas servers can receive the packets, and the IP addresses that return packets during the first 13 hops are not on the firewall&rsquo;s blacklist, so TTL-expired packets can still be sent back to domestic IP addresses (the principle of a traceroute tool is that TTL is incremented by one each time, and decremented by one each time it passes through a router; if it reaches zero, the router sends a TTL-expired packet back to the source IP). After the last hop, because the overseas IP address is blocked, the packet cannot reach the domestic IP address. This explanation accounts for why the last hop is in the United States yet it is the firewall that is blocking it.</p>
 <p>But speculation is speculation—where is the evidence?</p>
 <p>To this end, another proxy tool was used to connect to the server&rsquo;s SSH, and within the five minutes of temporary blocking, a reverse traceroute was performed to the IP address of a website inaccessible from within China. The results are as follows:</p>
-<p><img src="https://static.williamlong.org/upload/3342_2.jpg" alt="人为网络故障的新方式" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3342_2.jpg" alt="New ways of man-made network failures" loading="lazy">
 </p>
 <p>From the reverse traceroute results, the last hop is 202.97.33.101; a geolocation lookup shows this IP belongs to &ldquo;Shanghai Telecom Backbone Network,&rdquo; thereby verifying the speculation. And the first hop of the reverse trace, 74.117.63.66, happens to be the last hop of the forward traceroute, once again confirming the speculated situation in which, after the last hop of the forward traceroute, the IP address (that is, the server&rsquo;s IP address) is blocked. At this point, the problem is clear.</p>
 <p>Afterward, during the five-minute temporary block window, I traced back other Shanghai IP addresses, which showed normal access and did not affect the server&rsquo;s access to domestic websites. Only when a domestic IP address first initiates communication to a foreign blocked IP address is the five-minute temporary block triggered:</p>
-<p><img src="https://static.williamlong.org/upload/3342_3.jpg" alt="人为网络故障的新方式" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3342_3.jpg" alt="New ways of man-made network failures" loading="lazy">
 </p>
 <p>However, the method described in &ldquo;<a href="https://www.williamlong.org/archives/2195.html" target="_blank" rel="noopener noreferrer">How to Distinguish Different Man-Made Network Failures in the Domestic Internet Environment</a>
 &rdquo; — using domestic IP routing to trace foreign IPs to determine whether it is a man-made network failure in China or an overseas network failure — will no longer apply in some cases.</p>
@@ -158,11 +158,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

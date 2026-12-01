@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="In China, 加密锁remains the dominant method of software protection. Over the past nearly 30 years, computer hardware has gone through countless generations, and …">
+  <meta name="description" content="In China, encryption lockremains the dominant method of software protection. Over the past nearly 30 years, computer hardware has gone through countless …">
   <meta name="author" content="William Long">
   <title>Dongles and Cloud Licensing | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2611.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Dongles and Cloud Licensing | Moonlight Blog">
-  <meta property="og:description" content="In China, 加密锁remains the dominant method of software protection. Over the past nearly 30 years, computer hardware has gone through countless generations, and …">
+  <meta property="og:description" content="In China, encryption lockremains the dominant method of software protection. Over the past nearly 30 years, computer hardware has gone through countless …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2611.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,7 +88,7 @@
     </p>
   </header>
 
-  <div class="post-content"><p>In China, <a href="https://www.williamlong.org/archives/705.html" target="_blank" rel="noopener noreferrer">加密锁</a>
+  <div class="post-content"><p>In China, <a href="https://www.williamlong.org/archives/705.html" target="_blank" rel="noopener noreferrer">encryption lock</a>
  remains the dominant method of software protection. Over the past nearly 30 years, computer hardware has gone through countless generations, and software technology has entered the Internet era since the 1990s, yet the dongle protection method has not changed at all—at most evolving from the original parallel-port dongle to the USB dongle. Why is that?</p>
 <p>This is because, over the past 30 years, software piracy still exists, and people have not found a better way to deal with it. In addition, the traditional view holds that dongles offer high security strength and the advantage that software licenses can be used on the move with the dongle. In fact, compared with these two “advantages,” the dongle protection method has more disadvantages:</p>
 <p>1. High usage cost, including not only hardware costs but also initialization, logistics, management and maintenance costs</p>
@@ -103,25 +103,25 @@
 <li>Easily lost and damaged</li>
 </ol>
 <p>The software industry is shifting from traditional CD-ROM packages and one-time license fees toward online hosting, rental use, and pay-as-you-go models. Today, with all media vigorously promoting SaaS, is there a software protection method that can replace dongles, with lower cost, greater convenience, and a more pleasant user experience?</p>
-<p>The arrival of the cloud computing era has brought a new cloud computing-based software protection and licensing method——<a href="https://www.williamlong.org/archives/2611.html" target="_blank" rel="noopener noreferrer">云授权</a>
+<p>The arrival of the cloud computing era has brought a new cloud computing-based software protection and licensing method——<a href="https://www.williamlong.org/archives/2611.html" target="_blank" rel="noopener noreferrer">Cloud Authorization</a>
 . This licensing method applies not only to traditional software industries such as management and manufacturing, but also to emerging online-working software such as stock, mass-messaging, and gaming software.</p>
-<p><strong>云授权的定义</strong></p>
+<p><strong>Definition of Cloud Authorization</strong></p>
 <p>Cloud licensing is defined in contrast to traditional client license authorization. Its precise definition is: cloud licensing is a cloud computing model of licensing, where the developer&rsquo;s software still runs on the client, but the license, key data, and configuration data required for the software to run must be obtained online from a licensing server——the “cloud”.</p>
 <p>Cloud licensing requires the client software to have network connectivity, and depending on the specific situation, the client may be required to authenticate online at all times or to authenticate online once at fixed intervals.</p>
-<p><img src="https://static.williamlong.org/upload/2611_1.jpg" alt="加密锁和云授权" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2611_1.jpg" alt="Encryption lock and cloud authorization" loading="lazy">
 </p>
-<p><strong>云授权的两种模式</strong></p>
+<p><strong>Two modes of cloud authorization</strong></p>
 <p>Cloud authorization with constant online authentication is a strong cloud authorization model. In this model, even if the client software is not performing any operations, its background program maintains a heartbeat connection with the authorization server to check whether the client&rsquo;s identity is legitimate, whether the authorization is valid, and whether there are authorization updates that need to be upgraded. The advantage of the strong cloud authorization model is that the client is mobile and can recover the same operating environment on any terminal, but only one client is allowed to use it at any given time.</p>
 <p>Cloud authorization that connects to the network for authentication at fixed intervals is a weak cloud authorization model. This model is suitable for users who do not have long-term network connectivity. The interval between online authentications can be set from a few days to several months as needed. Because clients under the weak cloud authorization model can use the authorization without connecting to the network for a long time, authorization under this model needs to be bound to the client machine at the same time to prevent illegal distribution of the software. When the authentication period arrives, the client needs to connect to the authorization server for authentication to activate the software usage license for the next authentication period. If the authorization content on the server changes, such as the addition or removal of authorized function modules or the extension or shortening of the authorization period, it will also be synchronized to the client during authentication.</p>
 <p>Compared with traditional client license authorization, cloud authorization is not only more secure but also easier to use, manage, and maintain.</p>
-<p><strong>云授权安全性</strong></p>
+<p><strong>Cloud Authorization Security</strong></p>
 <p>Cloud authorization with always-on authentication leaves no license file on the client, and the communication between client and authorization service uses random session encryption, so hackers cannot use &ldquo;record-and-replay&rdquo; attacks and must instead seek a breakthrough from either the client or the server side. Client-side security libraries generally incorporate anti-decompilation, anti-debugging, code obfuscation, and random path execution techniques, making them extremely difficult to crack. Authorization servers are typically protected by firewalls and sophisticated intrusion detection technology, so any unauthorized access or anomaly can be detected, and it is very difficult for hackers to obtain sufficient time and environment to crack the programs on the authorization server or to illegally obtain data from it.</p>
 <p>For cloud authorization with periodic online authentication, because the client license file is bound to the machine&rsquo;s hardware characteristics, hackers may forge a machine with identical hardware characteristics to illegally run the software. However, when the authentication period arrives, the authorization server can determine from the authentication records whether an illegal machine is using a legitimate license. This is because: first, not all hardware characteristics are used for binding, so hardware information not used for binding can be used to determine whether the authenticating client machine is legitimate; second, if the same license code has multiple authentication records within one authentication period, it can be concluded that the license code is being used illegally. For illegally used license codes, they can be disabled immediately, and at the next authentication, all client license files using that license code will be synchronously updated to become invalid, thereby preventing the illegal spread and use of that license code.</p>
-<p><strong>云授权的易用性</strong></p>
+<p><strong>Ease of Use of Cloud Licensing</strong></p>
 <p>Because cloud authorization is used over a network connection, the activation of client software, synchronization after authorization content updates, and automatic recovery of lost authorizations are all completed automatically without user involvement. Developers can combine software updates with authorization updates so that only legitimate users receive software and authorization updates. Illegal users cannot update the software, or even if they can update the software, they cannot update the authorization, and thus cannot use the software or cannot use all the features of the software.</p>
-<p><strong>云授权的后台管理</strong></p>
+<p><strong>Cloud authorized background management</strong></p>
 <p>Developers and distributors can also use the cloud authorization service platform to understand the usage of authorized software, and can also associate authorizations with users, so as to better serve users and adjust software sales models according to user usage.</p>
-<p><strong>云授权的优点</strong></p>
+<p><strong>Advantages of Cloud Licensing</strong></p>
 <p>1. Protect developers&rsquo; investment in current products and their accumulated technology, and achieve a smooth transition of existing products and technologies to future cloud computing models.</p>
 <p>2. Conveniently implement “try before you buy” and “buy on demand” for software, lower the threshold for users, and create more profit models for software developers.</p>
 <p>3. It can be integrated with other management systems within the enterprise, which not only facilitates product and user management but also reduces the costs of software protection, authorization, distribution, and maintenance.</p>
@@ -180,11 +180,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="As is well known, when accessing the Internet in China, we encounter various人为 network failures that prevent us from normally accessing many websites. However, …">
+  <meta name="description" content="As is well known, when accessing the Internet in China, we encounter various man-made network failures that prevent us from normally accessing many websites. …">
   <meta name="author" content="William Long">
   <title>How to Distinguish Between Different Man-Made Network Failures in the Domestic Internet Environment | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2195.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="How to Distinguish Between Different Man-Made Network Failures in the Domestic Internet Environment | Moonlight Blog">
-  <meta property="og:description" content="As is well known, when accessing the Internet in China, we encounter various人为 network failures that prevent us from normally accessing many websites. However, …">
+  <meta property="og:description" content="As is well known, when accessing the Internet in China, we encounter various man-made network failures that prevent us from normally accessing many websites. …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2195.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,11 +88,11 @@
     </p>
   </header>
 
-  <div class="post-content"><p>As is well known, when accessing the Internet in China, we encounter various人为 network failures that prevent us from normally accessing many websites. However, because many people are not familiar with networking, they often cannot distinguish between different network failures, leading to situations where an actual network failure is mistaken for a server failure, or an actual server failure is mistaken for a network failure. I think it is necessary to explain the characteristics of different network failures, as well as the methods to distinguish and resolve them.</p>
+  <div class="post-content"><p>As is well known, when accessing the Internet in China, we encounter various man-made network failures that prevent us from normally accessing many websites. However, because many people are not familiar with networking, they often cannot distinguish between different network failures, leading to situations where an actual network failure is mistaken for a server failure, or an actual server failure is mistaken for a network failure. I think it is necessary to explain the characteristics of different network failures, as well as the methods to distinguish and resolve them.</p>
 <p>In the domestic Internet access environment, the network failures we frequently encounter include: DNS hijacking, DNS pollution, IP blocking, server firewall IP filtering, server downtime, keyword-based TCP connection reset, stateless TCP connection reset, SSL certificate filtering, SSL hijacking, HTTP session hijacking, and other network failures. Below I will explain them one by one:</p>
-<p><strong>1、DNS劫持</strong></p>
-<p>DNS hijacking causes us, when accessing nonexistent or unstable websites, to instead reach China Telecom&rsquo;s 114 search (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/738.html" target="_blank" rel="noopener noreferrer">断网后互联星空的浏览器劫持</a>
-&rdquo;) or, when accessing Google, to be shown Baidu&rsquo;s homepage (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/1100.html" target="_blank" rel="noopener noreferrer">Google博客搜索摇身一变成百度</a>
+<p><strong>1. DNS hijacking</strong></p>
+<p>DNS hijacking causes us, when accessing nonexistent or unstable websites, to instead reach China Telecom&rsquo;s 114 search (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/738.html" target="_blank" rel="noopener noreferrer">Browser hijacking of the Internet after disconnection</a>
+&rdquo;) or, when accessing Google, to be shown Baidu&rsquo;s homepage (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/1100.html" target="_blank" rel="noopener noreferrer">Google blog search transformed into Baidu</a>
 &rdquo;).</p>
 <p>If you need to confirm whether you are in a DNS hijacking environment, you can use nslookup, a built-in Windows network diagnostic tool, in the Windows command-line cmd to look up a nonexistent or unstable domain name for network diagnosis:</p>
 <p>C:&gt;nslookup <a href="https://www.SomeRandomDomainName.com" target="_blank" rel="noopener noreferrer">www.SomeRandomDomainName.com</a>
@@ -105,8 +105,8 @@
 <p>Address: 218.83.175.155</p>
 <p>As we can see, <a href="https://www.SomeRandomDomainName.com" target="_blank" rel="noopener noreferrer">www.SomeRandomDomainName.com</a>
  should be a nonexistent domain, and the DNS server should tell us that this domain does not exist. However, we see that the DNS server tells us the IP address of this domain is 218.83.175.155 (the IP addresses of 114 Search differ by region, so the IP you get may not be 218.83.175.155 but rather the IP address of the 114 Search server in your own region), and this IP is actually the IP of 114 Search, causing us to see the 114 Search webpage when we visit this website in a browser.</p>
-<p>If you need to solve the DNS hijacking problem, you can switch your domain name resolution server to a foreign one, such as OpenDNS (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/1101.html" target="_blank" rel="noopener noreferrer">使用OpenDNS解决DNS域名劫持</a>
-&rdquo;) or Google DNS (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/2009.html" target="_blank" rel="noopener noreferrer">Google推出免费DNS服务</a>
+<p>If you need to solve the DNS hijacking problem, you can switch your domain name resolution server to a foreign one, such as OpenDNS (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/1101.html" target="_blank" rel="noopener noreferrer">Use OpenDNS to solve DNS domain name hijacking</a>
+&rdquo;) or Google DNS (see Moonlight Blog &ldquo;<a href="https://www.williamlong.org/archives/2009.html" target="_blank" rel="noopener noreferrer">Google launches free DNS service</a>
 &rdquo;).</p>
 <p>After it is resolved, let&rsquo;s use nslookup again to look up this website:</p>
 <p>C:&gt;nslookup <a href="https://www.SomeRandomDomainName.com" target="_blank" rel="noopener noreferrer">www.SomeRandomDomainName.com</a>
@@ -116,10 +116,10 @@
 <p>*** google-public-dns-a.google.com can&rsquo;t find <a href="https://www.SomeRandomDomainName.com" target="_blank" rel="noopener noreferrer">www.SomeRandomDomainName.com</a>
 : Non-existent domain</p>
 <p>We can see that the DNS server correctly tells us that this domain name does not exist, and we will not be hijacked to 114 Search.</p>
-<p>However, as stated in the last paragraph of &ldquo;<a href="https://www.williamlong.org/archives/1101.html" target="_blank" rel="noopener noreferrer">使用OpenDNS解决DNS域名劫持</a>
-,&rdquo; &ldquo;However, for <a href="https://www.williamlong.org/archives/1113.html" target="_blank" rel="noopener noreferrer">DNS污染</a>
- hijacking, using OpenDNS cannot solve the problem either.” Next, I will introduce DNS pollution.</p>
-<p><strong>2、DNS污染</strong></p>
+<p>However, as stated in the last paragraph of &ldquo;<a href="https://www.williamlong.org/archives/1101.html" target="_blank" rel="noopener noreferrer">Use OpenDNS to solve DNS domain name hijacking</a>
+,&rdquo; &ldquo;However, for <a href="https://www.williamlong.org/archives/1113.html" target="_blank" rel="noopener noreferrer">DNS pollution</a>
+ hijacking, using OpenDNS cannot solve the problem either.&rdquo; Next, I will introduce DNS pollution.</p>
+<p><strong>2. DNS pollution</strong></p>
 <p>Since DNS hijacking can be solved by switching the domain name resolution server to a foreign one, the system needs to use DNS pollution to block some domain names. In this way, even if a foreign domain name server is used, the correct IP of the server cannot be obtained, so these servers cannot be accessed. For example, the homepage of Twitter, the famous ancestor of microblogging, has now suffered DNS pollution.</p>
 <p>If you need to confirm that a domain name has suffered DNS pollution rather than other faults, you must first understand that DNS hijacking is carried out by domestic domain name servers, so we can solve the problem by switching the domain name server to a foreign one; while DNS pollution is carried out by the system, so even if the domain name server is changed, the system can still send forged domain name resolution results to replace the correct resolution results. Therefore, we can diagnose whether it is DNS hijacking or DNS pollution by using a nonexistent foreign IP as our domain name server. We still use nslookup for network diagnosis, choosing a nonexistent foreign IP as 144.223.234.234:</p>
 <p>C:&gt;nslookup twitter.com 144.223.234.234</p>
@@ -144,9 +144,9 @@
 <p>timeout was 2 seconds.</p>
 <p>*** Request to UnKnown timed-out</p>
 <p>As we can see, www.SomeRaIf ndomDomainName.com returns no result, then it has not been DNS-poisoned.</p>
-<p>To solve DNS pollution, we can only use various encrypted proxies for remote DNS resolution, VPN, or make use of <a href="https://www.williamlong.org/archives/2184.html" target="_blank" rel="noopener noreferrer">系统的漏洞</a>
+<p>To solve DNS pollution, we can only use various encrypted proxies for remote DNS resolution, VPN, or make use of <a href="https://www.williamlong.org/archives/2184.html" target="_blank" rel="noopener noreferrer">system vulnerability</a>
 .</p>
-<p><strong>3、IP封锁</strong></p>
+<p><strong>3. IP blocking</strong></p>
 <p>IP blocking here refers to the domestic blacklisting of foreign server IPs in the system, which prevents direct access to the server in most areas or even nationwide. Because the system is distributed, it is possible that some areas can access it while others cannot. For example, the homepage of the well-known cloud storage service <a href="https://www.williamlong.org/archives/2174.html" target="_blank" rel="noopener noreferrer">Dropbox</a>
  is currently subject to IP blocking.</p>
 <p>First, we set the domain name server to a foreign one, eliminating the DNS hijacking problem. Then we diagnose whether dropbox&rsquo;s domain name has been subjected to DNS pollution:</p>
@@ -183,7 +183,7 @@
 <p>* Reference data 1: Shanghai Telecom</p>
 <p>* Reference data 2: Shanghai Telecom</p>
 <p>Obviously, the problem lies with Shanghai Telecom (in other regions it may be the local telecom there), not with the Dropbox server.</p>
-<p><strong>4、服务器防火墙IP过滤和服务器宕机</strong></p>
+<p><strong>4. Server firewall IP filtering and server downtime</strong></p>
 <p>I&rsquo;m writing about these two points together because the external symptoms of both situations are the same. But there is a big difference from an IP block. With an IP block, the last reachable IP is in China, whereas with server firewall IP filtering and server crashes, the last reachable IP is overseas.For example, let&rsquo;s take 75.101.142.137 as a test. We previously deployed an Alexa website on it, and now there is temporarily no server on this IP (which can be regarded as the server being down):</p>
 <p>C:&gt;tracert -d 75.101.142.237</p>
 <p>Tracing route to 75.101.142.237 over a maximum of 30 hops</p>
@@ -214,29 +214,29 @@
 <p>* Reference data two: Amazon.com, Seattle, King County, Washington State, United States</p>
 <p>Obviously, this is a server failure.</p>
 <p>If we want to solve IP blocking, we can only access these websites through encrypted proxies, VPNs, or by exploiting system vulnerabilities.</p>
-<p><strong>5、基于关键词的TCP连接重置</strong></p>
+<p><strong>5. Keyword-based TCP connection reset</strong></p>
 <p>When people access foreign websites via the HTTP protocol, domestic systems record all content. Once certain relatively “sensitive” keywords appear, the TCP connection is forcibly disconnected, and the IPs of both parties are recorded and retained for a period of time (about 1 minute). Our browser will then display “Connection Reset.” After that, during this period (about 1 minute), because our IP and the server&rsquo;s IP have been recorded by the surveillance system, we cannot access this website again. We must stop accessing this website, and after this period has passed, if we access pages on this website that do not contain these keywords, we can access the website again.</p>
 <p>Because of these characteristics, it is also relatively easy for us to determine whether we have encountered a TCP connection reset based on keywords. If the browser displays “Connection Reset,” and for a period of time we cannot access this website again, and after this period has passed, accessing pages on this website that do not contain these keywords allows us to access it again, then we have encountered a fault involving TCP connection reset based on keywords.</p>
 <p>It is precisely because the HTTP protocol transmits in plaintext that TCP connection resets based on keywords are possible.So if a website supports HTTPS encrypted access, we can access the site via HTTPS, thereby solving this problem. But if the website does not support HTTPS access, we can only access it through encrypted proxies, VPNs, or by exploiting system vulnerabilities. Moreover, the domestic system is not without other means of dealing with HTTPS. In addition to IP blocking, there are also stateless TCP connection resets, SSL certificate filtering, SSL hijacking, and other methods, which are introduced one by one below.</p>
-<p><strong>6、无状态的TCP连接重置</strong></p>
+<p><strong>6. Stateless TCP connection reset</strong></p>
 <p>Since HTTPS is a protocol that encrypts transmitted data, the system cannot know what content is transmitted via the HTTPS protocol, but it does not allow the public to use HTTPS to access &ldquo;harmful information.&rdquo; Therefore, as long as the system detects (the system only knows that the HTTPS protocol of this website was accessed, and does not know the content transmitted therein) that the HTTPS protocol of a designated website has been accessed (such as the HTTPS access method of Google Docs), it will forcibly disconnect the TCP connection. In this way, the HTTPS protocol of these websites can no longer be used directly within the country, and many people are forced to use the HTTP protocol, so that all transmitted content is recorded by the system.</p>
 <p>The result of a stateless TCP connection reset is also that the browser displays &ldquo;Connection Reset,&rdquo; except that no matter which webpage on this server is accessed, it will be reset. If this problem is to be solved, it can only rely on encrypted proxies, VPNs, or exploiting system vulnerabilities.</p>
-<p><strong>7、SSL证书过滤</strong></p>
+<p><strong>7. SSL certificate filtering</strong></p>
 <p>Like stateless TCP connection resets, since HTTPS is a protocol for encrypted data transmission, the system cannot know what content is transmitted via the HTTPS protocol, yet it does not allow the public to use HTTPS to access &ldquo;harmful information.&rdquo; In addition to domain name poisoning and stateless TCP connection resets that prevent uncensorable content, there is also the censorship method of SSL certificate filtering. Since SSL certificates are transmitted in plaintext during HTTPS transmission, it is possible to monitor whether the SSL certificate is issued for the specified domain name. If so, the TCP connection is forcibly terminated, and the browser will also display &ldquo;Connection Reset.&rdquo; SSL certificate filtering only occurs when accessing websites via HTTPS.</p>
 <p>SSL certificate filtering is relatively rare. If this problem needs to be solved, one can only rely on encrypted proxies, VPNs, or exploiting system vulnerabilities.</p>
-<p><strong>8、SSL劫持</strong></p>
-<p>Although disconnecting HTTPS connections can prevent the public from accessing &ldquo;harmful information,&rdquo; it is not known what harmful information was accessed.Based on this, exploiting the weakness of HTTPS (trusting all certificate authorities), CNNIC applied to become a top-level certificate authority (Root CA), thereby enabling it to issue fake certificates for man-in-the-middle attacks and thus crack the content transmitted over HTTPS. See the Moonlight Blog article &ldquo;<a href="https://www.williamlong.org/archives/2058.html" target="_blank" rel="noopener noreferrer">破解Google Gmail的https新思路</a>
+<p><strong>8. SSL hijacking</strong></p>
+<p>Although disconnecting HTTPS connections can prevent the public from accessing &ldquo;harmful information,&rdquo; it is not known what harmful information was accessed. Based on this, exploiting the weakness of HTTPS (trusting all certificate authorities), CNNIC applied to become a top-level certificate authority (Root CA), thereby enabling it to issue fake certificates for man-in-the-middle attacks and thus crack the content transmitted over HTTPS. See the Moonlight Blog article &ldquo;<a href="https://www.williamlong.org/archives/2058.html" target="_blank" rel="noopener noreferrer">Crack Google New https ideas for Gmail</a>
 &rdquo; for details.</p>
 <p>If an SSL hijack occurs, it is very difficult to detect. When we access foreign websites via HTTPS, we must check every time whether the certificate was issued by a domestic certificate authority. If it was issued by a domestic certificate authority, then an SSL hijack has very likely occurred, and we must immediately stop further access.</p>
-<p>To address SSL hijacking, we can disable certificates from domestic certificate authorities such as CNNIC in the browser (for example, &ldquo;<a href="http://www.spookzang.net/article/1241" target="_blank" rel="noopener noreferrer">CNNIC，我不信任你</a>
+<p>To address SSL hijacking, we can disable certificates from domestic certificate authorities such as CNNIC in the browser (for example, &ldquo;<a href="http://www.spookzang.net/article/1241" target="_blank" rel="noopener noreferrer">CNNIC, I don&rsquo;t trust you</a>
 &rdquo;). However, this cannot completely solve the problem; if one day an obscure domestic certificate authority participates in an SSL hijack, it would be very difficult to detect. Ultimately, we still need to rely on encrypted proxies or VPNs.</p>
-<p><strong>9、HTTP会话劫持</strong></p>
-<p>HTTP session hijacking modifies normal HTTP response results, and can inject advertisements or even viruses and Trojans into them. When HTTP session hijacking injects advertisements during ordinary browsing, users are very likely to assume they are the website&rsquo;s own advertisements. Since the HTTP protocol transmits in plaintext, HTTP session hijacking can be accomplished.Moonlight Blog also has detailed introductions to HTTP session hijacking in &ldquo;<a href="https://www.williamlong.org/archives/335.html" target="_blank" rel="noopener noreferrer">电信级的网络弹出广告</a>
-&rdquo;, &ldquo;<a href="https://www.williamlong.org/archives/369.html" target="_blank" rel="noopener noreferrer">获取了电信恶意弹出广告的罪证</a>
-&rdquo; and &ldquo;<a href="https://www.williamlong.org/archives/439.html" target="_blank" rel="noopener noreferrer">谁控制了我们的浏览器？</a>
+<p><strong>9. HTTP session hijacking</strong></p>
+<p>HTTP session hijacking modifies normal HTTP response results, and can inject advertisements or even viruses and Trojans into them. When HTTP session hijacking injects advertisements during ordinary browsing, users are very likely to assume they are the website&rsquo;s own advertisements. Since the HTTP protocol transmits in plaintext, HTTP session hijacking can be accomplished. Moonlight Blog also has detailed introductions to HTTP session hijacking in &ldquo;<a href="https://www.williamlong.org/archives/335.html" target="_blank" rel="noopener noreferrer">Telecom-level network pop-up ads</a>
+&rdquo;, &ldquo;<a href="https://www.williamlong.org/archives/369.html" target="_blank" rel="noopener noreferrer">Obtained evidence of malicious telecom pop-up ads</a>
+&rdquo; and &ldquo;<a href="https://www.williamlong.org/archives/439.html" target="_blank" rel="noopener noreferrer">Who controlled our browser?</a>
 &rdquo;. HTTP session hijacking is usually carried out by ISPs in order to push advertisements, but it cannot be ruled out that this method will be exploited by the system in the future.</p>
-<p>To solve HTTP session hijacking, Moonlight Blog also provides a solution idea——&quot;<a href="https://www.williamlong.org/archives/604.html" target="_blank" rel="noopener noreferrer">解除ADSL弹出广告的方法</a>
-&rdquo;. Using browser plug-ins to block advertisements can solve part of the problem, but it cannot completely solve the problem. If HTTP session hijacking is to be solved by technical means, one way is to use encrypted proxies and VPNs to access all websites, including domestic ones, but this cannot completely solve the problem either. If the HTTP session hijacking is set up on a router near the server, this method cannot solve it either; another way is to target different HTTP session hijackings and hijack them back by flashing router firmware (dd-wrt and tomato router firmware support customization, and may be able to hijack the HTTP session back to the original data), or to target different HTTP session hijackings and use different local application-layer proxy servers for advertisement filtering.</p>
+<p>To solve HTTP session hijacking, Moonlight Blog also provides a solution idea——&quot;<a href="https://www.williamlong.org/archives/604.html" target="_blank" rel="noopener noreferrer">Method to unblock ADSL pop-up advertisements</a>
+&quot;. Using browser plug-ins to block advertisements can solve part of the problem, but it cannot completely solve the problem. If HTTP session hijacking is to be solved by technical means, one way is to use encrypted proxies and VPNs to access all websites, including domestic ones, but this cannot completely solve the problem either. If the HTTP session hijacking is set up on a router near the server, this method cannot solve it either; another way is to target different HTTP session hijackings and hijack them back by flashing router firmware (dd-wrt and tomato router firmware support customization, and may be able to hijack the HTTP session back to the original data), or to target different HTTP session hijackings and use different local application-layer proxy servers for advertisement filtering.</p>
 <p>Now that the common man-made network faults in China have all been introduced, can all the students distinguish different faults and solve them?</p>
 <p>Source: reader submission.Author Twitter: @davidsky2012, Author Google Reader:<code>https://www.google.com/reader/shared/lehui99</code></p>
 
@@ -289,11 +289,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

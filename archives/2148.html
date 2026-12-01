@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Google previously 发布过Google Sync online mobile sync工具. This service can synchronize mobile phone content with Google servers, and supports synchronizing …">
+  <meta name="description" content="Google previously publishedGoogle Sync online mobile synctool. This service can synchronize mobile phone content with Google servers, and supports …">
   <meta name="author" content="William Long">
   <title>Nokia S60 phone syncs with Google Calendar | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2148.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Nokia S60 phone syncs with Google Calendar | Moonlight Blog">
-  <meta property="og:description" content="Google previously 发布过Google Sync online mobile sync工具. This service can synchronize mobile phone content with Google servers, and supports synchronizing …">
+  <meta property="og:description" content="Google previously publishedGoogle Sync online mobile synctool. This service can synchronize mobile phone content with Google servers, and supports …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2148.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,34 +88,34 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Google previously <a href="https://www.williamlong.org/archives/1689.html" target="_blank" rel="noopener noreferrer">发布过</a>
-Google Sync online mobile sync<a href="http://www.google.com/mobile/sync/" target="_blank" rel="noopener noreferrer">工具</a>
+  <div class="post-content"><p>Google previously <a href="https://www.williamlong.org/archives/1689.html" target="_blank" rel="noopener noreferrer">published</a>
+Google Sync online mobile sync<a href="http://www.google.com/mobile/sync/" target="_blank" rel="noopener noreferrer">tool</a>
 . This service can synchronize mobile phone content with Google servers, and supports synchronizing email, contacts, calendars, and other data.</p>
-<p>I previously wrote <a href="https://www.williamlong.org/archives/1690.html" target="_blank" rel="noopener noreferrer">一篇文章</a>
+<p>I previously wrote <a href="https://www.williamlong.org/archives/1690.html" target="_blank" rel="noopener noreferrer">an article</a>
 a detailed introduction to the method for S60 phones that support the SyncML protocol to use this tool to synchronize contacts online. However, at present SyncML only supports contact synchronization and does not yet support Google Calendar synchronization. Today I will introduce the method for S60 phones to use Google Sync to synchronize Google Calendar to the phone.</p>
-<p>Calendar synchronization uses the ActiveSync protocol. Users need to download a piece of software developed by Nokia called Mail for Exchange. This software can be downloaded for free from Nokia&rsquo;s English website or found on the installation CD, and it is also available in the Nokia phone store <a href="http://store.ovi.com/content/5919" target="_blank" rel="noopener noreferrer">免费提供</a>
+<p>Calendar synchronization uses the ActiveSync protocol. Users need to download a piece of software developed by Nokia called Mail for Exchange. This software can be downloaded for free from Nokia&rsquo;s English website or found on the installation CD, and it is also available in the Nokia phone store <a href="http://store.ovi.com/content/5919" target="_blank" rel="noopener noreferrer">Freely Available</a>
 . After the download and installation are complete, you can use the Microsoft Exchange ActiveSync communication protocol to synchronize calendars with Google servers.</p>
 <p>Open Mail For Exchange, and it will prompt you to create a profile. Choose to create one.</p>
-<p><img src="https://static.williamlong.org/upload/2148_1.jpg" alt="诺基亚S60手机同步Google日历" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2148_1.jpg" alt="Nokia S60 mobile phone synchronizes Google calendar" loading="lazy">
 </p>
 <p>Configure &ldquo;Connection&quot;Settings: The Exchange server is m.google.com, select &ldquo;Yes&rdquo; for secure connection, and either &ldquo;CMNET&rdquo; or &ldquo;CMWAP&rdquo; for the access point</p>
-<p><img src="https://static.williamlong.org/upload/2148_2.jpg" alt="诺基亚S60手机同步Google日历" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2148_2.jpg" alt="Nokia S60 mobile phone synchronizes Google calendar" loading="lazy">
 </p>
 <p>Configure the &ldquo;Certificate&rdquo; settings: Username: your Gmail email address, Password: your Gmail password, Domain: m.google.com</p>
-<p><img src="https://static.williamlong.org/upload/2148_3.jpg" alt="诺基亚S60手机同步Google日历" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2148_3.jpg" alt="Nokia S60 mobile phone synchronizes Google calendar" loading="lazy">
 </p>
 <p>Configure &ldquo;Sync Schedule&rdquo;: set both peak and off-peak schedule synchronization to Manual, and for conflicts: Server wins</p>
-<p><img src="https://static.williamlong.org/upload/2148_4.jpg" alt="诺基亚S60手机同步Google日历" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2148_4.jpg" alt="Nokia S60 mobile phone synchronizes Google calendar" loading="lazy">
 </p>
 <p>Configure &ldquo;Calendar&rdquo;: Sync Calendar: Yes, Sync Calendar Back: you can set 2 weeks, 1 month, or 1 year; Initial Sync: if you want to keep the calendar content on your phone, be sure to select &ldquo;Keep phone items&rdquo;</p>
-<p><img src="https://static.williamlong.org/upload/2148_5.jpg" alt="诺基亚S60手机同步Google日历" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2148_5.jpg" alt="Nokia S60 mobile phone synchronizes Google calendar" loading="lazy">
 </p>
 <p>Other settings: choose not to sync tasks; for contacts, you can choose to sync or not, but do not use both the ActiveSync protocol and the SyncML protocol to sync contacts at the same time; for email, usually choose not to sync, unless you want to download your Gmail messages to your phone.</p>
 <p>Finally, tap &ldquo;Select&rdquo; - &ldquo;Sync&rdquo; to sync the data on Google Calendar to your Nokia S60 phone.</p>
-<p><img src="https://static.williamlong.org/upload/2148_6.jpg" alt="诺基亚S60手机同步Google日历" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2148_6.jpg" alt="Nokia S60 mobile phone synchronizes Google calendar" loading="lazy">
 </p>
 <p>If the sync is successful, the content and time of the last sync will be displayed.</p>
-<p><img src="https://static.williamlong.org/upload/2148_7.jpg" alt="诺基亚S60手机同步Google日历" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2148_7.jpg" alt="Nokia S60 mobile phone synchronizes Google calendar" loading="lazy">
 </p>
 <p>Usually we can enter our daily schedule in Google Calendar and then sync it to the phone via Google Sync, so that we can plan and remind ourselves of our daily itinerary through the phone. As work progresses, there are many tasks to handle every day. By using Google and the phone calendar, we can have a clear schedule and reasonable planning.</p>
 
@@ -168,11 +168,13 @@ a detailed introduction to the method for S60 phones that support the SyncML pro
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

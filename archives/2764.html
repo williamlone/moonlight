@@ -93,7 +93,7 @@
 <p>So, every magical workaround technique corresponds to a lousy existing service.</p>
 <p>If we had choices, if all the current services were reasonable, legitimate, and normal, no one would be bored enough to go through all this trouble.</p>
 <p>Enough idle talk—let&rsquo;s begin the formal technical discussion:)</p>
-<p><img src="https://static.williamlong.org/upload/2764_1.jpg" alt="内网用户轻松穿越外网" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2764_1.jpg" alt="Intranet users can easily traverse the external network" loading="lazy">
 </p>
 <p>First, here&rsquo;s an overview of the steps—this is the entire configuration process you will complete under the guidance of this article:</p>
 <ol>
@@ -120,7 +120,7 @@
 </li>
 </ol>
 <p>Below is the detailed procedure. Follow it step by step and you will surely succeed. Good luck!</p>
-<p><strong>一、IPv6篇</strong></p>
+<p><strong>1. IPv6</strong></p>
 <p>1.1 Preparations:</p>
 <ol>
 <li>Disable the third-party firewall on the local connection</li>
@@ -147,18 +147,18 @@
 <p>netsh interface IPv6&gt;isatap</p>
 <p>netsh interface IPv6 isatap&gt;set router 202.115.255.242</p>
 <p>(Note: Users outside the campus network can actually also use tunnel applications for IPv6 services, for example by setting the tunnel address of Shanghai Jiao Tong University: isatap.sjtu.edu.cn, but the speed will not be very ideal—watching IPTV will usually be quite laggy.So for public network users, you might as well refer directly to the GAE section below for proxying—Google, after all, covers both IPv4 and IPv6.</p>
-<p>Once completed, you can open <a href="http://www.6rank.edu.cn/" target="_blank" rel="noopener noreferrer">http://www.6rank.edu.cn/</a>
-网站进行验证，看能否登录，若可，则表示你的IPv6大功告成。（也可通过在命令行中输入“ipconfig”查看本机IP地址中有无形如“2001：******”的地址段，这个地址就是你的IPv6地址，若有，即表示配置成功）</p>
+<p>Once completed, you can open <a href="http://www.6rank.edu.cn/%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8C%E9%AA%8C%E8%AF%81" target="_blank" rel="noopener noreferrer">http://www.6rank.edu.cn/%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8C%E9%AA%8C%E8%AF%81</a>
+，%E7%9C%8B%E8%83%BD%E5%90%A6%E7%99%BB%E5%BD%95，%E8%8B%A5%E5%8F%AF，%E5%88%99%E8%A1%A8%E7%A4%BA%E4%BD%A0%E7%9A%84IPv6%E5%A4%A7%E5%8A%9F%E5%91%8A%E6%88%90。（%E4%B9%9F%E5%8F%AF%E9%80%9A%E8%BF%87%E5%9C%A8%E5%91%BD%E4%BB%A4%E8%A1%8C%E4%B8%AD%E8%BE%93%E5%85%A5“ipconfig”%E6%9F%A5%E7%9C%8B%E6%9C%AC%E6%9C%BAIP%E5%9C%B0%E5%9D%80%E4%B8%AD%E6%9C%89%E6%97%A0%E5%BD%A2%E5%A6%82“2001：******”%E7%9A%84%E5%9C%B0%E5%9D%80%E6%AE%B5，%E8%BF%99%E4%B8%AA%E5%9C%B0%E5%9D%80%E5%B0%B1%E6%98%AF%E4%BD%A0%E7%9A%84IPv6%E5%9C%B0%E5%9D%80，%E8%8B%A5%E6%9C%89，%E5%8D%B3%E8%A1%A8%E7%A4%BA%E9%85%8D%E7%BD%AE%E6%88%90%E5%8A%9F）</p>
 <p>1.4 Changing the HOSTS file</p>
 <p>Editing hosts is the most rudimentary way to bypass the Great Firewall, but in an IPv6 environment its effect is surprisingly good~</p>
 <p>Open the hosts file under the path &ldquo;C:\WINDOWS\system32\drivers\etc&quot; (you can open it with Notepad);</p>
 <p>At the end, add a directory of numerous IPv6 website addresses led by Google (portal—the latest collection of Google IPv6 hosts addresses: <a href="https://docs.google.com/View" target="_blank" rel="noopener noreferrer">https://docs.google.com/View</a>
-？id=dfkdmxnt_61d9ck9ffq，你会发现Google的IPv6地址数量很可观，多多益善啊！都复制进hosts里吧，这些可都是捷径啊~）</p>
+？id=dfkdmxnt_61d9ck9ffq，%E4%BD%A0%E4%BC%9A%E5%8F%91%E7%8E%B0Google%E7%9A%84IPv6%E5%9C%B0%E5%9D%80%E6%95%B0%E9%87%8F%E5%BE%88%E5%8F%AF%E8%A7%82，%E5%A4%9A%E5%A4%9A%E7%9B%8A%E5%96%84%E5%95%8A！%E9%83%BD%E5%A4%8D%E5%88%B6%E8%BF%9Bhosts%E9%87%8C%E5%90%A7，%E8%BF%99%E4%BA%9B%E5%8F%AF%E9%83%BD%E6%98%AF%E6%8D%B7%E5%BE%84%E5%95%8A~）</p>
 <p>Save and exit.</p>
 <p>Now open Google again in your browser and see—can you get on? It won&rsquo;t even redirect to Google HK, and you can actually view web snapshots too! Happy? Not so fast—try entering youtube.com, and oh my god, U2B, absent for so many years, is back!Pretty awesome, huh? Hehe~</p>
 <p>Alright, let&rsquo;s take a break and crack open a beer to toast the mighty IPv6~</p>
 <p>Next, it&rsquo;s time for the second protagonist——GAE——to take the stage. With Google&rsquo;s engine powering it, IPv6 is like a tiger with wings!</p>
-<p><strong>二、GAE篇——暨GAppProxy代理详解</strong></p>
+<p><strong>II. GAE Chapter——Detailed explanation of GAppProxy agent</strong></p>
 <p>The IPv6 technique introduced earlier can only achieve the goal of accessing part of the external network, but the online world is vast, with countless websites out there——how could a tiny hosts file possibly hold them all?</p>
 <p>Moreover, the so-called hosts-based wall-crossing is quite unreliable.</p>
 <p>The Jingdezhen LAN always throws up all sorts of unexpected problems. As the saying goes, &ldquo;the devil is always one foot taller than the Tao&rdquo;——trying to scale the GFW&rsquo;s high wall with a foolproof method is simply impossible~</p>
@@ -178,7 +178,7 @@
 <ol>
 <li>
 <p>Open &ldquo;<a href="http://appengine.google.com/%22" target="_blank" rel="noopener noreferrer">http://appengine.google.com/"</a>
-，输入你的Google账户、密码，登录；</p>
+, enter your Google account and password, and log in;</p>
 </li>
 <li>
 <p>Click “Create an Application”;</p>
@@ -240,13 +240,13 @@
 </li>
 </ol>
 <p>Add fetch_server = <a href="http://xxxxxx.appspot.com/fetch.py" target="_blank" rel="noopener noreferrer">http://xxxxxx.appspot.com/fetch.py</a>
-，这里的xxxxxx即为前面你申请的Application Identifer at the end of the last line (note that there is no &ldquo;“#”&rdquo; at the beginning of the line), then save and exit;</p>
+，%E8%BF%99%E9%87%8C%E7%9A%84xxxxxx%E5%8D%B3%E4%B8%BA%E5%89%8D%E9%9D%A2%E4%BD%A0%E7%94%B3%E8%AF%B7%E7%9A%84Application Identifer at the end of the last line (note that there is no &ldquo;&rdquo;#&rdquo;&quot; at the beginning of the line), then save and exit;</p>
 <ol start="3">
 <li>Click proxy.exe to start the proxy!</li>
 </ol>
 <p>If you are already logged into the public network at this point, the following screen will appear: after Direct Fetch it will say Yes, indicating that you have established a direct connection to the Google server.</p>
 <p>Now set the following proxy in your browser: “127.0.0.1:8000”, and you can easily get over the wall and browse freely~ And now take a look at your IP geolocation (portal: <a href="http://www.geoiptool.com/" target="_blank" rel="noopener noreferrer">http://www.geoiptool.com/</a>
-），居然是美国加州山景城的IP，神奇吧~</p>
+），%E5%B1%85%E7%84%B6%E6%98%AF%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%B7%9E%E5%B1%B1%E6%99%AF%E5%9F%8E%E7%9A%84IP，%E7%A5%9E%E5%A5%87%E5%90%A7~</p>
 <p>Of course, our ultimate goal is to browse freely even without logging into the public network. As a quasi-Geek, this half-free state is unacceptable.</p>
 <p>Next, in the final section, we proudly present the killer weapon for direct access from the intranet to the public network. So buck up, everyone~</p>
 <p>2.5 Configuring the HOSTS address mapping for APPSPOT</p>
@@ -281,25 +281,25 @@
 <p>Congratulation!</p>
 <p>At this point, relying on IPv6 + GAppProxy technology, the task of traversing from the internal network to the external network is successfully accomplished!</p>
 <p>Enjoy it: )</p>
-<p><strong>三、GAE番外篇——比GAppProxy更强大的WALLPROXY代理</strong></p>
+<p><strong>3. GAE extra chapter - WALLPROXY proxy more powerful than GAppProxy</strong></p>
 <p>The method introduced in the third post is based on the GAppProxy proxy service and is a complete solution. However, GAppProxy has a very inconvenient aspect: its support for https is very poor. For example, the encrypted account pages of Facebook and Twitter cannot be displayed properly. Also, for many SSL connections, a certificate invalid warning pops up every time the browser is opened. Since I often use Google&rsquo;s SSL search in daily use, I have to deal with that warning page every time I open a new page, and after using it for a while it becomes unpleasant.</p>
 <p>Regarding this issue, the Groups of the GAppProxy project have also discussed it for a long time, but the solutions are either too cumbersome or incomplete. After all, this is only a non-commercial project, and the developers maintain it out of interest and hobby, so you cannot ask for too much.</p>
-<p>Later, on Twitter, I偶然 saw a netizen mention another GAE-based proxy service——WallProxy is said to support https well, and can even import a root certificate to solve the SSL problem once and for all.</p>
+<p>Later, on Twitter, I accidentally saw a netizen mention another GAE-based proxy service—WallProxy is said to support https well, and can even import a root certificate to solve the SSL problem once and for all.</p>
 <p>My eyes lit up at once, and I hurried to search for pages related to WallProxy. Soon I found &ldquo;Using Google App Engine + WallProxy to watch YouTube and play Twitese&rdquo; on the Budiao Blog (portal: <a href="http://www.budiao.biz/google-app-engineWallProxy.html" target="_blank" rel="noopener noreferrer">http://www.budiao.biz/google-app-engineWallProxy.html</a>
-），然后按照博主的方案一路操作下来，挂上代理一试——加密网站可以正常访问了~然后又试了下WallProxy独有的多app共存实现负载均衡技术，感觉也很不错，这下我申请的多个GAE-app地址都能派上用场，也不用担心每天1G的流量限制了。</p>
+），%E7%84%B6%E5%90%8E%E6%8C%89%E7%85%A7%E5%8D%9A%E4%B8%BB%E7%9A%84%E6%96%B9%E6%A1%88%E4%B8%80%E8%B7%AF%E6%93%8D%E4%BD%9C%E4%B8%8B%E6%9D%A5，%E6%8C%82%E4%B8%8A%E4%BB%A3%E7%90%86%E4%B8%80%E8%AF%95——%E5%8A%A0%E5%AF%86%E7%BD%91%E7%AB%99%E5%8F%AF%E4%BB%A5%E6%AD%A3%E5%B8%B8%E8%AE%BF%E9%97%AE%E4%BA%86~%E7%84%B6%E5%90%8E%E5%8F%88%E8%AF%95%E4%BA%86%E4%B8%8BWallProxy%E7%8B%AC%E6%9C%89%E7%9A%84%E5%A4%9Aapp%E5%85%B1%E5%AD%98%E5%AE%9E%E7%8E%B0%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E6%8A%80%E6%9C%AF，%E6%84%9F%E8%A7%89%E4%B9%9F%E5%BE%88%E4%B8%8D%E9%94%99，%E8%BF%99%E4%B8%8B%E6%88%91%E7%94%B3%E8%AF%B7%E7%9A%84%E5%A4%9A%E4%B8%AAGAE-app%E5%9C%B0%E5%9D%80%E9%83%BD%E8%83%BD%E6%B4%BE%E4%B8%8A%E7%94%A8%E5%9C%BA，%E4%B9%9F%E4%B8%8D%E7%94%A8%E6%8B%85%E5%BF%83%E6%AF%8F%E5%A4%A91G%E7%9A%84%E6%B5%81%E9%87%8F%E9%99%90%E5%88%B6%E4%BA%86。</p>
 <p>Although the previous article has already provided a complete guide to traversing the external network from an internal network, given WallProxy&rsquo;s improvements to encrypted services and its flexible configuration, I still decided to add a GAE side story and highly recommend WallProxy to everyone.</p>
 <p>However, let me explain first that WallProxy&rsquo;s setup steps are rather cumbersome compared with GAppProxy, and you also need to preinstall the Python environment. If you really cannot be bothered to put in the effort and do not have high requirements for SSL applications, then using the GAppProxy proxy is sufficient.</p>
 <p>Alright, that concludes the background introduction to WallProxy. Now follow me as we get this rare and invaluable Internet tool under control~</p>
 <p>3.1 Have at least one GAE application address (same method as 2.1~2.2)</p>
 <p>3.2 Install Python</p>
 <p>Version 2.5 or above and below 3.0 is required. It is recommended to download the archive provided by the blogger Budiao (portal: <a href="http://dl.dbank.com/c003f1c64w" target="_blank" rel="noopener noreferrer">http://dl.dbank.com/c003f1c64w</a>
-），这个压缩包已经包含了下文将要用到的所有工具，挺方便。</p>
+），%E8%BF%99%E4%B8%AA%E5%8E%8B%E7%BC%A9%E5%8C%85%E5%B7%B2%E7%BB%8F%E5%8C%85%E5%90%AB%E4%BA%86%E4%B8%8B%E6%96%87%E5%B0%86%E8%A6%81%E7%94%A8%E5%88%B0%E7%9A%84%E6%89%80%E6%9C%89%E5%B7%A5%E5%85%B7，%E6%8C%BA%E6%96%B9%E4%BE%BF。</p>
 <p>3.3 Install the GAE SDK</p>
 <p>The SDK can be downloaded from the official GAE page (portal: <a href="http://code.google.com/intl/zh-CN/appengine/downloads.html" target="_blank" rel="noopener noreferrer">http://code.google.com/intl/zh-CN/appengine/downloads.html</a>
-）或者用3.2节给出的压缩包。</p>
+）%E6%88%96%E8%80%85%E7%94%A83.2%E8%8A%82%E7%BB%99%E5%87%BA%E7%9A%84%E5%8E%8B%E7%BC%A9%E5%8C%85。</p>
 <p>This SDK package is not mandatory, but since the SDK is very convenient for managing upload services—far more intuitive than the command line—installing it is recommended. Moreover, if you use other GAE services in the future (such as building your own blog or hosting your own Twitter API), you will find it useful as well.</p>
 <p>If you really don&rsquo;t want to install anything on your computer, you can use a third-party upload tool SDUpload (portal: <a href="http://code.google.com/p/sdapp/downloads/detail" target="_blank" rel="noopener noreferrer">http://code.google.com/p/sdapp/downloads/detail</a>
-？name=SDUpload%200.1.rar&amp;can=2&amp;q=），不过对不熟悉命令行操作的人来说用起来稍显不便，这里不再赘述。</p>
+？name=SDUpload%200.1.rar&amp;can=2&amp;q=），%E4%B8%8D%E8%BF%87%E5%AF%B9%E4%B8%8D%E7%86%9F%E6%82%89%E5%91%BD%E4%BB%A4%E8%A1%8C%E6%93%8D%E4%BD%9C%E7%9A%84%E4%BA%BA%E6%9D%A5%E8%AF%B4%E7%94%A8%E8%B5%B7%E6%9D%A5%E7%A8%8D%E6%98%BE%E4%B8%8D%E4%BE%BF，%E8%BF%99%E9%87%8C%E4%B8%8D%E5%86%8D%E8%B5%98%E8%BF%B0。</p>
 <p>The following still uses SDK operations as an example.</p>
 <p>3.4 Setting up the SDK</p>
 <ol>
@@ -320,7 +320,7 @@
 <ol>
 <li>
 <p>Go to the WallProxy download page and download the WallProxy toolkit (V0.3.7_for_windows download link: <a href="http://code.google.com/p/wallproxy/downloads/detail" target="_blank" rel="noopener noreferrer">http://code.google.com/p/wallproxy/downloads/detail</a>
-？name=wallproxy-win.7z&amp;can=2&amp;q=），或者使用3.2节给出的压缩包；</p>
+？name=wallproxy-win.7z&amp;can=2&amp;q=），%E6%88%96%E8%80%85%E4%BD%BF%E7%94%A83.2%E8%8A%82%E7%BB%99%E5%87%BA%E7%9A%84%E5%8E%8B%E7%BC%A9%E5%8C%85；</p>
 </li>
 <li>
 <p>After extracting, you get three folders: gae_server, php_server, local;</p>
@@ -357,7 +357,7 @@
 </li>
 </ol>
 <p>In the window that opens, change the &rsquo; in the line immediately following GAE_PROXYReplace the address after url&rsquo; with your own GAE application address, in the format &lsquo;<a href="http://XXXXXX.appspot.com/fetch.php%27" target="_blank" rel="noopener noreferrer">http://XXXXXX.appspot.com/fetch.php'</a>
-（注意是php），确定退出；</p>
+（%E6%B3%A8%E6%84%8F%E6%98%AFphp），%E7%A1%AE%E5%AE%9A%E9%80%80%E5%87%BA；</p>
 <ol start="3">
 <li>
 <p>Click the “Start” button. If everything has been done correctly, the proxy will begin working;</p>
@@ -386,7 +386,7 @@
 <p>Why not let two proxy services coexist~</p>
 <p>Is that possible?</p>
 <p>Yes, it is~ Even if you only have one GAE-app on hand, you can run two proxies at the same time!</p>
-<p>Take the GAE-app named uestcproxy that I applied for earlier as an example; now there is alreadyhttp://uestcproxy.appspot.com/fetch.py配置为我的GAppProxy代理服务器，如果我再用SDK的把uestcproxy配置为WallProxy的代理服务器的话，很显然GAppProxy就不能用了。</p>
+<p>Take the GAE-app named uestcproxy that I applied for earlier as an example; now there is alreadyhttp://uestcproxy.appspot.com/fetch.py%E9%85%8D%E7%BD%AE%E4%B8%BA%E6%88%91%E7%9A%84GAppProxy%E4%BB%A3%E7%90%86%E6%9C%8D%E5%8A%A1%E5%99%A8，%E5%A6%82%E6%9E%9C%E6%88%91%E5%86%8D%E7%94%A8SDK%E7%9A%84%E6%8A%8Auestcproxy%E9%85%8D%E7%BD%AE%E4%B8%BAWallProxy%E7%9A%84%E4%BB%A3%E7%90%86%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84%E8%AF%9D，%E5%BE%88%E6%98%BE%E7%84%B6GAppProxy%E5%B0%B1%E4%B8%8D%E8%83%BD%E7%94%A8%E4%BA%86。</p>
 <p>The solution is that each GAE-app service can actually have multiple versions, and different versions correspond to different addresses. Then let the GAppProxy and WallProxy clients proxy different addresses, and there will be no conflict.</p>
 <p>The specific steps are as follows:</p>
 <ol>
@@ -401,19 +401,20 @@
 <p><a href="http://2.latest.uestcproxy.appspot.com" target="_blank" rel="noopener noreferrer">http://2.latest.uestcproxy.appspot.com</a>
 </p>
 <p>correspond to two different versions.</p>
-<p>If you enterhttp://uestcproxy.appspot.com/fetch.php，回车后将显示错误；</p>
-<p>And if you switch tohttp://2.latest.uestcproxy.appspot.com/fetch.php，就可以顺利跳转到那个Twitter页面了~</p>
+<p>If you enterhttp://uestcproxy.appspot.com/fetch.php，%E5%9B%9E%E8%BD%A6%E5%90%8E%E5%B0%86%E6%98%BE%E7%A4%BA%E9%94%99%E8%AF%AF；</p>
+<p>And if you switch tohttp://2.latest.uestcproxy.appspot.com/fetch.php，%E5%B0%B1%E5%8F%AF%E4%BB%A5%E9%A1%BA%E5%88%A9%E8%B7%B3%E8%BD%AC%E5%88%B0%E9%82%A3%E4%B8%AATwitter%E9%A1%B5%E9%9D%A2%E4%BA%86~</p>
 <ol start="3">
 <li>
-<p>Now, change the url in WallProxy&rsquo;s settings page tohttp://2.latest.uestcproxy.appspot.com/fetch.php，就可以顺利使用WallProxy代理上网了~</p>
+<p>Now, change the url in WallProxy&rsquo;s settings page tohttp://2.latest.uestcproxy.appspot.com/fetch.php，%E5%B0%B1%E5%8F%AF%E4%BB%A5%E9%A1%BA%E5%88%A9%E4%BD%BF%E7%94%A8WallProxy%E4%BB%A3%E7%90%86%E4%B8%8A%E7%BD%91%E4%BA%86~</p>
 </li>
 <li>
 <p>For the GAppProxy side, no changes are needed.</p>
 </li>
 </ol>
-<p>This is because, althoughhttp://1.latest.uestcproxy.appspot.com为版本1的地址，但它同时也是默认版本，而默认地址的格式是不变的。</p>
+<p>This is because, although <a href="http://1.latest.uestcproxy.appspot.com" target="_blank" rel="noopener noreferrer">http://1.latest.uestcproxy.appspot.com</a>
+%E4%B8%BA%E7%89%88%E6%9C%AC1%E7%9A%84%E5%9C%B0%E5%9D%80，%E4%BD%86%E5%AE%83%E5%90%8C%E6%97%B6%E4%B9%9F%E6%98%AF%E9%BB%98%E8%AE%A4%E7%89%88%E6%9C%AC，%E8%80%8C%E9%BB%98%E8%AE%A4%E5%9C%B0%E5%9D%80%E7%9A%84%E6%A0%BC%E5%BC%8F%E6%98%AF%E4%B8%8D%E5%8F%98%E7%9A%84。</p>
 <p>Now, the two proxies coexist and share!You can use one proxy to watch YouTube and another to access Twitter—how delightful!</p>
-<p><strong>后记</strong></p>
+<p><strong>postscript</strong></p>
 <p>I wrote this article because one day while wandering around the school BBS, I came to the IPv6 section and saw a large number of astonishing articles about IPv6 applications. The most exciting of these was accessing almost all Google services by modifying the hosts file. For me, a heavy Google user, IPv6 was simply a gospel.</p>
 <p>Later, something very unpleasant happened that made me thoroughly disappointed with China Telecom&rsquo;s service. I thought, the internet fees we pay are not cheap, yet we get such poor service. The reason is none other than its unshakable monopoly position—how infuriating this is.</p>
 <p>As someone studying science and engineering, I can only look for countermeasures technically.</p>
@@ -429,7 +430,7 @@
 <p>The most practical benefit of using this kind of proxy service built on the GAE platform to get online is: zero Internet expenses——isn&rsquo;t there any classmate who wants to buy me a drink?</p>
 <p>But what gratifies me most is not saving on Internet fees, but that I completed a breakthrough of existing constraints under completely reasonable and legal circumstances.</p>
 <p>Within this lifeless giant LAN, I found a sliver of freedom for myself through a rather mild and unassuming approach——that is the greatest reward.</p>
-<p>Source: Reader and Non-submission, <a href="https://docs.google.com/document/d/1wJuPnPFhw7BOU6JwkozchB71vjbw9KwwcgIOYj6kl7k/edit?hl=zh_CN&amp;pli=1" target="_blank" rel="noopener noreferrer">原文链接</a>
+<p>Source: Reader and Non-submission, <a href="https://docs.google.com/document/d/1wJuPnPFhw7BOU6JwkozchB71vjbw9KwwcgIOYj6kl7k/edit?hl=zh_CN&amp;pli=1" target="_blank" rel="noopener noreferrer">original link</a>
 .</p>
 
   </div>
@@ -481,11 +482,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Since Tencent announced on the evening of November 3 that 宣布its QQ service was incompatible with the 360 series of software, Tencent&rsquo;s QQ Zone began …">
+  <meta name="description" content="Since Tencent announced on the evening of November 3 that announceits QQ service was incompatible with the 360 series of software, Tencent&rsquo;s QQ Zone …">
   <meta name="author" content="William Long">
   <title>360 Browser Auto-Update Disguise | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2390.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="360 Browser Auto-Update Disguise | Moonlight Blog">
-  <meta property="og:description" content="Since Tencent announced on the evening of November 3 that 宣布its QQ service was incompatible with the 360 series of software, Tencent&rsquo;s QQ Zone began …">
+  <meta property="og:description" content="Since Tencent announced on the evening of November 3 that announceits QQ service was incompatible with the 360 series of software, Tencent&rsquo;s QQ Zone …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2390.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,32 +88,32 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Since Tencent announced on the evening of November 3 that <a href="https://www.williamlong.org/archives/2388.html" target="_blank" rel="noopener noreferrer">宣布</a>
- its QQ service was incompatible with the 360 series of software, Tencent&rsquo;s QQ Zone began comprehensively banning access from the 360 browser, and most users using the 360 browser had no choice but to face this &ldquo;<a href="https://www.williamlong.org/weibo/archives/592.html" target="_blank" rel="noopener noreferrer">非常难的决定</a>
+  <div class="post-content"><p>Since Tencent announced on the evening of November 3 that <a href="https://www.williamlong.org/archives/2388.html" target="_blank" rel="noopener noreferrer">announce</a>
+ its QQ service was incompatible with the 360 series of software, Tencent&rsquo;s QQ Zone began comprehensively banning access from the 360 browser, and most users using the 360 browser had no choice but to face this &ldquo;<a href="https://www.williamlong.org/weibo/archives/592.html" target="_blank" rel="noopener noreferrer">A very difficult decision</a>
 .&rdquo;</p>
-<p><strong>360浏览器使用率剧变</strong></p>
+<p><strong>360 browser usage rate has changed dramatically</strong></p>
 <p>From the website traffic statistics analysis that many webmasters have been conducting, it can be seen that QQ Zone&rsquo;s blocking of the 360 browser has already begun to show results. Statistics from Moonlight Blog show that on the 4th, users accessing with the 360 browser were only half of those on the 3rd, and webmasters of other websites have also found that the average share of users using the 360 browser dropped significantly after the 3rd.</p>
 <p>Here is a data curve from Baidu Statistics regarding browser visit volume for a certain website. From this table, it can be seen that before November 3, the ranking of users&rsquo; browsers was: IE6 (38%), 360 browser (20%), IE7 (13%), IE8 (9%). After November 3, however, the visit volume of 360SE suddenly dropped sharply, while Microsoft&rsquo;s IE6, IE7, and IE8 browsers all rose significantly. According to CNZZ statistics, the visit volume of the 360 browser also showed an obvious decline, dropping from 20% to about 6%, while Microsoft IE browsers as a whole showed an upward trend.</p>
-<p><a href="https://static.williamlong.org/upload/2390_2.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2390_1.jpg" alt="360浏览器使用率剧变" loading="lazy">
+<p><a href="https://static.williamlong.org/upload/2390_2.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2390_1.jpg" alt="360 browser usage rate has changed dramatically" loading="lazy">
 </a>
 </p>
-<p><strong>变化原因：伪装访问QQ空间</strong></p>
+<p><strong>Reason for change: Disguised access to QQ space</strong></p>
 <p>As we know, ever since Tencent took mandatory measures to block 360 browser users from accessing QQ Zone, those using the 360 browser have been unable to visit QQ Zone, instead encountering the &ldquo;Statement on the Incompatibility Between Tencent&rsquo;s Software Services and 360 Software.&rdquo;</p>
 <p>Because QQ Zone identifies browsers by their User-Agent, and a User-Agent is, simply put, a special network protocol used by client browsers and other applications that is sent to the server with each HTTP request, letting the server know which browser the user is employing to access the site. Generally speaking, the UA can be changed; both Firefox and Chrome have extension plugins for modifying the UA. After changing the UA settings, one can disguise the browser as another, for example, disguising it as a mobile phone browser.</p>
 <p>Therefore, for the 360 browser, as long as it modifies its own User Agent, it can continue to access QQ Zone. The specific method is:</p>
 <p>Click the 360 browser toolbar, select &ldquo;360 Safe Browser Options&rdquo; from the drop-down menu, choose &ldquo;Other&rdquo; in the left sidebar of the pop-up page, and then in the &ldquo;Miscellaneous&rdquo; section on the rightCheck “Unify the User Agent identifier of IE and 360 Safe Browser (takes effect after restart)” in the column; once checked, the system will automatically save the setting. Close 360 Browser and reopen it, then re-enter QQ Zone, and it succeeds.</p>
-<p><img src="https://static.williamlong.org/upload/2390_3.jpg" alt="变化原因：伪装访问QQ空间" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2390_3.jpg" alt="Reason for change: Pretending to access QQ space" loading="lazy">
 </p>
-<p><strong>自动升级：强制修改User Agent</strong></p>
+<p><strong>Automatic upgrade: Forced modification of User Agent</strong></p>
 <p>However, for users of 360 Browser, performing the above operations to modify the User Agent is obviously somewhat difficult. Therefore, 360 Browser carried out an automatic update that automatically sets this option of the user&rsquo;s 360 Browser to the checked state, forcibly making 360 use IE&rsquo;s User Agent. Everyone can test it: uncheck “Unify the User Agent identifier of IE and 360 Safe Browser (takes effect after restart)” in the options, and after restarting the browser, this feature will be automatically checked again.</p>
-<p><img src="https://static.williamlong.org/upload/2390_4.jpg" alt="变化原因：伪装访问QQ空间" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2390_4.jpg" alt="Reason for change: Pretending to access QQ space" loading="lazy">
 </p>
 <p>To view the user browser&rsquo;s User Agent, you can directly enter javascript:alert(navigator.userAgent); in the address bar.Press Enter to view it, and it can be viewed in any browser on any webpage. It can be seen that 360 Browser currently uses IE as its User Agent by default. This is the reason why 360SE has dropped sharply in browser statistics on major websites. In fact, the usage of 360 Browser may not have changed much, because while 360SE declined, IE6, IE7, and IE8 all rose to varying degrees at the same time. This shows that websites can no longer determine 360 Browser through the User Agent, and 360 Browser&rsquo;s data has been mixed into IE statistics.</p>
-<p><a href="https://static.williamlong.org/upload/2390_6.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2390_5.jpg" alt="自动升级：强制修改User Agent" loading="lazy">
+<p><a href="https://static.williamlong.org/upload/2390_6.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2390_5.jpg" alt="Automatic upgrade: Forced modification of User Agent" loading="lazy">
 </a>
 </p>
-<p><strong>浏览器份额的影响</strong></p>
-<p>360 Browser is a crucial product for 360. The usage of 360 Browser is directly related to the advertising revenue of 360&rsquo;s website directory. If the usage of 360 Browser really drops significantly, it will lead to a substantial reduction in advertising revenue for 360&rsquo;s website directory, dealing a blow to 360&rsquo;s cash flow. 360 previously also launched <a href="https://www.williamlong.org/archives/2336.html" target="_blank" rel="noopener noreferrer">过滤其他网站广告的功能</a>
+<p><strong>Browser share impact</strong></p>
+<p>360 Browser is a crucial product for 360. The usage of 360 Browser is directly related to the advertising revenue of 360&rsquo;s website directory. If the usage of 360 Browser really drops significantly, it will lead to a substantial reduction in advertising revenue for 360&rsquo;s website directory, dealing a blow to 360&rsquo;s cash flow. 360 previously also launched <a href="https://www.williamlong.org/archives/2336.html" target="_blank" rel="noopener noreferrer">Function to filter ads from other websites</a>
 . This time Tencent directly counterattacked 360&rsquo;s largest source of revenue: advertising revenue, ultimately forcing 360 to resort to disguising itself as other browsers in response.</p>
 
   </div>
@@ -165,11 +165,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

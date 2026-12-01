@@ -91,17 +91,17 @@
   <div class="post-content"><p>Microblogs on portal sites, with Sina Weibo as the main example, all share a rather annoying habit: they don&rsquo;t support RSS, whereas Twitter and the early domestic microblogs supported RSS by default, which leaves many heavy microblog users feeling quite out of place.</p>
 <p>Portal sites may have a concern: once RSS is enabled, everyone will read information in RSS readers and stop visiting their sites, bringing no traffic. Actually, this is not worth worrying about. Although Twitter supports RSS, very few people use RSS readers to read Twitter, because the experience of reading microblogs in a reader is not good, and there is a certain delay. Therefore, developing an RSS feature does no harm to microblogs.</p>
 <p>Since Sina Weibo has never provided an RSS feature, I developed one for Sina Weibo myself. Its main use is data exchange, for example, automatically syncing Sina Weibo data to Twitter and various other microblogs. To save resources, I hosted this program on Sina&rsquo;s SAE platform.</p>
-<p>The principle of this Sina Weibo RSS is simple: when a user visits, it fetches the user&rsquo;s Sina Weibo page, filters the information inside, and generates an RSS Feed in the standard RSS format. Therefore, <a href="http://code.google.com/p/rss-feed/" target="_blank" rel="noopener noreferrer">这个程序</a>
+<p>The principle of this Sina Weibo RSS is simple: when a user visits, it fetches the user&rsquo;s Sina Weibo page, filters the information inside, and generates an RSS Feed in the standard RSS format. Therefore, <a href="http://code.google.com/p/rss-feed/" target="_blank" rel="noopener noreferrer">this program</a>
  it currently supports both verified users and ordinary users of Sina Weibo, but the methods of invoking it differ slightly between the two.</p>
-<p><strong>新浪认证用户的调用方法是：</strong></p>
+<p><strong>The calling method for Sina authenticated users is:</strong></p>
 <p>First, find the address you use to access Sina Weibo, for example <a href="http://t.sina.com.cn/williamlong" target="_blank" rel="noopener noreferrer">http://t.sina.com.cn/williamlong</a>
 , then take the part after t.sina.com.cn and use it as a parameter to call:  sinarss.php?username=williamlong, where the data in username is the part after your personal t.sina.com.cn address.</p>
-<p><strong>新浪草根用户的调用方法是：</strong></p>
+<p><strong>The calling method for Sina grassroots users is:</strong></p>
 <p>First, find the ID number you use to access Sina Weibo. The specific method is: log in to Sina Weibo, click on the user&rsquo;s following, followers, and other pages, and you will see a string of numbers in the middle of the address bar; take out the number in the middle. Then use this number as the id parameter to call an address, similar to: sinarss2.php?id=1494759712, where id is the Sina Weibo ID number of an ordinary user.</p>
-<p>Once you have the RSS address of Sina Weibo, you can easily use FeedBurner or TwitterFeed to synchronize Sina Weibo information to Twitter, and then use my previous <a href="https://www.williamlong.org/archives/2049.html" target="_blank" rel="noopener noreferrer">Twitter分发工具</a>
+<p>Once you have the RSS address of Sina Weibo, you can easily use FeedBurner or TwitterFeed to synchronize Sina Weibo information to Twitter, and then use my previous <a href="https://www.williamlong.org/archives/2049.html" target="_blank" rel="noopener noreferrer">Twitter Distribution Tool</a>
  to automatically synchronize Sina Weibo information to services such as NetEase Weibo, Digu, 9911, Zuosa, Renjian, follow5, Ping.fm, and Hellotxt. This saves you the trouble of manually updating and synchronizing.</p>
 <p>Using this principle to synchronize from Sina Weibo to Twitter will involve a certain delay. Based on my own field testing of synchronizing a single piece of data, using FeedBurner to synchronize Sina Weibo data to Twitter results in a delay of about 20 minutes.</p>
-<p>If you encounter any problems or bugs while using this tool, please add <a href="http://t.sina.com.cn/williamlong" target="_blank" rel="noopener noreferrer">我的新浪微博</a>
+<p>If you encounter any problems or bugs while using this tool, please add <a href="http://t.sina.com.cn/williamlong" target="_blank" rel="noopener noreferrer">My Sina Weibo</a>
  to provide feedback.</p>
 
   </div>
@@ -153,11 +153,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

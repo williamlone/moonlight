@@ -90,7 +90,7 @@
 
   <div class="post-content"><p>As the Spring Festival approaches, the difficulty of booking tickets on 12306 has once again been thrust into the spotlight. This time, various browser vendors have lost no time in rolling out &ldquo;Spring Festival special editions.&rdquo; The common feature of these assorted browsers is that they integrate a &ldquo;ticket-booking assistant&rdquo; plugin created by a netizen named iFish (Muyu).</p>
 <p>Unfortunately, the early versions of this plugin used GitHub&rsquo;s Raw File service as a CDN and employed a very aggressive 5-second retry for requests returning a 403 error code. As a result, on January 15, when the first small peak of ticket booking arrived, GitHub was indirectly DDoSed.</p>
-<p><img src="https://static.williamlong.org/upload/3370_1.jpg" alt="12306订票助手插件拖垮GitHub" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/3370_1.jpg" alt="12306 Ticketing Assistant plug-in brings down GitHub" loading="lazy">
 </p>
 <p>After discovering the abnormal server load, GitHub&rsquo;s operations engineer <a href="http://jnewland.github.com/" target="_blank" rel="noopener noreferrer">Jesse Newland</a>
  had to disable the Raw service for the repo where this code resided, and filed an issue in the repo — he found that 12306 referenced a resource in this repo, and due to the enormous volume of access, this resource was having a negative impact on GitHub&rsquo;s service. He hoped someone could contact the 12306 engineers to remove this reference.</p>
@@ -199,11 +199,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

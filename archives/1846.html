@@ -101,9 +101,9 @@
 <ol start="3">
 <li>FastCGI is a scalable, open extension of CGI, whose main behavior is to keep the CGI interpreter process in memory and thereby achieve higher performance.The repeated loading of the traditional CGI interpreter is the main reason for CGI&rsquo;s poor performance. If the CGI interpreter is kept in memory and scheduled by the FastCGI process manager, it can provide good performance, scalability, and so on.</li>
 </ol>
-<p>FastCGI has been integrated into IIS7 and also supports IIS6. For the installation method in IIS6, please refer to <a href="http://learn.iis.net/page.aspx/247/using-fastcgi-to-host-php-applications-on-iis-60/" target="_blank" rel="noopener noreferrer">微软的官方文档</a>
+<p>FastCGI has been integrated into IIS7 and also supports IIS6. For the installation method in IIS6, please refer to <a href="http://learn.iis.net/page.aspx/247/using-fastcgi-to-host-php-applications-on-iis-60/" target="_blank" rel="noopener noreferrer">Microsoft&rsquo;s official documentation</a>
 ; I will briefly translate it here.</p>
-<p>First, <a href="http://www.iis.net/downloads/default.aspx?tabid=34&amp;g=6&amp;i=1521" target="_blank" rel="noopener noreferrer">点这里</a>
+<p>First, <a href="http://www.iis.net/downloads/default.aspx?tabid=34&amp;g=6&amp;i=1521" target="_blank" rel="noopener noreferrer">click here</a>
  download a 32-bit FastCGI extension for IIS, then install it. After installation, the files should be placed in the system32\inetsrv directory.</p>
 <p>After that, open the system32\inetsrv directory and execute the following command, where c:\php is your PHP directory and can be changed to another value.</p>
 <p>cscript fcgiconfig.js -add -section:&ldquo;PHP&rdquo; -extension:php -path:&ldquo;c:\php\php-cgi.exe&rdquo;</p>
@@ -117,7 +117,7 @@ cgi.force_redirect = 0</p>
 cscript fcgiconfig.js -set -section:&ldquo;PHP&rdquo;-EnvironmentVars:PHP_FCGI_MAX_REQUESTS:10000</p>
 <p>Finally, configure the security of the c:\php directory so that the IIS_WPG group has read and execute permissions for this directory.</p>
 <p>At this point, PHP based on FastCGI has been successfully configured on IIS6.</p>
-<p>However, according to my own testing, the performance of FastCGI doesn&rsquo;t seem to be much higher than that of ISAPI. I wonder if IIS7 under Windows Server 2008 will be any better.<a href="http://learn.iis.net/page.aspx/375/setting-up-fastcgi-for-php/" target="_blank" rel="noopener noreferrer">这里</a>
+<p>However, according to my own testing, the performance of FastCGI doesn&rsquo;t seem to be much higher than that of ISAPI. I wonder if IIS7 under Windows Server 2008 will be any better.<a href="http://learn.iis.net/page.aspx/375/setting-up-fastcgi-for-php/" target="_blank" rel="noopener noreferrer">here</a>
 This is Microsoft&rsquo;s method for installing PHP on IIS7 based on the built-in FastCGI.</p>
 
   </div>
@@ -169,11 +169,13 @@ This is Microsoft&rsquo;s method for installing PHP on IIS7 based on the built-i
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

@@ -89,18 +89,18 @@
   </header>
 
   <div class="post-content"><p>Although Google&rsquo;s Blogspot is inaccessible in China, Blogspot remains one of the largest BSPs internationally, with excellent stability and completely free of charge. Users of Z-Blog can also back up their blogs to Google Blogger through certain methods. Below I will introduce how to convert a Z-Blog blog to Google Blogger.</p>
-<p>This method is aimed at Z-Blog blogs with large amounts of data. First, <a href="https://www.williamlong.org/archives/1148.html" target="_blank" rel="noopener noreferrer">通过SQL语句转换Z-Blog数据到MySQL数据库</a>
-, then install a PHP+MySQL+Apache system locally, install phpMyAdmin and the WordPress program, then create a blog_Article table in phpMyAdmin, then use &ldquo;<a href="https://www.williamlong.org/archives/1057.html" target="_blank" rel="noopener noreferrer">ACCESS数据库转换MYSQL数据库的软件</a>
+<p>This method is aimed at Z-Blog blogs with large amounts of data. First, <a href="https://www.williamlong.org/archives/1148.html" target="_blank" rel="noopener noreferrer">Convert Z-Blog data to MySQL database through SQL statements</a>
+, then install a PHP+MySQL+Apache system locally, install phpMyAdmin and the WordPress program, then create a blog_Article table in phpMyAdmin, then use &ldquo;<a href="https://www.williamlong.org/archives/1057.html" target="_blank" rel="noopener noreferrer">ACCESS database conversion software for MYSQL database</a>
 &rdquo; to convert the database to MySQL, and then directly insert the data from the blog_Article table into the wp_posts table in MySQL. This completes exporting the Z-Blog data to WordPress.</p>
 <p>Next, log in to the local WordPress system, and under &ldquo;Tools&rdquo; - &ldquo;Export&rdquo;, export the posts as an XML file.</p>
-<p>Next, you can proceed with <a href="https://www.williamlong.org/archives/2003.html" target="_blank" rel="noopener noreferrer">WordPress博客转换到Blogger</a>
+<p>Next, you can proceed with <a href="https://www.williamlong.org/archives/2003.html" target="_blank" rel="noopener noreferrer">WordPress Blog to Blogger</a>
 . Before converting, you need to split the XML file exported from WordPress. It is recommended to use a small tool from YO2, <a href="http://code.google.com/p/haifeng/downloads/detail?name=DivXml.exe" target="_blank" rel="noopener noreferrer">DivXML</a>
 , to split it.</p>
-<p>After splitting the file into XML files of about 1 MB each, you can go to the <a href="http://wordpress2blogger.appspot.com/" target="_blank" rel="noopener noreferrer">这个地址</a>
+<p>After splitting the file into XML files of about 1 MB each, you can go to the <a href="http://wordpress2blogger.appspot.com/" target="_blank" rel="noopener noreferrer">this address</a>
  provided by Google Blog Converters to perform XML conversion, converting the WordPress XML file into a Blogger XML file.</p>
 <p>Once you have the converted XML file, log in to the Blogger backend and use the blog import feature to import this XML file into the system. Posts and comments will both be imported.</p>
 <p>After importing, log in to the blog&rsquo;s domain management system and change the blog&rsquo;s domain to CNAME resolution, pointing to ghs.google.com. In this way, the conversion of the Z-Blog blog to the Google Blogger system is complete.</p>
-<p>Finally, visit Google Blogspot&rsquo;s &ldquo;Settings&rdquo; - &ldquo;Email &amp; Mobile&rdquo;, set up an email publishing address (also known as Mail2Blogger), and then enable <a href="https://www.williamlong.org/archives/1622.html" target="_blank" rel="noopener noreferrer">Mailpost发送邮件插件</a>
+<p>Finally, visit Google Blogspot&rsquo;s &ldquo;Settings&rdquo; - &ldquo;Email &amp; Mobile&rdquo;, set up an email publishing address (also known as Mail2Blogger), and then enable <a href="https://www.williamlong.org/archives/1622.html" target="_blank" rel="noopener noreferrer">Mailpost</a>
  in Z-Blog, so that new articles from Z-Blog can be synchronized to Google Blogger in real time.</p>
 <p>To show the final result, I used &ldquo;Moonlight Blog&rdquo; as an example here, successfully converting the Z-Blog data to this Blogspot address: <code>http://info.williamlong.org</code> .</p>
 
@@ -153,11 +153,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

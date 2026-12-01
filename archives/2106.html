@@ -89,7 +89,7 @@
   </header>
 
   <div class="post-content"><p>This morning&rsquo;s Twitter message statistics show that the total number of Twitter messages sent has exceeded 10 billion. This comes just five months after Twitter&rsquo;s total message count passed 5 billion.</p>
-<p>This news is good for Twitter, but a disaster for users of the <a href="https://www.williamlong.org/archives/2049.html" target="_blank" rel="noopener noreferrer">GAE同步程序</a>
+<p>This news is good for Twitter, but a disaster for users of the <a href="https://www.williamlong.org/archives/2049.html" target="_blank" rel="noopener noreferrer">GAE synchronization program</a>
  I previously developed, because the original program had a BUG that appears when Twitter&rsquo;s message volume exceeds 10 billion, causing messages with Twitter ID numbers after 10000000000 to be published repeatedly.</p>
 <p>The cause of this problem is that the original data sorting was done by id number; when the id number rises to 11 digits, the sorting of that data is incorrect, and it instead ranks behind the 10-digit id numbers.</p>
 <p>I have now made a patch program twitter.py that fixes this error by using time for sorting, thoroughly solving the problem. Users who previously used my program should download the latest twitter.py code and republish, which will solve the problem of duplicate message syncing.</p>
@@ -146,11 +146,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

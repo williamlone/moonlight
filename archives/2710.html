@@ -89,19 +89,19 @@
   </header>
 
   <div class="post-content"><p>Now that we have entered the era of high-speed Web 2.0 development, all kinds of Web applications are springing up like bamboo shoots after a spring rain. So as a Web developer, how do you go about developing an excellent Web application? There is no simple answer to this question, and even educational institutions may not clearly know. So, like most web developers in this field, we only learned these things by doing and experimenting. No one told us how to do it; we started by making something for ourselves, and learning how to develop web applications was a by-product of that process. This is a very effective way to learn any language.</p>
-<p><strong>Web应用程序与网站之间的区别</strong></p>
+<p><strong>Difference Between Web Application and Website</strong></p>
 <p>First, I want to make it clear that developing a web application is not the same as developing a website. Although there are great similarities overall, the time required to develop them differs enormously. So what exactly is the difference between a web application and a website? Usually, Wikipedia can help us explain this problem. Let&rsquo;s look at how Wikipedia defines application software:</p>
 <blockquote>
 <p>Application software, often also called an application, refers to computer software designed specifically to help users perform one or more related specific tasks. Enterprise software, accounting software, office suites, graphics software, media players, and the like all belong to this category.</p>
 <p>In contrast to application software, system software and middleware manage computer performance and how it integrates with the computer, but usually this work is not directly reflected in the execution of tasks that benefit users. For example—a rather imperfect physical analogy—the relationship between application software and system software is like the relationship between a light bulb and a power plant. The power plant (system software) merely generates electrical energy; it has no real use in itself unless an application tool such as a light bulb is used to provide service to the user.</p>
 </blockquote>
-<p><strong>Web应用程序的开发过程</strong></p>
+<p><strong>Web Application Development Process</strong></p>
 <p>Now that the characteristics are clear, we can begin to define the entire process of developing a web application. Of course, depending on the size of the project, some steps in the process may be very small—so small that you can complete the work in your head—but it is always beneficial to understand the whole picture. At the same time, there is another important point you should understand: this article will not describe each step in depth.</p>
-<p><strong>步骤一：分析</strong></p>
+<p><strong>Step 1: Analysis</strong></p>
 <p>The first step in developing a web application is to analyze your requirements. At this point you should define as thorough a list as possible of the functions your application should provide. If you are doing this work for a client, you need to understand what they want (make sure both sides know what the other is talking about). From your discussions, you can summarize the requirements and software specifications.Even if you&rsquo;re developing it for yourself, I suggest you write down the features you want this web application to have.</p>
-<p><strong>步骤二：设计</strong></p>
+<p><strong>Step 2: Design</strong></p>
 <p>Once you&rsquo;ve figured out what this web application needs to do, you can start designing. This step usually repeats many times, refining the design a little more each time. The first thing to do is to draw page flowcharts (on paper, or with software tools—whatever suits you. I prefer paper, because it lets me make changes more quickly). Page flowcharts are usually very abstract black-and-white drawings that sketch out what the web application you&rsquo;re going to build will look like (you can add some color, but try to keep it simple).</p>
-<p><a href="http://leiphone.com/wp-content/uploads/2011/06/webapp.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2710_1.jpg" alt="开发" loading="lazy" title="webapp">
+<p><a href="http://leiphone.com/wp-content/uploads/2011/06/webapp.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/2710_1.jpg" alt="Develop" loading="lazy" title="webapp">
 </a>
 </p>
 <p>This step lets you know what your application will ultimately look like. Contrary to what 37signals advocates, I suggest using some word descriptions and refining them moderately. When I think of a good idea, or think of how something should be done, I&rsquo;ll note it on the paper (for example, when this button is clicked, it should make another element change or hide—I&rsquo;ll write this on the flowchart).</p>
@@ -109,7 +109,7 @@
 Mockups are still images, but with color and detail. The final mockup should look like a screenshot of the web application you&rsquo;re going to build. If you&rsquo;re developing for a client, they&rsquo;ll look at these things and give you their approval.However, many people like to skip this step (most of them are non-designers), and they prefer to go straight to the web prototype.</p>
 <p>The prototype is developed in HTML, rendered with CSS (sometimes also with Javascript). The page layout must be worked out, links must be clickable, and colors, fonts, and font sizes must be set (if you made a physical model, this will be easy). This step is very important, because everything here can be used in your final application. If permitted, do some usability testing on your prototype; in the long run, this can help you avoid a large number of mistakes.</p>
 <p>At the end of this step, you will basically know how your web application is organized together. What the login page has, and how users move from the homepage to the various pages.</p>
-<p><strong>步骤三：实现</strong> <strong>选择一个框架</strong></p>
+<p><strong>Step Three: Implementation</strong> <strong>Choose a Framework</strong></p>
 <p>Now that we already know what to develop, we need to build it. There is a lot of work in this part, and you will spend most of your time on it. The first decision you need to make is how to get started, what technology to use, and what framework. You have plenty of options, and you need to choose one that suits you.Below is a list of the most commonly used frameworks:</p>
 <ul>
 <li>ASP.NET</li>
@@ -118,19 +118,19 @@ Mockups are still images, but with color and detail. The final mockup should loo
 <li>Ruby on Rails</li>
 </ul>
 <p>There is no clear standard saying which framework is the best. They are all different, and each has its own strengths. The most important thing is to know that any of them can let you develop a usable web application.</p>
-<p><strong>开发</strong></p>
+<p><strong>Development</strong></p>
 <p>Once you know how to develop, it is time to roll up your sleeves and get to work. This development work can be seen as consisting of many parts, but in the end, it is all standard programming activity. On the backend, you need to create classes, objects, services, procedures, and a persistence layer to save these objects to the database. The backend is the core of the entire application, and for any application, it is no different from ordinary programming. Next is frontend development; the code you write now is the actual user interface for users. You integrate the backend program with the prototype interface, and integrate all parts of the system together. You can also implement some cool little features you thought of during development using JavaScript.</p>
 <p>Again, there are many ways to implement the backend program. I suggest you read the materials related to the framework you have chosen and figure out how to accomplish this part of the work. Usually, this knowledge is related to object-oriented programming, but some frameworks are gradually moving toward domain-driven design.</p>
-<p><strong>步骤四：打磨抛光</strong></p>
+<p><strong>Step 4: Grinding and Polishing</strong></p>
 <p>Now that the application has been developed and the individual modules have been integrated together, you need to use testing to ensure that the requirements and software specifications you defined in Step 1 have been implemented (keep this in mind throughout your entire development process). You need to make sure that foolish users cannot break your application by trying to perform operations you have not yet implemented (refer to white-box and black-box testing). You also need to ensure that your program runs correctly in various browsers (hopefully not IE6).</p>
 <p>Now is also the time to make some small adjustments and improve the feel of your application, bringing it closer to perfection.</p>
-<p><strong>步骤五：发布和后续工作</strong></p>
+<p><strong>Step Five: Release and Follow-Up</strong></p>
 <p>This final step (but not the end) is to release your application so that users can actually use it (if this application is a public development project, don&rsquo;t forget to do press promotion). If you wish, release a Beta version first, so that only a small portion of users can discover the major problems in your application (because your program will definitely have bugs), and they will help you improve the quality of the program.Don&rsquo;t rush to add features; focus on making your current application solid.</p>
 <p>Once you&rsquo;ve gone through the beta phase and your application has become quite solid, listen to user feedback, try out your own application, and you can start thinking about how to make it better. Identify the discordant parts and eliminate them. Every subsequent iteration should go through the five steps described above, but as I said at the beginning, you now already have a working application, and it&rsquo;s easy to complete these steps in your head and jump straight to testing your features in code.</p>
 <p>Congratulations, you have proudly become the author of a web application.</p>
 <p>Original English text: <a href="http://www.crossbrowser.net/436/how-to-develop-web-applications/" target="_blank" rel="noopener noreferrer">How to develop web applications</a>
 </p>
-<p>Chinese translation: Chenlu Blog,<a href="http://www.chenlublog.com/post/How-to-develop-web-applications.html" target="_blank" rel="noopener noreferrer">原文链接</a>
+<p>Chinese translation: Chenlu Blog,<a href="http://www.chenlublog.com/post/How-to-develop-web-applications.html" target="_blank" rel="noopener noreferrer">original link</a>
 </p>
 
   </div>
@@ -182,11 +182,13 @@ Mockups are still images, but with color and detail. The final mockup should loo
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

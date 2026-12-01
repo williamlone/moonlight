@@ -90,18 +90,18 @@
 
   <div class="post-content"><p>I previously introduced the implementation techniques and related code for SOAP-based Web Services using <a href="https://www.williamlong.org/archives/701.html" target="_blank" rel="noopener noreferrer">Apache Axis</a>
 . Overall, although SOAP Web Service solutions are relatively mature and offer good security, they have a high barrier to entry, suffer from performance issues under high concurrency, and are not very widely used on the Internet. Therefore, they are not well suited for Web 2.0 website services. Currently, a large number of Web 2.0 websites use another solution——REST.</p>
-<p><strong>REST的架构设计</strong></p>
+<p><strong>REST architecture design</strong></p>
 <p>REST (Representational State Transfer) is a lightweight Web Service architectural style. Its implementation and operation are noticeably simpler than SOAP and XML-RPC. It can be implemented entirely over the HTTP protocol and can also leverage caching to improve response speed. It outperforms the SOAP protocol in performance, efficiency, and ease of use.</p>
 <p>The REST architecture follows the CRUD principle. The CRUD principle requires only four behaviors for a resource: Create, Read, Update, and Delete, to complete operations and processing on it. These four operations are atomic operations, meaning they cannot be further divided. Through them, complex operation processes can be constructed, just as the four arithmetic operations in mathematics are the most basic operations on numbers.</p>
 <p>The REST architecture allows people to truly understand the original form of our network protocol HTTP. Operations on resources, including retrieving, creating, modifying, and deleting resources, correspond exactly to the GET, POST, PUT, and DELETE methods provided by the HTTP protocol. Therefore, REST limits HTTP operations on a URL resource to these four: GET, POST, PUT, and DELETE. This design and development approach for web applications can reduce development complexity and improve system scalability.</p>
-<p><strong>REST的设计准则</strong></p>
+<p><strong>REST Design Guidelines</strong></p>
 <p>The REST architecture is designed for web applications, with the goal of reducing development complexity and improving system scalability. REST proposes the following design principles:</p>
 <p>All things on the network are abstracted as resources;</p>
 <p>Each resource corresponds to a unique resource identifier;</p>
 <p>Resources are operated on through a generic connector interface;</p>
 <p>Various operations on resources do not change the resource identifier;</p>
 <p>All operations are stateless.</p>
-<p><strong>使用REST架构</strong></p>
+<p><strong>Using REST Architecture</strong></p>
 <p>For developers, what matters is how to use the REST architecture, and here we will briefly discuss this issue. REST is not only a brand-new architecture; it also brings a completely new way of thinking in the Web development process: designing system structure through URLs. REST is a set of simple design principles, an architectural style (or pattern), not a specific standard or architecture. REST has many successful use cases. The well-known Delicious and Flickr both provide REST-style APIs, and client calls are also extremely convenient. Below is a very simple REST example I wrote in ASP, from which you can see how simple and easy to use REST is.</p>
 <p>Client code:</p>
 <p>Private Function httpGet(url, method, data)<br>
@@ -220,11 +220,13 @@ End ifNote that the IIS server does not support PUT and DELETE operations for AS
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

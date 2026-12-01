@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Starting from 2011年3月2日, people have noticed that access to many of Google&rsquo;s HTTPS services (hereinafter referred to as &ldquo;the services&rdquo;) from …">
+  <meta name="description" content="Starting from March 2, 2011, people have noticed that access to many of Google&rsquo;s HTTPS services (hereinafter referred to as &ldquo;the services&rdquo;) …">
   <meta name="author" content="William Long">
   <title>Google&#39;s HTTPS Service Unstable Test | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2579.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Google&#39;s HTTPS Service Unstable Test | Moonlight Blog">
-  <meta property="og:description" content="Starting from 2011年3月2日, people have noticed that access to many of Google&rsquo;s HTTPS services (hereinafter referred to as &ldquo;the services&rdquo;) from …">
+  <meta property="og:description" content="Starting from March 2, 2011, people have noticed that access to many of Google&rsquo;s HTTPS services (hereinafter referred to as &ldquo;the services&rdquo;) …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2579.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,17 +88,17 @@
     </p>
   </header>
 
-  <div class="post-content"><p>Starting from <a href="https://www.williamlong.org/archives/2558.html" target="_blank" rel="noopener noreferrer">2011年3月2日</a>
+  <div class="post-content"><p>Starting from <a href="https://www.williamlong.org/archives/2558.html" target="_blank" rel="noopener noreferrer">March 2, 2011</a>
 , people have noticed that access to many of Google&rsquo;s HTTPS services (hereinafter referred to as &ldquo;the services&rdquo;) from within China has become unstable, and many suspect this is due to instability in Google&rsquo;s services or network. This article identifies the root cause of the service instability through technical testing methods.</p>
 <p>To test the cause of the service instability, we used two VPS servers, one in Shanghai and one in Hong Kong. Test programs were run on both VPS servers to simultaneously test Google&rsquo;s HTTP service and Google&rsquo;s HTTPS service.</p>
 <p>By testing HTTP and HTTPS services simultaneously, we can determine whether Google&rsquo;s services themselves are unstable: if Google&rsquo;s services themselves were unstable, then both HTTP and HTTPS services should be abnormal at the same time. Even though HTTPS requires more server resources, that overhead comes from encrypting and decrypting data in the TCP connection; before the TCP connection is established, HTTP and HTTPS impose the same resource overhead on the server. In other words, if within a very short period of time a large number of connections to port 80 for HTTP succeed while connections to port 443 for HTTPS fail, then the instability is not caused by Google&rsquo;s services.</p>
 <p>At the same time, we used the Hong Kong VPS for testing, so we could see whether the problem was caused by the domestic network or a non-domestic network. If it were a non-domestic network problem, then service instability should appear simultaneously in Shanghai and Hong Kong.Combining these two tests, we can determine whether the Google service or the network is abnormal.</p>
-<p><img src="https://static.williamlong.org/upload/2558_1.jpg" alt="Google访问异常" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2558_1.jpg" alt="Google access exception" loading="lazy">
 </p>
-<p>The test program code can be found at <a href="https://github.com/williamlonginfo/gfwtest" target="_blank" rel="noopener noreferrer">这里</a>
-, and the various configuration parameters can be found at <a href="https://code.google.com/p/gfwtest/wiki/parameter_list" target="_blank" rel="noopener noreferrer">这里</a>
-,  The configuration for this test was to run one test every 5 seconds, continuously for 1 hour,  The test results can be seen in the 2 log files at <a href="https://code.google.com/p/gfwtest/downloads/list" target="_blank" rel="noopener noreferrer">这里</a>
- and the compiled Java program.  (These links often require a foreign IP to access)</p>
+<p>The test program code can be found at <a href="https://github.com/williamlonginfo/gfwtest" target="_blank" rel="noopener noreferrer">here</a>
+, and the various configuration parameters can be found at <a href="https://code.google.com/p/gfwtest/wiki/parameter_list" target="_blank" rel="noopener noreferrer">here</a>
+, The configuration for this test was to run one test every 5 seconds, continuously for 1 hour, The test results can be seen in the 2 log files at <a href="https://code.google.com/p/gfwtest/downloads/list" target="_blank" rel="noopener noreferrer">here</a>
+ and the compiled Java program. (These links often require a foreign IP to access)</p>
 <p>From the log file of the test results in Shanghai, we can see that the HTTP service is basically normal, while the HTTPS service frequently fails to connect. An excerpt of a short section of the log is as follows:</p>
 <p>Start in: 2011-03-15 14:50:01 +0800    End in: 2011-03-15 14:50:01 +0800    Status: Success   URL: <a href="https://www.google.com/images/logos/ps" target="_blank" rel="noopener noreferrer">https://www.google.com/images/logos/ps</a>
 _logo2.png</p>
@@ -171,11 +171,13 @@ _logo2.png</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

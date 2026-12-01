@@ -89,7 +89,7 @@
   </header>
 
   <div class="post-content"><p>Today I finished reading a good book, &ldquo;Blueprint for a Beautiful Web: How to Plan a Website That Keeps Visitors Coming Back.&rdquo; This book focuses mainly on website planning and is well worth studying for information architects; front-end designers and developers should also give it a read.</p>
-<p>The book discusses some website design elements that many people previously overlooked. For example, the chapter &ldquo;Information Architecture&rdquo; explains that &ldquo;tags&rdquo; (metadata) are the foundation of organizing information, which gave me a <a href="https://www.williamlong.org/weibo/archives/453.html" target="_blank" rel="noopener noreferrer">新的认识</a>
+<p>The book discusses some website design elements that many people previously overlooked. For example, the chapter &ldquo;Information Architecture&rdquo; explains that &ldquo;tags&rdquo; (metadata) are the foundation of organizing information, which gave me a <a href="https://www.williamlong.org/weibo/archives/453.html" target="_blank" rel="noopener noreferrer">newcognition</a>
  understanding of the role of Tags. In the chapter &ldquo;The Way of Navigation,&rdquo; it explains a simple principle: good page navigation allows users to find what they want.</p>
 <p>Regarding navigation design, it made me think of the navigation flaws in my own blog. I found that my blog lacks a navigation page that makes information easy to find, and the Tags design is also unreasonable—all in English with no Chinese. So I immediately got to work, modified the current tag structure, and designed a &ldquo;More&rdquo; global navigation button to display the website&rsquo;s global navigation.</p>
 <p>The global navigation is implemented in the form of &ldquo;categories&rdquo; + &ldquo;tags.&rdquo; The internal tag name Name remains in English, while its external name Intro is changed to Chinese. At the same time, I modified the c_system_base.asp file in the Function directory, and in the BlogReBuild_Tags function, changed the Tags(objRS(&ldquo;Change tag_ID&rdquo;)).Name to Tags(objRS(&ldquo;tag_ID&rdquo;)).Intro, so that most tags are displayed in Chinese.</p>
@@ -100,8 +100,8 @@ Set rs = conn.execute(strSQL)<br>
 strSQL = &ldquo;update blog_tag set tag_ParentID=&rsquo;&rdquo; + CStr(rs(&ldquo;log_cateid&rdquo;)) + &ldquo;&rsquo; , tag_Order=&rsquo;&quot;+ CStr(rs(&ldquo;sumnum&rdquo;)) + &ldquo;&rsquo; where tag_id=&rdquo; + CStr(i)<br>
 conn.execute (strSQL)<br>
 Next</p>
-<p>After that, you can use a single page to display the Tags. The ASP source code can be <a href="https://www.williamlong.org/download/zblogtag.zip" target="_blank" rel="noopener noreferrer">点这里</a>
- downloaded. For the specific display effect of the navigation page, see the “<a href="https://www.williamlong.org/archives/" target="_blank" rel="noopener noreferrer">更多</a>
+<p>After that, you can use a single page to display the Tags. The ASP source code can be <a href="https://www.williamlong.org/download/zblogtag.zip" target="_blank" rel="noopener noreferrer">click here</a>
+ downloaded. For the specific display effect of the navigation page, see the “<a href="https://www.williamlong.org/archives/" target="_blank" rel="noopener noreferrer">More</a>
 ” button in the upper right corner of each page of my blog.</p>
 
   </div>
@@ -153,11 +153,13 @@ Next</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

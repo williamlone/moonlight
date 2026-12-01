@@ -102,28 +102,28 @@ or<a href="http://ishare.iask.sina.com.cn/f/19218022.html" target="_blank" rel="
 .</p>
 <p>Let&rsquo;s look at the process below:</p>
 <ol>
-<li>Decompile to get the source code: simply change the apk file extension to rar, extract it with WinRAR to get classes.dex, and then use the dex2jar tool to obtain the Java source code.<img src="https://static.williamlong.org/upload/3134_1.jpg" alt="apk反编译dex2jar" loading="lazy" title="apk反编译dex2jar">
+<li>Decompile to get the source code: simply change the apk file extension to rar, extract it with WinRAR to get classes.dex, and then use the dex2jar tool to obtain the Java source code.<img src="https://static.williamlong.org/upload/3134_1.jpg" alt="apk decompile dex2jar" loading="lazy" title="apk decompile dex2jar">
 </li>
-<li>Then use jd-gui to view the decompiled source code. It looks like it really is a knockoff, though could it be caused by the two versions being inconsistent? I doubt it. The left side of the figure below shows the software available for download online, with the developer listed as halfbriakin, downloadable from places like Wandoujia, AppChina, and so on; its description even dares to say something like &ldquo;the official ad-free Android version is officially released&rdquo;—you can only say it&rsquo;s talking crap. The right side of the figure below is what I downloaded from Google Play, the official free version from the official website. You can see the developer is halfbriakin, and this version has an extra package compared to the one above.<img src="https://static.williamlong.org/upload/3134_2.jpg" alt="fruitninjafree广告" loading="lazy" title="fruitninjafree广告">
+<li>Then use jd-gui to view the decompiled source code. It looks like it really is a knockoff, though could it be caused by the two versions being inconsistent? I doubt it. The left side of the figure below shows the software available for download online, with the developer listed as halfbriakin, downloadable from places like Wandoujia, AppChina, and so on; its description even dares to say something like &ldquo;the official ad-free Android version is officially released&rdquo;—you can only say it&rsquo;s talking crap. The right side of the figure below is what I downloaded from Google Play, the official free version from the official website. You can see the developer is halfbriakin, and this version has an extra package compared to the one above.<img src="https://static.williamlong.org/upload/3134_2.jpg" alt="fruitninjafreeAd" loading="lazy" title="fruitninjafreeAd">
 </li>
 <li>I suspect that some ad-request URLs are written in the resource XML files, so the resource files need to be decoded.There are two ways to decode Android XML resource files.</li>
 </ol>
 <p>Use <a href="http://ishare.iask.sina.com.cn/f/19218022.html" target="_blank" rel="noopener noreferrer">AXMLPrinter2</a>
 . After running the command shown in the figure below, open the t.xml file and you can see the contents of AndroidManifest.</p>
-<p><img src="https://static.williamlong.org/upload/3134_3.jpg" alt="android反编译资源xml文件" loading="lazy" title="android反编译资源xml文件">
+<p><img src="https://static.williamlong.org/upload/3134_3.jpg" alt="android decompiled resource xml file" loading="lazy" title="android decompiled resource xml file">
 </p>
 <p> </p>
-<p>Use apktool, as shown in the figure. Simply open the XML files in each directory to see them. <a href="http://www.tanglei.name/wp-content/uploads/2012/04/androidapktool.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3134_4.jpg" alt="android资源文件反编译apktool" loading="lazy" title="android资源文件反编译apktool">
+<p>Use apktool, as shown in the figure. Simply open the XML files in each directory to see them. <a href="http://www.tanglei.name/wp-content/uploads/2012/04/androidapktool.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3134_4.jpg" alt="androidResource file decompilationapktool" loading="lazy" title="androidResource file decompilationapktool">
 </a>
 </p>
 <p> </p>
 <p>As a result, I looked around and it seems that things like the URL used to request ads are not written in files such as string.xml. I&rsquo;d better look at the source code.</p>
 <p>I checked, and the &ldquo;knockoff&rdquo; version (let&rsquo;s call it that for now) of Fruit Ninja, besides the ads from the official version (Google Ads, the Italian game advertising company Beintoo, and the mobile ad service providers AdMob and Mobclix), also has an extra package, domob (the domestic mobile advertising service provider Domob). I looked around but couldn&rsquo;t find the relevant bound ID (and I won&rsquo;t dig deeper into it).What is strange is that a lot of this deprecated code appears in the source code released for Fruit Ninja; I do not know whether the programmers were lazy or what. I personally feel that deprecated code should still be deleted at release time—it can reduce the weight.</p>
-<p><a href="http://www.tanglei.name/wp-content/uploads/2012/04/4acb83313de3.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3134_5.jpg" alt="切水果程序员废弃代码" loading="lazy" title="切水果程序员废弃代码">
+<p><a href="http://www.tanglei.name/wp-content/uploads/2012/04/4acb83313de3.jpg" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3134_5.jpg" alt="Abandoned code by fruit-cutting programmers" loading="lazy" title="Abandoned code by fruit-cutting programmers">
 </a>
 </p>
 <p>Also, looking at the source code of the “knockoff,” there is this kind of deprecated code as well:</p>
-<p><a href="http://www.tanglei.name/wp-content/uploads/2012/04/image1.png" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3134_6.jpg" alt="水果忍着恶心代码恶心广告" loading="lazy" title="水果忍着恶心代码恶心广告">
+<p><a href="http://www.tanglei.name/wp-content/uploads/2012/04/image1.png" target="_blank" rel="noopener noreferrer"><img src="https://static.williamlong.org/upload/3134_6.jpg" alt="Fruit endures disgusting code and disgusting advertisement" loading="lazy" title="Fruit endures disgusting code and disgusting advertisement">
 </a>
 </p>
 <p>Now it is unclear whether it came from the original programmers or whether these pieces of code were copied during the knockoff process.</p>
@@ -180,11 +180,13 @@ or<a href="http://ishare.iask.sina.com.cn/f/19218022.html" target="_blank" rel="
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

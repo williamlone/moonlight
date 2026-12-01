@@ -97,12 +97,12 @@
 <p>After my testing, I found that some pages under IE show the prompt “Internet Explorer cannot open the Internet site, operation aborted”, and cause the webpage to fail to open. After I reported this on the blog, Google developers quickly found a solution to this BUG, which is to locate a line in the code: document.body.appendChild(relatedlinks_js); and replace it with: document.getElementsByTagName(&ldquo;head&rdquo;)[0].appendChild(relatedlinks_js); can solve this problem.</p>
 <p>Currently, only invited users can use Related Links. If you want to try Related Links, please send an email to <a href="mailto:relatedlinks@google.com">relatedlinks@google.com</a>
  and specify your Gmail account, website, and page views.</p>
-<p><strong>谷歌相关链接的工作原理：</strong></p>
+<p><strong>How Google Related Links Work:</strong></p>
 <p>If a webmaster wants to use Google Related Links, they first need to log in to <a href="http://relatedlinks.googlelabs.com/" target="_blank" rel="noopener noreferrer">Google Related Links</a>
  to create a related link, and then copy a piece of JS code to their own webpage.</p>
 <p>When a user browses this webpage, the JS code will initiate an HTTP request to the Google server, which includes the title of the webpage.</p>
 <p>After the Google server receives the request, it will first calculate a set of keywords related to the webpage (currently mainly based on the webpage title) as related searches. It then uses the best keyword (the first one in the related searches) to perform a site search in the Google search engine, and uses the search results as related links. Finally, based on the webmaster&rsquo;s configuration information, it generates a piece of JS code. This new JS code will execute on the user&rsquo;s webpage and display the related links and related searches.</p>
-<p><strong>谷歌相关链接的配置方法：</strong></p>
+<p><strong>How to configure Google related links:</strong></p>
 <p>In the configuration page, there are several options that are relatively difficult to configure: &ldquo;Domain&rdquo;, &ldquo;Remove Prefix&rdquo;, and &ldquo;Remove Suffix&rdquo;.</p>
 <p>&ldquo;Domain&rdquo;: This option is used to restrict the scope of results returned when performing a site search through the Google search engine; in effect, it is Google&rsquo;s site: search feature. Therefore, you can enter not only a domain but also a path, so that all related links and related searches will be limited to that path. For example, it can be &ldquo;a.com&rdquo;,   &ldquo;a.com/path/&rdquo;, or &ldquo;a.com/path/post&rdquo;.</p>
 <p>&ldquo;Remove Prefix&rdquo; and &ldquo;Remove Suffix&rdquo;: In addition to being used to remove prefixes and suffixes from titles when displaying them to users, these two options are also used to remove prefixes and suffixes from titles when extracting keywords. Perhaps some webmasters have noticed that the titles displayed in related links sometimes differ somewhat from the titles in the page&rsquo;s <title> tag. The main issue is whether there is a space before the &ldquo;-&rdquo;. When we extract keywords, the title we use is the one returned by the page&rsquo;s js code, which includes the &ldquo;-&ldquo;The version with the preceding space. However, the title displayed to users is obtained from the Google search engine, which processes the title somewhat (for example, removing the space before &ldquo;“-”&rdquo; and truncating overly long titles), so the title we receive at this point does not contain the space before &ldquo;“-”&rdquo;. When configuring, webmasters need to add both versions of the prefix and suffix to be removed to the list. For example, if the original title is &ldquo;“Some Tips on Washing Machines - XX Section - YY Website”&rdquo;, the result returned by the Google search engine will be &ldquo;“Some Tips on Washing Machines- XX Section- YY Website”&rdquo;. If the webmaster wants to remove the suffix about the section and the website, they need to add &ldquo;“ - XX Section - YY Website”&rdquo; (used to remove the suffix before extracting keywords) and &ldquo;“- XX Section- YY Website”&rdquo; (used to remove the suffix before displaying to users) to the suffixes to be removed.</p>
@@ -156,11 +156,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

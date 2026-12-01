@@ -89,10 +89,10 @@
   </header>
 
   <div class="post-content"><p>Twitter officially announced that it will terminate support for Basic Authorization authentication on June 30, 2010, and fully enable OAuth authentication. The many netizens using the API have expressed great pressure. How can the numerous third-party programs using Basic Auth authentication adapt to this new change? This article will introduce how to use OAuth authentication in Twitter applications.</p>
-<p><strong>一、介绍OAuth</strong></p>
+<p><strong>1. Introduction to OAuth</strong></p>
 <p>Before Twitter supported OAuth, it used Basic Auth authentication. Basic Auth requires Twitter applications to append the username and password directly to the HTTP or HTTPS protocol header and send them to the Twitter API. In this way, Twitter applications inevitably require users to enter their Twitter username and password within the application, so that the Twitter username and password can be appended to the HTTP(S) protocol and sent to Twitter. This allows Twitter application developers to know all the usernames and passwords of users who use their Twitter applications, so developers can freely use these Twitter accounts to log in to Twitter and perform any operations. For example, they can change the user&rsquo;s Twitter password, or even go directly to Twitter&rsquo;s Settings and delete the account. This brings potential security issues.</p>
 <p>With OAuth, a Twitter application does not need to know the user&rsquo;s Twitter password; it only needs authorization information from both Twitter and the user (this authorization information—actually a Token—will be discussed later). This way, the Twitter application developer does not know the user&rsquo;s Twitter password and can only use this authorization information (Token) to perform limited operations; they cannot change the user&rsquo;s Twitter password or delete the user&rsquo;s Twitter account. This greatly improves security.</p>
-<p><strong>二、OAuth认证流程</strong></p>
+<p><strong>2. OAuth authentication process</strong></p>
 <p>To use OAuth, you first need to register your own Twitter application with Twitter. Registration address: <code>http://dev.twitter.com/apps/new</code> . After registration, you will receive the Consumer key and Consumer secret for your Twitter application, both of which are strings.After that, the OAuth authentication process can proceed:</p>
 <p>2.1. The Twitter application includes the Consumer key and Consumer secret in an HTTP request and sends it to the Twitter API: <a href="https://api.twitter.com/oauth/request" target="_blank" rel="noopener noreferrer">https://api.twitter.com/oauth/request</a>
 _token, obtaining a Request Token</p>
@@ -102,7 +102,7 @@ _token=<Request Token>, where <Request Token> is the Request Token obtained in 2
 <p>2.4. After the user chooses to allow access, the browser is redirected to the Callback URL, with the Verifier parameter and a new Token appended. This Callback URL is the address used by the Twitter application to receive the Verifier and the new Token.The Callback URL is required when registering a Twitter application, and can also be sent to the Twitter API in section 2.1 within the HTTP request along with the Consumer key and Consumer secret. Since the Callback URL is accessed by the browser rather than by Twitter&rsquo;s servers, if you need to run tests, this Callback URL can be a LAN address or a web service address on the local machine, for example it can be http://localhost:8080/receive.jsp.</p>
 <p>2.5. After the Twitter application obtains the Verifier and the new Token, it sends them together to the Twitter API: <a href="https://api.twitter.com/oauth/access" target="_blank" rel="noopener noreferrer">https://api.twitter.com/oauth/access</a>
 _token to obtain an Access Token. After that, this Access Token can be used to call various Twitter APIs. Subsequently, when using each Twitter API, simply attach the Access Token to each HTTP request to the Twitter API. For the use of the Twitter API, please see Moonlight Blog: <code>https://www.williamlong.org/archives/2152.html</code>.The Twitter application can save this Access Token for direct use later, eliminating the need for users to repeatedly authorize on the official Twitter website</p>
-<p><strong>三、使用OAuth</strong></p>
+<p><strong>3. Use OAuth</strong></p>
 <p>Since OAuth authentication is fairly complex and involves numerous HTTP parameters, building OAuth from scratch would inevitably require filling in each parameter correctly and in a specific order within the HTTP request. Fortunately, various open-source OAuth libraries are available (see: <code>http://dev.twitter.com/pages/oauth_libraries</code>). Here, I&rsquo;ll use the Java OAuth library Scribe as an example (given the domestic situation, I made some modifications to Scribe to support proxy servers):</p>
 <p>3.1. Create a twitter.properties file with the following content:</p>
 <p>consumer.key=&lt;The Consumer Key of the Twitter application, which can be found in the parameters of your Twitter application on the official Twitter website&gt;</p>
@@ -137,12 +137,12 @@ _timeline.xml&rdquo;);</p>
 <p>3.8. Test updating your own status (posting a tweet) again:</p>
 <p>req = new Request(Request.Verb.POST, &ldquo;<a href="https://api.twitter.com/statuses/update.xml%22%29;" target="_blank" rel="noopener noreferrer">https://api.twitter.com/statuses/update.xml");</a>
 </p>
-<p>req.addBodyParameter(&ldquo;status&rdquo;, &ldquo;我们Test&rdquo;);// Tweet content: 我们Test</p>
+<p>req.addBodyParameter(&ldquo;status&rdquo;, &ldquo;Our Test&rdquo;);// Tweet content: Our Test</p>
 <p>sb.signRequest(req, tk);</p>
 <p>resp = req.send(proxy);</p>
 <p>System.out.println(resp.getBody());// We can see that the tweet was posted successfully.You can also see the program&rsquo;s tweets on Twitter</p>
-<p><strong>四、后记</strong></p>
-<p>That concludes the basic introduction to OAuth. Finally, attached are the Java version of the OAuth source code and the modified Java OAuth library Scribe that supports proxy servers (<a href="https://www.williamlong.org/download/twoauth.zip" target="_blank" rel="noopener noreferrer">点击下载</a>
+<p><strong>IV. Postscript</strong></p>
+<p>That concludes the basic introduction to OAuth. Finally, attached are the Java version of the OAuth source code and the modified Java OAuth library Scribe that supports proxy servers (<a href="https://www.williamlong.org/download/twoauth.zip" target="_blank" rel="noopener noreferrer">click to download</a>
 ). Other languages should be similar; for OAuth libraries in various languages, refer to: <code>http://dev.twitter.com/pages/oauth_libraries</code> . I hope everyone can create excellent Twitter applications that are directly usable in China.</p>
 <p>Contributor Twitter: @davidsky2012 , Contributor Google Reader: <code>https://www.google.com/reader/shared/lehui99</code></p>
 
@@ -195,11 +195,13 @@ _timeline.xml&rdquo;);</p>
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>

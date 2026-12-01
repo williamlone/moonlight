@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A few days ago, I read a Moonlight Blog post 讨论Google拼音的文章and it got me thinking. Here I offer an idea to make the input method simpler rather than more …">
+  <meta name="description" content="A few days ago, I read a Moonlight Blog post article discussing Google Pinyinand it got me thinking. Here I offer an idea to make the input method simpler …">
   <meta name="author" content="William Long">
   <title>Google Pinyin&#39;s imaginative optimization | Moonlight Blog</title>
   <link rel="canonical" href="https://www.williamlong.org/archives/2593.html">
@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Moonlight Blog" href="../rss.xml">
   <meta property="og:title" content="Google Pinyin&#39;s imaginative optimization | Moonlight Blog">
-  <meta property="og:description" content="A few days ago, I read a Moonlight Blog post 讨论Google拼音的文章and it got me thinking. Here I offer an idea to make the input method simpler rather than more …">
+  <meta property="og:description" content="A few days ago, I read a Moonlight Blog post article discussing Google Pinyinand it got me thinking. Here I offer an idea to make the input method simpler …">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.williamlong.org/archives/2593.html">
   <meta property="og:image" content="https://www.williamlong.org/images/placeholder-map.svg">
@@ -88,35 +88,35 @@
     </p>
   </header>
 
-  <div class="post-content"><p>A few days ago, I read a Moonlight Blog post <a href="https://www.williamlong.org/archives/2529.html" target="_blank" rel="noopener noreferrer">讨论Google拼音的文章</a>
+  <div class="post-content"><p>A few days ago, I read a Moonlight Blog post <a href="https://www.williamlong.org/archives/2529.html" target="_blank" rel="noopener noreferrer">article discussing Google Pinyin</a>
  and it got me thinking. Here I offer an idea to make the input method simpler rather than more complex. This article contains obsessive-compulsive, paranoid, delusional, and surreal content; if it makes you uncomfortable, feel free to look away. I have not used any input method for an extended period other than Ziguang and Google. If some of the ideas in this article seem to plagiarize other input methods, please recommend that input method to me and I will go use it immediately.</p>
-<p><strong>更洁净的UI</strong></p>
+<p><strong>Cleaner UI</strong></p>
 <p>Currently, the Google input method&rsquo;s UI has two toggle buttons on the right side. Are these two buttons necessary? No. So why not remove them? Someone might use them——then the solution is simple: as soon as the user uses the comma or period (or the bracket keys) to page through candidates, immediately hide these two paging buttons.</p>
 <p>Is the floating status bar necessary? Of course not, and we can manually turn it off (the author is obsessive-compulsive: whether it&rsquo;s the input method box on the taskbar or the input method&rsquo;s own floating status bar, I turn them all off and force myself to memorize the shortcuts). Actually, there&rsquo;s no need for that.We can stuff the status bar into the input box (Google has actually already done this; you can right-click above the input box to access the status bar&rsquo;s functions). Replace Google&rsquo;s logo with the status bar, and we can even make it look like a doodle, for example like this:</p>
-<p><img src="https://static.williamlong.org/upload/2593_1.jpg" alt="谷歌拼音" loading="lazy">
+<p><img src="https://static.williamlong.org/upload/2593_1.jpg" alt="Google Pinyin" loading="lazy">
 </p>
 <p>Then, we can learn a shortcut key to automatically hide an icon (perhaps the standard here should be higher? Use the shortcut three times without clicking the icon).</p>
 <p>Someone once asked me, saying the UI is so troublesome, don&rsquo;t bother with it—just focus on fixing the features. I replied, UI is functionality. Unfortunately, this statement was ignored, so I&rsquo;ll repeat it here.</p>
-<p><strong>更快捷的快捷键</strong></p>
+<p><strong>Faster shortcut keys</strong></p>
 <p>This inevitably brings up a problem: before any text is entered, we have no way of knowing whether the text about to be typed will be Simplified or Traditional Chinese, half-width or full-width. The solution is simple: let the user type first, and then whatever they want it to be—Simplified if they want Simplified, Traditional if they want Traditional.</p>
 <p>For example, we can press Shift to switch between Chinese and English, but what happens now when we&rsquo;ve typed two characters, haven&rsquo;t confirmed the input yet, and the characters are still in the input pool, and we press Shift? Google Pinyin&rsquo;s setting is equivalent to Space + Shift, that is, first commit the letters in the input pool as Chinese characters, then switch between Chinese and English. So why isn&rsquo;t it equivalent to Enter + Shift?When we press Shift during input, it means we need English. So why should part of what&rsquo;s in the input pool be judged as Chinese? The correct approach is to first let the characters in the input pool be entered as English, and then switch to English, that is, Enter + Shift.</p>
 <p>Chinese-English and simplified-traditional are easy to handle, but what about switching between full-width and Chinese/English punctuation? The answer is there&rsquo;s no way, but there can be a remedy: for example, I press the period key and find it&rsquo;s an English period. Then I delete this period, and when I press the period key again, a Chinese period appears.——Fortunately this switch isn&rsquo;t used often.</p>
 <p>Of course these are just existing features. Many shortcut keys on the keyboard, including key combinations, are currently unused, which is undoubtedly a waste. For example, Shift + letter key.——Isn&rsquo;t that for producing uppercase letters? Of course. Google Pinyin does a terrible job of utilizing uppercase letters: as soon as you input an uppercase letter, it immediately converts to English. Setting that aside, at least let uppercase letters be used for custom phrases like in Ziguang, right? In addition, uppercase letters can also trigger changes in word frequency, for example, they can cause the frequency of some proper nouns to rise. For another example, they can be used in place of the [&rsquo;] separator to identify the initials of text. All of these can, to a certain extent, make the input method more convenient.</p>
 <p>Next is Shift + number key. My suggestion is to use this combination to manually change word frequency.——Of course this combination is currently unused as well. Then there&rsquo;s Shift + page-turn key. I suggest defining this case as jumping forward one word.When the user releases Shift, the text is entered.</p>
 <p>By the way, let me mention the Tab key here: in Google Pinyin, the Tab key is used for page turning. Actually, a Google Instant-style completion could be considered here. ……meh……</p>
-<p><strong>另一种输入的办法：“瞬输”</strong></p>
+<p><strong>Another input method: &ldquo;instant input&rdquo;</strong></p>
 <p>Besides shortcuts, what other input methods on the keyboard can be used? The answer is “holding down” a key. When we normally type, we undoubtedly tap the letter keys lightly, and there is no possibility of holding a key for more than 0.2 seconds. How can this element be used? We can use it to build a better and more convenient word-selection system. For convenience of description, I will call it “instant input” below.</p>
-<p>For example, I want to type “方便” and enter “fangb”. At this point, hold down the b key for 0.3 seconds and then release it, and the two characters 方便 will jump directly onto the screen. If I do not want 方便 but want 防爆 (the third candidate word), then I only need to hold down the b key; after half a second the candidate word moves back one position to ‘防备’, and after another 0.3 seconds the candidate word moves back one more position to ‘防爆’. At this point, I only need to release the b key to immediately input 防爆. This process is: if the key press duration is less than 0.2 seconds, it counts as normal input; if the key press duration is greater than 0.2 seconds, it enters “</p>
+<p>For example, I want to type “convenience” and enter “fangb”. At this point, hold down the b key for 0.3 seconds and then release it, and the two characters convienence will jump directly onto the screen. If I do not want convience but want Explosion-proof (the third candidate word), then I only need to hold down the b key; after half a second the candidate word moves back one position to ‘guard’, and after another 0.3 seconds the candidate word moves back one more position to ‘Explosion proof’. At this point, I only need to release the b key to immediately input Explosion proof. This process is: if the key press duration is less than 0.2 seconds, it counts as normal input; if the key press duration is greater than 0.2 seconds, it enters “</p>
 <p>What are the benefits of doing this? The biggest benefit is not that entering the first character becomes faster, but that this input method guides you to check the candidate words one by one—rather than dumping a whole pile of candidate words on you and making you pick one from them. What is the difference between looking at them one by one and being handed a whole pile to choose from? Let me give another example. We all have desktops, and the things on the desktop are familiar to us and already organized. In that case, even if a whole pile is suddenly dumped on you and you have to pick one from it, you will not choose wrong, because you already know where the thing you are looking for is; but if you have to find a person&rsquo;s name in a disordered table you have just received, then the best way is to look through it one by one, because you are not familiar with it. Another aspect of doing this is that it can reduce the number of candidate words in the input method, and it may even be possible to keep only one candidate word (of course, it is still best to keep at least three), thereby making the input method look cleaner.</p>
 <p>————</p>
 <p>Finally, let me talk about the feature improvement. There is only one point: when backspace is pressed immediately after input is completed, adjust the word frequency and restore the word frequency of the word just entered.</p>
 <p>————</p>
-<p>Two days ago I saw Moonlight mention <a href="https://www.williamlong.org/archives/2546.html" target="_blank" rel="noopener noreferrer">手机输入法</a>
+<p>Two days ago I saw Moonlight mention <a href="https://www.williamlong.org/archives/2546.html" target="_blank" rel="noopener noreferrer">mobile phone input method</a>
 . My feelings about touchscreen phone input methods are:</p>
 <p>1, because the keyboard can be freely drawn by yourself, so Shuangpin has a lot of room to play.</p>
 <p>2, the best input method for typing with two thumbs and typing with one index finger is different; in other words, the best input method may be different when holding the phone vertically and when holding it horizontally.</p>
 <p>3, Google really is a small company. I mean Google, not Google.</p>
-<p>Source: submitted by Huanshiyan, <a href="http://meltymap.wordpress.com/2011/02/23/%E8%B0%B7%E6%AD%8C%E6%8B%BC%E9%9F%B3%E7%9A%84%E8%84%91%E8%A1%A5%E4%BC%98%E5%8C%96/" target="_blank" rel="noopener noreferrer">原文链接</a>
+<p>Source: submitted by Huanshiyan, <a href="http://meltymap.wordpress.com/2011/02/23/%E8%B0%B7%E6%AD%8C%E6%8B%BC%E9%9F%B3%E7%9A%84%E8%84%91%E8%A1%A5%E4%BC%98%E5%8C%96/" target="_blank" rel="noopener noreferrer">Original link</a>
 .</p>
 
   </div>
@@ -168,11 +168,13 @@
     <h2 class="card-title">Categories</h2>
     <ul class="link-list">
       <li><a href="../cat/tech.html">tech</a><span>3184</span></li>
-      <li><a href="../cat/software.html">software</a><span>935</span></li>
       <li><a href="../cat/internet.html">internet</a><span>921</span></li>
-      <li><a href="../cat/webmaster.html">webmaster</a><span>683</span></li>
       <li><a href="../cat/life.html">life</a><span>529</span></li>
       <li><a href="../cat/seo.html">seo</a><span>483</span></li>
+      <li><a href="../cat/Software.html">software</a><span>413</span></li>
+      <li><a href="../cat/software.html">software</a><span>413</span></li>
+      <li><a href="../cat/Webmaster.html">webmaster</a><span>406</span></li>
+      <li><a href="../cat/webmaster.html">webmaster</a><span>406</span></li>
       <li><a href="../cat/program.html">program</a><span>339</span></li>
       <li><a href="../cat/map.html">map</a><span>279</span></li>
       <li><a href="../cat/weblog.html">weblog</a><span>197</span></li>
