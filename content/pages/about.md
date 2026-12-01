@@ -22,4 +22,4 @@ The English edition is a work in progress. Some posts are translations of earlie
 
 ## Get in touch
 
-Prefer a plain text email to a contact form: **hello@moonlight.example**. You can also subscribe with the [RSS feed](/rss.xml).
+Prefer a plain text email to a contact form: **webmaster@williamlong.org**. You can also subscribe with the [RSS feed](/rss.xml).

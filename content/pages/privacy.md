@@ -21,4 +21,4 @@ Outbound links open in a new tab and use `rel="noopener noreferrer"`. Search que
 
 ## Contact
 
-Questions about this policy can go to **hello@moonlight.example**.
+Questions about this policy can go to **webmaster@williamlong.org**.
