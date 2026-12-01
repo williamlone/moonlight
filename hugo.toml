@@ -4,7 +4,7 @@ locale = 'en-US'
 defaultContentLanguage = 'en'
 title = 'Moonlight Blog'
 hasCJKLanguage = false
-enableRobotsTXT = true
+enableRobotsTXT = false
 uglyURLs = true
 disablePathToLower = true
 # Emit page-relative internal URLs so one build works at the domain root and
