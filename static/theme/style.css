@@ -133,6 +133,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
 
 /* ---------- Section headers ---------- */
 .section-header { margin-bottom: 28px; }
+.section-header h1 { text-transform: capitalize; }
 .section-eyebrow {
   margin: 0 0 10px; color: var(--accent); font-size: 0.78rem;
   font-weight: 750; text-transform: uppercase; letter-spacing: 0.1em;
@@ -224,6 +225,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .link-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
 .link-list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .link-list a { color: var(--text); }
+.categories-card .link-list a { text-transform: capitalize; }
 .link-list a:hover { color: var(--accent); }
 .link-list span { color: var(--muted); font-size: 0.78rem; }
 .subscribe-card { background: linear-gradient(150deg, var(--accent-soft), var(--surface)); }
