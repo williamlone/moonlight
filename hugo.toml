@@ -36,7 +36,7 @@ relativeURLs = true
     unsafe = true
 
 [outputs]
-  home = ['HTML']
+  home = ["HTML","RSS"]
   page = ['HTML']
   section = ['HTML']
   # Term/category pages are generated per section by content/_content.gotmpl,
