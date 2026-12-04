@@ -1,7 +1,7 @@
 # Search box configuration. Change `default` to switch engines;
 # add/remove engines under `engines` without touching templates.
 default: google
-site: ''
+site: 'williamlong.org'
 engines:
   - id: google
     name: Google
