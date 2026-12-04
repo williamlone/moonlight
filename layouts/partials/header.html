@@ -10,7 +10,7 @@
     <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
       <ul>
         {{- range $sec.nav }}
-        <li><a href="{{ partial "site-url.html" .url }}"{{ if eq .url $sec.home }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+        <li><a href="{{ partial "site-url.html" .url }}">{{ .label }}</a></li>
         {{- end }}
       </ul>
     </nav>
