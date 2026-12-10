@@ -22,6 +22,7 @@ relativeURLs = true
 [params]
   mainSections = ['archives', 'weibo', 'google', 'movie', 'info', 'apps']
   author = 'William Long'
+  email = 'webmaster@williamlong.org'
   description = 'Moonlight Blog — clear, practical writing on technology, search, the web, maps, film, and the apps we use every day.'
   keywords = 'technology, web development, search, SEO, software, maps, film reviews, apps'
   image_cdn = 'https://static.williamlong.org'

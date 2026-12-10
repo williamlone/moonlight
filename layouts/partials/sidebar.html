@@ -38,7 +38,7 @@
   </section>
 
   <section class="card">
-    <h2 class="card-title">More from Moonlight</h2>
+    <h2 class="card-title">More from {{ site.Title }}</h2>
     <ul class="link-list">
       {{- range index hugo.Data.sections "order" -}}
       {{- $item := index hugo.Data.sections . -}}

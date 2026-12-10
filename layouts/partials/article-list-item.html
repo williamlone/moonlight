@@ -12,7 +12,7 @@
     {{- end }}
     <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="post-meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
       <span aria-hidden="true">·</span>
       <span>{{ .ReadingTime }} min read</span>
     </p>

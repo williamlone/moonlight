@@ -4,7 +4,7 @@
       <div class="footer-about">
         <a class="brand footer-brand" href="{{ partial "site-url.html" "/" }}">
           <span class="brand-mark" aria-hidden="true">◐</span>
-          <span class="brand-text">Moonlight Blog</span>
+          <span class="brand-text">{{ site.Title }}</span>
         </a>
         <p>{{ site.Params.description }}</p>
         <a class="footer-rss" href="{{ relURL "rss.xml" }}">RSS feed →</a>
@@ -33,14 +33,14 @@
         <h3>Elsewhere</h3>
         <ul class="footer-links">
           <li><a href="{{ partial "site-url.html" "/about/" }}">About this site</a></li>
-          <li><a href="mailto:webmaster@williamlong.org">Email the author</a></li>
+          {{ with site.Params.email }}<li><a href="mailto:{{ . }}">Email the author</a></li>{{ end }}
           <li><a href="{{ relURL "rss.xml" }}">Subscribe by RSS</a></li>
           <li><a href="{{ relURL "privacy/" }}">Privacy</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {{ now.Year }} Moonlight Blog. All rights reserved.</span>
+      <span>© {{ now.Year }} {{ site.Title }}. All rights reserved.</span>
       <span>Built with Hugo. Written in plain text.</span>
     </div>
   </div>
