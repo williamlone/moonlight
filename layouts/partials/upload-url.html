@@ -1,20 +1,33 @@
 {{- /* Rewrite uploaded images to the configured CDN. Main section stays at
-     the CDN root; other sections get their section key as a prefix. */ -}}
+     the CDN root; other sections get their section key as a prefix. Paths
+     that already carry a section prefix keep it. */ -}}
 {{- $dest := .destination -}}
 {{- $cdn := site.Params.image_cdn -}}
 {{- if $cdn -}}
   {{- $base := strings.TrimSuffix "/" $cdn -}}
   {{- $relative := "" -}}
+  {{- $prefix := "" -}}
   {{- if hasPrefix $dest "upload/" -}}
     {{- $relative = $dest -}}
   {{- else if hasPrefix $dest "/upload/" -}}
     {{- $relative = strings.TrimPrefix "/" $dest -}}
+  {{- else -}}
+    {{- range index hugo.Data.sections "order" -}}
+      {{- if ne . "main" -}}
+        {{- if and (not $relative) (or (hasPrefix $dest (printf "/%s/upload/" .)) (hasPrefix $dest (printf "%s/upload/" .))) -}}
+          {{- $prefix = . -}}
+          {{- $relative = printf "upload/%s" (strings.TrimPrefix (printf "%s/upload/" .) (strings.TrimPrefix "/" $dest)) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
   {{- if $relative -}}
-    {{- $key := "" -}}
-    {{- with .page -}}{{- $key = partial "section-key.html" . -}}{{- end -}}
-    {{- if and $key (ne $key "main") -}}
-      {{- $dest = printf "%s/%s/%s" $base $key $relative -}}
+    {{- if not $prefix -}}
+      {{- with .page -}}{{- $prefix = partial "section-key.html" . -}}{{- end -}}
+      {{- if eq $prefix "main" -}}{{- $prefix = "" -}}{{- end -}}
+    {{- end -}}
+    {{- if $prefix -}}
+      {{- $dest = printf "%s/%s/%s" $base $prefix $relative -}}
     {{- else -}}
       {{- $dest = printf "%s/%s" $base $relative -}}
     {{- end -}}
